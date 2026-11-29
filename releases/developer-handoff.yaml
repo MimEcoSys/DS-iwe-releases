@@ -21,7 +21,7 @@
 # почти всегда конфликтует в CHANGELOG.md и update-manifest.json; кроме них конфликтуют списки шагов в
 # .github/workflows/validate-template.yml и строки в scripts/tests/run-issue-tests.sh (оставить обе стороны). Остальные
 # конфликты откатов проверены пробным откатом каждого слияния на снимке ca0d6af7, повторно на 107f64d0, и записаны в revert_first
-# (на 107f64d0 добавились два: #1697 и #1699 конфликтуют с #1712 в install-hooks.sh и update.sh).
+# (на 107f64d0 добавились два: #1697 и #1699 конфликтуют с #1712 — с записью U-f827ec — в install-hooks.sh и update.sh).
 release: '0.43'
 groups:
   bd6b2875 (#1681):
@@ -49,8 +49,9 @@ records:
     - U-22babf
     - U-7bcd0e
     - U-4cd771
+    - U-f827ec
     revert_first:
-    - U-7bcd0e
+    - U-f827ec
   U-9de32d:
     rollback_unit: d15cab74 (#1698)
     commits:
@@ -323,6 +324,7 @@ records:
     - U-7bcd0e
     - U-92ea7d
     - U-4cd771
+    - U-f827ec
     revert_first:
     - U-bec175
   U-c319aa:
@@ -621,6 +623,8 @@ records:
     depends_on:
     - U-2c074e
     - U-ae980d
+    - U-ddb0ee
+    - U-22babf
   U-49e8dd:
     rollback_unit: 6c825357 (#1710)
     commits:
