@@ -1242,6 +1242,13 @@ RISKS = ("высокий", "средний", "низкий")
 RECOMMENDATIONS = ("взять", "отложить", "решить Выпускающему")
 SEPARABLE = ("да", "нет")
 TAG_LABELS = {"behavior": "поведение", "optional": "по желанию", "security": "безопасность", "docs": "документация"}
+UNTAGGED = "без метки"
+
+
+def tag_label(tag: str) -> str:
+    """Reader label of an entry's impact tag; an entry merged without a tag (FMT #1717) or with a tag outside the list
+    still gets a row instead of stopping the whole build."""
+    return TAG_LABELS.get(tag, tag or UNTAGGED)
 ROLLBACK_RULES = [
     "## Как откатывать",
     "",
@@ -1343,7 +1350,9 @@ def write_candidates(repo: Path, stamp: str, handoff: dict, unreleased: list[dic
     rec = {k: first_word(r["recommendation"], RECOMMENDATIONS) for k, r in records.items()}
     order = sorted(unreleased, key=lambda u: (RECOMMENDATIONS.index(rec[u["key"]]), RISKS.index(risk[u["key"]])))
     groups = handoff_groups({u["key"]: records[u["key"]] for u in order})
-    by_tag = {t: sum(1 for u in unreleased if u["tag"] == t) for t in TAG_LABELS}
+    by_tag: dict[str, int] = {label: 0 for label in TAG_LABELS.values()}
+    for u in unreleased:
+        by_tag[tag_label(u["tag"])] = by_tag.get(tag_label(u["tag"]), 0) + 1
     out = [
         stamp,
         "",
@@ -1353,7 +1362,7 @@ def write_candidates(repo: Path, stamp: str, handoff: dict, unreleased: list[dic
         "Решения Выпускающего — в [decisions.md](decisions.md), порядок чтения и словарь — в [README](README.md).",
         "",
         f"**Кандидатов — {len(unreleased)}** правок, влитых в шаблон после прошлого выпуска: "
-        + ", ".join(f"{TAG_LABELS[t]} — {n}" for t, n in by_tag.items() if n)
+        + ", ".join(f"{label} — {n}" for label, n in by_tag.items() if n)
         + ".",
         "",
         "| Рекомендация Разработчика | высокий риск | средний | низкий | всего |",
@@ -1372,7 +1381,7 @@ def write_candidates(repo: Path, stamp: str, handoff: dict, unreleased: list[dic
         "|---|---|---|---|---|---|",
     ]
     out += [
-        f"| [{u['key']}](#{u['key'].lower()}) | {TAG_LABELS[u['tag']]} | {cell(records[u['key']]['user_gets'])} "
+        f"| [{u['key']}](#{u['key'].lower()}) | {tag_label(u['tag'])} | {cell(records[u['key']]['user_gets'])} "
         f"| {link_of[u['key']]} | {risk[u['key']]} | {rec[u['key']]} |"
         for u in order
     ]
@@ -1396,7 +1405,7 @@ def write_candidates(repo: Path, stamp: str, handoff: dict, unreleased: list[dic
         out += [
             f"### {u['key']}",
             "",
-            f"**{TAG_LABELS[u['tag']]}** · результат: {link_of[u['key']]} · слияние: {r['rollback_unit']}",
+            f"**{tag_label(u['tag'])}** · результат: {link_of[u['key']]} · слияние: {r['rollback_unit']}",
             "",
             f"> {short(u['text'], 400)}",
             "",
