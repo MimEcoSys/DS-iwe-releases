@@ -799,3 +799,29 @@ def test_handoff_of_a_released_version_is_closed(tmp_path):
     assert board.load_handoff(path, [], {"0.42"}) is None
     with pytest.raises(SystemExit, match="handoff: missing"):
         board.load_handoff(path, [{"key": "U-b2"}], set())
+
+
+def test_candidates_page_names_an_untagged_entry(tmp_path):
+    """FMT #1717 reached Unreleased without [docs]; the page names it «без метки» instead of failing the whole build."""
+    record = {
+        "rollback_unit": "107f64d0 (#1717) (прямой коммит)",
+        "commits": ["107f64d0"],
+        "user_gets": "уточнены инструкции подключения",
+        "how_to_check": "открыть документ",
+        "risk": "низкий: только документы",
+        "recommendation": "взять: документы",
+        "depends_on": [],
+    }
+    other = dict(record, rollback_unit="6c825357 (#1710)", commits=["74996ab5"])
+    handoff = {"release": "0.43", "groups": {}, "records": {"U-b7992d": record, "U-aaaaaa": other}}
+    unreleased = [
+        {"key": "U-b7992d", "tag": "", "text": "В инструкциях по подключению указаны условия (#1717)."},
+        {"key": "U-aaaaaa", "tag": "docs", "text": "Документ уточнён."},
+    ]
+    links = [{"key": "U-b7992d", "service": "x"}, {"key": "U-aaaaaa", "service": "y"}]
+    (tmp_path / board.layout.release_dir("0.43")).mkdir(parents=True)
+    board.write_candidates(tmp_path, "stamp", handoff, unreleased, links)
+    page = (tmp_path / board.layout.release_dir("0.43") / "candidates.md").read_text()
+    assert "документация — 1, без метки — 1." in page
+    assert "| [U-b7992d](#u-b7992d) | без метки |" in page
+    assert "**без метки** · результат: служебное" in page

@@ -1,4 +1,4 @@
-> Собрано 2026-11-28 по шаблону ca0d6af7f6.
+> Собрано 2026-11-29 по шаблону 107f64d09e.
 
 # Результаты и статистика IWE
 
@@ -8,11 +8,11 @@
 
 | Цифра | Что это | Откуда | На дату |
 |---|---|---|---|
-| **631** | результатов IWE: план 264 · в работе 218 · сделано 114 · отложено 35 | «Состояние по целям», [табло](README.md) | 2026-11-28 |
-| **1890** | записей списка изменений вышло в выпусках шаблона | список изменений шаблона на [ca0d6af](https://github.com/TserenTserenov/FMT-exocortex-template/commit/ca0d6af7f6c4e0bb18ac686177a45cde54fb3c9e) | 2026-11-28 |
-| **40** | выпусков шаблона (метки vX.Y.Z), первая метка — v0.35.4 от 2026-06-23 | метки шаблона на [ca0d6af](https://github.com/TserenTserenov/FMT-exocortex-template/commit/ca0d6af7f6c4e0bb18ac686177a45cde54fb3c9e) | 2026-11-28 |
-| **37** | сборок-кандидатов (метки -rc), из них у выпуска 0.42.2 — 4 | метки шаблона на [ca0d6af](https://github.com/TserenTserenov/FMT-exocortex-template/commit/ca0d6af7f6c4e0bb18ac686177a45cde54fb3c9e) | 2026-11-28 |
-| **165** | изменений основной ветки шаблона за 30 дней (с 2026-10-29); через запрос на слияние — 165 | история шаблона до [ca0d6af](https://github.com/TserenTserenov/FMT-exocortex-template/commit/ca0d6af7f6c4e0bb18ac686177a45cde54fb3c9e) | 2026-11-28 |
+| **631** | результатов IWE: план 264 · в работе 218 · сделано 114 · отложено 35 | «Состояние по целям», [табло](README.md) | 2026-11-29 |
+| **1890** | записей списка изменений вышло в выпусках шаблона | список изменений шаблона на [107f64d](https://github.com/TserenTserenov/FMT-exocortex-template/commit/107f64d09ee20d57a69af91efc931f48103f1e66) | 2026-11-29 |
+| **40** | выпусков шаблона (метки vX.Y.Z), первая метка — v0.35.4 от 2026-06-23 | метки шаблона на [107f64d](https://github.com/TserenTserenov/FMT-exocortex-template/commit/107f64d09ee20d57a69af91efc931f48103f1e66) | 2026-11-29 |
+| **37** | сборок-кандидатов (метки -rc), из них у выпуска 0.42.2 — 4 | метки шаблона на [107f64d](https://github.com/TserenTserenov/FMT-exocortex-template/commit/107f64d09ee20d57a69af91efc931f48103f1e66) | 2026-11-29 |
+| **165** | изменений основной ветки шаблона за 30 дней (с 2026-10-30); через запрос на слияние — 165 | история шаблона до [107f64d](https://github.com/TserenTserenov/FMT-exocortex-template/commit/107f64d09ee20d57a69af91efc931f48103f1e66) | 2026-11-29 |
 
 ## Пустые места
 
