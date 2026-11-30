@@ -1,8 +1,8 @@
 # Снимок источников: результаты и их заявленные статусы из карточек работ.
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
-  collected_at: '2026-11-29'
-  template_commit: 107f64d09ee20d57a69af91efc931f48103f1e66
+  collected_at: '2026-11-30'
+  template_commit: 5b18360b1f740005c9bd973bd711cdfe135ed1ea
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -343,6 +343,7 @@ results:
   works:
   - РП-526
   in_week_plan: true
+  merged_unreleased: true
   released_041_records:
   - U-758ad5
 - code: Ц23-04
@@ -3814,6 +3815,18 @@ author_ahead:
   present: false
   files: []
 unreleased_links:
+- key: U-7f1178
+  tag: behavior
+  first_words: (#1711) Отметка открытия и закрытия дня, недели и месяца в Codex больше не…
+  service: (#1711) открытие и закрытие дня в Codex снимают свою отметку и не трогают чужую
+- key: U-26f33b
+  tag: security
+  first_words: (#1721) Codex guards now reach the user's workspace (WP-592 F6). Install (step…
+  service: (#1721) защитные проверки Codex доходят до рабочей папки установленного пользователя
+- key: U-98eed6
+  tag: behavior
+  first_words: (#1719) В авторской копии шаблона сохранение изменения срочного уведомления…
+  service: (#1719) срочное уведомление в авторской копии шаблона обязано называть действие для пилота
 - key: U-b7992d
   tag: ''
   first_words: В инструкциях по подключению указаны условия создания личного пространства на…
@@ -3983,6 +3996,26 @@ unreleased_links:
   first_words: Проверка закрытия РП с ящиком входящих (`scripts/wp-inbox-close-gate.sh`…
   result:
   - Ц96-13
+- key: U-c803fd
+  tag: optional
+  first_words: (#1724) (WP-526) Граница чужих личных данных в реестре доменов…
+  result:
+  - Ц23-03
+- key: U-40ca5a
+  tag: optional
+  first_words: (#1723) (WP-526) В разделе ролей хранилищ реестра доменов…
+  result:
+  - Ц23-03
+- key: U-b3c384
+  tag: optional
+  first_words: (#1722) (WP-526) В реестре доменов данных (`docs/DATA-DOMAINS-REGISTRY.yaml`)…
+  result:
+  - Ц23-03
+- key: U-e1ffcd
+  tag: behavior
+  first_words: (#1720) (WP-526) Новая роль хранилища «Личное развитие»…
+  result:
+  - Ц23-03
 - key: U-49e8dd
   tag: optional
   first_words: (#1710) (WP-526) Навык создания репозиториев…
