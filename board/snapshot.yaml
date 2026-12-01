@@ -1,8 +1,8 @@
 # Снимок источников: результаты и их заявленные статусы из карточек работ.
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
-  collected_at: '2026-11-30'
-  template_commit: 5b18360b1f740005c9bd973bd711cdfe135ed1ea
+  collected_at: '2026-12-01'
+  template_commit: bf0f6830afa21c9ae35bef0466f4fca5616aab45
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -3815,6 +3815,18 @@ author_ahead:
   present: false
   files: []
 unreleased_links:
+- key: U-6d38b3
+  tag: behavior
+  first_words: (#1730) Обновление больше не теряет свои хуки Codex в `.codex/hooks.json`…
+  service: (#1730) свои хуки Codex переживают обновление, защитные проверки платформы при этом обновляются
+- key: U-96761c
+  tag: security
+  first_words: (#1731) Защита от чтения секретов (`.claude/hooks/secret-file-read-block.sh`)…
+  service: (#1731) агент не читает секретные файлы пользователя через ссылку из чужого пака
+- key: U-2b3004
+  tag: behavior
+  first_words: (#1725) Codex и Claude Code сами называют себя скриптам IWE (WP-592 Ф6). Новый…
+  service: (#1725) отметки и заметки самостоятельного Codex пишутся под его именем, даже если окно запуска унаследовало чужое IWE_AGENT
 - key: U-7f1178
   tag: behavior
   first_words: (#1711) Отметка открытия и закрытия дня, недели и месяца в Codex больше не…
@@ -3949,6 +3961,14 @@ unreleased_links:
   tag: security
   first_words: (#1703) Live readiness check of the destructive-command guard for any agent…
   service: (#1703) проверка готовности защитных проверок для любого агента и десять проверок для Codex
+- key: U-66a699
+  tag: optional
+  first_words: '(#1729) Guide `docs/inter-agent-handoff.md`: new section on continuing when the…'
+  service: (#1729) при бане или лимите Claude описан порядок продолжить работу в Codex или Kimi
+- key: U-b5a65a
+  tag: behavior
+  first_words: (#1728) Skills `fpf` and `ke` now tell the agent to show their steps under…
+  service: (#1728) ответ по навыкам fpf и ke показывает, какие шаги пройдены и что дал каждый
 - key: U-a573de
   tag: behavior
   first_words: (#1695) Method skill `find-method` now tells the agent to show its steps 0-8…

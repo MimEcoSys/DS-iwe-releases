@@ -1,4 +1,4 @@
-> Собрано 2026-11-30 по шаблону 5b18360b1f.
+> Собрано 2026-12-01 по шаблону bf0f6830af.
 
 # 2.3 Готово для передачи Выпускающему: 5
 
@@ -19,12 +19,15 @@
 <details>
 <summary>Справка: весь журнал невыпущенных правок</summary>
 
-Записи этого журнала служат результатам разных этапов и новым предложениям. Это не число результатов этапа 2.3. Всего 54 записей: 15 из них служат 12 уже записанным результатам, 1 — 1 новым предложенным результатам ([список](proposed.md)), 38 — служебные правки без видимого результата.
+Записи этого журнала служат результатам разных этапов и новым предложениям. Это не число результатов этапа 2.3. Всего 59 записей: 15 из них служат 12 уже записанным результатам, 1 — 1 новым предложенным результатам ([список](proposed.md)), 43 — служебные правки без видимого результата.
 
-## Записи раздела «Ещё не выпущено»: 54
+## Записи раздела «Ещё не выпущено»: 59
 
 | Ключ | Вид | Что | Код результата |
 |---|---|---|---|
+| U-6d38b3 | behavior | (#1730) Обновление больше не теряет свои хуки Codex в `.codex/hooks.json` рабочей папки (WP-529, находка А ранних проверок 0.43). С #1721 обновление заменяло этот файл целиком версией шаблона (копия… | служебное |
+| U-96761c | security | (#1731) Защита от чтения секретов (`.claude/hooks/secret-file-read-block.sh`) проходит символьные ссылки, а `/pack-subscribe` не подключает пак со ссылками за его пределы (WP-529 Ф1, находка 1… | служебное |
+| U-2b3004 | behavior | (#1725) Codex и Claude Code сами называют себя скриптам IWE (WP-592 Ф6). Новый `.codex/config.toml` задаёт командам Codex в рабочей папке `IWE_AGENT=codex` (только в доверенном проекте)… | служебное |
 | U-7f1178 | behavior | (#1711) Отметка открытия и закрытия дня, недели и месяца в Codex больше не висит и не снимается чужим разговором (WP-592 Ф7). Раньше охранник сессий (`scripts/session-guard.sh`) знал только номер… | служебное |
 | U-26f33b | security | (#1721) Codex guards now reach the user's workspace (WP-592 F6). Install (step 4b) and update put `.codex/` into the workspace next to `.claude/`; before, it stayed in the template folder one level… | служебное |
 | U-98eed6 | behavior | (#1719) В авторской копии шаблона сохранение изменения срочного уведомления отклоняется, если в сообщении пропало конкретное действие для пилота. Проверка запускает отправителя из подготовленного… | служебное |
@@ -56,6 +59,8 @@
 | U-61ed7a | behavior | (#1641) План дня строится из плана недели (выпуск 0.43, вариант 1 голосования). После того как модель составила утренний план, программа (`scripts/day-open-week-sync-patch.py`: шаг 4.45 открытия дня… | Ц34-02 |
 | U-4f22b0 | optional | (#1635) Навык разбора проекта (`/project-analysis`, «проверь мой проект»): агент проходит проект по признакам этапа S0–S3 программы «Личное развитие» (дела и проекты, своя ИИ-среда), ставит уровень… | Ц54-01 |
 | U-96a651 | security | (#1703) Live readiness check of the destructive-command guard for any agent (`bash .claude/scripts/guard-readiness.sh begin`, then the two printed commands, then `verify`): the agent itself runs a… | служебное |
+| U-66a699 | optional | (#1729) Guide `docs/inter-agent-handoff.md`: new section on continuing when the handing agent is unavailable (ban, limit, failure) (WP-592 F3). Codex first gets its two trusts (project and `/hooks`)… | служебное |
+| U-b5a65a | behavior | (#1728) Skills `fpf` and `ke` now tell the agent to show their steps under separate numbered headings in their order, with the result of each step (WP-592 F7). `fpf`: steps 0-5; step 0 names where… | служебное |
 | U-a573de | behavior | (#1695) Method skill `find-method` now tells the agent to show its steps 0-8 under separate headings in their order, to name the steps skipped by a branch (reflex, miss) in one line instead of empty… | служебное |
 | U-c15639 | behavior | (#1694) Method skills `vdv` and `integration-gate` now tell the agent to show the steps of the method under separate headings in their order and to stop at a step that waits for the user instead of… | служебное |
 | U-bec175 | behavior | (#1687) Step-by-step instruction (version 1) for moving IWE skills to Codex in `docs/AGENT-VENDOR-SETUP.md` (links, check, a task by a skill, closing without Claude through the close-check fallback… | служебное |
