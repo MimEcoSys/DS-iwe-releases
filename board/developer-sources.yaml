@@ -85,16 +85,23 @@
 # по новым записям — предложения Разработчика, решает Выпускающий. Все пять записей служебные по полю «Цель · Результат» записи.
 # Повторная сборка из тех же входов в другой копии совпала.
 
+# Пересборка 01.12, вторая (РП-529, подготовка 0.43, четвёртое дополнение): входы шаблона собраны заново на вершине b092bab7 — после
+# слияний 01.12 #1732, #1735 и #1738: 62 записи «Ещё не выпущено», 48 слияний после v0.42.2. Закрытые входы — те же закрепления 26.11,
+# их SHA-256 совпали; новые ревизии репозиториев на вечер 01.12 (DS-ecosystem-development bce0f5a8, PACK-digital-platform dcf35b54,
+# iwe-local-config 27e562d5, DS-my-strategy 1df404cd) — закрепления не менялись. Передача Разработчика дополнена 3 записями (все «взять»):
+# 62 записи — 58 «взять», 4 «решить Выпускающему». #1735 связан с Ц49-12, #1732 и #1738 служебные. Повторная сборка из тех же входов
+# в другой копии совпала.
+
 built_at_local_date: '2026-12-01'   # день сборки
 source_collected_at: '2026-12-01'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-01T13:30:00Z' # когда записан этот файл (после сборки)
-decision_revision: a84d43a8abb3eef49afd8d641f9651b3ca57e187
+recorded_at: '2026-12-01T18:00:00Z' # когда записан этот файл (после сборки)
+decision_revision: 982ca18b8cbddc06316e8800dd4c05cf08cc773b
 decision_sha256: ddacd9cf16848ede2fe95d414a09b1c1bbea3a884df0a0206c8d1f6715fbc79f
 
 builder:
   program: tools/build_board.py   # вместе с tools/iwe_stats.py и соседними
-  program_commit: a84d43a8abb3eef49afd8d641f9651b3ca57e187   # main до этого запроса; build_board.py в этом запросе без правок (хэш прежний)
+  program_commit: 982ca18b8cbddc06316e8800dd4c05cf08cc773b   # main до этого запроса; build_board.py в этом запросе без правок (хэш прежний)
   program_sha256: ec0ed1d2c7f2b96e42f3466b04d6412f134c76d8d698d7ef733fd2e1ccb7eb2d
   python: 3.15.0
   dependencies: {pyyaml: 6.0.3}       # других сторонних модулей программа не импортирует
@@ -124,32 +131,32 @@ inputs:
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     path: CHANGELOG.md
-    revision: bf0f6830afa21c9ae35bef0466f4fca5616aab45
-    sha256: 6f225fed0dfd0a97c01a098bee26d6887c0c19079990b873ecbf9f7d3f196947
+    revision: b092bab7ae1ae1a711db8f02184967576cb80e3f
+    sha256: 3328ffd79545503bacacef248f3abc4d329863233a04a8455451c6ddbd831853
   - name: fmt-sha
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
-    derived_by: git rev-parse bf0f6830   # та же ревизия, что у changelog.md
-    revision: bf0f6830afa21c9ae35bef0466f4fca5616aab45
-    sha256: bccde1c09467bb2438f79c9ae54e0224f06fdf01b48f6f74040c9c67755e7ef9
+    derived_by: git rev-parse b092bab7   # та же ревизия, что у changelog.md
+    revision: b092bab7ae1ae1a711db8f02184967576cb80e3f
+    sha256: 855ef6732ec6d4ed414b8fd3e6be2e5d114e6152575c034d08f3d187cfb37e24
   - name: fmt-files.txt
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git ls-tree -r --name-only <revision>
-    revision: bf0f6830afa21c9ae35bef0466f4fca5616aab45
-    sha256: 53ab0bc5991c042176e42864020c507f1d89486d75f3abbd31b3e02c8af6001f
+    revision: b092bab7ae1ae1a711db8f02184967576cb80e3f
+    sha256: fed67a0c213854066985bcf4ab72c221e243e22077499cd8a55694e4f5ba1fd1
   - name: fmt-tags.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git for-each-ref refs/tags --merged <revision> --sort=refname --format='%(refname:short) %(creatordate:short)'
-    revision: bf0f6830afa21c9ae35bef0466f4fca5616aab45
+    revision: b092bab7ae1ae1a711db8f02184967576cb80e3f
     sha256: db334d30292f16ac70f13431c2e50406ba09a259125d58d9cfdfc0bb2ac7a284
   - name: fmt-history.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git log --first-parent --format='%cs %s' <revision>
-    revision: bf0f6830afa21c9ae35bef0466f4fca5616aab45
-    sha256: f6d9a06ebb597727c5e8e9535e40bfb2593c95a63a3e4a9a180def5a63509f53
+    revision: b092bab7ae1ae1a711db8f02184967576cb80e3f
+    sha256: fdb53a89f5c379eae863045f902355d39557c1f80104dfaea60a216123aa286b
   - name: staging.md
     repo: https://github.com/TserenTserenov/iwe-local-config.git   # закрытый, корень IWE Разработчика
     public: false   # закрытый: на публичных страницах без ссылки

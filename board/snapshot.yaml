@@ -2,7 +2,7 @@
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
   collected_at: '2026-12-01'
-  template_commit: bf0f6830afa21c9ae35bef0466f4fca5616aab45
+  template_commit: b092bab7ae1ae1a711db8f02184967576cb80e3f
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -1252,6 +1252,7 @@ results:
   works:
   - РП-608
   in_week_plan: true
+  merged_unreleased: true
   released_042: true
 - code: Ц52-01
   goal: 52
@@ -3815,6 +3816,10 @@ author_ahead:
   present: false
   files: []
 unreleased_links:
+- key: U-95f49d
+  tag: security
+  first_words: (#1738) Хук подтяжки при первом касании (`.claude/hooks/pull-on-touch.sh`)…
+  service: (#1738) чужой пак не может подсунуть ссылку на секреты через автоматическую подтяжку
 - key: U-6d38b3
   tag: behavior
   first_words: (#1730) Обновление больше не теряет свои хуки Codex в `.codex/hooks.json`…
@@ -3961,6 +3966,10 @@ unreleased_links:
   tag: security
   first_words: (#1703) Live readiness check of the destructive-command guard for any agent…
   service: (#1703) проверка готовности защитных проверок для любого агента и десять проверок для Codex
+- key: U-6f97a3
+  tag: behavior
+  first_words: (#1732) В руководстве по подключению другого агента…
+  service: (#1732) человек, сменивший Claude на Codex или Kimi, видит, что у нового агента работает и чего нет; Codex получает навык закрытия дня
 - key: U-66a699
   tag: optional
   first_words: '(#1729) Guide `docs/inter-agent-handoff.md`: new section on continuing when the…'
@@ -4016,6 +4025,11 @@ unreleased_links:
   first_words: Проверка закрытия РП с ящиком входящих (`scripts/wp-inbox-close-gate.sh`…
   result:
   - Ц96-13
+- key: U-c98453
+  tag: behavior
+  first_words: (#1735) Навык `find-method` принимает вызов от программы, а не только…
+  result:
+  - Ц49-12
 - key: U-c803fd
   tag: optional
   first_words: (#1724) (WP-526) Граница чужих личных данных в реестре доменов…
