@@ -112,7 +112,7 @@
 built_at_local_date: '2026-12-02'   # день сборки
 source_collected_at: '2026-12-02'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-02T18:00:00Z' # когда записан этот файл (после сборки)
+recorded_at: '2026-12-02T18:04:00Z' # когда записан этот файл (после сборки)
 decision_revision: c1ec1fad488834e40b61d7da2388ef747766a764
 decision_sha256: ddacd9cf16848ede2fe95d414a09b1c1bbea3a884df0a0206c8d1f6715fbc79f
 
