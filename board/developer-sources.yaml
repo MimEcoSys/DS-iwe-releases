@@ -98,16 +98,22 @@
 # 4 «решить Выпускающему». Все четыре записи служебные по полю «Цель · Результат» записи. Повторная сборка из тех же входов в другой
 # копии совпала.
 
+# Пересборка 02.12, вторая (РП-529, подготовка 0.43, шестое дополнение): входы шаблона собраны заново на вершине fbb4782f — после слияний
+# 02.12 #1740, #1744, #1745, #1747 и #1748: 74 записи «Ещё не выпущено», 56 слияний после v0.42.2. Закрытые входы — те же закрепления 26.11,
+# их SHA-256 совпали; закрепления не менялись. Передача Разработчика дополнена 8 записями (все «взять»): 74 записи — 70 «взять»,
+# 4 «решить Выпускающему». Все восемь записей служебные по полю «Цель · Результат» записи. Повторная сборка из тех же входов в другой
+# копии совпала.
+
 built_at_local_date: '2026-12-02'   # день сборки
 source_collected_at: '2026-12-02'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-02T07:30:00Z' # когда записан этот файл (после сборки)
-decision_revision: de2287009a0659910d8f546cb634616cd97d896a
+recorded_at: '2026-12-02T12:30:00Z' # когда записан этот файл (после сборки)
+decision_revision: befbc3e71169f28718e1802f4d39eff7b5cc52b1
 decision_sha256: ddacd9cf16848ede2fe95d414a09b1c1bbea3a884df0a0206c8d1f6715fbc79f
 
 builder:
   program: tools/build_board.py   # вместе с tools/iwe_stats.py и соседними
-  program_commit: de2287009a0659910d8f546cb634616cd97d896a   # main до этого запроса; build_board.py в этом запросе без правок (хэш прежний)
+  program_commit: befbc3e71169f28718e1802f4d39eff7b5cc52b1   # main до этого запроса; build_board.py в этом запросе без правок (хэш прежний)
   program_sha256: ec0ed1d2c7f2b96e42f3466b04d6412f134c76d8d698d7ef733fd2e1ccb7eb2d
   python: 3.15.0
   dependencies: {pyyaml: 6.0.3}       # других сторонних модулей программа не импортирует
@@ -137,32 +143,32 @@ inputs:
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     path: CHANGELOG.md
-    revision: 6531c45c08629e6b576ff2e3e36e86b801ac7bab
-    sha256: e3605c9eeaa29cafd467232c6500c3b703e7dc1f9ddef539d485f7a71028c0c1
+    revision: fbb4782f10ca27b6707848552fbe1aeeb29d7522
+    sha256: deffb0bab96ff7c3a23994493d87eb8af222d6991d07955f32a2f8451068192a
   - name: fmt-sha
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
-    derived_by: git rev-parse 6531c45c   # та же ревизия, что у changelog.md
-    revision: 6531c45c08629e6b576ff2e3e36e86b801ac7bab
-    sha256: 6c066ee45490dd7a94538a8df1f9bdc3eef18a010c55ff3a2c5892310acfb72d
+    derived_by: git rev-parse fbb4782f   # та же ревизия, что у changelog.md
+    revision: fbb4782f10ca27b6707848552fbe1aeeb29d7522
+    sha256: 236204493fa9576eb61e1e844120157cfbda4deb94155435a81a43726c5e0cff
   - name: fmt-files.txt
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git ls-tree -r --name-only <revision>
-    revision: 6531c45c08629e6b576ff2e3e36e86b801ac7bab
-    sha256: fb624fa3e73fc88c9a116ca338aa89a562d4ecbf47342a12f7c18926afffcb88
+    revision: fbb4782f10ca27b6707848552fbe1aeeb29d7522
+    sha256: 6bc50b0625b6eae8e6469d507df8ec001212e05f8dc9c3ad1f3ce2b7691f4e09
   - name: fmt-tags.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git for-each-ref refs/tags --merged <revision> --sort=refname --format='%(refname:short) %(creatordate:short)'
-    revision: 6531c45c08629e6b576ff2e3e36e86b801ac7bab
+    revision: fbb4782f10ca27b6707848552fbe1aeeb29d7522
     sha256: db334d30292f16ac70f13431c2e50406ba09a259125d58d9cfdfc0bb2ac7a284
   - name: fmt-history.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git log --first-parent --format='%cs %s' <revision>
-    revision: 6531c45c08629e6b576ff2e3e36e86b801ac7bab
-    sha256: d4641e67a178dd3df443e2f01335e0de6cdd3645df947c3c924f1342c4959d24
+    revision: fbb4782f10ca27b6707848552fbe1aeeb29d7522
+    sha256: 1937f779b50c894cd59366ba0e09a79aff5f54ecc5e83efac179fe5fb8822d98
   - name: staging.md
     repo: https://github.com/TserenTserenov/iwe-local-config.git   # закрытый, корень IWE Разработчика
     public: false   # закрытый: на публичных страницах без ссылки
