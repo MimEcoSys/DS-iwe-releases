@@ -2,7 +2,7 @@
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
   collected_at: '2026-12-02'
-  template_commit: fbb4782f10ca27b6707848552fbe1aeeb29d7522
+  template_commit: fd785c265e17961b8d5cfee30ef065fd436ec1f4
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -3816,6 +3816,15 @@ author_ahead:
   present: false
   files: []
 unreleased_links:
+- key: U-0015df
+  tag: behavior
+  first_words: (#1750) Шаг 7a3 открытия дня (сверка плана дня с планом недели, новый в 0.43…
+  result:
+  - Ц34-02
+- key: U-6b75e2
+  tag: behavior
+  first_words: '(#1749) Пир-сессии `peer-conversation` и `kimi-peer-writer`: шаг развёртывания…'
+  service: (#1749) подтверждение публикации из пир-сессии записывается за своей сессией
 - key: U-c0dfc3
   tag: security
   first_words: '(#1748) Проверки Codex: `apply_patch` больше не правит настройки, от которых…'
