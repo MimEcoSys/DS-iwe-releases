@@ -1,4 +1,4 @@
-> Собрано 2026-12-03 по шаблону 8d5c7ac9dc.
+> Собрано 2026-12-03 по шаблону d7e9258af7.
 
 # Результаты и статистика IWE
 
@@ -9,10 +9,10 @@
 | Цифра | Что это | Откуда | На дату |
 |---|---|---|---|
 | **631** | результатов IWE: план 264 · в работе 218 · сделано 114 · отложено 35 | «Состояние по целям», [табло](README.md) | 2026-12-03 |
-| **1890** | записей списка изменений вышло в выпусках шаблона | список изменений шаблона на [8d5c7ac](https://github.com/TserenTserenov/FMT-exocortex-template/commit/8d5c7ac9dc1292e122c91fe131725e5a29bc1a33) | 2026-12-03 |
-| **40** | выпусков шаблона (метки vX.Y.Z), первая метка — v0.35.4 от 2026-06-23 | метки шаблона на [8d5c7ac](https://github.com/TserenTserenov/FMT-exocortex-template/commit/8d5c7ac9dc1292e122c91fe131725e5a29bc1a33) | 2026-12-03 |
-| **37** | сборок-кандидатов (метки -rc), из них у выпуска 0.42.2 — 4 | метки шаблона на [8d5c7ac](https://github.com/TserenTserenov/FMT-exocortex-template/commit/8d5c7ac9dc1292e122c91fe131725e5a29bc1a33) | 2026-12-03 |
-| **157** | изменений основной ветки шаблона за 30 дней (с 2026-11-03); через запрос на слияние — 157 | история шаблона до [8d5c7ac](https://github.com/TserenTserenov/FMT-exocortex-template/commit/8d5c7ac9dc1292e122c91fe131725e5a29bc1a33) | 2026-12-03 |
+| **1890** | записей списка изменений вышло в выпусках шаблона | список изменений шаблона на [d7e9258](https://github.com/TserenTserenov/FMT-exocortex-template/commit/d7e9258af71853b656885e67a3c142fd4d589a18) | 2026-12-03 |
+| **40** | выпусков шаблона (метки vX.Y.Z), первая метка — v0.35.4 от 2026-06-23 | метки шаблона на [d7e9258](https://github.com/TserenTserenov/FMT-exocortex-template/commit/d7e9258af71853b656885e67a3c142fd4d589a18) | 2026-12-03 |
+| **37** | сборок-кандидатов (метки -rc), из них у выпуска 0.42.2 — 4 | метки шаблона на [d7e9258](https://github.com/TserenTserenov/FMT-exocortex-template/commit/d7e9258af71853b656885e67a3c142fd4d589a18) | 2026-12-03 |
+| **162** | изменений основной ветки шаблона за 30 дней (с 2026-11-03); через запрос на слияние — 162 | история шаблона до [d7e9258](https://github.com/TserenTserenov/FMT-exocortex-template/commit/d7e9258af71853b656885e67a3c142fd4d589a18) | 2026-12-03 |
 
 ## Пустые места
 
