@@ -1,8 +1,8 @@
 # Снимок источников: результаты и их заявленные статусы из карточек работ.
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
-  collected_at: '2026-12-02'
-  template_commit: fd785c265e17961b8d5cfee30ef065fd436ec1f4
+  collected_at: '2026-12-03'
+  template_commit: 8d5c7ac9dc1292e122c91fe131725e5a29bc1a33
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -3816,6 +3816,10 @@ author_ahead:
   present: false
   files: []
 unreleased_links:
+- key: U-ecffa0
+  tag: optional
+  first_words: (#1754) Проверка шага 7a3 открытия дня…
+  service: (#1754) проверка шага 7a3 открытия дня запускается на каждом запросе к шаблону
 - key: U-0015df
   tag: behavior
   first_words: (#1750) Шаг 7a3 открытия дня (сверка плана дня с планом недели, новый в 0.43…
@@ -4070,6 +4074,11 @@ unreleased_links:
   first_words: Проверка закрытия РП с ящиком входящих (`scripts/wp-inbox-close-gate.sh`…
   result:
   - Ц96-13
+- key: U-66aa95
+  tag: behavior
+  first_words: '(#1753) Навык `find-method`, вызов от программы: кандидат, чьё условие…'
+  result:
+  - Ц49-12
 - key: U-c66438
   tag: optional
   first_words: (#1744) Три малые правки автора доехали до шаблона (WP-485 Ф16, сверка 02.12).…

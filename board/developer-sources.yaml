@@ -109,20 +109,25 @@
 # закрепления не менялись. Передача Разработчика дополнена 2 записями (обе «взять»): 76 записей — 72 «взять», 4 «решить Выпускающему».
 # U-0015df (#1750) служит Ц34-02, как #1641; U-6b75e2 (#1749) — служебная. Повторная сборка из тех же входов в другой копии совпала.
 
-built_at_local_date: '2026-12-02'   # день сборки
-source_collected_at: '2026-12-02'  # дата закреплённых входов и шапок табло
+# Пересборка 03.12 (РП-529, подготовка 0.43, восьмое дополнение): входы шаблона собраны заново на вершине 8d5c7ac9 — после слияний
+# 02.12 #1753 и #1754: 78 записей «Ещё не выпущено», 60 слияний после v0.42.2. Закрытые входы — те же закрепления 26.11, их SHA-256 совпали;
+# закрепления не менялись. Передача Разработчика дополнена 2 записями (обе «взять»): 78 записей — 74 «взять», 4 «решить Выпускающему».
+# U-66aa95 (#1753) служит Ц49-12, как #1735; U-ecffa0 (#1754) — служебная. Повторная сборка из тех же входов в другой копии совпала.
+
+built_at_local_date: '2026-12-03'   # день сборки
+source_collected_at: '2026-12-03'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-02T18:04:00Z' # когда записан этот файл (после сборки)
-decision_revision: c1ec1fad488834e40b61d7da2388ef747766a764
+recorded_at: '2026-12-03T05:21:00Z' # когда записан этот файл (после сборки)
+decision_revision: 203fb4c197ad1a2e628bdebb85eecf8f58ecd749
 decision_sha256: ddacd9cf16848ede2fe95d414a09b1c1bbea3a884df0a0206c8d1f6715fbc79f
 
 builder:
   program: tools/build_board.py   # вместе с tools/iwe_stats.py и соседними
-  program_commit: c1ec1fad488834e40b61d7da2388ef747766a764   # main до этого запроса; build_board.py в этом запросе без правок (хэш прежний)
+  program_commit: 203fb4c197ad1a2e628bdebb85eecf8f58ecd749   # main до этого запроса; build_board.py в этом запросе без правок (хэш прежний)
   program_sha256: ec0ed1d2c7f2b96e42f3466b04d6412f134c76d8d698d7ef733fd2e1ccb7eb2d
   python: 3.15.0
   dependencies: {pyyaml: 6.0.3}       # других сторонних модулей программа не импортирует
-  command: python3 tools/build_board.py --src <папка входов> --source-date 2026-12-02 --repo <копия DS-iwe-releases>
+  command: python3 tools/build_board.py --src <папка входов> --source-date 2026-12-03 --repo <копия DS-iwe-releases>
 
 # Все входы, кроме замера, читаются из закреплённой ревизии origin/main: git show <revision>:<path>.
 inputs:
@@ -148,32 +153,32 @@ inputs:
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     path: CHANGELOG.md
-    revision: fd785c265e17961b8d5cfee30ef065fd436ec1f4
-    sha256: 3c50724ad0d16843ab989336d69b3a1db06d6a747dbe95b7858853f008d37eaf
+    revision: 8d5c7ac9dc1292e122c91fe131725e5a29bc1a33
+    sha256: c0f044ab29dd3d0af11670a64178595b733797b6b2d1a9e38e9bdb4726c0a6c5
   - name: fmt-sha
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
-    derived_by: git rev-parse fd785c26   # та же ревизия, что у changelog.md
-    revision: fd785c265e17961b8d5cfee30ef065fd436ec1f4
-    sha256: d0b09436bbbbc88ed15d78fd4dcd0e246e162c9e8b42be497d39225fe661f45b
+    derived_by: git rev-parse 8d5c7ac9   # та же ревизия, что у changelog.md
+    revision: 8d5c7ac9dc1292e122c91fe131725e5a29bc1a33
+    sha256: febb892509a875ef3efbe7facfe642c967c2f27f296e737178a2cdb80a14706a
   - name: fmt-files.txt
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git ls-tree -r --name-only <revision>
-    revision: fd785c265e17961b8d5cfee30ef065fd436ec1f4
+    revision: 8d5c7ac9dc1292e122c91fe131725e5a29bc1a33
     sha256: 144706b0fc9a6187c03a1e509fc9e07a562e1256d9c878f1a277297378b8934f
   - name: fmt-tags.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git for-each-ref refs/tags --merged <revision> --sort=refname --format='%(refname:short) %(creatordate:short)'
-    revision: fd785c265e17961b8d5cfee30ef065fd436ec1f4
+    revision: 8d5c7ac9dc1292e122c91fe131725e5a29bc1a33
     sha256: db334d30292f16ac70f13431c2e50406ba09a259125d58d9cfdfc0bb2ac7a284
   - name: fmt-history.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git log --first-parent --format='%cs %s' <revision>
-    revision: fd785c265e17961b8d5cfee30ef065fd436ec1f4
-    sha256: c25687fa150988cc8991d199ddd8a74b2e5f397c2660002b05515e5ae6326212
+    revision: 8d5c7ac9dc1292e122c91fe131725e5a29bc1a33
+    sha256: 4af6ff3c330e5283a7f95652b19f9158d7f3eb28c7ff07f3ac9873e216bbd747
   - name: staging.md
     repo: https://github.com/TserenTserenov/iwe-local-config.git   # закрытый, корень IWE Разработчика
     public: false   # закрытый: на публичных страницах без ссылки
