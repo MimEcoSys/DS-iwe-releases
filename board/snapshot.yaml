@@ -2,7 +2,7 @@
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
   collected_at: '2026-12-03'
-  template_commit: d7e9258af71853b656885e67a3c142fd4d589a18
+  template_commit: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -3816,6 +3816,14 @@ author_ahead:
   present: false
   files: []
 unreleased_links:
+- key: U-b9302c
+  tag: security
+  first_words: (#1763) Защитные проверки для Kimi — терминальной и расширения VS Code (WP-592…
+  service: (#1763) защитные проверки для Kimi
+- key: U-34a6b0
+  tag: optional
+  first_words: '(#1765) Английская версия снова публикуется: после разбиения пути изучения на…'
+  service: (#1765) английская версия снова публикуется (словарь перевода)
 - key: U-901185
   tag: behavior
   first_words: (#1759) Установщик (`setup.sh`) больше не отправляет подписчиков T3/T4 к боту…
@@ -4086,6 +4094,14 @@ unreleased_links:
   first_words: Проверка закрытия РП с ящиком входящих (`scripts/wp-inbox-close-gate.sh`…
   result:
   - Ц96-13
+- key: U-315c10
+  tag: migration
+  first_words: '(#1764) Тесты шаблона собраны в одном месте, `scripts/tests/`: туда переехали…'
+  service: (#1764) тесты шаблона собраны в scripts/tests/
+- key: U-f792f2
+  tag: optional
+  first_words: (#1762) Путь изучения (`docs/LEARNING-PATH.md`, 1715 строк) разбит на 11 глав в…
+  service: (#1762) путь изучения разбит на 11 глав
 - key: U-ab39d3
   tag: behavior
   first_words: (#1761) Инструкция агенту (`CLAUDE.md`, а вслед за ней `AGENTS.md`) больше не…
