@@ -120,10 +120,16 @@
 # 4 «решить Выпускающему». Сборка на другом хосте (Linux, python 3.12.12 вместо 3.15.0, pyyaml тот же); программа та же (хэш совпал).
 # Повторная сборка из тех же входов в другой копии совпала.
 
+# Пересборка 03.12, третья (РП-529, подготовка 0.43, десятое дополнение): входы шаблона собраны заново на вершине 6738d97c — после слияний
+# 03.12 #1762, #1763, #1764 и #1765: 88 записей «Ещё не выпущено», 69 единиц отката после v0.42.2 (67 слияний и 2 прямых коммита).
+# После них Выпускающий остановил слияния до нарезки. Закрытые входы — те же закрепления 26.11, их SHA-256 совпали. Передача Разработчика
+# дополнена 4 записями (все «взять», все служебные): 88 записей — 84 «взять», 4 «решить Выпускающему». Шапка журнала изменений переписана
+# (#1762) — ключи прежних 84 записей не изменились. Повторная сборка из тех же входов в другой копии совпала.
+
 built_at_local_date: '2026-12-03'   # день сборки
 source_collected_at: '2026-12-03'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-03T10:47:00Z' # когда записан этот файл (после сборки)
+recorded_at: '2026-12-03T14:09:00Z' # когда записан этот файл (после сборки)
 decision_revision: 203fb4c197ad1a2e628bdebb85eecf8f58ecd749
 decision_sha256: ddacd9cf16848ede2fe95d414a09b1c1bbea3a884df0a0206c8d1f6715fbc79f
 
@@ -159,32 +165,32 @@ inputs:
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     path: CHANGELOG.md
-    revision: d7e9258af71853b656885e67a3c142fd4d589a18
-    sha256: 9dc912fcc7622feccb161d634df0022aea7372c7c8500adf15d4e12824edcd39
+    revision: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
+    sha256: be5996b3798e674b1db0e5b415f861fd6b4a653eed2632c0b33d584c0014ed7f
   - name: fmt-sha
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
-    derived_by: git rev-parse d7e9258a   # та же ревизия, что у changelog.md
-    revision: d7e9258af71853b656885e67a3c142fd4d589a18
-    sha256: 9f5d8a14ef90cc04ec97a3f25a02018d6beb71520c5eec9aafd3a33f1bec3748
+    derived_by: git rev-parse 6738d97c   # та же ревизия, что у changelog.md
+    revision: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
+    sha256: 79821adb34308b24e9c60a8f102c71408d3bf0ec5093301b7870fb0e4faa0c59
   - name: fmt-files.txt
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git ls-tree -r --name-only <revision>
-    revision: d7e9258af71853b656885e67a3c142fd4d589a18
-    sha256: 7ede39cbae0b51e2d3e86b2bc4a41fb584a21ca4f77cf0851fae183a216a3509
+    revision: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
+    sha256: 2951fa64d94ca2cbf2994c936bac20e707264ff3a23f9c119c7da1ee6f584b5f
   - name: fmt-tags.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git for-each-ref refs/tags --merged <revision> --sort=refname --format='%(refname:short) %(creatordate:short)'
-    revision: d7e9258af71853b656885e67a3c142fd4d589a18
+    revision: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
     sha256: db334d30292f16ac70f13431c2e50406ba09a259125d58d9cfdfc0bb2ac7a284
   - name: fmt-history.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git log --first-parent --format='%cs %s' <revision>
-    revision: d7e9258af71853b656885e67a3c142fd4d589a18
-    sha256: 05755af515039069433fd9b90f49127d39c05ef6d0caedc192fef688fb77ff4f
+    revision: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
+    sha256: e6db2f3cbf90e14bf75565c0516c954685cf8feb40524111ce1c67346f984032
   - name: staging.md
     repo: https://github.com/TserenTserenov/iwe-local-config.git   # закрытый, корень IWE Разработчика
     public: false   # закрытый: на публичных страницах без ссылки
