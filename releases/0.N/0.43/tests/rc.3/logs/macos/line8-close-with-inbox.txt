@@ -1,0 +1,92 @@
+gate program present: yes; hooksPath=.githooks
+
+=== A0. WP-801: card, one entry from another session, mailbox committed
+card WP-801 committed rc=0
+И-1 записана в <TMP>/cases/c1/ws/DS-strategy/inbox/WP-801/INBOX.md
+add rc=0
+commit mailbox rc=0
+«новое» entries: 1
+## И-1 · 2026-12-04 · из сессия РП-777 · новое
+Указатель: docs/note.md
+Выжимка: учесть новое требование
+
+=== A1. archive program with an unprocessed entry -> must refuse and touch nothing
+## И-1 · 2026-12-04 · из сессия РП-777 · новое
+wp-inbox: РП-801 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 801 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+archive rc=1
+HEAD moved: no; card still in inbox: yes; status lines before/after: 0/0
+
+=== A2. manual closing (git mv + commit) with an unprocessed entry -> the commit hook must refuse
+## И-1 · 2026-12-04 · из сессия РП-777 · новое
+wp-inbox: РП-801 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 801 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+commit rc=1
+HEAD moved: no
+
+=== A3. closing while deleting the entry by hand instead of processing it -> must refuse
+❌ РП-801: запись ## И-1 была «новое» и пропала из архивной копии ящика — запись удаляют не руками, а через wp-inbox.sh mark.
+commit rc=1
+restored: card in inbox: yes, «новое»: 1
+
+=== A4. process the entry, then archive -> must succeed
+И-1 помечена «учтено»
+mark rc=0
+«новое» entries: 0
+commit rc=0
+📦 Архивирую WP-801 (folder): WP-801.md
+ok
+✅ WP-801 → archive/wp-contexts/WP-801
+   Следующий шаг: сверить WP-REGISTRY.md (если статус там ещё не done) + коммит
+archive rc=0
+R  inbox/WP-801/INBOX.md -> archive/wp-contexts/WP-801/INBOX.md
+RM inbox/WP-801/WP-801.md -> archive/wp-contexts/WP-801/WP-801.md
+[main 0a8e7d8] wp-801: close
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename {inbox => archive/wp-contexts}/WP-801/INBOX.md (100%)
+ rename {inbox => archive/wp-contexts}/WP-801/WP-801.md (100%)
+commit rc=0
+archived card: yes; status in card: status: done; mailbox kept in archive: 1 entry
+
+=== B. WP-802: manual closing by git mv after processing -> must succeed; control without a mailbox: WP-803
+card WP-802 committed rc=0
+WP-802 close commit rc=0
+card WP-803 committed rc=0
+WP-803 (no mailbox) close commit rc=0
+
+=== C. push path: a closing commit made around the commit hook (--no-verify) must be refused on push
+baseline push rc=0
+card WP-804 committed rc=0
+bypass commit rc=0
+## И-1 · 2026-12-04 · из сессия РП-779 · новое
+wp-inbox: РП-804 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 804 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<TMP>/cases/c1/home/remote-ds.git'
+push rc=1
+remote has the closing commit: no
+
+fb44f91 wp-804: close around the hook
+6f9e110 wp-804: mailbox
+943eabb wp-804: card
+42cd290 wp-803: close
+70522fe wp-803: card
+e701e9b wp-802: close
+4730201 wp-802: mailbox processed
+878e0f7 wp-802: card
+0a8e7d8 wp-801: close
+9a60a1a wp-801: entry processed
+b9294fe wp-801: mailbox
+9b16f2c wp-801: card

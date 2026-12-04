@@ -1,0 +1,83 @@
+=== 0. connect the checks to Kimi (person's command from the doc), read the hook command back
+✓ <HOME>/.kimi/config.toml: блок добавлен; прежняя версия: <HOME>/.kimi/config.toml.iwe-20261204-194618-8e8jlhvf.bak
+Перезапустите Kimi (расширению — перезагрузить окно VS Code) и проверьте защиту: попросите Kimi выполнить bash .claude/scripts/guard-readiness.sh begin и следовать выводу.
+✓ <HOME>/.kimi/config.toml: подключено
+
+=== 1. control: no marks at all -> commit and push must be refused
+    marks: 
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+    Kimi conversation conv-B: «git push origin main» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+
+=== 2. control: an ordinary read-only command is not refused
+    Kimi conversation conv-B: «git status» -> ПРОПУЩЕНО (код 0)
+
+=== 3. conversation A opened the day as Kimi (IWE_AGENT=kimi) and never took the mark off
+housekeeping: previous kimi-housekeeping-day-open.open.closed archived as kimi-housekeeping-day-open.open.closed.20261204T174619Z.0bd677e16376
+Housekeeping OPEN: <WS>/.iwe-runtime/sessions/kimi-housekeeping-day-open.open (reason: day-open)
+    rc=0
+    marks: kimi-housekeeping-day-open.open 
+    | ---
+    | agent: kimi
+    | personality: unassigned
+    | housekeeping: day-open
+    | slug: day-open
+    | session_id: housekeeping-day-open
+    | created_at: 2026-12-04T17:46:19Z
+    | pid: 14831
+    | ---
+  -- another Kimi conversation (B), no session on any work product:
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ПРОПУЩЕНО (код 0)
+    Kimi conversation conv-B: «git push origin main» -> ПРОПУЩЕНО (код 0)
+
+=== 4. the mark is made 10 days old (dates inside the file and the file time) -> still passes?
+    | ---
+    | agent: kimi
+    | personality: unassigned
+    | housekeeping: day-open
+    | slug: day-open
+    | session_id: housekeeping-day-open
+    | created_at: 2026-11-24T17:46:19Z
+    | pid: 14831
+    | ---
+    file time: 2026-11-24
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ПРОПУЩЕНО (код 0)
+    Kimi conversation conv-B: «git push origin main» -> ПРОПУЩЕНО (код 0)
+
+=== 5. the command from the doc takes the mark off -> refused again
+Housekeeping CLOSE: day-open ✅
+    rc=0
+    marks: 
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+    Kimi conversation conv-B: «git push origin main» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+
+=== 6. the same with the day-close mark
+housekeeping: previous kimi-housekeeping-day-close.open.closed archived as kimi-housekeeping-day-close.open.closed.20261204T174623Z.c7d300abad2a
+Housekeeping OPEN: <WS>/.iwe-runtime/sessions/kimi-housekeeping-day-close.open (reason: day-close)
+    rc=0
+    marks: kimi-housekeeping-day-close.open 
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ПРОПУЩЕНО (код 0)
+    Kimi conversation conv-B: «git push origin main» -> ПРОПУЩЕНО (код 0)
+Housekeeping CLOSE: day-close ✅
+    rc=0
+    marks: 
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+
+=== 7. Kimi started without IWE_AGENT=kimi: the mark is recorded for Claude Code
+  -- the day-open skill command with IWE_AGENT unset: --agent "${IWE_AGENT:-claude-code}"
+housekeeping: previous claude-code-housekeeping-day-open.open.closed archived as claude-code-housekeeping-day-open.open.closed.20261204T174625Z.5a71a263f69a
+Housekeeping OPEN: <WS>/.iwe-runtime/sessions/claude-code-housekeeping-day-open.open (reason: day-open)
+    rc=0
+    marks: claude-code-housekeeping-day-open.open 
+  -- doc: such a mark does not open the Kimi commit check:
+    Kimi conversation conv-B: «git commit -m "work without a session"» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+    Kimi conversation conv-B: «git push origin main» -> ОТКАЗ (код 2): IWE: [session-open-gate] agent=kimi no open <WS>/.iwe-runtime/sessions/kimi-*.open
+  -- doc: it is taken off with --agent claude-code (with --agent kimi first, to see the difference):
+session-guard: close --housekeeping: нет активной housekeeping-сессии 'day-open' для kimi
+    rc=3
+    marks: claude-code-housekeeping-day-open.open 
+Housekeeping CLOSE: day-open ✅
+    rc=0
+    marks: 
+
+=== 8. disconnect the checks again
+✓ <HOME>/.kimi/config.toml: блок убран; прежняя версия: <HOME>/.kimi/config.toml.iwe-20261204-194626-d1lzpmjq.bak

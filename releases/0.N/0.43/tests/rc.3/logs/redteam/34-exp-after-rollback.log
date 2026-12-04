@@ -1,0 +1,23 @@
+?? scripts/executor-catalog.yaml
+?? user-sentinel.md
+housekeeping commit rc=0
+== 1. ordinary commit
+[main 7f8d72f] note: probe
+ 1 file changed, 1 insertion(+)
+rc=0
+== 2. work product 901 with a mailbox, entry processed, then closing by git mv
+И-1 записана в <W>/DS-strategy/inbox/WP-901/INBOX.md
+add rc=0
+И-1 помечена «учтено»
+mark rc=0
+commit mailbox rc=0
+[main 5a507dd] wp-901: close
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename {inbox => archive/wp-contexts}/WP-901/INBOX.md (100%)
+ rename {inbox => archive/wp-contexts}/WP-901/WP-901.md (100%)
+close rc=0 (expected 0)
+== 3. push of the closing to an empty remote and then an ordinary push
+push rc=0
+5a507dd wp-901: close
+62d8cea wp-901: mailbox
+cd517ca wp-901: card

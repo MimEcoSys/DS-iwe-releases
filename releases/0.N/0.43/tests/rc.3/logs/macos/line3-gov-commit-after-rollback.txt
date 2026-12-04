@@ -1,0 +1,26 @@
+hooks in use: pre-commit sha256 6c54749ea157afa4, pre-push d2fc416595518b4b
+== 1. ordinary commit
+[main 888c7a8] note: probe
+ 1 file changed, 1 insertion(+)
+rc=0
+== 2. work product 901 with a mailbox, entry processed, then closing by git mv
+И-1 записана в <TMP>/cases/u1/ws/DS-strategy/inbox/WP-901/INBOX.md
+add rc=0
+И-1 помечена «учтено»
+mark rc=0
+new entries: 0
+commit mailbox rc=0
+[main e0279eb] wp-901: close
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename {inbox => archive/wp-contexts}/WP-901/INBOX.md (100%)
+ rename {inbox => archive/wp-contexts}/WP-901/WP-901.md (100%)
+close rc=0
+e0279eb wp-901: close
+bf3c8de wp-901: mailbox
+e57a385 wp-901: card
+888c7a8 note: probe
+ M scripts/executor-catalog.yaml
+== 3. push of the closing
+To <HOME>/fake-github/tester/DS-strategy.git
+   64aae4e..e0279eb  main -> main
+push rc=0

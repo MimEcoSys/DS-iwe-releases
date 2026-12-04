@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '.codex/hooks.json'
+grep: .codex/hooks.json: No such file or directory
+own hook in .codex/hooks.json: 
+<TMP>/probes/line2-own-edits.sh: line 16: .codex/config.toml: No such file or directory
+cp: .codex/config.toml: No such file or directory
+installed version: FMT-exocortex-template/update-manifest.json:  "version": "0.42.2", 
+template HEAD: v0.42.2
+governance hooks of 0.42.2:
+  6c54749ea157afa4f041e6ae0d726fbfc74e7040ee2e1657e0f1ab64fb727d62  pre-commit
+  86856c927cae3fc45948ed5e2fbb5b1ecf15366ed2dbcffe23bdb12cc217322f  pre-commit-deny-legacy-sessions.sh
+  d2fc416595518b4bf1d3989308a66090f9c2a984530388114244e5d3b6ca7c5f  pre-push
+DS-strategy/.githooks/pre-commit:0
+DS-strategy/.githooks/pre-push:0
+codex-config.toml
+gov-hooks-0.42.2
+params.yaml
+test-marker.md
+own hook in .codex/hooks.json: 1
+marker lines: extensions=1 params=1

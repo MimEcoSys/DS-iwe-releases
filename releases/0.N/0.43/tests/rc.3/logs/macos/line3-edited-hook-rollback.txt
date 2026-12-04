@@ -1,0 +1,862 @@
+$ bash update.sh    [answer: ROLLBACK]
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: <TMP>/cases/u2/ws/FMT-exocortex-template
+
+  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — не заменяю его: сначала решение об откате.
+
+[1] Загрузка манифеста...
+tr: stdout: Broken pipe
+  Установленная версия: 0.43.0
+  Версия upstream: 0.42.2
+
+[2] Сравнение файлов...
+  Скачиваю 162 файлов (до 8 параллельно)...
+  (1/162) .claude/hooks/destructive-guard.sh  (2/162) .claude/hooks/dry-run-cmd-parse.pl  (3/162) .claude/hooks/dry-run-gate.sh  (4/162) .claude/hooks/extensions-gate.sh  (5/162) .claude/hooks/memory-write-permission.sh  (6/162) .claude/hooks/protocol-artifact-validate.sh  (7/162) .claude/hooks/pull-on-touch.sh  (8/162) .claude/hooks/secret-bypass-lib.sh  (9/162) .claude/hooks/secret-file-read-block.sh  (10/162) .claude/hooks/secret-mcp-dump-guard.sh  (11/162) .claude/hooks/session-open-gate.sh  (12/162) .claude/hooks/sql-pii-guard.sh  (13/162) .claude/hooks/tests/test-destructive-guard-path-spellings.sh  (14/162) .claude/hooks/tests/test-destructive-guard-reader-overwrite.sh  (15/162) .claude/hooks/tests/test-memory-write-permission.sh  (16/162) .claude/hooks/tests/test-protocol-artifact-validate-mandatory-fail-closed.sh  (17/162) .claude/hooks/tests/test-session-open-gate.sh  (18/162) .claude/process-pattern-catalog.yaml  (19/162) .claude/rules-lazy/blocking-rules-full.md  (20/162) .claude/rules/wp-scope.md  (21/162) .claude/scripts/check-index-health.py  (22/162) .claude/settings.json  (23/162) .claude/skills-catalog.yaml  (24/162) .claude/skills/SKILL-INDEX.yaml  (25/162) .claude/skills/_template/SKILL.md  (26/162) .claude/skills/agent-fault/SKILL.md  (27/162) .claude/skills/apply-captures/SKILL.md  (28/162) .claude/skills/archgate/SKILL.md  (29/162) .claude/skills/artifactor/SKILL.md  (30/162) .claude/skills/audit-docs/SKILL.md  (31/162) .claude/skills/audit-installation/SKILL.md  (32/162) .claude/skills/author-mode/SKILL.md  (33/162) .claude/skills/bottleneck-pick/SKILL.md  (34/162) .claude/skills/check-secret/SKILL.md  (35/162) .claude/skills/consent/SKILL.md  (36/162) .claude/skills/day-close/SKILL.md  (37/162) .claude/skills/day-open/SKILL.md  (38/162) .claude/skills/day-open/templates.md  (39/162) .claude/skills/decompose/SKILL.md  (40/162) .claude/skills/diagnose/SKILL.md  (41/162) .claude/skills/discovery-session/SKILL.md  (42/162) .claude/skills/extend/SKILL.md  (43/162) .claude/skills/find-method/SKILL.md  (44/162) .claude/skills/fpf/SKILL.md  (45/162) .claude/skills/integration-gate/SKILL.md  (46/162) .claude/skills/iwe-bug-report/SKILL.md  (47/162) .claude/skills/iwe-platform-redteam/SKILL.md  (48/162) .claude/skills/iwe-platform-redteam/tests/run-calibration.sh  (49/162) .claude/skills/iwe-restore/SKILL.md  (50/162) .claude/skills/iwe-rules-review/SKILL.md  (51/162) .claude/skills/iwe-update/SKILL.md  (52/162) .claude/skills/ke/SKILL.md  (53/162) .claude/skills/kimi-peer-writer/SKILL.md  (54/162) .claude/skills/local-llm/SKILL.md  (55/162) .claude/skills/mentor-participant-brief/SKILL.md  (56/162) .claude/skills/month-close/SKILL.md  (57/162) .claude/skills/onboarding/SKILL.md  (58/162) .claude/skills/org-dev/SKILL.md  (59/162) .claude/skills/pack-creator/SKILL.md  (60/162) .claude/skills/pack-new/SKILL.md  (61/162) .claude/skills/peer-conversation/SKILL.md  (62/162) .claude/skills/personal-guide-render/SKILL.md  (63/162) .claude/skills/personal-guide-start/SKILL.md  (64/162) .claude/skills/platform-bottleneck/SKILL.md  (65/162) .claude/skills/repo-new/SKILL.md  (66/162) .claude/skills/repo-new/assets/repository-skeleton/CLAUDE.md  (67/162) .claude/skills/restore-exocortex/SKILL.md  (68/162) .claude/skills/run-protocol/SKILL.md  (69/162) .claude/skills/setup-wakatime/SKILL.md  (70/162) .claude/skills/skill-creator/SKILL.md  (71/162) .claude/skills/strategy-session/SKILL.md  (72/162) .claude/skills/think/SKILL.md  (73/162) .claude/skills/transcribe/SKILL.md  (74/162) .claude/skills/vdv/SKILL.md  (75/162) .claude/skills/verify-hypotheses/SKILL.md  (76/162) .claude/skills/verify/SKILL.md  (77/162) .claude/skills/w-reflection/SKILL.md  (78/162) .claude/skills/week-close-pilot/SKILL.md  (79/162) .claude/skills/week-close/SKILL.md  (80/162) .claude/skills/wp-new/SKILL.md  (81/162) .githooks/pre-commit  (82/162) .github/workflows/post-release-audit.yml  (83/162) .github/workflows/validate-template.yml  (84/162) .gitleaks.toml  (85/162) AGENTS-agent-blocks.md  (86/162) AGENTS.md  (87/162) CHANGELOG.md  (88/162) CLAUDE.md  (89/162) docs/AGENT-VENDOR-SETUP.md  (90/162) docs/CHATGPT-CODEX-SETUP.md  (91/162) docs/DATA-DOMAINS-REGISTRY.yaml  (92/162) docs/IWE-HELP.md  (93/162) docs/KIMI-SETUP.md  (94/162) docs/LEARNING-PATH.md  (95/162) docs/PACK-CREATION.md  (96/162) docs/PORTABILITY.md  (97/162) docs/QUICK-START.md  (98/162) docs/SETUP-GUIDE.md  (99/162) docs/adr/ADR-004-data-domain-map.md  (100/162) docs/agent-coordination-manifest.md  (101/162) docs/critical-files-map.yaml  (102/162) docs/inter-agent-handoff.md  (103/162) docs/onboarding/onboarding-guide.md  (104/162) docs/onboarding/web-connect-guide.md  (105/162) docs/scripts-catalog.md  (106/162) extensions/README.md  (107/162) extensions/agent-inbox/SPEC.md  (108/162) generate-manifest.sh  (109/162) memory/dry-run-contract.md  (110/162) memory/navigation.md  (111/162) memory/protocol-open.md  (112/162) memory/templates-dayplan.md  (113/162) roles/strategist/prompts/session-prep.md  (114/162) roles/strategist/prompts/strategy-session-monthly.md  (115/162) roles/strategist/prompts/strategy-session-weekly.md  (116/162) roles/strategist/prompts/strategy-session-weekly/steps/00-open.md  (117/162) roles/strategist/prompts/strategy-session-weekly/steps/02-inbox.md  (118/162) roles/strategist/prompts/strategy-session-weekly/steps/03-dissatisfactions.md  (119/162) roles/strategist/prompts/strategy-session-weekly/steps/04-strategy-sync.md  (120/162) roles/strategist/prompts/strategy-session-weekly/steps/06a-pool.md  (121/162) roles/strategist/prompts/strategy-session-weekly/steps/07-irregular.md  (122/162) roles/strategist/prompts/strategy-session-weekly/steps/08-confirm.md  (123/162) roles/strategist/scripts/strategist.sh  (124/162) scripts/archive-done-wp.sh  (125/162) scripts/artifactor.py  (126/162) scripts/check-manifest-coverage.py  (127/162) scripts/create-wp.sh  (128/162) scripts/day-open-budget-patch.py  (129/162) scripts/day-open-pipeline.sh  (130/162) scripts/day-open-priorities-patch.py  (131/162) scripts/dry-run-begin.sh  (132/162) scripts/fmt-critical-alert.sh  (133/162) scripts/install-hooks.sh  (134/162) scripts/iwe-audit.sh  (135/162) scripts/pre-commit-secret-scan.sh  (136/162) scripts/session-guard.sh  (137/162) scripts/sync-agent-instructions.sh  (138/162) scripts/test-wp-inbox.sh  (139/162) scripts/tests/fixtures/python-resolver-baseline.txt  (140/162) scripts/tests/run-issue-tests.sh  (141/162) scripts/tests/test_generate_manifest_registers_setup_exclusions.sh  (142/162) scripts/tests/test_hindsight_docs_contract.sh  (143/162) scripts/tests/test_hook_classification.sh  (144/162) scripts/tests/test_install_hooks.py  (145/162) scripts/tests/test_update_build_runtime_fail_closed.sh  (146/162) scripts/tests/test_update_settings_merge_drift.sh  (147/162) scripts/update-derived-snapshot.py  (148/162) scripts/validate-fmt-scripts.sh  (149/162) scripts/validate-staged-artifacts.sh  (150/162) scripts/wp-inbox.sh  (151/162) seed/strategy/.githooks/pre-commit  (152/162) seed/strategy/.githooks/pre-push  (153/162) seed/strategy/scripts/day-open-budget-patch.py  (154/162) seed/strategy/scripts/day-open-pipeline.sh  (155/162) seed/strategy/scripts/day-open-priorities-patch.py  (156/162) seed/strategy/scripts/install-hooks.sh  (157/162) seed/strategy/scripts/update-derived-snapshot.py  (158/162) setup.sh  (159/162) setup/install-dsh-skills.sh  (160/162) setup/install-iwe-paths.sh  (161/162) setup/validate-template.sh  (162/162) update.sh
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: scripts/tests/test_session_guard_unknown_flag.sh
+    Удалить из своей копии: git -C "<TMP>/cases/u2/ws/FMT-exocortex-template" rm -- scripts/tests/test_session_guard_unknown_flag.sh
+
+==========================================
+  Обновления экзокортекса (v0.42.2)
+==========================================
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+Обновлённые файлы (162):
+  ~ .claude/hooks/destructive-guard.sh            — 220 строк изменено
+  ~ .claude/hooks/dry-run-cmd-parse.pl            — 2 строк изменено
+  ~ .claude/hooks/dry-run-gate.sh                 — 2 строк изменено
+  ~ .claude/hooks/extensions-gate.sh              — 2 строк изменено
+  ~ .claude/hooks/memory-write-permission.sh      — 9 строк изменено
+  ~ .claude/hooks/protocol-artifact-validate.sh   — 67 строк изменено
+  ~ .claude/hooks/pull-on-touch.sh                — 158 строк изменено
+  ~ .claude/hooks/secret-bypass-lib.sh            — 6 строк изменено
+  ~ .claude/hooks/secret-file-read-block.sh       — 235 строк изменено
+  ~ .claude/hooks/secret-mcp-dump-guard.sh        — 2 строк изменено
+  ~ .claude/hooks/session-open-gate.sh            — 18 строк изменено
+  ~ .claude/hooks/sql-pii-guard.sh                — 20 строк изменено
+  ~ .claude/hooks/tests/test-destructive-guard-path-spellings.sh — 15 строк изменено
+  ~ .claude/hooks/tests/test-destructive-guard-reader-overwrite.sh — 159 строк изменено
+  ~ .claude/hooks/tests/test-memory-write-permission.sh — 59 строк изменено
+  ~ .claude/hooks/tests/test-protocol-artifact-validate-mandatory-fail-closed.sh — 4 строк изменено
+  ~ .claude/hooks/tests/test-session-open-gate.sh — 12 строк изменено
+  ~ .claude/process-pattern-catalog.yaml          — 4 строк изменено
+  ~ .claude/rules-lazy/blocking-rules-full.md     — 2 строк изменено
+  ~ .claude/rules/wp-scope.md                     — 4 строк изменено
+  ~ .claude/scripts/check-index-health.py         — 2 строк изменено
+  ~ .claude/settings.json                         — 3 строк изменено
+  ~ .claude/skills-catalog.yaml                   — 73 строк изменено
+  ~ .claude/skills/SKILL-INDEX.yaml               — 5 строк изменено
+  ~ .claude/skills/_template/SKILL.md             — 5 строк изменено
+  ~ .claude/skills/agent-fault/SKILL.md           — 2 строк изменено
+  ~ .claude/skills/apply-captures/SKILL.md        — 2 строк изменено
+  ~ .claude/skills/archgate/SKILL.md              — 10 строк изменено
+  ~ .claude/skills/artifactor/SKILL.md            — 4 строк изменено
+  ~ .claude/skills/audit-docs/SKILL.md            — 2 строк изменено
+  ~ .claude/skills/audit-installation/SKILL.md    — 13 строк изменено
+  ~ .claude/skills/author-mode/SKILL.md           — 2 строк изменено
+  ~ .claude/skills/bottleneck-pick/SKILL.md       — 2 строк изменено
+  ~ .claude/skills/check-secret/SKILL.md          — 2 строк изменено
+  ~ .claude/skills/consent/SKILL.md               — 2 строк изменено
+  ~ .claude/skills/day-close/SKILL.md             — 12 строк изменено
+  ~ .claude/skills/day-open/SKILL.md              — 27 строк изменено
+  ~ .claude/skills/day-open/templates.md          — 12 строк изменено
+  ~ .claude/skills/decompose/SKILL.md             — 4 строк изменено
+  ~ .claude/skills/diagnose/SKILL.md              — 2 строк изменено
+  ~ .claude/skills/discovery-session/SKILL.md     — 2 строк изменено
+  ~ .claude/skills/extend/SKILL.md                — 2 строк изменено
+  ~ .claude/skills/find-method/SKILL.md           — 17 строк изменено
+  ~ .claude/skills/fpf/SKILL.md                   — 4 строк изменено
+  ~ .claude/skills/integration-gate/SKILL.md      — 4 строк изменено
+  ~ .claude/skills/iwe-bug-report/SKILL.md        — 16 строк изменено
+  ~ .claude/skills/iwe-platform-redteam/SKILL.md  — 2 строк изменено
+  ~ .claude/skills/iwe-platform-redteam/tests/run-calibration.sh — 2 строк изменено
+  ~ .claude/skills/iwe-restore/SKILL.md           — 2 строк изменено
+  ~ .claude/skills/iwe-rules-review/SKILL.md      — 2 строк изменено
+  ~ .claude/skills/iwe-update/SKILL.md            — 2 строк изменено
+  ~ .claude/skills/ke/SKILL.md                    — 4 строк изменено
+  ~ .claude/skills/kimi-peer-writer/SKILL.md      — 17 строк изменено
+  ~ .claude/skills/local-llm/SKILL.md             — 2 строк изменено
+  ~ .claude/skills/mentor-participant-brief/SKILL.md — 2 строк изменено
+  ~ .claude/skills/month-close/SKILL.md           — 8 строк изменено
+  ~ .claude/skills/onboarding/SKILL.md            — 2 строк изменено
+  ~ .claude/skills/org-dev/SKILL.md               — 4 строк изменено
+  ~ .claude/skills/pack-creator/SKILL.md          — 2 строк изменено
+  ~ .claude/skills/pack-new/SKILL.md              — 2 строк изменено
+  ~ .claude/skills/peer-conversation/SKILL.md     — 24 строк изменено
+  ~ .claude/skills/personal-guide-render/SKILL.md — 2 строк изменено
+  ~ .claude/skills/personal-guide-start/SKILL.md  — 2 строк изменено
+  ~ .claude/skills/platform-bottleneck/SKILL.md   — 2 строк изменено
+  ~ .claude/skills/repo-new/SKILL.md              — 9 строк изменено
+  ~ .claude/skills/repo-new/assets/repository-skeleton/CLAUDE.md — 2 строк изменено
+  ~ .claude/skills/restore-exocortex/SKILL.md     — 2 строк изменено
+  ~ .claude/skills/run-protocol/SKILL.md          — 4 строк изменено
+  ~ .claude/skills/setup-wakatime/SKILL.md        — 2 строк изменено
+  ~ .claude/skills/skill-creator/SKILL.md         — 2 строк изменено
+  ~ .claude/skills/strategy-session/SKILL.md      — 93 строк изменено
+  ~ .claude/skills/think/SKILL.md                 — 4 строк изменено
+  ~ .claude/skills/transcribe/SKILL.md            — 4 строк изменено
+  ~ .claude/skills/vdv/SKILL.md                   — 6 строк изменено
+  ~ .claude/skills/verify-hypotheses/SKILL.md     — 2 строк изменено
+  ~ .claude/skills/verify/SKILL.md                — 6 строк изменено
+  ~ .claude/skills/w-reflection/SKILL.md          — 2 строк изменено
+  ~ .claude/skills/week-close-pilot/SKILL.md      — 2 строк изменено
+  ~ .claude/skills/week-close/SKILL.md            — 36 строк изменено
+  ~ .claude/skills/wp-new/SKILL.md                — 2 строк изменено
+  ~ .githooks/pre-commit                          — 36 строк изменено
+  ~ .github/workflows/post-release-audit.yml      — 2 строк изменено
+  ~ .github/workflows/validate-template.yml       — 138 строк изменено
+  ~ .gitleaks.toml                                — 2 строк изменено
+  ~ AGENTS-agent-blocks.md                        — 4 строк изменено
+  ~ AGENTS.md                                     — 19 строк изменено
+  ~ CHANGELOG.md                                  — 461 строк изменено
+  ~ CLAUDE.md                                     — 35 строк изменено
+  ~ docs/AGENT-VENDOR-SETUP.md                    — 100 строк изменено
+  ~ docs/CHATGPT-CODEX-SETUP.md                   — 39 строк изменено
+  ~ docs/DATA-DOMAINS-REGISTRY.yaml               — 114 строк изменено
+  ~ docs/IWE-HELP.md                              — 2 строк изменено
+  ~ docs/KIMI-SETUP.md                            — 28 строк изменено
+  ~ docs/LEARNING-PATH.md                         — 1717 строк изменено
+  ~ docs/PACK-CREATION.md                         — 2 строк изменено
+  ~ docs/PORTABILITY.md                           — 20 строк изменено
+  ~ docs/QUICK-START.md                           — 16 строк изменено
+  ~ docs/SETUP-GUIDE.md                           — 15 строк изменено
+  ~ docs/adr/ADR-004-data-domain-map.md           — 28 строк изменено
+  ~ docs/agent-coordination-manifest.md           — 2 строк изменено
+  ~ docs/critical-files-map.yaml                  — 4 строк изменено
+  ~ docs/inter-agent-handoff.md                   — 15 строк изменено
+  ~ docs/onboarding/onboarding-guide.md           — 9 строк изменено
+  ~ docs/onboarding/web-connect-guide.md          — 4 строк изменено
+  ~ docs/scripts-catalog.md                       — 1 строк изменено
+  ~ extensions/README.md                          — 1 строк изменено
+  ~ extensions/agent-inbox/SPEC.md                — 2 строк изменено
+  ~ generate-manifest.sh                          — 18 строк изменено
+  ~ memory/dry-run-contract.md                    — 7 строк изменено
+  ~ memory/navigation.md                          — 2 строк изменено
+  ~ memory/protocol-open.md                       — 5 строк изменено
+  ~ memory/templates-dayplan.md                   — 10 строк изменено
+  ~ roles/strategist/prompts/session-prep.md      — 59 строк изменено
+  ~ roles/strategist/prompts/strategy-session-monthly.md — 8 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly.md — 2 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/00-open.md — 2 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/02-inbox.md — 90 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/03-dissatisfactions.md — 6 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/04-strategy-sync.md — 2 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/06a-pool.md — 5 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/07-irregular.md — 2 строк изменено
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/08-confirm.md — 3 строк изменено
+  ~ roles/strategist/scripts/strategist.sh        — 73 строк изменено
+  ~ scripts/archive-done-wp.sh                    — 58 строк изменено
+  ~ scripts/artifactor.py                         — 29 строк изменено
+  ~ scripts/check-manifest-coverage.py            — 8 строк изменено
+  ~ scripts/create-wp.sh                          — 4 строк изменено
+  ~ scripts/day-open-budget-patch.py              — 38 строк изменено
+  ~ scripts/day-open-pipeline.sh                  — 39 строк изменено
+  ~ scripts/day-open-priorities-patch.py          — 19 строк изменено
+  ~ scripts/dry-run-begin.sh                      — 12 строк изменено
+  ~ scripts/fmt-critical-alert.sh                 — 3 строк изменено
+  ~ scripts/install-hooks.sh                      — 211 строк изменено
+  ~ scripts/iwe-audit.sh                          — 6 строк изменено
+  ~ scripts/pre-commit-secret-scan.sh             — 21 строк изменено
+  ~ scripts/session-guard.sh                      — 311 строк изменено
+  ~ scripts/sync-agent-instructions.sh            — 4 строк изменено
+  ~ scripts/test-wp-inbox.sh                      — 123 строк изменено
+  ~ scripts/tests/fixtures/python-resolver-baseline.txt — 8 строк изменено
+  ~ scripts/tests/run-issue-tests.sh              — 18 строк изменено
+  ~ scripts/tests/test_generate_manifest_registers_setup_exclusions.sh — 2 строк изменено
+  ~ scripts/tests/test_hindsight_docs_contract.sh — 3 строк изменено
+  ~ scripts/tests/test_hook_classification.sh     — 4 строк изменено
+  ~ scripts/tests/test_install_hooks.py           — 439 строк изменено
+  ~ scripts/tests/test_update_build_runtime_fail_closed.sh — 2 строк изменено
+  ~ scripts/tests/test_update_settings_merge_drift.sh — 36 строк изменено
+  ~ scripts/update-derived-snapshot.py            — 61 строк изменено
+  ~ scripts/validate-fmt-scripts.sh               — 1 строк изменено
+  ~ scripts/validate-staged-artifacts.sh          — 2 строк изменено
+  ~ scripts/wp-inbox.sh                           — 42 строк изменено
+  ~ seed/strategy/.githooks/pre-commit            — 21 строк изменено
+  ~ seed/strategy/.githooks/pre-push              — 57 строк изменено
+  ~ seed/strategy/scripts/day-open-budget-patch.py — 38 строк изменено
+  ~ seed/strategy/scripts/day-open-pipeline.sh    — 39 строк изменено
+  ~ seed/strategy/scripts/day-open-priorities-patch.py — 19 строк изменено
+  ~ seed/strategy/scripts/install-hooks.sh        — 211 строк изменено
+  ~ seed/strategy/scripts/update-derived-snapshot.py — 61 строк изменено
+  ~ setup.sh                                      — 263 строк изменено
+  ~ setup/install-dsh-skills.sh                   — 207 строк изменено
+  ~ setup/install-iwe-paths.sh                    — 20 строк изменено
+  ~ setup/validate-template.sh                    — 12 строк изменено
+  ~ update.sh                                     — 494 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • <TMP>/cases/u2/ws/.claude/ — рабочие копии скиллов, хуков, правил
+  • <TMP>/cases/u2/ws/.codex/ — подключение защитных проверок для Codex
+  • <TMP>/cases/u2/home/.claude/projects/<TMP-SLUG>-cases-u2-ws/memory — рабочие копии memory-файлов
+  • <TMP>/cases/u2/ws/.iwe-runtime/ — пересобирается целиком из шаблона
+  • <TMP>/cases/u2/ws/.exocortex.env, <TMP>/cases/u2/ws/FMT-exocortex-template/.claude.md.base, <TMP>/cases/u2/ws/FMT-exocortex-template/update-manifest.json
+  • <TMP>/cases/u2/ws/.claude.md.base и <TMP>/cases/u2/ws/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • <TMP>/cases/u2/ws/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • <TMP>/cases/u2/ws/.iwe-paths и <TMP>/cases/u2/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под <TMP>/cases/u2/ws, где он не задан (свой путь пользователя не меняется, #1688)
+  • <TMP>/cases/u2/ws/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • <TMP>/cases/u2/ws/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • <TMP>/cases/u2/ws/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • <TMP>/cases/u2/ws/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • <TMP>/cases/u2/ws/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • <TMP>/cases/u2/ws/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • <TMP>/cases/u2/ws/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 733 файлов
+
+🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+<<< tester sends: 'ROLLBACK\n' >>>
+ROLLBACK
+
+
+Применяю обновления...
+  ~ update.sh — пропущен: доставляется только самообновлением Шага 0 (issue #505)
+  ~ .claude/hooks/destructive-guard.sh
+  ~ .claude/hooks/dry-run-cmd-parse.pl
+  ~ .claude/hooks/dry-run-gate.sh
+  ~ .claude/hooks/extensions-gate.sh
+  ~ .claude/hooks/memory-write-permission.sh
+  ~ .claude/hooks/protocol-artifact-validate.sh
+  ~ .claude/hooks/pull-on-touch.sh
+  ~ .claude/hooks/secret-bypass-lib.sh
+  ~ .claude/hooks/secret-file-read-block.sh
+  ~ .claude/hooks/secret-mcp-dump-guard.sh
+  ~ .claude/hooks/session-open-gate.sh
+  ~ .claude/hooks/sql-pii-guard.sh
+  ~ .claude/hooks/tests/test-destructive-guard-path-spellings.sh
+  ~ .claude/hooks/tests/test-destructive-guard-reader-overwrite.sh
+  ~ .claude/hooks/tests/test-memory-write-permission.sh
+  ~ .claude/hooks/tests/test-protocol-artifact-validate-mandatory-fail-closed.sh
+  ~ .claude/hooks/tests/test-session-open-gate.sh
+  ~ .claude/process-pattern-catalog.yaml
+  ~ .claude/rules-lazy/blocking-rules-full.md
+  ~ .claude/rules/wp-scope.md
+  ~ .claude/scripts/check-index-health.py
+  ~ .claude/settings.json
+  ~ .claude/skills-catalog.yaml
+  ~ .claude/skills/SKILL-INDEX.yaml
+  ~ .claude/skills/_template/SKILL.md
+  ~ .claude/skills/agent-fault/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/apply-captures/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/archgate/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/artifactor/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/audit-docs/SKILL.md
+  ~ .claude/skills/audit-installation/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/author-mode/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/bottleneck-pick/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/check-secret/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/consent/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-open/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-open/templates.md
+  ~ .claude/skills/decompose/SKILL.md
+  ~ .claude/skills/diagnose/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/discovery-session/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/extend/SKILL.md
+  ~ .claude/skills/find-method/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/fpf/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/integration-gate/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/iwe-bug-report/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/iwe-platform-redteam/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/iwe-platform-redteam/tests/run-calibration.sh
+  ~ .claude/skills/iwe-restore/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/iwe-rules-review/SKILL.md
+  ~ .claude/skills/iwe-update/SKILL.md
+  ~ .claude/skills/ke/SKILL.md
+  ~ .claude/skills/kimi-peer-writer/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/local-llm/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/mentor-participant-brief/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/month-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/onboarding/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/org-dev/SKILL.md
+  ~ .claude/skills/pack-creator/SKILL.md
+  ~ .claude/skills/pack-new/SKILL.md
+  ~ .claude/skills/peer-conversation/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/personal-guide-render/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/personal-guide-start/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/platform-bottleneck/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/repo-new/SKILL.md
+  ~ .claude/skills/repo-new/assets/repository-skeleton/CLAUDE.md
+  ~ .claude/skills/restore-exocortex/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/run-protocol/SKILL.md
+  ~ .claude/skills/setup-wakatime/SKILL.md
+  ~ .claude/skills/skill-creator/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/strategy-session/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/think/SKILL.md
+  ~ .claude/skills/transcribe/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/vdv/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/verify-hypotheses/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/verify/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/w-reflection/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/week-close-pilot/SKILL.md
+  ~ .claude/skills/week-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/wp-new/SKILL.md (блок USER-SPACE перенесён)
+  ~ .githooks/pre-commit
+  ~ .github/workflows/post-release-audit.yml
+  ~ .github/workflows/validate-template.yml
+  ~ .gitleaks.toml
+  ~ AGENTS-agent-blocks.md
+  ~ AGENTS.md
+  ~ CHANGELOG.md
+  ~ CLAUDE.md обновлён (копия в каталоге шаблона совпадает с доставленной ранее или с закоммиченной в клоне; ваша правка, закоммиченная в клоне, остаётся в его истории git)
+  ~ docs/AGENT-VENDOR-SETUP.md
+  ~ docs/CHATGPT-CODEX-SETUP.md
+  ~ docs/DATA-DOMAINS-REGISTRY.yaml
+  ~ docs/IWE-HELP.md
+  ~ docs/KIMI-SETUP.md
+  ~ docs/LEARNING-PATH.md
+  ~ docs/PACK-CREATION.md
+  ~ docs/PORTABILITY.md
+  ~ docs/QUICK-START.md
+  ~ docs/SETUP-GUIDE.md
+  ~ docs/adr/ADR-004-data-domain-map.md
+  ~ docs/agent-coordination-manifest.md
+  ~ docs/critical-files-map.yaml
+  ~ docs/inter-agent-handoff.md
+  ~ docs/onboarding/onboarding-guide.md
+  ~ docs/onboarding/web-connect-guide.md
+  ~ docs/scripts-catalog.md
+  ~ extensions/README.md
+  ~ extensions/agent-inbox/SPEC.md
+  ~ generate-manifest.sh
+  ~ memory/dry-run-contract.md
+  ~ memory/navigation.md
+  ~ memory/protocol-open.md
+  ~ memory/templates-dayplan.md
+  ~ roles/strategist/prompts/session-prep.md
+  ~ roles/strategist/prompts/strategy-session-monthly.md
+  ~ roles/strategist/prompts/strategy-session-weekly.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/00-open.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/02-inbox.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/03-dissatisfactions.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/04-strategy-sync.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/06a-pool.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/07-irregular.md
+  ~ roles/strategist/prompts/strategy-session-weekly/steps/08-confirm.md
+  ~ roles/strategist/scripts/strategist.sh
+  ~ scripts/archive-done-wp.sh
+  ~ scripts/artifactor.py
+  ~ scripts/check-manifest-coverage.py
+  ~ scripts/create-wp.sh
+  ~ scripts/day-open-budget-patch.py
+  ~ scripts/day-open-pipeline.sh
+  ~ scripts/day-open-priorities-patch.py
+  ~ scripts/dry-run-begin.sh
+  ~ scripts/fmt-critical-alert.sh
+  ~ scripts/install-hooks.sh
+  ~ scripts/iwe-audit.sh
+  ~ scripts/pre-commit-secret-scan.sh
+  ~ scripts/session-guard.sh
+  ~ scripts/sync-agent-instructions.sh
+  ~ scripts/test-wp-inbox.sh
+  ~ scripts/tests/fixtures/python-resolver-baseline.txt
+  ~ scripts/tests/run-issue-tests.sh
+  ~ scripts/tests/test_generate_manifest_registers_setup_exclusions.sh
+  ~ scripts/tests/test_hindsight_docs_contract.sh
+  ~ scripts/tests/test_hook_classification.sh
+  ~ scripts/tests/test_install_hooks.py
+  ~ scripts/tests/test_update_build_runtime_fail_closed.sh
+  ~ scripts/tests/test_update_settings_merge_drift.sh
+  ~ scripts/update-derived-snapshot.py
+  ~ scripts/validate-fmt-scripts.sh
+  ~ scripts/validate-staged-artifacts.sh
+  ~ scripts/wp-inbox.sh
+  ~ seed/strategy/.githooks/pre-commit
+  ~ seed/strategy/.githooks/pre-push
+  ~ seed/strategy/scripts/day-open-budget-patch.py
+  ~ seed/strategy/scripts/day-open-pipeline.sh
+  ~ seed/strategy/scripts/day-open-priorities-patch.py
+  ~ seed/strategy/scripts/install-hooks.sh
+  ~ seed/strategy/scripts/update-derived-snapshot.py
+  ~ setup.sh
+  ~ setup/install-dsh-skills.sh
+  ~ setup/install-iwe-paths.sh
+  ~ setup/validate-template.sh
+
+Изменения в CHANGELOG.md:
+  + Классификация записей (WP-7 Ф62 п.4): пункт получает метку `security`/
+  + `migration`/`behavior`/`optional` через git trailer в теле коммита —
+  + `Changelog-Tag: <tag>`. **Trailer обязан быть в последнем непрерывном
+  + блоке строк вида `key: value` в самом конце сообщения** (git-конвенция
+  + trailer-парсинга) — если после него идёт ещё один абзац (например,
+  + `Refs:`), git его не распознает и коммит останется без метки:
+  + ```
+  + fix(area): краткое описание
+  + Тело коммита с объяснением.
+  + Changelog-Tag: security
+  + Refs: WP-NNN
+  + ```
+  + Отсутствие метки не означает «безопасно» — просто «не классифицировано».
+  + ## [Unreleased]
+
+⚠ Чистый --check/--dry-run не гарантирует отсутствие регрессий после этого обновления — он проверяет совпадение файлов, не поведение. Для структурной проверки плана доставки используйте --dry-run-strict.
+  - .claude/hooks/tests/test-codex-guard-adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/hooks/tests/test-codex-guard-adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/hooks/tests/test-guard-readiness.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/hooks/tests/test-guard-readiness.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/hooks/tests/test-kimi-guard-adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/hooks/tests/test-kimi-guard-adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/hooks/tests/test-secret-file-read-block-names-and-env.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/hooks/tests/test-secret-file-read-block-names-and-env.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/scripts/codex-hooks-merge.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/scripts/codex-hooks-merge.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/scripts/guard-readiness.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/scripts/guard-readiness.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/SKILL.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/SKILL.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/catalog.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/catalog.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/check-pack-symlinks.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/check-pack-symlinks.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/pack-catalog.yaml (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/pack-catalog.yaml (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/subscription-lib.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/subscription-lib.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/templates/subscriber-memo.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/templates/subscriber-memo.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/templates/subscriptions-extension.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/templates/subscriptions-extension.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/update-pack.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/pack-subscribe/update-pack.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/peer-fanout/SKILL.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/peer-fanout/SKILL.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/project-analysis/SKILL.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.claude/skills/project-analysis/SKILL.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .codex/config.toml (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.codex/config.toml (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .codex/hooks.json (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.codex/hooks.json (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .codex/hooks/guard_adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.codex/hooks/guard_adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .codex/hooks/kimi_guard_adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+    - <TMP>/cases/u2/ws/.codex/hooks/kimi_guard_adapter.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/README.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/01-what-is-iwe.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/02-architecture.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/03-thinking-foundation.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/04-repositories.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/05-daily-work.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/06-knowledge-pack.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/07-roles-and-agents.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/08-quality-and-architecture.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/09-platform.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/10-growth.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - docs/learning-path/11-quick-reference.md (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/check-repo-residue.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/close_verify_fallback.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/day-open-week-sync-patch.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/governance-hooks-history.sha256 (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/lib/compact_dashboard.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/lib/day_open_attention.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/lib/plan_hours.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/lib/plan_table.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/lib/week_pool.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/peer-fanout.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/postman-address-book.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/postman-address-book.yaml (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/postman.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/skill_agents.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/skill_links.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - scripts/wp-inbox-close-gate.sh (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - seed/strategy/scripts/day-open-week-sync-patch.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - seed/strategy/scripts/lib/compact_dashboard.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - seed/strategy/scripts/lib/day_open_attention.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - seed/strategy/scripts/lib/plan_hours.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - seed/strategy/scripts/lib/plan_table.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - seed/strategy/scripts/lib/week_pool.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - setup/install-kimi-guards.py (устарел, перенесён в резервную копию: <TMP>/cases/u2/ws/.backups/deprecated/20261204T174437Z-64703)
+  - .claude/skills/pack-subscribe/templates/ (пустая директория удалена)
+  - .claude/skills/pack-subscribe/ (пустая директория удалена)
+  - .claude/skills/peer-fanout/ (пустая директория удалена)
+  - .claude/skills/project-analysis/ (пустая директория удалена)
+  - .codex/hooks/ (пустая директория удалена)
+  - docs/learning-path/ (пустая директория удалена)
+
+Подстановка переменных...
+
+Обновление platform-space...
+  ✓ <TMP>/cases/u2/ws/CLAUDE.md обновлён (3-way merge)
+  ⟲ memory/dry-run-contract.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: <TMP>/cases/u2/ws/.backups/memory-pre-update/20261204T174438Z-64703/dry-run-contract.md
+  ⟲ memory/navigation.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: <TMP>/cases/u2/ws/.backups/memory-pre-update/20261204T174438Z-64703/navigation.md
+  ⟲ memory/protocol-open.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: <TMP>/cases/u2/ws/.backups/memory-pre-update/20261204T174438Z-64703/protocol-open.md
+  ⟲ memory/templates-dayplan.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: <TMP>/cases/u2/ws/.backups/memory-pre-update/20261204T174438Z-64703/templates-dayplan.md
+  ✓ 4 memory-файлов обновлено в <TMP>/cases/u2/home/.claude/projects/<TMP-SLUG>-cases-u2-ws/memory
+  ✓ memory/MEMORY.md — не тронут
+  ✓ .claude/hooks/destructive-guard.sh → workspace
+  ✓ .claude/hooks/dry-run-cmd-parse.pl → workspace
+  ✓ .claude/hooks/dry-run-gate.sh → workspace
+  ✓ .claude/hooks/extensions-gate.sh → workspace
+  ✓ .claude/hooks/memory-write-permission.sh → workspace
+  ✓ .claude/hooks/protocol-artifact-validate.sh → workspace
+  ✓ .claude/hooks/pull-on-touch.sh → workspace
+  ✓ .claude/hooks/secret-bypass-lib.sh → workspace
+  ✓ .claude/hooks/secret-file-read-block.sh → workspace
+  ✓ .claude/hooks/secret-mcp-dump-guard.sh → workspace
+  ✓ .claude/hooks/session-open-gate.sh → workspace
+  ✓ .claude/hooks/sql-pii-guard.sh → workspace
+  ✓ .claude/hooks/tests/test-destructive-guard-path-spellings.sh → workspace
+  ✓ .claude/hooks/tests/test-destructive-guard-reader-overwrite.sh → workspace
+  ✓ .claude/hooks/tests/test-memory-write-permission.sh → workspace
+  ✓ .claude/hooks/tests/test-protocol-artifact-validate-mandatory-fail-closed.sh → workspace
+  ✓ .claude/hooks/tests/test-session-open-gate.sh → workspace
+  ✓ .claude/process-pattern-catalog.yaml → workspace
+  ✓ .claude/rules-lazy/blocking-rules-full.md → workspace
+  ↳ backup: <TMP>/cases/u2/ws/.claude/rules/wp-scope.md → <TMP>/cases/u2/ws/.backups/rules-pre-update/20261204T174439Z-64703/wp-scope.md
+  ✓ .claude/rules/wp-scope.md → workspace
+  ✓ .claude/scripts/check-index-health.py → workspace
+  ✓ .claude/skills-catalog.yaml → workspace
+  ✓ .claude/skills/SKILL-INDEX.yaml → workspace
+  ✓ .claude/skills/_template/SKILL.md → workspace
+  ✓ .claude/skills/agent-fault/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/apply-captures/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/archgate/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/artifactor/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/audit-docs/SKILL.md → workspace
+  ✓ .claude/skills/audit-installation/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/author-mode/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/bottleneck-pick/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/check-secret/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/consent/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-open/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-open/templates.md → workspace
+  ✓ .claude/skills/decompose/SKILL.md → workspace
+  ✓ .claude/skills/diagnose/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/discovery-session/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/extend/SKILL.md → workspace
+  ✓ .claude/skills/find-method/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/fpf/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/integration-gate/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/iwe-bug-report/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/iwe-platform-redteam/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/iwe-platform-redteam/tests/run-calibration.sh → workspace
+  ✓ .claude/skills/iwe-restore/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/iwe-rules-review/SKILL.md → workspace
+  ✓ .claude/skills/iwe-update/SKILL.md → workspace
+  ✓ .claude/skills/ke/SKILL.md → workspace
+  ✓ .claude/skills/kimi-peer-writer/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/local-llm/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/mentor-participant-brief/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/month-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/onboarding/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/org-dev/SKILL.md → workspace
+  ✓ .claude/skills/pack-creator/SKILL.md → workspace
+  ✓ .claude/skills/pack-new/SKILL.md → workspace
+  ✓ .claude/skills/peer-conversation/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/personal-guide-render/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/personal-guide-start/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/platform-bottleneck/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/repo-new/SKILL.md → workspace
+  ✓ .claude/skills/repo-new/assets/repository-skeleton/CLAUDE.md → workspace
+  ✓ .claude/skills/restore-exocortex/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/run-protocol/SKILL.md → workspace
+  ✓ .claude/skills/setup-wakatime/SKILL.md → workspace
+  ✓ .claude/skills/skill-creator/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/strategy-session/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/think/SKILL.md → workspace
+  ✓ .claude/skills/transcribe/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/vdv/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/verify-hypotheses/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/verify/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/w-reflection/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/week-close-pilot/SKILL.md → workspace
+  ✓ .claude/skills/week-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/wp-new/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ <TMP>/cases/u2/ws/AGENTS.md обновлён (generated, substituted)
+  ℹ Заменено файлов памяти: 4 (memory/dry-run-contract.md, memory/navigation.md, memory/protocol-open.md, memory/templates-dayplan.md); ваших правок в них не было (заменяются только неизменённые копии), прежние версии сохранены в <TMP>/cases/u2/ws/.backups/memory-pre-update/20261204T174438Z-64703
+
+Generated runtime (.iwe-runtime/)...
+
+Роли обновлены. Переустановка...
+  ✓ auditor переустановлен
+  ○ strategist: переустановка не удалась (код 1). Повторить: bash "<TMP>/cases/u2/ws/FMT-exocortex-template/roles/strategist/install.sh"
+  ✓ verifier переустановлен
+  generate-hot-files-list: wrote 5 file(s) to <TMP>/cases/u2/ws/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+  • update-manifest.json: заменён remote manifest (v0.42.2)
+
+Проверка применённых изменений...
+  install-path guard: .claude/hooks/destructive-guard.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/dry-run-cmd-parse.pl exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/dry-run-gate.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/extensions-gate.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/memory-write-permission.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/protocol-artifact-validate.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/pull-on-touch.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/secret-bypass-lib.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/secret-file-read-block.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/secret-mcp-dump-guard.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/session-open-gate.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/sql-pii-guard.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/tests/test-destructive-guard-path-spellings.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/tests/test-destructive-guard-reader-overwrite.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/tests/test-memory-write-permission.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/tests/test-protocol-artifact-validate-mandatory-fail-closed.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/tests/test-session-open-gate.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/process-pattern-catalog.yaml exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/rules-lazy/blocking-rules-full.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/rules/wp-scope.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/scripts/check-index-health.py exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/settings.json exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills-catalog.yaml exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/SKILL-INDEX.yaml exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/_template/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/agent-fault/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/apply-captures/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/archgate/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/artifactor/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/audit-docs/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/audit-installation/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/author-mode/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/bottleneck-pick/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/check-secret/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/consent/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-open/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-open/templates.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/decompose/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/diagnose/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/discovery-session/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/extend/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/find-method/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/fpf/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/integration-gate/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/iwe-bug-report/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/iwe-platform-redteam/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/iwe-platform-redteam/tests/run-calibration.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/iwe-restore/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/iwe-rules-review/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/iwe-update/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/ke/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/kimi-peer-writer/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/local-llm/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/mentor-participant-brief/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/month-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/onboarding/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/org-dev/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/pack-creator/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/pack-new/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/peer-conversation/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/personal-guide-render/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/personal-guide-start/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/platform-bottleneck/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/repo-new/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/repo-new/assets/repository-skeleton/CLAUDE.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/restore-exocortex/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/run-protocol/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/setup-wakatime/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/skill-creator/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/strategy-session/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/think/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/transcribe/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/vdv/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/verify-hypotheses/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/verify/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/w-reflection/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/week-close-pilot/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/week-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/wp-new/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .githooks/pre-commit exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/post-release-audit.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/validate-template.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .gitleaks.toml exempt (byte-identical to target manifest sha256)
+  install-path guard: AGENTS-agent-blocks.md exempt (byte-identical to target manifest sha256)
+  install-path guard: AGENTS.md exempt (byte-identical to target manifest sha256)
+  install-path guard: CHANGELOG.md exempt (byte-identical to target manifest sha256)
+  install-path guard: CLAUDE.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/AGENT-VENDOR-SETUP.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/CHATGPT-CODEX-SETUP.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/DATA-DOMAINS-REGISTRY.yaml exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/IWE-HELP.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/KIMI-SETUP.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/LEARNING-PATH.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/PACK-CREATION.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/PORTABILITY.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/QUICK-START.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/SETUP-GUIDE.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/adr/ADR-004-data-domain-map.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/agent-coordination-manifest.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/critical-files-map.yaml exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/inter-agent-handoff.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/onboarding/onboarding-guide.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/onboarding/web-connect-guide.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/scripts-catalog.md exempt (byte-identical to target manifest sha256)
+  install-path guard: extensions/README.md exempt (byte-identical to target manifest sha256)
+  install-path guard: extensions/agent-inbox/SPEC.md exempt (byte-identical to target manifest sha256)
+  install-path guard: generate-manifest.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: memory/dry-run-contract.md exempt (byte-identical to target manifest sha256)
+  install-path guard: memory/navigation.md exempt (byte-identical to target manifest sha256)
+  install-path guard: memory/protocol-open.md exempt (byte-identical to target manifest sha256)
+  install-path guard: memory/templates-dayplan.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/session-prep.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-monthly.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/00-open.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/02-inbox.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/03-dissatisfactions.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/04-strategy-sync.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/06a-pool.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/07-irregular.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/prompts/strategy-session-weekly/steps/08-confirm.md exempt (byte-identical to target manifest sha256)
+  install-path guard: roles/strategist/scripts/strategist.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/archive-done-wp.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/artifactor.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/check-manifest-coverage.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/create-wp.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-open-budget-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-open-pipeline.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-open-priorities-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/dry-run-begin.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/fmt-critical-alert.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/install-hooks.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/iwe-audit.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/pre-commit-secret-scan.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/session-guard.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/sync-agent-instructions.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/test-wp-inbox.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/fixtures/python-resolver-baseline.txt exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/run-issue-tests.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/test_generate_manifest_registers_setup_exclusions.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/test_hindsight_docs_contract.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/test_hook_classification.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/test_install_hooks.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/test_update_build_runtime_fail_closed.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/tests/test_update_settings_merge_drift.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/update-derived-snapshot.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/validate-fmt-scripts.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/validate-staged-artifacts.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/wp-inbox.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/.githooks/pre-commit exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/.githooks/pre-push exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/day-open-budget-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/day-open-pipeline.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/day-open-priorities-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/install-hooks.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/update-derived-snapshot.py exempt (byte-identical to target manifest sha256)
+  install-path guard: setup.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/install-dsh-skills.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/install-iwe-paths.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/validate-template.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: update-manifest.json -- no manifest hash match, falling back to verified target-line provenance
+  ✓ Установочные пути не попали в применённые строки.
+  ℹ Изменения оставлены незакоммиченными: проверьте их и синхронизируйте форк через git.
+  /opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<TMP>/cases/u2/ws/FMT-exocortex-template/scripts/skill_links.py': [Errno 2] No such file or directory
+  ⚠ навыки для Codex не обновлены — запустите вручную: <TMP>/venv/bin/python3 <TMP>/cases/u2/ws/FMT-exocortex-template/scripts/skill_links.py --workspace <TMP>/cases/u2/ws
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+  📝 Existing install-hooks.sh backed up to: <TMP>/cases/u2/ws/DS-strategy/.git/hook-backups/install-hooks.sh.backup.1796406294
+  ⚠ pre-commit репозитория управления изменён вами и вызывает программу, которой в этом релизе нет:
+    закрытие рабочего продукта будет отклоняться. Заменить копией релиза (ваши правки пропадут):
+    cp "<TMP>/cases/u2/ws/FMT-exocortex-template/seed/strategy/.githooks/pre-commit" "<TMP>/cases/u2/ws/DS-strategy/.githooks/pre-commit"
+  ✓ pre-push репозитория управления возвращён к версии этого релиза.
+⚠️  pre-commit отличается от канонического шаблона — оставляю локальную версию (не самолечу контент, см. WP-484 в комментарии выше).
+✅ Hooks wired: <TMP>/cases/u2/ws/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+  ⟲ scripts/update-derived-snapshot.py → DS-strategy — обновлён (не менялся: равен версии, установленной в прошлый раз; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: <TMP>/cases/u2/ws/.backups/governance-script-pre-update/20261204T174454Z-64703/update-derived-snapshot.py
+  ⚠ Заменено скриптов governance-репо: 1 (scripts/update-derived-snapshot.py); прежние версии сохранены в <TMP>/cases/u2/ws/.backups/governance-script-pre-update/20261204T174454Z-64703
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 52
+      skipped       : 5 (not auto-routable)
+        - _template: template
+        - pack-subscribe: no-SKILL.md
+        - peer-fanout: no-SKILL.md
+        - project-analysis: no-SKILL.md
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 2
+        sonnet      : 33
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : <TMP>/cases/u2/ws/DS-strategy/scripts/executor-catalog.yaml (updated)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  [setup-extractor] 1/4 Проверка зависимостей
+    ✅ extractor.sh найден
+    ✅ claude CLI: <TMP>/tools/bin/claude
+  [setup-extractor] Платформа: macOS (используем launchd)
+  [setup-extractor] 2/4 Git-templates — пропущено (режим только расписания)
+  [setup-extractor] 3/4 Cron для git-diff-feed
+    ⚠️  launchctl unload: задача не была загружена (норма при первой установке)
+    ⚠️  launchctl load failed (повторите вручную)
+    ✅ launchd plist установлен в <TMP>/cases/u2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+  [setup-extractor] 4/4 Fleeting-notes inbox
+  
+  [setup-extractor] Готово.
+  [setup-extractor] Что включено (по результатам):
+  [setup-extractor]  - post-commit hook на изменения captures/fleeting-notes (для нового clone — git init)
+  [setup-extractor]  - cron 09:00 + 21:00 для git-diff-feed (на этой машине)
+  [setup-extractor]  - fleeting-notes.md inbox создан
+  [setup-extractor] 
+  [setup-extractor] Что НЕ требует настройки (работает автоматически после update.sh):
+  [setup-extractor]  - regex fix в pending counter (WP-7 Ф-EXTRACTOR-FP)
+  [setup-extractor]  - inbox-check читает fleeting-notes как 2-й inbox (Ф-MULTI-SOURCE.3)
+  [setup-extractor]  - session-close-feed вызывается из Quick Close шаг 2.6 (Ф-MULTI-SOURCE.1)
+  [setup-extractor] 
+  [setup-extractor] Проверка: <TMP>/cases/u2/ws/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --check
+  [setup-extractor] Удалить:  <TMP>/cases/u2/ws/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --uninstall
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена (<TMP>/cases/u2/ws/FPF), обновление пропущено.
+  • update.sh: заменён версией выпуска v0.42.2 (откат)
+
+==========================================
+  Обновление завершено (161 файлов, 55 устаревших перенесено в резервную копию)
+==========================================
+
+Перезапустите Claude Code для применения обновлений в memory/.
+
+Если DS-strategy нужно закоммитить (канонический чекаут может быть заморожен, WP-520):
+  bash "<TMP>/cases/u2/ws/FMT-exocortex-template/scripts/session-guard.sh" open --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  (cd "<TMP>/cases/u2/ws/DS-strategy" && git add -- scripts .githooks && git diff --cached --name-only && git commit -m "chore: sync template update" -- scripts .githooks)
+  bash "<TMP>/cases/u2/ws/FMT-exocortex-template/scripts/session-guard.sh" close --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  Стейджатся только пути доставки (scripts .githooks); остальные незакоммиченные правки в DS-strategy останутся как были.
+  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не будет (issue #1280).
+  ✓ Маркер незавершённого обновления снят.
+
+### exit=0 replies_sent=1

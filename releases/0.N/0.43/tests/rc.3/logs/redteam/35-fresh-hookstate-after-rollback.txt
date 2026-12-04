@@ -1,0 +1,3 @@
+template version: 0.42.2; gate program delivered: yes
+pre-commit: 088300191946 = other (edited)
+pre-push: d2fc41659551 = seed of v0.42.2

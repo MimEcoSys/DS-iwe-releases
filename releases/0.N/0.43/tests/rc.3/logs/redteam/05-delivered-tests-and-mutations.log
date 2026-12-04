@@ -1,0 +1,26 @@
+== candidate
+inbox gate smoke: ok=45 FAIL=0
+28 passed in 0.15s
+  ok: confirmed rollback remembers hooks before apply
+
+PASS
+rollback hooks test rc=0
+rollback-keeps-codex-settings: 19 passed, 0 failed
+== mutation 1: rc.3 tests, rc.2 inbox gate and pre-push seed
+FAIL pre-push: первая отправка без базы → проходит: ожидалось '0', получено '1'
+FAIL первая отправка: только открытый ящик → проходит: ожидалось '0', получено '1'
+FAIL первая отправка: только открытый ящик → без предупреждений: ожидалось '', получено '❌ Push blocked (refs/heads/main): нет базы для проверки ящиков входящих
+FAIL первая отправка с «новое» в архиве → проходит: ожидалось '0', получено '1'
+FAIL первая отправка с «новое» в архиве → назван РП: ожидалось '1', получено '0'
+FAIL первая отправка с «новое» в архиве → назван заголовок: ожидалось '1', получено '0'
+FAIL первая отправка: заголовок правлен руками → проходит: ожидалось '0', получено '1'
+FAIL первая отправка: заголовок правлен руками → сказано: ожидалось '1', получено '0'
+FAIL первая отправка: посторонние папки с INBOX.md → проходит: ожидалось '0', получено '1'
+FAIL первая отправка: посторонние папки → без предупреждений: ожидалось '', получено '❌ Push blocked (refs/heads/main): нет базы для проверки ящиков входящих — 
+FAIL хук без программы проверки: первая отправка → проходит: ожидалось '0', получено '1'
+inbox gate smoke: ok=34 FAIL=11
+== mutation 2: rc.3 tests, rc.2 catalog.py
+15 failed, 13 passed in 0.16s
+== mutation 3: rc.3 tests, rc.2 update.sh
+FATAL: remember_untouched_governance_hooks not found in update.sh
+rollback hooks test rc=0

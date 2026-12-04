@@ -1,0 +1,56 @@
+=== A. empty remote, git push -u origin main (what setup does through gh)
+To <HOME>/firstpush2/a.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+push rc=0; remote has it: yes
+
+=== B. main branch is called master, empty remote
+To <HOME>/firstpush2/b.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+push rc=0; remote has it: yes
+-- then a new branch from master (base must be found through origin/master)
+commit rc=0
+To <HOME>/firstpush2/b.git
+ * [new branch]      topic -> topic
+branch 'topic' set up to track 'origin/topic'.
+push rc=0; remote has it: yes
+
+=== C. first push whose history closes a work product with an unprocessed entry (commit made around the hook)
+card rc=0
+И-1 записана в <HOME>/firstpush2/c/inbox/WP-811/INBOX.md
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 811 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+close through the hook rc=1 (expected refusal)
+close around the hook rc=0
+⚠️  РП-811: в архиве неразобранные входящие (отправка не отменяется):
+## И-1 · 2026-12-04 · из сессия РП-777 · новое
+To <HOME>/firstpush2/c.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+push rc=0; remote has it: yes
+
+=== D. after a first push exists: closing with an unprocessed entry around the hook must be refused on push
+baseline push rc=0
+## И-1 · 2026-12-04 · из сессия РП-778 · новое
+wp-inbox: РП-812 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 812 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<HOME>/firstpush2/d.git'
+push rc=1 (expected refusal); remote has it: NO
+-- the same closing pushed as a NEW branch (base = fork point from origin/main)
+## И-1 · 2026-12-04 · из сессия РП-778 · новое
+wp-inbox: РП-812 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 812 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<HOME>/firstpush2/d.git'
+push rc=1 (expected refusal); remote has it: NO

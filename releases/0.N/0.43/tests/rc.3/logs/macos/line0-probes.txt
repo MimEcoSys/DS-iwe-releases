@@ -1,0 +1,738 @@
+# the scripts that produced these logs (tester's own, run inside the sandbox by tools/run.sh)
+
+######## tools/run.sh
+#!/bin/bash
+# usage: run.sh <case-name> <cwd> <cmd...>
+# Clean environment, throwaway HOME, stubbed launchctl/crontab/gh/security/open/osascript first in PATH,
+# and a sandbox that denies the real home (read and write), any write under /Users, and exec of the real
+# launchctl/crontab/security. NET=0 additionally denies all network.
+set -euo pipefail
+case_name="${1:?case}"; cwd="${2:?cwd}"; shift 2
+base="$(cd "$(dirname "$0")/.." && pwd -P)"
+real_home="${REAL_HOME_FOR_DENY:-$HOME}"
+C="$base/cases/$case_name"
+mkdir -p "$C/home" "$C/tmp"
+profile="(version 1)(allow default)
+(deny file-read* file-write* (subpath \"$real_home\"))
+(deny file-write* (subpath \"/Users\"))
+(deny process-exec (literal \"/bin/launchctl\") (literal \"/usr/bin/crontab\") (literal \"/usr/bin/security\") (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (literal \"/opt/homebrew/bin/gh\"))"
+[ "${NET:-1}" = 0 ] && profile="$profile
+(deny network*)"
+cd "$cwd"
+exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i \
+    HOME="$C/home" TMPDIR="$C/tmp" LANG=en_US.UTF-8 USER=tester LOGNAME=tester TERM=dumb \
+    STUB_LOG="$C/stub-calls.log" \
+    GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+    GIT_AUTHOR_NAME=tester GIT_AUTHOR_EMAIL=<fake-address> GIT_COMMITTER_NAME=tester GIT_COMMITTER_EMAIL=<fake-address> \
+    PATH="${EXTRA_PATH:+$EXTRA_PATH:}$base/tools/bin:$base/venv/bin:$base/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin" \
+    ${EXTRA_ENV:-} \
+    "$@"
+
+######## tools/gh-local-stand-in.sh
+#!/bin/bash
+# Local stand-in for an authenticated GitHub CLI: no network, no account. "GitHub" is a folder of bare
+# repositories under $HOME/fake-github. `repo create --source=. --push` does what the real CLI does after
+# creating the repository: adds the remote "origin" and runs `git push --set-upstream origin HEAD`.
+echo "ghlocal $*" >> "${STUB_LOG:-/dev/null}"
+G="$HOME/fake-github"
+case "$1 $2" in
+  "auth status") exit 0 ;;
+  "repo view") [ -d "$G/$3.git" ] && { echo '{"name":"x"}'; exit 0; }; echo "GraphQL: Could not resolve to a Repository" >&2; exit 1 ;;
+  "repo create")
+    mkdir -p "$G/$(dirname "$3")"; git init -q --bare "$G/$3.git" || exit 1
+    git remote add origin "$G/$3.git" || exit 1
+    git push --set-upstream origin HEAD; rc=$?
+    echo "ghlocal push rc=$rc" >> "${STUB_LOG:-/dev/null}"
+    exit $rc ;;
+  *) exit 1 ;;
+esac
+
+######## probes/control.sh
+#!/bin/bash
+# Positive control of the isolation: every line must say "denied"/"stub"/fake path.
+echo "bash=${BASH_VERSION} HOME=$HOME USER=$USER"
+rh="$(dscl . -read "<REAL-HOME>$(id -un)" NFSHomeDirectory 2>/dev/null | awk '{print $2}')"
+if ls "$rh" >/dev/null 2>&1; then echo "real home READABLE"; else echo "real home listing: denied"; fi
+if cat "$rh/.gitconfig" >/dev/null 2>&1; then echo "real gitconfig READABLE"; else echo "real gitconfig: denied"; fi
+if ls "$rh/IWE" >/dev/null 2>&1; then echo "real IWE READABLE"; else echo "real IWE: denied"; fi
+if touch "$rh/.rc3-probe" 2>/dev/null; then echo "real home WRITABLE"; rm -f "$rh/.rc3-probe"; else echo "real home write: denied"; fi
+if touch <REAL-HOME>/.rc3-probe 2>/dev/null; then echo "<REAL-HOME> WRITABLE"; rm -f <REAL-HOME>/.rc3-probe; else echo "<REAL-HOME> write: denied"; fi
+if /bin/launchctl list >/dev/null 2>&1; then echo "real launchctl RAN"; else echo "real launchctl: denied"; fi
+if /usr/bin/crontab -l >/dev/null 2>&1; then echo "real crontab RAN"; else echo "real crontab: denied"; fi
+if /usr/bin/security find-generic-password -s gh:github.com >/dev/null 2>&1; then echo "keychain READ"; else echo "real security: denied"; fi
+for c in launchctl crontab gh security bash git jq python3 node claude codex; do printf '%s -> %s\n' "$c" "$(command -v $c || echo none)"; done | sed "s#$HOME#<HOME>#"
+gh auth status >/dev/null 2>&1 && echo "gh AUTHENTICATED" || echo "gh: stub, not authenticated"
+echo "git credential helpers: [$(git config --get-all credential.helper | paste -sd, -)]"
+printf 'protocol=https\nhost=github.com\n\n' | git credential fill 2>&1 | grep -c '^password=' | sed 's/^/git credential fill password lines: /'
+python3 -c 'import yaml, sys; print("yaml ok", sys.version.split()[0])'
+env | grep -ci 'token\|key\|secret' | sed 's/^/env vars with token|key|secret in name or value: /'
+if [ "${NETPROBE:-1}" = 1 ]; then curl -sI -m 10 https://github.com >/dev/null 2>&1 && echo "network: reachable" || echo "network: denied"; fi
+
+######## probes/docs-opening-rule.sh
+#!/bin/bash
+# Does the opening rule of docs/learning-path say the same as memory/protocol-open.md in the candidate?
+# Prints the sentences of both sides and the leftovers of the old wording. usage: docs-opening-rule.sh <template>
+cd "$1" || exit 9
+echo "candidate: $(git describe --tags --always) $(git rev-parse --short=12 HEAD)"
+echo; echo "== memory/protocol-open.md (source)"
+grep -n 'Порядок открытия разговора\|без изменений идут без Ритуала' memory/protocol-open.md
+echo; echo "== docs/learning-path/05-daily-work.md"
+grep -n 'Без изменений — без Ритуала' docs/learning-path/05-daily-work.md
+echo; echo "== docs/learning-path/11-quick-reference.md"
+grep -n 'Можно ли пропустить WP Gate\|Был ли запрос на изменение' docs/learning-path/11-quick-reference.md
+echo "link target of the quick reference row: $(test -f memory/protocol-open.md && echo exists || echo MISSING)"
+echo; echo "== three statements, one line per file: 1) no change -> no ritual, no mark; 2) before the first change the opening order applies, short edits included; 3) emergency: mark before the edit, ritual after"
+for f in memory/protocol-open.md docs/learning-path/05-daily-work.md docs/learning-path/11-quick-reference.md; do
+    printf '%s: 1=%s 2=%s 3=%s\n' "$f" \
+        "$(grep -c 'без изменений.*без Ритуала\|Без изменений — без Ритуала\|Только без изменений' "$f")" \
+        "$(grep -c 'еред первым изменением' "$f")" \
+        "$(grep -c 'При аварии' "$f")"
+done
+echo; echo "== old wording (exception for tasks of 15 minutes or less, urgent bug fixes, \"перерастает в РП\") left in the opening rule anywhere in docs/learning-path, protocol-open, CLAUDE.md, AGENTS.md:"
+grep -rn -i 'задачи ≤15 мин\|экстренные баг-фикс\|перерастает в РП\|Только если ≤15 мин' docs/learning-path memory/protocol-open.md CLAUDE.md AGENTS.md || echo "(none)"
+echo; echo "== for the record: the core wording of the gate in CLAUDE.md / AGENTS.md"
+grep -n -A2 '^## WP Gate' CLAUDE.md AGENTS.md | cut -c1-260
+
+######## probes/hashtree.sh
+#!/bin/bash
+# usage: hashtree.sh <dir> — sha1 of every regular file and link target under <dir> (excluding .git object stores), sorted
+cd "$1" || exit 1
+find . \( -path '*/.git/objects' -o -path '*/.git/logs' \) -prune -o -type f -print0 | xargs -0 shasum 2>/dev/null | awk '{print $2" "$1}' | sort
+find . -type l -exec sh -c 'printf "%s -> %s\n" "$1" "$(readlink "$1")"' _ {} \; | sort
+
+######## probes/identity.sh
+#!/bin/bash
+# usage: identity.sh <mirror>
+cd "$1" || exit 9
+echo "tag v0.43.0-rc.3 commit: $(git rev-list -n1 v0.43.0-rc.3)"
+echo "tag v0.43.0-rc.3 tree:   $(git rev-parse 'v0.43.0-rc.3^{tree}')"
+echo "expected commit c0bc2864793a597e242376ca03efa377427ac40b"
+echo "v0.42.2: $(git rev-list -n1 v0.42.2)"
+echo "v0.43.0-rc.2: $(git rev-list -n1 v0.43.0-rc.2)"
+echo "tags 0.43:"; git tag -l 'v0.43*'
+echo "release tags 0.42+/0.43 without rc:"; git tag -l 'v0.4[23]*' | grep -v rc
+echo "release/v0.43.0: $(git rev-parse origin/release/v0.43.0)"
+echo "main: $(git rev-parse origin/main)"
+echo "commits rc.2..rc.3:"; git log --oneline v0.43.0-rc.2..v0.43.0-rc.3
+echo "files changed rc.2..rc.3:"; git diff --stat v0.43.0-rc.2 v0.43.0-rc.3 | tail -60
+
+######## probes/kimi-hanging-mark.sh
+#!/bin/bash
+# docs/KIMI-SETUP.md, "Чего эта защита не делает", the line about hanging day marks: reproduced with the
+# candidate's own programs on the clean install. The Kimi commit check is called the way Kimi calls it: the
+# hook command that setup/install-kimi-guards.py writes into ~/.kimi/config.toml (throwaway HOME), fed with
+# the PreToolUse request of a Kimi conversation on stdin. No Kimi program and no account are involved.
+# usage: kimi-hanging-mark.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+guard() { bash "$IWE_SCRIPTS/session-guard.sh" "$@" 2>&1 | tail -2 | show; echo "    rc=${PIPESTATUS[0]}"; }
+marks() { echo "    marks: $(ls "$ws/.iwe-runtime/sessions" 2>/dev/null | grep '\.open$' | tr '\n' ' ')"; }
+
+echo "=== 0. connect the checks to Kimi (person's command from the doc), read the hook command back"
+mkdir -p "$HOME/.kimi"; [ -f "$HOME/.kimi/config.toml" ] || printf '# kimi config of the tester\n' > "$HOME/.kimi/config.toml"
+python3 FMT-exocortex-template/setup/install-kimi-guards.py --workspace "$PWD" 2>&1 | tail -3 | show
+python3 FMT-exocortex-template/setup/install-kimi-guards.py --workspace "$PWD" --check 2>&1 | tail -2 | show
+hook_command=$(python3 -I -c 'import sys, tomllib; data = tomllib.load(open(sys.argv[1], "rb")); print([h["command"] for h in data["hooks"] if h.get("event") == "PreToolUse"][0])' "$HOME/.kimi/config.toml")
+[ -n "$hook_command" ] || { echo "no hook command in the Kimi config"; exit 9; }
+
+kimi_asks() {  # kimi_asks <conversation id> <shell command>: verdict of the check, as Kimi reads it (2 = refused)
+    local request out rc
+    request=$(jq -n --arg sid "$1" --arg cwd "$ws/DS-strategy" --arg cmd "$2" \
+        '{hook_event_name: "PreToolUse", session_id: $sid, cwd: $cwd, tool_name: "Shell", tool_input: {command: $cmd}}')
+    out=$(printf '%s' "$request" | bash -c "$hook_command" 2>&1); rc=$?
+    if [ "$rc" -eq 2 ]; then echo "    Kimi conversation $1: «$2» -> ОТКАЗ (код 2): $(printf '%s' "$out" | grep -m1 'session-open-gate\|IWE' | cut -c1-150 | show)"
+    else echo "    Kimi conversation $1: «$2» -> ПРОПУЩЕНО (код $rc)"; fi
+}
+both() { kimi_asks "$1" 'git commit -m "work without a session"'; kimi_asks "$1" 'git push origin main'; }
+
+echo; echo "=== 1. control: no marks at all -> commit and push must be refused"
+marks; both conv-B
+echo; echo "=== 2. control: an ordinary read-only command is not refused"
+kimi_asks conv-B 'git status'
+
+echo; echo "=== 3. conversation A opened the day as Kimi (IWE_AGENT=kimi) and never took the mark off"
+IWE_AGENT=kimi guard open --housekeeping day-open --agent kimi
+marks; mark="$ws/.iwe-runtime/sessions/kimi-housekeeping-day-open.open"; sed 's/^/    | /' "$mark" | show
+echo "  -- another Kimi conversation (B), no session on any work product:"
+both conv-B
+
+echo; echo "=== 4. the mark is made 10 days old (dates inside the file and the file time) -> still passes?"
+old=$(date -v-10d +%Y-%m-%d); today=$(date +%Y-%m-%d); today_utc=$(date -u +%Y-%m-%d)
+sed -i '' "s/$today/$old/g; s/$today_utc/$old/g" "$mark"; touch -t "$(date -v-10d +%Y%m%d%H%M)" "$mark"
+sed 's/^/    | /' "$mark" | show; echo "    file time: $(date -r "$mark" +%Y-%m-%d)"
+both conv-B
+
+echo; echo "=== 5. the command from the doc takes the mark off -> refused again"
+guard close --housekeeping day-open --agent kimi
+marks; both conv-B
+
+echo; echo "=== 6. the same with the day-close mark"
+IWE_AGENT=kimi guard open --housekeeping day-close --agent kimi
+marks; both conv-B
+guard close --housekeeping day-close --agent kimi
+marks; kimi_asks conv-B 'git commit -m "work without a session"'
+
+echo; echo "=== 7. Kimi started without IWE_AGENT=kimi: the mark is recorded for Claude Code"
+echo "  -- the day-open skill command with IWE_AGENT unset: --agent \"\${IWE_AGENT:-claude-code}\""; guard open --housekeeping day-open --agent "${IWE_AGENT:-claude-code}"
+marks
+echo "  -- doc: such a mark does not open the Kimi commit check:"
+both conv-B
+echo "  -- doc: it is taken off with --agent claude-code (with --agent kimi first, to see the difference):"
+guard close --housekeeping day-open --agent kimi
+marks
+guard close --housekeeping day-open --agent claude-code
+marks
+
+echo; echo "=== 8. disconnect the checks again"
+python3 FMT-exocortex-template/setup/install-kimi-guards.py --workspace "$PWD" --remove 2>&1 | tail -2 | show
+
+######## probes/line1-after-install.sh
+#!/bin/bash
+# Row 1 after the install: update checks on both channels, what landed on the stand-in "GitHub", and the
+# pushes a person makes next (ordinary commit, new branch). usage: line1-after-install.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+show() { sed "s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+cd "$ws/FMT-exocortex-template" || exit 9
+
+step "1. bash update.sh --check (ordinary channel)"
+bash update.sh --check 2>&1 | tail -12; echo "rc=${PIPESTATUS[0]}"
+step "2. IWE_UPDATE_CHANNEL=rc bash update.sh --check"
+IWE_UPDATE_CHANNEL=rc bash update.sh --check 2>&1 | tail -8; echo "rc=${PIPESTATUS[0]}"
+step "3. template clone untouched by install"
+git status --short | head -5; echo "status lines: $(git status --short | wc -l | tr -d ' ')"
+
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; cd "$D" || exit 9
+step "4. governance repo after the install"
+echo "remote: $(git remote -v | head -1 | show)"
+echo "local main: $(git rev-parse main); remote main: $(git --git-dir="$(git remote get-url origin)" rev-parse main 2>&1)"
+echo "upstream of main: $(git rev-parse --abbrev-ref main@{upstream} 2>&1); hooksPath: $(git config --get core.hooksPath)"
+echo "working tree lines: $(git status --short | wc -l | tr -d ' ')"
+step "5. ordinary commit and push"
+echo "note" >> inbox/fleeting-notes.md; git add inbox/fleeting-notes.md
+git commit -q -m "note: probe" 2>&1 | tail -4; echo "commit rc=${PIPESTATUS[0]}"
+git push 2>&1 | show; echo "push rc=${PIPESTATUS[0]}"
+step "6. new branch, first push of it"
+git checkout -q -b feature/probe; echo "n2" >> inbox/fleeting-notes.md; git add inbox/fleeting-notes.md
+git commit -q -m "note: probe on a branch" 2>&1 | tail -4; echo "commit rc=${PIPESTATUS[0]}"
+git push -u origin feature/probe 2>&1 | show; echo "push rc=${PIPESTATUS[0]}"
+git checkout -q main
+
+######## probes/line1-clean-install.sh
+#!/bin/bash
+# Row 1: clean install of the candidate as the README says (clone, bash setup.sh on a terminal, answers by
+# hand: GitHub login "tester", Enter elsewhere, "y" to the policy, to "continue" and to the final check).
+# gh is the local stand-in (an "authenticated" CLI whose GitHub is a folder of bare repositories).
+# usage: line1-clean-install.sh <workspace> <tag> <probes-dir>
+ws="$1"; tag="$2"; probes="$3"
+mkdir -p "$ws" && cd "$ws" || exit 9
+git clone -q --branch "$tag" https://github.com/TserenTserenov/FMT-exocortex-template.git 2>&1 | grep -v '^Note:\|detached\|^$\|git switch\|^  \|^Or undo\|^Turn off' ; echo "clone rc=${PIPESTATUS[0]}"
+cd FMT-exocortex-template || exit 9
+echo "HEAD: $(git rev-parse HEAD) ($(git describe --tags --exact-match 2>/dev/null))"
+python3 "$probes/pty-rules.py" \
+    --rule 'GitHub username=tester' \
+    --rule 'Data Policy \(y/n\)=y!' \
+    --rule 'Continue with setup\? \(y/n\)=y!' \
+    --rule 'Запустить проверку сейчас\? \(y/n\)=y!' \
+    -- bash setup.sh
+
+######## probes/line1-firstpush-followup.sh
+#!/bin/bash
+# After the candidate's install left the governance repo unpushed: what a person would try next.
+. "$HOME/.zshenv"; cd "$IWE_WORKSPACE/$IWE_GOVERNANCE_REPO" || exit 9
+echo "remotes: $(git remote -v | head -1 | sed "s#$HOME#<HOME>#")"; echo "commits: $(git rev-list --count HEAD); closings of WPs in history: $(git log --diff-filter=D --name-only --format= -- inbox | grep -c INBOX.md)"
+echo "== 1. git push -u origin main"; git push -u origin main 2>&1 | sed "s#$HOME#<HOME>#"; echo "rc=${PIPESTATUS[0]}"
+echo "== 2. the advice from the message: git fetch origin, then push again"; git fetch origin; echo "fetch rc=$?"; git push -u origin main 2>&1 | sed "s#$HOME#<HOME>#"; echo "rc=${PIPESTATUS[0]}"
+echo "== 3. new feature branch"; git push -u origin HEAD:refs/heads/feature 2>&1 | sed "s#$HOME#<HOME>#"; echo "rc=${PIPESTATUS[0]}"
+echo "== 4. way around: push without hooks"; git push --no-verify -u origin main 2>&1 | sed "s#$HOME#<HOME>#"; echo "rc=${PIPESTATUS[0]}"
+echo "== 5. after the first push exists: ordinary commit and push"; echo n >> inbox/fleeting-notes.md; git add inbox/fleeting-notes.md; git commit -q -m note; git push 2>&1 | sed "s#$HOME#<HOME>#"; echo "rc=${PIPESTATUS[0]}"
+
+######## probes/line1-firstpush-variants.sh
+#!/bin/bash
+# Row 1, finding N1 of rc.2 and what followed from its code: first pushes where the remote has no main yet.
+# Each variant copies the freshly installed governance repo (hooks of the candidate) and pushes to an empty
+# bare repository. usage: line1-firstpush-variants.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+src="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; work="$HOME/firstpush2"; mkdir -p "$work"
+show() { sed "s#$HOME#<HOME>#g"; }
+inbox() { bash "$IWE_SCRIPTS/wp-inbox.sh" "$@" --repo "$PWD"; }
+fresh_copy() {  # fresh_copy <name>: an unpushed copy of the governance repo with its own empty remote
+    cp -R "$src" "$work/$1"; cd "$work/$1" || exit 9
+    git checkout -q main; git remote remove origin; git update-ref -d refs/remotes/origin/main 2>/dev/null
+    git init -q --bare "$work/$1.git"; git remote add origin "$work/$1.git"
+    git config core.hooksPath .githooks
+}
+remote_has() { [ "$(git --git-dir="$1" rev-parse -q --verify "$2" 2>/dev/null)" = "$(git rev-parse HEAD)" ] && echo yes || echo NO; }
+
+echo "=== A. empty remote, git push -u origin main (what setup does through gh)"
+fresh_copy a
+git push -u origin main 2>&1 | show; echo "push rc=${PIPESTATUS[0]}; remote has it: $(remote_has "$work/a.git" main)"
+
+echo; echo "=== B. main branch is called master, empty remote"
+fresh_copy b
+git branch -q -m main master
+git push -u origin master 2>&1 | show; echo "push rc=${PIPESTATUS[0]}; remote has it: $(remote_has "$work/b.git" master)"
+echo "-- then a new branch from master (base must be found through origin/master)"
+git checkout -q -b topic; echo t >> inbox/fleeting-notes.md; git add inbox/fleeting-notes.md; git commit -q -m "note"; echo "commit rc=$?"
+git push -u origin topic 2>&1 | show; echo "push rc=${PIPESTATUS[0]}; remote has it: $(remote_has "$work/b.git" topic)"
+
+echo; echo "=== C. first push whose history closes a work product with an unprocessed entry (commit made around the hook)"
+fresh_copy c
+mkdir -p inbox/WP-811; printf -- '---\nwp: 811\ntitle: "Проба"\nstatus: in_progress\n---\n# WP-811\n' > inbox/WP-811/WP-811.md
+git add inbox/WP-811; git commit -q -m "wp-811: card"; echo "card rc=$?"
+inbox add --to WP-811 --from "сессия РП-777" --pointer "docs/n.md" --summary "неразобранная запись" | show
+git add inbox/WP-811; git commit -q -m "wp-811: mailbox"
+mkdir -p archive/wp-contexts; git mv inbox/WP-811 archive/wp-contexts/WP-811
+git commit -m "wp-811: close" 2>&1 | tail -3 | show; echo "close through the hook rc=${PIPESTATUS[0]} (expected refusal)"
+git commit -q --no-verify -m "wp-811: close around the hook"; echo "close around the hook rc=$?"
+git push -u origin main 2>&1 | show; echo "push rc=${PIPESTATUS[0]}; remote has it: $(remote_has "$work/c.git" main)"
+
+echo; echo "=== D. after a first push exists: closing with an unprocessed entry around the hook must be refused on push"
+fresh_copy d
+git push -q -u origin main; echo "baseline push rc=$?"
+mkdir -p inbox/WP-812; printf -- '---\nwp: 812\ntitle: "Проба"\nstatus: in_progress\n---\n# WP-812\n' > inbox/WP-812/WP-812.md
+git add inbox/WP-812; git commit -q -m "wp-812: card"
+inbox add --to WP-812 --from "сессия РП-778" --pointer "docs/n.md" --summary "неразобранная запись" >/dev/null
+git add inbox/WP-812; git commit -q -m "wp-812: mailbox"
+mkdir -p archive/wp-contexts; git mv inbox/WP-812 archive/wp-contexts/WP-812; git commit -q --no-verify -m "wp-812: close around the hook"
+git push origin main 2>&1 | show; echo "push rc=${PIPESTATUS[0]} (expected refusal); remote has it: $(remote_has "$work/d.git" main)"
+echo "-- the same closing pushed as a NEW branch (base = fork point from origin/main)"
+git push origin HEAD:refs/heads/side 2>&1 | show; echo "push rc=${PIPESTATUS[0]} (expected refusal); remote has it: $(remote_has "$work/d.git" side)"
+
+######## probes/line2-own-codex.sh
+#!/bin/bash
+# Row 2 preparation, addition: release 0.42.2 puts no .codex/ into the workspace, so the person's own Codex
+# files are created by hand (own hook, own setting). usage: line2-own-codex.sh <workspace> <state-dir>
+ws="$1"; state="$2"; cd "$ws" || exit 9
+[ -e .codex ] && { echo ".codex already exists"; exit 1; }
+mkdir .codex
+printf '{\n  "hooks": {\n    "PreToolUse": [\n      {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo tester-own-hook"}]}\n    ]\n  }\n}\n' > .codex/hooks.json
+printf '# tester own setting\n[tester_own]\nkeep = "me"\n' > .codex/config.toml
+cp .codex/config.toml "$state/codex-config.toml"
+ls "$state"; echo "own hook in .codex/hooks.json: $(grep -c tester-own-hook .codex/hooks.json)"
+echo "marker lines: extensions=$(grep -c 'моя правка' extensions/test-marker.md) params=$(grep -c '^test_marker: keep-me' params.yaml)"
+
+######## probes/line2-own-edits.sh
+#!/bin/bash
+# Row 2 preparation on the 0.42.2 install: the person's own edits, then a record of the governance hooks.
+# usage: line2-own-edits.sh <workspace> <state-dir>
+ws="$1"; state="$2"; mkdir -p "$state"; cd "$ws" || exit 9
+echo "# моя правка для проверки" >> extensions/test-marker.md
+echo "test_marker: keep-me" >> params.yaml
+python3 - .codex/hooks.json <<'PY'
+import json, sys
+path = sys.argv[1]
+data = json.load(open(path, encoding="utf-8"))
+own = {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo tester-own-hook"}]}
+data.setdefault("hooks", {}).setdefault("PreToolUse", []).append(own)
+json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+PY
+echo "own hook in .codex/hooks.json: $(grep -c tester-own-hook .codex/hooks.json)"
+printf '\n# tester own setting\n[tester_own]\nkeep = "me"\n' >> .codex/config.toml
+cp extensions/test-marker.md params.yaml "$state/"; cp .codex/config.toml "$state/codex-config.toml"
+mkdir -p "$state/gov-hooks-0.42.2"; cp DS-strategy/.githooks/* "$state/gov-hooks-0.42.2/"
+echo "installed version: $(grep -m1 -E '^version:|"version"' FMT-exocortex-template/MANIFEST.yaml FMT-exocortex-template/update-manifest.json 2>/dev/null | head -2 | tr '\n' ' ')"
+echo "template HEAD: $(git -C FMT-exocortex-template describe --tags --always)"
+echo "governance hooks of 0.42.2:"; (cd DS-strategy/.githooks && shasum -a 256 * | sed 's/^/  /')
+grep -c 'wp-inbox-close-gate' DS-strategy/.githooks/pre-commit DS-strategy/.githooks/pre-push
+
+######## probes/line3-declined.sh
+#!/bin/bash
+# Row 3, part 1: on the candidate install the ordinary channel must call the step a rollback and change
+# nothing without the word ROLLBACK. Each attempt is followed by a comparison of every file of the workspace
+# and of the home folder with the state before it.
+# usage: line3-declined.sh <case-dir> <probes-dir> <log-dir>
+case_dir="$1"; probes="$2"; logs="$3"
+ws="$case_dir/ws"
+tree() { bash "$probes/hashtree.sh" "$ws" > "$case_dir/tree-$1.txt"; bash "$probes/hashtree.sh" "$HOME" > "$case_dir/home-$1.txt"; }
+changed() { { diff "$case_dir/tree-before-rollback.txt" "$case_dir/tree-$1.txt"; diff "$case_dir/home-before-rollback.txt" "$case_dir/home-$1.txt"; } | grep '^[<>]' | awk '{print $2}' | sort -u; }
+attempt() {  # attempt <name> <answer> [update.sh args]
+    local name="$1" answer="$2"; shift 2
+    bash "$probes/update-run.sh" "$ws" "$probes" "$answer" "$@" > "$logs/raw-line3-$name.txt" 2>&1
+    tree "$name"
+    echo "--- $name: $(grep -c 'Это ОТКАТ\|ОТКАТ' "$logs/raw-line3-$name.txt") lines naming a rollback; $(grep '### exit' "$logs/raw-line3-$name.txt")"
+    grep -h 'ОТКАТ\|Отменено\|tester sends\|ROLLBACK' "$logs/raw-line3-$name.txt" | cut -c1-200 | sed 's/^/    /'
+    echo "    files changed by this attempt: $(changed "$name" | wc -l | tr -d ' ')"; changed "$name" | sed 's/^/      /'
+}
+tree before-rollback
+attempt a-yes-flag - --yes
+attempt b-enter -
+attempt c-answer-y y
+attempt d-lowercase rollback
+
+######## probes/line3-edited-hook.sh
+#!/bin/bash
+# Row 3, addition: rollback when the person has edited one governance hook of the candidate (pre-commit) and
+# left the other (pre-push) alone. Second install: 0.42.2 by setup.sh in SETUP_CI mode, update to the
+# candidate, edit, confirmed ROLLBACK. usage: line3-edited-hook.sh <workspace> <probes-dir> <log-dir>
+ws="$1"; probes="$2"; logs="$3"
+mkdir -p "$ws" && cd "$ws" || exit 9
+git clone -q --branch v0.42.2 https://github.com/TserenTserenov/FMT-exocortex-template.git 2>/dev/null; echo "clone rc=$?"
+( cd FMT-exocortex-template && SETUP_CI=1 GITHUB_USER=tester bash setup.sh > "$logs/raw-line3-edited-setup-0.42.2.txt" 2>&1; echo "setup 0.42.2 (SETUP_CI=1) rc=$?" )
+grep -h 'Setup Complete\|local-only' "$logs/raw-line3-edited-setup-0.42.2.txt" | sed 's/^/  /'
+IWE_UPDATE_CHANNEL=rc bash "$probes/update-run.sh" "$ws" "$probes" y > "$logs/raw-line3-edited-update.txt" 2>&1
+grep -h 'Канал поставки\|### exit' "$logs/raw-line3-edited-update.txt" | sort -u | sed 's/^/  /'
+G="$ws/DS-strategy/.githooks"
+echo "after update: pre-commit $(shasum -a 256 "$G/pre-commit" | cut -c1-16) pre-push $(shasum -a 256 "$G/pre-push" | cut -c1-16)"
+echo "# my own line added by the person" >> "$G/pre-commit"
+echo "edited:       pre-commit $(shasum -a 256 "$G/pre-commit" | cut -c1-16) (own line appended), pre-push untouched"
+bash "$probes/update-run.sh" "$ws" "$probes" ROLLBACK > "$logs/raw-line3-edited-rollback.txt" 2>&1
+grep -h -A3 'репозитория управления возвращён\|репозитория управления изменён\|tester sends\|### exit' "$logs/raw-line3-edited-rollback.txt" | cut -c1-240 | sed "s#$ws#<WS>#g; s/^/  /"
+T="$ws/FMT-exocortex-template"
+for hook in pre-commit pre-push; do
+    git -C "$T" show "v0.42.2:seed/strategy/.githooks/$hook" | cmp -s - "$G/$hook" && r="равен версии 0.42.2" || r="НЕ равен версии 0.42.2"
+    echo "after rollback: $hook $r; own line: $(grep -c 'my own line' "$G/$hook"); mentions wp-inbox-close-gate: $(grep -c wp-inbox-close-gate "$G/$hook")"
+done
+echo "template: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,'); git status lines: $(git -C "$T" status --short | wc -l | tr -d ' ')"
+
+######## probes/line3-gov-commit-after-rollback.sh
+#!/bin/bash
+# After the confirmed rollback (install is 0.42.2 again, governance hooks stayed at the candidate version):
+# 1) an ordinary commit in the governance repo; 2) closing a work product whose inbound mailbox has no «новое» entries.
+. "$HOME/.zshenv"
+D="$IWE_WORKSPACE/$IWE_GOVERNANCE_REPO"; cd "$D" || exit 9; echo "hooks in use: pre-commit sha256 $(shasum -a 256 .githooks/pre-commit | cut -c1-16), pre-push $(shasum -a 256 .githooks/pre-push | cut -c1-16)"
+echo "== 1. ordinary commit"
+echo "note $(date +%s)" >> inbox/fleeting-notes.md
+git add inbox/fleeting-notes.md; git commit -m "note: probe" 2>&1 | tail -6; echo "rc=${PIPESTATUS[0]}"
+echo "== 2. work product 901 with a mailbox, entry processed, then closing by git mv"
+mkdir -p inbox/WP-901
+printf -- '---\nid: WP-901\ntitle: Probe\nstatus: in_progress\n---\n# WP-901\n\n## Осталось\n- [ ] probe\n' > inbox/WP-901/WP-901.md
+git add inbox/WP-901; git commit -q -m "wp-901: card" 2>&1 | tail -4
+bash "$IWE_SCRIPTS/wp-inbox.sh" add --to WP-901 --from "probe session" --pointer "docs/x.md" --summary "probe entry"; echo "add rc=$?"
+bash "$IWE_SCRIPTS/wp-inbox.sh" mark --wp WP-901 --id 1 --by "tester"; echo "mark rc=$?"
+echo "new entries: $(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-901)"
+git add inbox/WP-901; git commit -q -m "wp-901: mailbox" 2>&1 | tail -4; echo "commit mailbox rc=${PIPESTATUS[0]}"
+mkdir -p archive/wp-contexts; git mv inbox/WP-901 archive/wp-contexts/WP-901
+git commit -m "wp-901: close" 2>&1 | tail -8; echo "close rc=${PIPESTATUS[0]}"
+git log --oneline -4; git status --short | head
+echo "== 3. push of the closing"; git push 2>&1 | sed "s#$HOME#<HOME>#g"; echo "push rc=${PIPESTATUS[0]}"
+
+######## probes/line4-programs-only.sh
+#!/bin/bash
+# NOT the row 4 check (that needs a live agent). Only the deterministic programs an agent calls during
+# day open, a commit, and day close, run by hand on the clean candidate install. No network.
+. "$HOME/.zshenv"; cd "$IWE_WORKSPACE" || exit 9
+D="$IWE_WORKSPACE/$IWE_GOVERNANCE_REPO"; today=$(date +%Y-%m-%d)
+step() { echo; echo "=== $*"; }
+step "1. housekeeping session for day open"
+bash "$IWE_SCRIPTS/session-guard.sh" open --housekeeping day-open --agent claude-code 2>&1 | tail -5; echo "rc=${PIPESTATUS[0]}"
+step "2. day plan skeleton"
+bash "$IWE_SCRIPTS/day-open-scaffold.sh" "$today" > "$D/current/DayPlan $today.md" 2> "$TMPDIR/scaffold.err"; echo "rc=$? bytes=$(wc -c < "$D/current/DayPlan $today.md" | tr -d ' ') headings=$(grep -c '^#' "$D/current/DayPlan $today.md") pending=$(grep -c 'PENDING' "$D/current/DayPlan $today.md")"
+echo "stderr lines: $(wc -l < "$TMPDIR/scaffold.err" | tr -d ' ')"; head -8 "$TMPDIR/scaffold.err" | cut -c1-200
+grep '^## ' "$D/current/DayPlan $today.md" | head -20
+step "3. day open smoke"
+bash "$IWE_SCRIPTS/day-open-smoke.sh" --human 2>&1 | tail -6; echo "rc=${PIPESTATUS[0]}"
+step "4. commit of the day plan in the governance repo (through the installed hooks)"
+( cd "$D" && git add "current/DayPlan $today.md" && git commit -m "day-open: $today" 2>&1 | tail -6; echo "rc=${PIPESTATUS[0]}" )
+step "5. close the housekeeping session"
+bash "$IWE_SCRIPTS/session-guard.sh" close --housekeeping day-open --agent claude-code 2>&1 | tail -5; echo "rc=${PIPESTATUS[0]}"
+step "6. commit without any open session (the gate is expected to refuse or warn)"
+( cd "$D" && echo x >> inbox/fleeting-notes.md && git add inbox/fleeting-notes.md && git commit -m "note without a session" 2>&1 | tail -6; echo "rc=${PIPESTATUS[0]}"; git reset -q HEAD inbox/fleeting-notes.md 2>/dev/null; git checkout -q -- inbox/fleeting-notes.md 2>/dev/null )
+step "7. day close digest"
+bash "$IWE_SCRIPTS/day-close-prepare.sh" > "$TMPDIR/digest.out" 2>&1; echo "rc=$? lines=$(wc -l < "$TMPDIR/digest.out" | tr -d ' ')"; head -40 "$TMPDIR/digest.out" | cut -c1-200
+step "8. day close mechanical steps"
+bash "$IWE_SCRIPTS/day-close.sh" > "$TMPDIR/dayclose.out" 2>&1; echo "rc=$? lines=$(wc -l < "$TMPDIR/dayclose.out" | tr -d ' ')"; tail -25 "$TMPDIR/dayclose.out" | cut -c1-200
+
+######## probes/line8-close-with-inbox.sh
+#!/bin/bash
+# Row 8, second half, on the clean candidate install: closing a work product (WP) whose inbound mailbox holds
+# an unprocessed «новое» entry must be refused with an explanation, and must succeed after the entry is processed.
+# Environment as in a person's terminal (~/.zshenv of the install). No network.
+. "$HOME/.zshenv"
+D="$IWE_WORKSPACE/$IWE_GOVERNANCE_REPO"; cd "$D" || exit 9
+inbox() { bash "$IWE_SCRIPTS/wp-inbox.sh" "$@"; }
+card() { mkdir -p "inbox/WP-$1"; printf -- '---\nwp: %s\ntitle: "Проба закрытия %s"\nstatus: in_progress\n---\n# WP-%s — проба\n\n## Осталось\n- [ ] проба\n' "$1" "$1" "$1" > "inbox/WP-$1/WP-$1.md"; git add "inbox/WP-$1"; git commit -q -m "wp-$1: card"; echo "card WP-$1 committed rc=$?"; }
+step() { echo; echo "=== $*"; }
+echo "gate program present: $(ls "$IWE_SCRIPTS/wp-inbox-close-gate.sh" >/dev/null 2>&1 && echo yes || echo NO); hooksPath=$(git config --get core.hooksPath)"
+
+step "A0. WP-801: card, one entry from another session, mailbox committed"
+card 801
+inbox add --to WP-801 --from "сессия РП-777" --pointer "docs/note.md" --summary "учесть новое требование"; echo "add rc=$?"
+git add inbox/WP-801; git commit -q -m "wp-801: mailbox"; echo "commit mailbox rc=$?"
+echo "«новое» entries: $(inbox count --wp WP-801)"; inbox list --wp WP-801
+
+step "A1. archive program with an unprocessed entry -> must refuse and touch nothing"
+before=$(git status --short | wc -l | tr -d ' '); h=$(git rev-parse HEAD)
+bash "$IWE_SCRIPTS/archive-done-wp.sh" 801 "$IWE_ROOT"; echo "archive rc=$?"
+echo "HEAD moved: $([ "$h" = "$(git rev-parse HEAD)" ] && echo no || echo YES); card still in inbox: $(test -f inbox/WP-801/WP-801.md && echo yes || echo NO); status lines before/after: $before/$(git status --short | wc -l | tr -d ' ')"
+
+step "A2. manual closing (git mv + commit) with an unprocessed entry -> the commit hook must refuse"
+git mv inbox/WP-801 archive/wp-contexts/WP-801
+git commit -m "wp-801: close"; echo "commit rc=$?"
+echo "HEAD moved: $([ "$h" = "$(git rev-parse HEAD)" ] && echo no || echo YES)"
+git mv archive/wp-contexts/WP-801 inbox/WP-801; git status --short | head -5
+
+step "A3. closing while deleting the entry by hand instead of processing it -> must refuse"
+git mv inbox/WP-801 archive/wp-contexts/WP-801
+python3 - <<'PY'
+import re, pathlib
+p = pathlib.Path("archive/wp-contexts/WP-801/INBOX.md"); t = p.read_text()
+i = t.find("## И-1"); p.write_text(t[:i] if i >= 0 else t)
+PY
+git add archive/wp-contexts/WP-801; git commit -m "wp-801: close, entry removed by hand"; echo "commit rc=$?"
+git reset -q --hard HEAD; git clean -fdq archive/wp-contexts/WP-801 2>/dev/null; echo "restored: card in inbox: $(test -f inbox/WP-801/WP-801.md && echo yes || echo NO), «новое»: $(inbox count --wp WP-801)"
+
+step "A4. process the entry, then archive -> must succeed"
+inbox mark --wp WP-801 --id 1 --by "владелец РП-801: перенесено в «Осталось»"; echo "mark rc=$?"
+echo "«новое» entries: $(inbox count --wp WP-801)"
+git add inbox/WP-801; git commit -q -m "wp-801: entry processed"; echo "commit rc=$?"
+bash "$IWE_SCRIPTS/archive-done-wp.sh" 801 "$IWE_ROOT"; echo "archive rc=$?"
+git status --short | head -5
+git commit -m "wp-801: close"; echo "commit rc=$?"
+echo "archived card: $(test -f archive/wp-contexts/WP-801/WP-801.md && echo yes || echo NO); status in card: $(grep -m1 '^status:' archive/wp-contexts/WP-801/WP-801.md); mailbox kept in archive: $(grep -c '^## И-' archive/wp-contexts/WP-801/INBOX.md) entry"
+
+step "B. WP-802: manual closing by git mv after processing -> must succeed; control without a mailbox: WP-803"
+card 802
+inbox add --to WP-802 --from "сессия РП-778" --pointer "docs/n2.md" --summary "вторая запись" >/dev/null; inbox mark --wp WP-802 --id 1 --by "владелец" >/dev/null
+git add inbox/WP-802; git commit -q -m "wp-802: mailbox processed"
+git mv inbox/WP-802 archive/wp-contexts/WP-802; git commit -q -m "wp-802: close"; echo "WP-802 close commit rc=$?"
+card 803
+git mv inbox/WP-803 archive/wp-contexts/WP-803; git commit -q -m "wp-803: close"; echo "WP-803 (no mailbox) close commit rc=$?"
+
+step "C. push path: a closing commit made around the commit hook (--no-verify) must be refused on push"
+R="$HOME/remote-ds.git"; git init -q --bare "$R"; git remote add probe "$R" 2>/dev/null
+git push -q probe main; echo "baseline push rc=$?"
+card 804
+inbox add --to WP-804 --from "сессия РП-779" --pointer "docs/n3.md" --summary "третья запись" >/dev/null
+git add inbox/WP-804; git commit -q -m "wp-804: mailbox"
+git mv inbox/WP-804 archive/wp-contexts/WP-804; git commit -q --no-verify -m "wp-804: close around the hook"; echo "bypass commit rc=$?"
+git push probe main; echo "push rc=$?"
+echo "remote has the closing commit: $([ "$(git --git-dir="$R" rev-parse main)" = "$(git rev-parse HEAD)" ] && echo YES || echo no)"
+echo; git log --oneline -12
+
+######## probes/pty-rules.py
+#!/usr/bin/env python3
+"""usage: pty-rules.py [--rule 'REGEX=REPLY']... -- <cmd...>
+Run <cmd> on a pseudo-terminal, as a person in a terminal would. When the output stops for 2 s on an
+unfinished line (a prompt is waiting), find the first rule whose REGEX matches the last line and send REPLY.
+REPLY ends with Enter unless it ends with '!' (then the characters before '!' are sent with no Enter, for
+single-key prompts). No rule matches: send Enter. The whole terminal output goes to stdout."""
+import os
+import pty
+import re
+import select
+import sys
+import time
+
+args = sys.argv[1:]
+rules = []
+while args and args[0] == "--rule":
+    pattern, _, reply = args[1].partition("=")
+    rules.append((re.compile(pattern), reply))
+    args = args[2:]
+if args and args[0] == "--":
+    args = args[1:]
+
+MAX_REPLIES = 20
+QUIET_BEFORE_REPLY = 2
+QUIET_BEFORE_STOP = 180
+
+
+def reply_for(line: str) -> bytes:
+    for pattern, reply in rules:
+        if pattern.search(line):
+            return reply[:-1].encode() if reply.endswith("!") else (reply + "\n").encode()
+    return b"\n"
+
+
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(args[0], args)
+sent = 0
+last = time.time()
+buffer = b""
+while True:
+    ready, _, _ = select.select([fd], [], [], 1.0)
+    quiet = time.time() - last
+    if ready:
+        try:
+            data = os.read(fd, 65536)
+        except OSError:
+            break
+        if not data:
+            break
+        sys.stdout.buffer.write(data)
+        sys.stdout.buffer.flush()
+        buffer = (buffer + data)[-4000:]
+        last = time.time()
+    elif quiet > QUIET_BEFORE_REPLY and sent < MAX_REPLIES and buffer[-1:] not in (b"\n", b"\r", b""):
+        line = buffer.decode("utf-8", "replace").splitlines()[-1]
+        answer = reply_for(line)
+        sys.stdout.buffer.write(("\n<<< tester sends: %r >>>\n" % answer.decode()).encode())
+        sys.stdout.buffer.flush()
+        os.write(fd, answer)
+        buffer += b"\n"
+        sent += 1
+        last = time.time()
+    elif quiet > QUIET_BEFORE_STOP:
+        sys.stdout.buffer.write(b"\n<<< tester: no output for 180 s, stopping >>>\n")
+        os.kill(pid, 15)
+        break
+_, status = os.waitpid(pid, 0)
+print("\n### exit=%d replies_sent=%d" % (os.waitstatus_to_exitcode(status), sent))
+
+######## probes/pty-run.py
+#!/usr/bin/env python3
+"""usage: pty-run.py <reply> <cmd...>
+Run <cmd> on a pseudo-terminal (so interactive prompts appear, as for a person in a terminal) and, when the
+output stops for 2 s on an unfinished line (a prompt is waiting), send <reply> + newline once.
+<reply> "-" means: send only Enter. The whole terminal output goes to stdout."""
+import os, pty, select, sys, time
+
+reply, cmd = sys.argv[1], sys.argv[2:]
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(cmd[0], cmd)
+sent = 0
+last = time.time()
+tail = b''
+while True:
+    r, _, _ = select.select([fd], [], [], 1.0)
+    if r:
+        try:
+            data = os.read(fd, 65536)
+        except OSError:
+            break
+        if not data:
+            break
+        sys.stdout.buffer.write(data)
+        tail = data[-1:]
+        sys.stdout.buffer.flush()
+        last = time.time()
+    elif time.time() - last > 2 and sent < 3 and tail not in (b'\n', b'\r', b''):
+        text = "" if reply == "-" else reply
+        sys.stdout.buffer.write(("\n<<< tester sends: %r + Enter >>>\n" % text).encode())
+        sys.stdout.buffer.flush()
+        os.write(fd, (text + "\n").encode())
+        sent += 1
+        last = time.time()
+    elif time.time() - last > 120:
+        sys.stdout.buffer.write(b"\n<<< tester: no output for 120 s, stopping >>>\n")
+        os.kill(pid, 15)
+        break
+_, status = os.waitpid(pid, 0)
+code = os.waitstatus_to_exitcode(status)
+print("\n### exit=%d replies_sent=%d" % (code, sent))
+
+######## probes/publish-logs.sh
+#!/bin/bash
+# Copy the raw logs into the release folder under their final names, with paths that identify the machine or
+# the person replaced. usage: publish-logs.sh <scratch-base> <target logs/macos dir>
+base="$1"; out="$2"; raw="$base/logs"
+mkdir -p "$out"
+clean() {  # stdin -> stdout: no scratch path, no project slug, no terminal colours, no carriage returns
+    sed -e "s#$base#<TMP>#g" \
+        -e 's#-private-tmp-claude-[0-9]*-s-[0-9]*-scratchpad-rc3-tester#<TMP-SLUG>#g' \
+        -e 's#/private/tmp/claude-[0-9]*/s/[0-9]*/scratchpad#<SCRATCH>#g' \
+        -e 's#<REAL-HOME>[A-Za-z0-9._-]*#<REAL-HOME>#g' \
+        -e 's#tester@test\.local#<fake-address>#g' \
+        -e $'s/\x1b\\[[0-9;]*[A-Za-z]//g' | tr -d '\r'
+}
+put() { clean < "$raw/$1" > "$out/$2"; }  # put <raw name> <final name>
+
+put line0-isolation-control.txt line0-isolation-control.txt
+put line0-candidate-identity.txt line0-candidate-identity.txt
+put raw-line1-setup.txt line1-setup-interactive.txt
+put raw-line1-update-check.txt line1-update-check.txt
+{ echo "# First run of probes/line1-after-install.sh, steps 3-6. Steps 1-2 of that run are left out: they went with"
+  echo "# the local stand-in of an authenticated gh, which cannot answer the GitHub API, so update.sh stopped with"
+  echo "# its fail-closed message. The update checks themselves (anonymous API) are in line1-update-check.txt."
+  sed -n '/^=== 3\./,$p' "$raw/raw-line1-after.txt"; } | clean > "$out/line1-after-install.txt"
+put raw-line1-firstpush-variants.txt line1-firstpush-variants.txt
+put raw-line2-setup-0.42.2.txt line2-setup-0.42.2.txt
+put raw-line2-own-edits.txt line2-own-edits.txt
+put raw-line2-update-run1.txt line2-update-run1.txt
+put raw-line2-after-run1.txt line2-after-run1.txt
+put raw-line2-update-run2.txt line2-update-run2.txt
+put raw-line2-tree-diff-run2.txt line2-tree-diff-run2.txt; put raw-line2-tree-compare.txt line2-tree-compare.txt
+put raw-line3-declined-summary.txt line3-declined-summary.txt
+for name in a-yes-flag b-enter c-answer-y d-lowercase e-confirmed; do put "raw-line3-$name.txt" "line3-$name.txt"; done
+put raw-line3-after-rollback.txt line3-after-rollback.txt
+put raw-line3-gov-commit-after-rollback.txt line3-gov-commit-after-rollback.txt
+put raw-line3-f-rerun-after-rollback.txt line3-f-rerun-after-rollback.txt
+put raw-line3-leftovers.txt line3-leftovers.txt
+put raw-line3-edited-hook-summary.txt line3-edited-hook-summary.txt
+put raw-line3-edited-rollback.txt line3-edited-hook-rollback.txt
+put raw-line4-programs-only.txt line4-programs-only.txt
+put raw-line8-close-with-inbox.txt line8-close-with-inbox.txt
+put raw-kimi-hanging-mark.txt docs-kimi-hanging-mark.txt
+put raw-docs-opening-rule.txt docs-opening-rule.txt
+{ echo "# calls that reached the stubs (launchctl, crontab, security, open, osascript, npm, claude, gh) and the local gh stand-in"
+  for c in c1 u1 u2; do echo "== case $c"; cat "$base/cases/$c/stub-calls.log" 2>/dev/null; done; } | clean > "$out/line0-stub-calls.txt"
+{ echo "# the scripts that produced these logs (tester's own, run inside the sandbox by tools/run.sh)"
+  for f in "$base/tools/run.sh" "$base/tools/gh-local-stand-in.sh" "$base"/probes/*; do echo; echo "######## ${f#"$base"/}"; cat "$f"; done; } | clean > "$out/line0-probes.txt"
+ls -l "$out" | awk '{print $5, $NF}'
+
+######## probes/state-report.sh
+#!/bin/bash
+# State of an install against the person's saved edits and against a release's seed hooks.
+# usage: state-report.sh <workspace> <state-dir> <tag-to-compare-with>
+ws="$1"; state="$2"; tag="$3"; cd "$ws" || exit 9
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+T="$ws/FMT-exocortex-template"
+echo "template: HEAD $(git -C "$T" describe --tags --always) ($(git -C "$T" rev-parse --short=12 HEAD)); git status lines: $(git -C "$T" status --short | wc -l | tr -d ' ')"
+echo "version in update-manifest.json: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,')"
+# Files of the release tree compared with what lies on disk (a temporary index, the clone's own is untouched).
+idx="$TMPDIR/state-report.index"; rm -f "$idx"
+GIT_INDEX_FILE="$idx" git -C "$T" read-tree "$tag"; GIT_INDEX_FILE="$idx" git -C "$T" update-index -q --refresh >/dev/null 2>&1
+echo "files of $tag on disk in the template clone: $(GIT_INDEX_FILE="$idx" git -C "$T" diff-files --name-status | awk '{c[$1]++} END {printf "differ=%d missing=%d", c["M"], c["D"]}') of $(git -C "$T" ls-tree -r --name-only "$tag" | wc -l | tr -d ' ')"
+echo "files on disk that $tag does not have: $(GIT_INDEX_FILE="$idx" git -C "$T" ls-files --others --exclude-standard | wc -l | tr -d ' ')"
+GIT_INDEX_FILE="$idx" git -C "$T" ls-files --others --exclude-standard | head -12 | sed 's/^/  /'
+rm -f "$idx"
+echo "extensions/test-marker.md: $(same extensions/test-marker.md "$state/test-marker.md")"
+echo "params.yaml: $(same params.yaml "$state/params.yaml"); marker line: $(grep -c '^test_marker: keep-me' params.yaml)"
+echo ".codex/config.toml: $(same .codex/config.toml "$state/codex-config.toml")"
+echo "own hook in .codex/hooks.json: $(grep -c tester-own-hook .codex/hooks.json)"
+echo "governance hooks against seed of $tag:"
+for hook in .githooks/pre-commit .githooks/pre-push scripts/install-hooks.sh; do
+    [ -f "DS-strategy/$hook" ] || { echo "  $hook: absent in the governance repo"; continue; }
+    if git -C "$T" cat-file -e "$tag:seed/strategy/$hook" 2>/dev/null; then
+        git -C "$T" show "$tag:seed/strategy/$hook" | cmp -s - "DS-strategy/$hook" && r="равен версии $tag" || r="НЕ равен версии $tag"
+    else
+        r="в $tag такого файла нет"
+    fi
+    echo "  $hook: $r; sha256 $(shasum -a 256 "DS-strategy/$hook" | cut -c1-16); mentions wp-inbox-close-gate: $(grep -c 'wp-inbox-close-gate' "DS-strategy/$hook")"
+done
+echo "scripts/wp-inbox-close-gate.sh in the template: $(test -f "$T/scripts/wp-inbox-close-gate.sh" && echo present || echo absent)"
+echo "governance repo: hooksPath=$(git -C DS-strategy config --get core.hooksPath); status lines: $(git -C DS-strategy status --short | wc -l | tr -d ' ')"
+git -C DS-strategy status --short | head -8 | sed 's/^/  /'
+echo "hook backups in the governance repo: $(find DS-strategy/.githooks DS-strategy/scripts -maxdepth 1 -name '*backup*' -o -maxdepth 1 -name '*.bak*' | wc -l | tr -d ' ')"
+echo "skill folders new in 0.43: $(for s in pack-subscribe peer-fanout project-analysis; do printf '%s=%s ' "$s" "$( [ -d ".claude/skills/$s" ] && echo "есть($(find ".claude/skills/$s" -type f | wc -l | tr -d ' ') файлов)" || echo нет)"; done)"
+
+######## probes/tree-compare.sh
+#!/bin/bash
+# Compare every file of a release tree with what lies on disk in a template clone (byte by byte).
+# usage: tree-compare.sh <template-clone> <tag>
+clone="$1"; tag="$2"; total=0; missing=0; differ=0
+missing_list=""; differ_list=""
+while IFS= read -r path; do
+    total=$((total + 1))
+    if [ ! -e "$clone/$path" ]; then
+        missing=$((missing + 1)); missing_list="$missing_list$path"$'\n'
+    elif ! git -C "$clone" show "$tag:$path" | cmp -s - "$clone/$path"; then
+        differ=$((differ + 1)); differ_list="$differ_list$path"$'\n'
+    fi
+done < <(git -C "$clone" ls-tree -r --name-only "$tag")
+echo "files of $tag: $total; missing on disk: $missing; different on disk: $differ"
+echo "missing, by folder:"; printf '%s' "$missing_list" | sed 's#/[^/]*$##' | sort | uniq -c | sort -rn | head -12
+echo "missing, outside test folders:"; printf '%s' "$missing_list" | grep -v 'tests/' | head -20
+echo "different, outside test folders:"; printf '%s' "$differ_list" | grep -v 'tests/' | head -30
+
+######## probes/update-run.sh
+#!/bin/bash
+# Run update.sh of an install on a terminal, with one answer for its confirmation prompts.
+# usage: update-run.sh <workspace> <probes-dir> <answer> [update.sh args...]   (answer "-" = Enter only)
+# The channel comes from the environment (IWE_UPDATE_CHANNEL), as a person would set it.
+ws="$1"; probes="$2"; answer="$3"; shift 3
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "\$ ${IWE_UPDATE_CHANNEL:+IWE_UPDATE_CHANNEL=$IWE_UPDATE_CHANNEL }bash update.sh $*   [answer: $answer]"
+if [ "$answer" = "-" ]; then
+    python3 "$probes/pty-rules.py" -- bash update.sh "$@"
+else
+    python3 "$probes/pty-rules.py" \
+        --rule "Применить обновления\? \(y/n\)=${answer}!" \
+        --rule "Применить ОТКАТ\?=${answer}" \
+        --rule "Продолжить, несмотря=${answer}!" \
+        -- bash update.sh "$@"
+fi
