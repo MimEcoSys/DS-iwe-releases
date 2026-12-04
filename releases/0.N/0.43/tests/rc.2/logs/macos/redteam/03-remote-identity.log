@@ -1,0 +1,60 @@
+2026-12-04T08:26:13Z
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-pjZfkf0r' (errno=Operation not permitted)
+6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575	refs/heads/main
+ebac921fd8fa242cab23993eb566ad562b5b1c75	refs/heads/release/v0.43.0
+e9f619396b9fe9bf19e25f292a3dbdb47942ae55	refs/tags/v0.42.2
+78ada137889038af7b295a52bd353c260aefec45	refs/tags/v0.42.2^{}
+0bf91c346e8258b93cb4dd1ec172b6bc3b24df18	refs/tags/v0.42.2-rc.1
+d738d5cecd12b72569f6d5873144810bb4b02dc4	refs/tags/v0.42.2-rc.1^{}
+e29e651f213f2fdcf9ed391e01c1a67c782f79bc	refs/tags/v0.42.2-rc.2
+13179b4e0824a322b7674de495f741763232a9e7	refs/tags/v0.42.2-rc.2^{}
+95589c6a1daf0525da926641ac7c74ba7415cc30	refs/tags/v0.42.2-rc.3
+1c4a0720c51c4e388da6af3474bd540a9e156b59	refs/tags/v0.42.2-rc.3^{}
+91477cf77ddcf87df8b4786b3653cf685b97c125	refs/tags/v0.42.2-rc.4
+bdb255d3b6e28e1aa40b2f19032afd3d434f7f1c	refs/tags/v0.42.2-rc.4^{}
+869d47d56bc33c358779110e750f5609f612c5b8	refs/tags/v0.43.0-rc.1
+d5afb257b175e76fd00c5b367ca01be6fc39a678	refs/tags/v0.43.0-rc.1^{}
+c9a677fae6adb3aa9fbeeeb717e8bafb1a3ec202	refs/tags/v0.43.0-rc.2
+ebac921fd8fa242cab23993eb566ad562b5b1c75	refs/tags/v0.43.0-rc.2^{}
+--- releases (latest 6)
+v0.42.2	false	false	main	2026-11-25T18:41:11Z
+v0.42.1	false	false	main	2026-11-20T14:15:28Z
+v0.42.0	false	false	main	2026-11-16T09:18:02Z
+v0.41.11	false	false	main	2026-11-02T20:23:39Z
+v0.41.10	false	false	main	2026-10-27T15:12:58Z
+v0.41.9	false	false	main	2026-10-19T09:14:40Z
+--- latest
+v0.42.2	2026-11-25T18:41:11Z
+--- workflow runs on candidate sha
+Release Candidate	workflow_dispatch	completed	success	release/v0.43.0	47293890610
+Author Source Gate	pull_request	completed	success	release/v0.43.0	47287449724
+Attestation — compute digest (diagnostic)	pull_request	completed	success	release/v0.43.0	47287449791
+Changelog Gate	pull_request	completed	success	release/v0.43.0	47287449705
+Validate Template	pull_request	completed	success	release/v0.43.0	47287449783
+--- check runs on candidate sha
+author-source-gate	completed	success
+changelog-entry	completed	success
+compute-digest	completed	success
+cut	completed	skipped
+guarded-rm-windows	completed	success
+guide-kit-drift	completed	success
+integration-contract-macos (DS-pilot-strategy)	completed	success
+integration-contract-macos (DS-strategy)	completed	success
+integration-contract-ubuntu (DS-pilot-strategy)	completed	success
+integration-contract-ubuntu (DS-strategy)	completed	success
+issue-1030-windows	completed	success
+next-rc	completed	success
+platform-compat	completed	success
+release-receipt	completed	success
+release-run	completed	success
+release-sync	completed	success
+shellcheck	completed	success
+upgrade-from-release (macos-latest, latest)	completed	success
+upgrade-from-release (macos-latest, v0.36.3)	completed	success
+upgrade-from-release (ubuntu-latest, latest)	completed	success
+upgrade-from-release (ubuntu-latest, v0.36.3)	completed	success
+upgrade-test	completed	success
+validate	completed	success
+windows-session-guard	completed	success
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, X-GitHub-Edge-Region, Deprecation, Sunset
+x-ratelimit-remaining: 54

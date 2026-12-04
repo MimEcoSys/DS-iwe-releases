@@ -1,0 +1,27 @@
+remotes: origin	<HOME>/fake-github/tester/DS-strategy.git (fetch)
+commits: 1; closings of WPs in history: 0
+== 1. git push -u origin main
+❌ Push blocked (refs/heads/main): нет базы для проверки ящиков входящих — выполните git fetch origin и повторите.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<HOME>/fake-github/tester/DS-strategy.git'
+rc=1
+== 2. the advice from the message: git fetch origin, then push again
+fetch rc=0
+❌ Push blocked (refs/heads/main): нет базы для проверки ящиков входящих — выполните git fetch origin и повторите.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<HOME>/fake-github/tester/DS-strategy.git'
+rc=1
+== 3. new feature branch
+❌ Push blocked (refs/heads/feature): нет базы для проверки ящиков входящих — выполните git fetch origin и повторите.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<HOME>/fake-github/tester/DS-strategy.git'
+rc=1
+== 4. way around: push without hooks
+To <HOME>/fake-github/tester/DS-strategy.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+rc=0
+== 5. after the first push exists: ordinary commit and push
+To <HOME>/fake-github/tester/DS-strategy.git
+   7f2596e..e5ac470  main -> main
+rc=0

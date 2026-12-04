@@ -1,0 +1,29 @@
+== own edits after the confirmed rollback
+extensions/test-marker.md: # моя правка для проверки
+params.yaml marker: 174:test_marker: keep-me; identical to the pre-upgrade file: yes
+extensions/ identical to pre-upgrade: yes
+.codex/config.toml: model = "my-own-model-setting"
+.codex/hooks.json identical to my pre-upgrade file (semantic): yes
+.codex contents: config.toml,hooks,hooks.json
+== version
+<T>/cases/upg/ws/FMT-exocortex-template/update-manifest.json:3:  "version": "0.42.2",
+<T>/cases/upg/ws/.iwe-runtime/.build-hash:3:FMT version: 0.42.2
+template clone HEAD: 78ada137889038af7b295a52bd353c260aefec45; status lines vs v0.42.2: 0
+== workspace vs pre-upgrade 0.42.2 snapshot (names only, without backups/logs/runtime state)
+Only in <T>/cases/upg/ws: .agents
+Files <T>/cases/upg-before-0.42.2/ws/.claude/settings.json and <T>/cases/upg/ws/.claude/settings.json differ
+Only in <T>/cases/upg/ws/.claude/skills: pack-subscribe
+Only in <T>/cases/upg/ws/.claude/skills: peer-fanout
+Only in <T>/cases/upg/ws/.claude/skills: project-analysis
+Only in <T>/cases/upg/ws: .claude.md.delivered
+Only in <T>/cases/upg/ws/.codex: hooks
+Files <T>/cases/upg-before-0.42.2/ws/.codex/hooks.json and <T>/cases/upg/ws/.codex/hooks.json differ
+Files <T>/cases/upg-before-0.42.2/ws/.iwe-runtime/.build-hash and <T>/cases/upg/ws/.iwe-runtime/.build-hash differ
+Files <T>/cases/upg-before-0.42.2/ws/.memory-deployed.tsv and <T>/cases/upg/ws/.memory-deployed.tsv differ
+Files <T>/cases/upg-before-0.42.2/ws/DS-strategy/.githooks/pre-commit and <T>/cases/upg/ws/DS-strategy/.githooks/pre-commit differ
+Files <T>/cases/upg-before-0.42.2/ws/DS-strategy/.githooks/pre-push and <T>/cases/upg/ws/DS-strategy/.githooks/pre-push differ
+Files <T>/cases/upg-before-0.42.2/ws/DS-strategy/scripts/executor-catalog.yaml and <T>/cases/upg/ws/DS-strategy/scripts/executor-catalog.yaml differ
+== governance hooks after rollback
+.githooks/pre-commit now=7b49421ffe81e1a9aa2860e1d2df345ee4f0744c 0.42.2-seed=982abfcd54394e10e189fa257677bbbe13dca63e candidate-seed=7b49421ffe81e1a9aa2860e1d2df345ee4f0744c
+.githooks/pre-push now=76c9145cf372a7fbaa9763855ca2b1ae35748b34 0.42.2-seed=5951315fcf20dab4dd53a04267efea25914397d4 candidate-seed=76c9145cf372a7fbaa9763855ca2b1ae35748b34
+scripts/install-hooks.sh now=c537805134ca244d9d7dfa85df93a7060acd8b72 0.42.2-seed=c537805134ca244d9d7dfa85df93a7060acd8b72 candidate-seed=2bdfb8d00cb41ad5ed1f1395563ffb61bd23b688

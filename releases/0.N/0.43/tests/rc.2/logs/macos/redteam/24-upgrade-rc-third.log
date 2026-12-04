@@ -1,0 +1,120 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.0-rc.2 (снимок ebac921fd8fa)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.0
+  Версия upstream: 0.43.0
+
+[2] Сравнение файлов...
+
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: scripts/tests/test_session_guard_unknown_flag.sh docs/RELEASE-PROCESS.md docs/release-audit-log.md docs/BRANCH-PROTECTION-EMERGENCY.md docs/SCRIPT-PROMOTION.md docs/maintaining-skills.md scripts/test-session-guard-yaml-task-escaping.sh scripts/test-route-task.sh scripts/test_external_tracker.py scripts/test_archive_cadence_sweep.py
+    Удалить из своей копии: git -C "/private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template" rm -- scripts/tests/test_session_guard_unknown_flag.sh docs/RELEASE-PROCESS.md docs/release-audit-log.md docs/BRANCH-PROTECTION-EMERGENCY.md docs/SCRIPT-PROMOTION.md docs/maintaining-skills.md scripts/test-session-guard-yaml-task-escaping.sh scripts/test-route-task.sh scripts/test_external_tracker.py scripts/test_archive_cadence_sweep.py
+
+==========================================
+  Обновления экзокортекса (v0.43.0)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.claude/ — рабочие копии скиллов, хуков, правил
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.codex/ — подключение защитных проверок для Codex
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-redteam-fx-old/memory — рабочие копии memory-файлов
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.iwe-runtime/ — пересобирается целиком из шаблона
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.exocortex.env, /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template/.claude.md.base, /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template/update-manifest.json
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.claude.md.base и /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.iwe-paths и /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old, где он не задан (свой путь пользователя не меняется, #1688)
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ⚠ .codex/config.toml — ваш файл настроек Codex оставлен как есть, но в нём нет имени агента для скриптов IWE.
+    Добавьте в него раздел из шаблона, если такого раздела ещё нет: diff "/private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template/.codex/config.toml" "/private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/.codex/config.toml"
+
+Generated runtime (.iwe-runtime/)...
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-FkpwnGUc' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-dG6RSa8O' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-wW6hwAtf' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-BBeqMStr' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-lg1ggeFL' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-Fat7xeW8' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-Hu1RRU9u' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-4XxhEZdz' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-etRSFeXf' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-ZHSOuWwy' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-RrAbc8W2' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-hwuGIJyH' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-urv1HpkY' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-EwmWkKXg' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-mGet1sCI' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-vNLe6lb0' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-8Q7MsHxi' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-mgIwgYZ0' (errno=Operation not permitted)
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-BOsfG5EY' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-8dcOsnxj' (errno=Operation not permitted)
+✅ Hooks wired: /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/.githooks
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-LpWLLWiO' (errno=Operation not permitted)
+   core.hooksPath = .githooks
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-EQWaS2dK' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/hz/q2p7lf111h37p_l8glkkftjh0000gn/T/xcrun_db-66P92JsU' (errno=Operation not permitted)
+
+Governance-скрипты (upgrade backfill)...
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/DS-strategy/scripts/executor-catalog.yaml (unchanged)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  ○ Экстрактор: установка в урезанном режиме (--core) — расписание не заводим.
+    Включить: bash /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена (/private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FPF), обновление пропущено.
+  ✓ Маркер незавершённого обновления снят.
+  --apply-settings-merge: settings.json уже совпадает с шаблоном, слияние не требуется
+✓ Всё актуально. Обновлений нет. (941 файлов проверено)

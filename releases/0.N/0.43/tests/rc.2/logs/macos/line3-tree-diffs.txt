@@ -1,0 +1,26 @@
+Files whose content changed during each rollback attempt (whole case folder: install + throwaway home; .git object stores excluded)
+== a-yes-flag: 2 changed lines in the hash list
+< ./stub-calls.log
+> ./stub-calls.log
+== b-enter: 2 changed lines in the hash list
+< ./stub-calls.log
+> ./stub-calls.log
+== c-answer-y: 2 changed lines in the hash list
+< ./stub-calls.log
+> ./stub-calls.log
+== d-lowercase: 2 changed lines in the hash list
+< ./stub-calls.log
+> ./stub-calls.log
+== e-confirmed: 669 changed lines in the hash list
+< ./home/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-tester-cases-upg-ws/memory/dry-run-contract.md
+> ./home/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-tester-cases-upg-ws/memory/dry-run-contract.md
+< ./home/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-tester-cases-upg-ws/memory/navigation.md
+> ./home/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-tester-cases-upg-ws/memory/navigation.md
+< ./home/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-tester-cases-upg-ws/memory/templates-dayplan.md
+> ./home/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-tester-cases-upg-ws/memory/templates-dayplan.md
+< ./stub-calls.log
+> ./stub-calls.log
+> ./ws/.backups/deprecated/20261204T084831Z-46438/template/.claude/hooks/tests/test-codex-guard-adapter.py
+> ./ws/.backups/deprecated/20261204T084831Z-46438/template/.claude/hooks/tests/test-guard-readiness.sh
+> ./ws/.backups/deprecated/20261204T084831Z-46438/template/.claude/hooks/tests/test-kimi-guard-adapter.py
+> ./ws/.backups/deprecated/20261204T084831Z-46438/template/.claude/hooks/tests/test-secret-file-read-block-names-and-env.sh

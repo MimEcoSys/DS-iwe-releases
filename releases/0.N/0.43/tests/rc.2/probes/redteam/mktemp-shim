@@ -1,0 +1,25 @@
+#!/bin/sh
+# Stock macOS mktemp ignores TMPDIR (it uses the per-user temp folder), so probed scripts would
+# write outside the red team folder. This shim maps every form onto an explicit path under TMPDIR.
+flags=""; prefix=""; dir=""; tmpl=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d|-u|-q) flags="$flags $1" ;;
+    -du|-ud|-dq|-qd) flags="$flags $1" ;;
+    -t) shift; prefix="$1" ;;
+    -p) shift; dir="$1" ;;
+    --tmpdir=*) dir="${1#--tmpdir=}" ;;
+    *) tmpl="$1" ;;
+  esac
+  shift
+done
+base="${dir:-${TMPDIR:?}}"
+if [ -n "$prefix" ]; then
+  case "$prefix" in *XXXX*) tmpl="$base/$prefix" ;; *) tmpl="$base/$prefix.XXXXXXXX" ;; esac
+elif [ -z "$tmpl" ]; then
+  tmpl="$base/tmp.XXXXXXXXXX"
+elif [ -n "$dir" ]; then
+  tmpl="$dir/$tmpl"
+fi
+# shellcheck disable=SC2086 # flags are a fixed word list
+exec /usr/bin/mktemp $flags "$tmpl"

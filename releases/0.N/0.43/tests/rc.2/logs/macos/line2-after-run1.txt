@@ -1,0 +1,17 @@
+== own edits after the upgrade
+extensions/test-marker.md: # моя правка для проверки
+params.yaml: 174:test_marker: keep-me
+params.yaml differs from pre-upgrade copy: no
+extensions/ differs from pre-upgrade copy: no
+== .codex after the upgrade
+config.toml: model = "my-own-model-setting" (same as before: yes)
+own hook entries: [{"matcher":"Bash","hooks":[{"type":"command","command":"echo my-own-codex-hook >> \"$HOME/my-own-hook.log\""}]}]
+entries per event: {"PreToolUse":4,"PostToolUse":1,"SessionStart":1}  (template: {"PreToolUse":3,"PostToolUse":1,"SessionStart":1})
+platform guard adapter present: guard_adapter.py,kimi_guard_adapter.py
+== governance repo hooks: before / after / candidate seed
+.githooks/pre-commit before=982abfcd54394e10e189fa257677bbbe13dca63e (0.42.2 seed=982abfcd54394e10e189fa257677bbbe13dca63e) after=7b49421ffe81e1a9aa2860e1d2df345ee4f0744c candidate-seed=7b49421ffe81e1a9aa2860e1d2df345ee4f0744c -> REFRESHED
+.githooks/pre-push before=5951315fcf20dab4dd53a04267efea25914397d4 (0.42.2 seed=5951315fcf20dab4dd53a04267efea25914397d4) after=76c9145cf372a7fbaa9763855ca2b1ae35748b34 candidate-seed=76c9145cf372a7fbaa9763855ca2b1ae35748b34 -> REFRESHED
+scripts/install-hooks.sh before=c537805134ca244d9d7dfa85df93a7060acd8b72 (0.42.2 seed=c537805134ca244d9d7dfa85df93a7060acd8b72) after=2bdfb8d00cb41ad5ed1f1395563ffb61bd23b688 candidate-seed=2bdfb8d00cb41ad5ed1f1395563ffb61bd23b688 -> REFRESHED
+core.hooksPath: .githooks; hook backups: install-hooks.sh.backup.1796373297
+== template clone
+HEAD: 78ada137889038af7b295a52bd353c260aefec45 status lines: 194

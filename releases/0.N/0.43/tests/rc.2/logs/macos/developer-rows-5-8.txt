@@ -1,0 +1,13 @@
+ebac921 fix(release): v0.43.0 - widen the Kimi guard boundary note and fix a moved doc path (WP-529)
+row 5 | rc=0 | bash .claude/hooks/tests/test-memory-write-permission.sh
+memory-write-permission: 50 passed, 0 failed
+row 5 | rc=0 | bash scripts/tests/test_issue_1606_name_registry.sh
+Passed: 51, failed: 0
+row 5 | rc=0 | python3 -m pytest -q -p no:cacheprovider scripts/tests/test_security_notice_build.py
+10 passed in 0.06s
+row 5 | rc=0 | bash scripts/tests/test_iwe_notify_direct.sh
+total: ✅ 4  ❌ 0
+row 8 | rc=0 | bash scripts/test-wp-inbox.sh
+ok   mark заголовка, поправленного руками: ящик не тронут
+row 8 | close gate present
+failed: 0

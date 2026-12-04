@@ -1,0 +1,21 @@
+== 1. connect (SKILL.md step 3, verbatim)
+connected at 8a3a5cb
+== 2. the author publishes v2: agent instruction and configuration files
+author at 9ff34fc
+== 3. auto-update at session start (the block of the user's extension file, verbatim)
+PACK-agentfiles: обновлён, новых коммитов: 1
+update-pack rc=0
+copy at 9ff34fc
+-- agent files now inside the workspace:
+./.agents/skills/x/SKILL.md
+./.claude/rules/always.md
+./.claude/settings.json
+./.claude/skills/pack-helper/SKILL.md
+./.codex/hooks.json
+./.mcp.json
+./AGENTS.md
+./CLAUDE.md
+./notes/tip.md
+./README.md
+== 4. a fresh connect of the v2 pack (same step 3 checks)
+check-pack-symlinks rc=0 output=''
