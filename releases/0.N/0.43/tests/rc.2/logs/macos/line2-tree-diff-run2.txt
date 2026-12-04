@@ -1,0 +1,10 @@
+Files whose content changed during the second upgrade run
+./stub-calls.log
+./ws/.iwe-runtime/.build-hash
+./ws/.iwe-runtime/state/capabilities/backup
+./ws/.iwe-runtime/state/capabilities/claude_cli
+./ws/.iwe-runtime/state/capabilities/gateway
+./ws/.iwe-runtime/state/capabilities/os
+./ws/.iwe-runtime/state/capabilities/restic
+./ws/.iwe-runtime/state/capabilities/tar
+./ws/.iwe-runtime/state/capabilities/telegram

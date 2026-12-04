@@ -1,0 +1,16 @@
+== 0. delivered smoke test
+bash: /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/FMT-exocortex-template/scripts/tests/peer-fanout-smoke.sh: No such file or directory
+== 1. control: the out-dir itself is a link
+PREFLIGHT FAIL: out-dir is a symlink, refusing to follow: /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/rt-fanout/out-link
+rc=1
+== 2. links planted inside an existing out-dir
+=== fan-out summary (done) ===
+id                   | vendor   | status       | bytes    | elapsed_s
+t1                   | claude   | ok           | 12       | 0
+t2                   | claude   | ok           | 12       | 0
+---
+ok=2 total=2 out_dir=/private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/old/rt-fanout/out wall_s=0
+rc=0
+victim-err.txt now: stub stderr line
+victim-status.txt now: ok
+file created through the dangling t2.md link: stub answer

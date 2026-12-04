@@ -1,0 +1,50 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.0-rc.2 (снимок ebac921fd8fa)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.0
+  Версия upstream: 0.43.0
+
+[2] Сравнение файлов...
+
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: scripts/tests/test_session_guard_unknown_flag.sh
+    Удалить из своей копии: git -C "/private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/FMT-exocortex-template" rm -- scripts/tests/test_session_guard_unknown_flag.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.0)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.claude/ — рабочие копии скиллов, хуков, правил
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.codex/ — подключение защитных проверок для Codex
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.claude/projects/-private-tmp-claude-501-s-954123928141-scratchpad-rc2-redteam-fx-fresh/memory — рабочие копии memory-файлов
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.iwe-runtime/ — пересобирается целиком из шаблона
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.exocortex.env, /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/FMT-exocortex-template/.claude.md.base, /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/FMT-exocortex-template/update-manifest.json
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.claude.md.base и /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.iwe-paths и /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh, где он не задан (свой путь пользователя не меняется, #1688)
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • /private/tmp/claude-501/s/954123928141/scratchpad/rc2/redteam/fx/fresh/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ℹ Режим --check: repair-pass пропущен (может чинить workspace, запусти без --check).
+✓ Всё актуально. Обновлений нет. (941 файлов проверено)
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.

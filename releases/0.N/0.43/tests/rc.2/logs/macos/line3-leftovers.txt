@@ -1,0 +1,40 @@
+== leftover skills
+drwxr-xr-x@  3 tester  wheel    96 Dec  4 10:48 pack-subscribe
+drwxr-xr-x@  2 tester  wheel    64 Dec  4 10:48 peer-fanout
+drwxr-xr-x@  2 tester  wheel    64 Dec  4 10:48 project-analysis
+pack-subscribe: templates
+peer-fanout: 
+project-analysis: 
+== .codex/hooks
+<T>/cases/upg/ws/.codex/hooks
+<T>/cases/upg/ws/.agents
+<T>/cases/upg/ws/.agents/skills
+<T>/cases/upg/ws/.agents/skills/run-protocol
+<T>/cases/upg/ws/.agents/skills/verify-hypotheses
+<T>/cases/upg/ws/.agents/skills/local-llm
+<T>/cases/upg/ws/.agents/skills/extend
+<T>/cases/upg/ws/.agents/skills/iwe-bug-report
+<T>/cases/upg/ws/.agents/skills/think
+<T>/cases/upg/ws/.agents/skills/org-dev
+<T>/cases/upg/ws/.agents/skills/day-close
+<T>/cases/upg/ws/.agents/skills/ke
+<T>/cases/upg/ws/.agents/skills/find-method
+<T>/cases/upg/ws/.agents/skills/bottleneck-pick
+<T>/cases/upg/ws/.agents/skills/strategy-session
+<T>/cases/upg/ws/.agents/skills/vdv
+<T>/cases/upg/ws/.agents/skills/mentor-participant-brief
+<T>/cases/upg/ws/.agents/skills/iwe-update
+<T>/cases/upg/ws/.agents/skills/diagnose
+<T>/cases/upg/ws/.agents/skills/archgate
+== settings.json: 0.42.2 snapshot vs after rollback
+3c3,4
+<     "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1"
+---
+>     "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1",
+>     "IWE_AGENT": "claude-code"
+== hook commands in settings.json whose file is missing
+(end)
+== scripts in rolled-back template
+217
+test-wp-inbox.sh
+wp-inbox.sh

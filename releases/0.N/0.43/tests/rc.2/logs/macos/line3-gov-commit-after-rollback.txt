@@ -1,0 +1,29 @@
+== 1. ordinary commit
+[main 2a0a642] note: probe
+ 1 file changed, 1 insertion(+)
+rc=0
+== 2. work product 901 with a mailbox, entry processed, then closing by git mv
+И-1 записана в <T>/cases/upg/ws/DS-strategy/inbox/WP-901/INBOX.md
+add rc=0
+И-1 помечена «учтено»
+mark rc=0
+new entries: 0
+commit mailbox rc=0
+Pre-commit blocked: the commit closes a WP with an inbound mailbox, but wp-inbox-close-gate.sh was not found (update the template: /iwe-update).
+close rc=1
+f97f7ab wp-901: mailbox
+3a3883d wp-901: card
+2a0a642 note: probe
+84f5fda Initial exocortex: DS-strategy governance hub
+ M .githooks/pre-commit
+ M .githooks/pre-push
+R  inbox/WP-901/INBOX.md -> archive/wp-contexts/WP-901/INBOX.md
+R  inbox/WP-901/WP-901.md -> archive/wp-contexts/WP-901/WP-901.md
+ M scripts/executor-catalog.yaml
+== control: same staged closing, hooks of release 0.42.2 (from the pre-upgrade snapshot)
+[main 3bae788] wp-901: close
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename {inbox => archive/wp-contexts}/WP-901/INBOX.md (100%)
+ rename {inbox => archive/wp-contexts}/WP-901/WP-901.md (100%)
+close rc=0
+3bae788 wp-901: close

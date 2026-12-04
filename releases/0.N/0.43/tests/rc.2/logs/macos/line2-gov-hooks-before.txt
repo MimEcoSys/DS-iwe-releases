@@ -1,0 +1,5 @@
+aaf0c19349248d2db8105feb25944cf29779f1f5  .githooks/pre-commit
+39038a4fdeba74324de710e51a8969d5a785bdd8  .githooks/pre-commit-deny-legacy-sessions.sh
+72ac4062b29c4ba382a7316a3efa60e3fdc94657  .githooks/pre-push
+0a105c956c2849527a1573c4f3a4bc10731cb054  scripts/install-hooks.sh
+.githooks

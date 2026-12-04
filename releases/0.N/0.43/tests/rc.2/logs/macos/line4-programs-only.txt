@@ -1,0 +1,94 @@
+
+=== 1. housekeeping session for day open
+Housekeeping OPEN: <T>/cases/clean/ws/.iwe-runtime/sessions/claude-code-housekeeping-day-open.open (reason: day-open)
+rc=0
+
+=== 2. day plan skeleton
+rc=0 bytes=12841 headings=1 pending=15
+stderr lines: 0
+
+=== 3. day open smoke
+| Scheduler/триаж | 🔴 | Mode A: scheduler не зарегистрирован (launchd/systemd) |
+| KE-очередь | 🟢 | 0 отчётов, oldest -1д |
+| Core smoke elapsed | — | 0s |
+rc=0
+
+=== 4. commit of the day plan in the governance repo (through the installed hooks)
+⛔ PROTOCOL ARTIFACT VALIDATION FAILED (pre-commit, staged blob):
+  - DayPlan current/DayPlan 2026-12-04.md: мультипликатор не найден — нужен '~N.Nx' в строке бюджета или явная оговорка «мультипликатор не считаю»
+  - DayPlan current/DayPlan 2026-12-04.md: бюджет дня не в формате '~Xч РП / ~Yч физ'
+Проверяется содержимое ИНДЕКСА (git show :path), не рабочего дерева —
+после правки файла повтори git add.
+rc=1
+
+=== 5. close the housekeeping session
+Housekeeping CLOSE: day-open ✅
+rc=0
+
+=== 6. commit without any open session (the gate is expected to refuse or warn)
+⛔ PROTOCOL ARTIFACT VALIDATION FAILED (pre-commit, staged blob):
+  - DayPlan current/DayPlan 2026-12-04.md: мультипликатор не найден — нужен '~N.Nx' в строке бюджета или явная оговорка «мультипликатор не считаю»
+  - DayPlan current/DayPlan 2026-12-04.md: бюджет дня не в формате '~Xч РП / ~Yч физ'
+Проверяется содержимое ИНДЕКСА (git show :path), не рабочего дерева —
+после правки файла повтори git add.
+rc=1
+
+=== 7. day close digest
+rc=0 lines=46
+=== DAY CLOSE DIGEST 2026-12-04 (now 2026-12-04 10:59, date from: clock) ===
+--- 1. COMMITS TODAY (filtered) ---
+=== DS-strategy ===
+92dcef3 wp-804: close around the hook
+cb17774 wp-804: mailbox
+4d3f6ff wp-804: card
+ba9cd1d wp-803: close
+e4101f6 wp-803: card
+747ca94 wp-802: close
+c46e3e5 wp-802: mailbox processed
+91c1270 wp-802: card
+3cd86fb wp-801: close
+a62857f wp-801: entry processed
+1153b05 wp-801: mailbox
+6db4419 wp-801: card
+f44bffd Initial exocortex: DS-strategy governance hub
+=== FMT-exocortex-template ===
+ebac921f fix(release): v0.43.0 - widen the Kimi guard boundary note and fix a moved doc path (WP-529)
+--- 2. DIRTY REPOS ---
+🔍 Скан IWE репозиториев...
+
+⚠️  DS-strategy: 2 незакоммиченных файлов
+ M archive/wp-contexts/WP-801/WP-801.md
+A  "current/DayPlan 2026-12-04.md"
+
+⚠️  1 репо с незакоммиченными изменениями
+--- 3. OPEN SESSIONS LOG ---
+(empty or absent)
+--- 4. MEMORY DRIFT ---
+(no drift patterns found)
+--- 5. INDEX HEALTH ---
+Index health scan — root: <T>/cases/clean/ws
+Scanned: 9 files (0 FAIL, 0 WARN, 9 OK, 0 skip)
+--- 6. LESSON / MEMORY STATS ---
+MEMORY.md: 39 lines (flag if >200). ### ✅ HOT-лимит: 0/150 строк
+--- 7. WAKATIME ---
+(WAKATIME_API_KEY not found — use Neon fallback: domain_event coding_time)
+--- 8. PEER SESSIONS TODAY ---
+(no sessions index)
+--- 9. DAYPLANS IN current/ (to archive) ---
+
+=== 8. day close mechanical steps
+rc=0 lines=14
+[0;32m[day-close][0m === Day Close (автоматические шаги) ===
+[0;32m[day-close][0m Шаг 1/3: Backup memory/ → снимок (DS-strategy заморожен, канон не пишется)
+[0;32m[day-close][0m Шаг 1/3: Backup memory/ → <T>/cases/clean/ws/.iwe-runtime/exocortex-publish/snapshot/
+[0;32m[day-close][0m   Синхронизировано: 37 файлов → <T>/cases/clean/ws/.iwe-runtime/exocortex-publish/snapshot/
+[0;32m[day-close][0m   снимок памяти сохранён, публикация запущена в фоне (или поставлена в очередь)
+[1;33m[day-close][0m   ⚠ снимок памяти не опубликован дольше 24 ч (последняя успешная публикация: никогда); снимок сохранён, повтор при следующем запуске
+[0;32m[day-close][0m Шаг 2/3: Knowledge-MCP reindex
+[1;33m[day-close][0m   selective-reindex.sh не найден: <T>/cases/clean/ws/DS-MCP/knowledge-mcp/scripts/selective-reindex.sh — пропуск
+[0;32m[day-close][0m Шаг 3/3: Linear sync
+[1;33m[day-close][0m   linear-sync.sh не найден:  — пропуск
+[0;32m[day-close][0m Шаг 4/4: Консолидация сессий дня
+[1;33m[day-close][0m   Папка <T>/cases/clean/ws/DS-strategy/sessions/2026-12 не найдена — пропуск
+[0;32m[day-close][0m === Готово ===
+[0;32m[day-close][0m   backup=warn  reindex=skip  linear=skip  sessions=skip

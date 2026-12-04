@@ -1,0 +1,41 @@
+tag v0.43.0-rc.2 commit: ebac921fd8fa242cab23993eb566ad562b5b1c75
+tag v0.43.0-rc.2 tree:   d379293d57646d23bf8d2b769498ee9d472eed42
+expected commit ebac921fd8fa242cab23993eb566ad562b5b1c75 tree d379293d57646d23bf8d2b769498ee9d472eed42
+v0.42.2: 78ada137889038af7b295a52bd353c260aefec45
+tags 0.42.2+ / 0.43:
+v0.42.2
+v0.42.2-rc.1
+v0.42.2-rc.2
+v0.42.2-rc.3
+v0.42.2-rc.4
+v0.43.0-rc.1
+v0.43.0-rc.2
+branches:
+  origin/HEAD -> origin/main
+  origin/ci/release-audit-no-recreate-after-close
+  origin/ci/weekly-release-20msk
+  origin/codex/wp529-weekly-release-checks
+  origin/docs/release-audit-log-v0.41.0
+  origin/main
+  origin/release/v0.40.2
+  origin/release/v0.41.0
+  origin/release/v0.41.1
+  origin/release/v0.41.10
+  origin/release/v0.41.11
+  origin/release/v0.41.2
+  origin/release/v0.41.3
+  origin/release/v0.41.4
+  origin/release/v0.41.8
+  origin/release/v0.41.9
+  origin/release/v0.42.0
+  origin/release/v0.42.1
+  origin/release/v0.42.2
+  origin/release/v0.43.0
+  origin/wp529-f248-memory-bleed-age-test-main
+  origin/wp529-f251-release-candidate
+  origin/wp529-f268-release-from-branch
+  origin/wp529-f269-release-notes
+  origin/wp529-release-notice
+  origin/wp529-release-redteam-step
+  origin/wp529-releases-repo-paths
+main: 6738d97c7cf1e24ad85cfa5a6dcfc5766fd04575
