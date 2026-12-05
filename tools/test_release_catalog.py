@@ -53,6 +53,21 @@ def test_valid_catalog_loads_in_written_order(tmp_path):
     assert rc.last_released(entries)["version"] == "0.1"
 
 
+def test_released_versions_before_pages_exist(tmp_path):
+    # A version that has just come out: the build reads it as released before it writes the shipped.md and
+    # composition page the entry links; load_catalog refuses such an entry until those pages exist.
+    catalog = copy.deepcopy(BASE)
+    catalog["versions"][0].update(
+        state="released", published_tag="v0.2.0", decision_ref="releases/0.N/0.2/decisions.md",
+        composition_page="board/released-0.2.md",
+        links={"release": "releases/0.N/0.2/README.md", "shipped": "releases/0.N/0.2/shipped.md"},
+    )
+    repo = make_repo(tmp_path, catalog, decision="выпускаем")
+    assert rc.released_versions(repo) == {"0.2", "0.1"}
+    with pytest.raises(SystemExit, match="shipped.md"):
+        rc.load_catalog(repo)
+
+
 def test_released_needs_published_tag(tmp_path):
     bad = changed()
     del bad["versions"][1]["published_tag"]

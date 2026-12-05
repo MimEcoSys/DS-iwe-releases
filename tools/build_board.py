@@ -265,45 +265,68 @@ def attach_works(results: list[dict], result_codes: str, week_plan: str) -> None
         r["in_week_plan"] = bool(set(works[r["code"]]) & in_week)
 
 
-# Released ranges of the board: name -> highest version in it. A changelog section newer than the
-# last range stops the build until the range is added (WP-529 F274: 0.42 released 16.11.2026;
-# F276: 0.42.1 released 20.11.2026 gets its own range, so 0.42.0 and 0.42.1 records are not mixed;
-# 0.42.2 released 25.11.2026 gets its own range the same way).
-RELEASED_RANGES = {"0.36": (0, 36, 99), "0.41.11": (0, 41, 11), "0.42": (0, 42, 0), "0.42.1": (0, 42, 1),
-                   "0.42.2": (0, 42, 2)}
-RELEASED_TITLES = {
-    "0.36": "Выпуски до 0.36 включительно",
-    "0.41.11": "Выпуски 0.37–0.41.11: что добавилось к 0.36",
-    "0.42": "Выпуск 0.42: что добавилось к 0.41.11",
-    "0.42.1": "Выпуск 0.42.1: что добавилось к 0.42",
-    "0.42.2": "Выпуск 0.42.2: что добавилось к 0.42.1",
-}
-RANGE_PLACES = {
-    "0.36": "released-0.36", "0.41.11": "released-0.37-0.41.11", "0.42": "released-0.42", "0.42.1": "released-0.42.1",
-    "0.42.2": "released-0.42.2",
-}
-RELEASED_041 = "выпущено в 0.37–0.41.11"
-RELEASED_042 = "выпущено в 0.42"
-RELEASED_0421 = "выпущено в 0.42.1"
-RELEASED_0422 = "выпущено в 0.42.2"
+class Release:
+    """One released range of the board: its changelog versions, status, page and shipped.md.
+
+    `label` is what readers see («выпущено в <label>», page «Вышло в <label>»); `place` is its id in the
+    Developer's placements and the page file name. A linked release (`section` set) has its records linked
+    to results one by one in that section of developer-links.yaml, and `version` is its public stable version.
+    """
+
+    def __init__(self, name: str, limit: tuple[int, int, int], title: str, label: str | None = None,
+                 section: str | None = None, version: str | None = None, kind: str = "выпуске") -> None:
+        self.name, self.limit, self.title = name, limit, title
+        self.label = label or name
+        self.place = "released-" + self.label.replace("–", "-")
+        self.status = f"выпущено в {self.label}"
+        self.page = f"{self.place}.md"
+        self.section, self.version, self.kind = section, version, kind
+
+
+# Released ranges of the board, oldest first. A changelog section newer than the last range stops the build
+# until a row is added here (WP-529 F274: 0.42 released 16.11.2026; F276: each fix release gets its own range,
+# so 0.42.0, 0.42.1 and 0.42.2 records are not mixed; action 21 of the 0.43 checklist: one row per release
+# instead of a copy of every constant and branch). A result linked to records of several releases takes the
+# status of the newest one.
+RELEASES = (
+    Release("0.36", (0, 36, 99), "Выпуски до 0.36 включительно"),
+    Release("0.41.11", (0, 41, 11), "Выпуски 0.37–0.41.11: что добавилось к 0.36", label="0.37–0.41.11"),
+    Release("0.42", (0, 42, 0), "Выпуск 0.42: что добавилось к 0.41.11", section="released_0_42", version="0.42.0"),
+    Release("0.42.1", (0, 42, 1), "Выпуск 0.42.1: что добавилось к 0.42", section="released_0_42", version="0.42.1",
+            kind="исправительном выпуске"),
+    Release("0.42.2", (0, 42, 2), "Выпуск 0.42.2: что добавилось к 0.42.1", section="released_0_42",
+            version="0.42.2", kind="исправительном выпуске"),
+    Release("0.43", (0, 43, 0), "Выпуск 0.43: что добавилось к 0.42.2", section="released_0_43", version="0.43.0"),
+)
+RELEASE_BY_NAME = {r.name: r for r in RELEASES}
+LINKED_RELEASES = tuple(r for r in RELEASES if r.section)
+LINK_SECTIONS = tuple(dict.fromkeys(r.section for r in LINKED_RELEASES))
+# Lists inside «Сделано» per release; 0.36 has none. The frozen releases/0.N/0.42/README.md and
+# releases/index.yaml link to the 0.37-0.41.11 page.
+PAGED_RELEASES = tuple(r for r in RELEASES if r.name != "0.36")
+# The minor line of the newest release: records merged after it are «готово для передачи».
+CURRENT_LINE = ".".join(RELEASES[-1].name.split(".")[:2])
+RELEASED_RANGES = {r.name: r.limit for r in RELEASES}
+RELEASED_TITLES = {r.name: r.title for r in RELEASES}
+RANGE_PLACES = {r.name: r.place for r in RELEASES}
 PLACE_TO_STATUS = {
-    "released-0.36": "выпущено в 0.36",
-    "released-0.37-0.41.11": RELEASED_041,
-    "released-0.42": RELEASED_042,
-    "released-0.42.1": RELEASED_0421,
-    "released-0.42.2": RELEASED_0422,
+    **{r.place: r.status for r in RELEASES},
     "author-only": "у автора",
     "not-template": "работает вне выпуска шаблона",
 }
 
 
 def released_range(ver: str) -> str:
-    """The board range a released changelog section belongs to."""
+    """The board range a released changelog section belongs to.
+
+    The old ranges (to 0.36, 0.37-0.41.11) take every version up to their limit; a linked release takes only
+    its own version, so a version without a row (a 0.42.3 after 0.43, a 0.43.1) stops the build.
+    """
     key = version_key(ver)
-    for name, limit in RELEASED_RANGES.items():
-        if key <= limit:
-            return name
-    raise SystemExit(f"released version {ver} is newer than {list(RELEASED_RANGES)[-1]}; extend the board ranges")
+    for release in RELEASES:
+        if (key == version_key(release.version)) if release.version else (key <= release.limit):
+            return release.name
+    raise SystemExit(f"released version {ver} has no board range; add a row to RELEASES")
 
 
 def check_keys(name: str, declared: dict, expected: set) -> None:
@@ -331,21 +354,22 @@ def check_codes(name: str, link: dict, by_code: dict) -> None:
 
 
 def apply_links(
-    results: list[dict], unreleased_links: list[dict], released_042_keys: set, staging: list[dict], links_file: Path,
-    released_0421_keys: frozenset = frozenset(), released_0422_keys: frozenset = frozenset(),
+    results: list[dict], unreleased_links: list[dict], released_keys: dict[str, set[str]], staging: list[dict],
+    links_file: Path,
 ) -> None:
     """Apply the Developer's links: records and staging entries -> results, done results -> where they are.
 
-    The section released_0_42 links the records of 0.42.0, 0.42.1 and 0.42.2 (released_042_keys); the 0.42.1
-    ones are released_0421_keys, the 0.42.2 ones released_0422_keys. A done result whose every linked record
-    is out becomes «выпущено в 0.42.2» when one of them came out in 0.42.2, «выпущено в 0.42.1» when the
-    latest is in 0.42.1, «выпущено в 0.42» otherwise; one with a record merged after
-    the release is «готово для передачи». Records only reach a result through these links.
+    released_keys: linked release name -> keys of its changelog records. A section of the links file holds the
+    records of every release that names it (released_0_42: 0.42.0, 0.42.1 and 0.42.2). A done result whose
+    every linked record is out becomes «выпущено в <newest release among its records>»; one with a record
+    merged after the newest release is «готово для передачи». Records only reach a result through these links.
     """
     declared = yaml.safe_load(links_file.read_text())
     by_code = {r["code"]: r for r in results}
     check_keys("links", declared["links"], {u["key"] for u in unreleased_links})
-    check_keys("released_0_42", declared["released_0_42"], released_042_keys)
+    for section in LINK_SECTIONS:
+        expected = set().union(*(released_keys.get(r.name, set()) for r in LINKED_RELEASES if r.section == section))
+        check_keys(section, declared.get(section) or {}, expected)
     testing = [s for s in staging if s["staging_status"] == "testing"]
     check_keys("staging", declared["staging"], {s["id"] for s in testing})
 
@@ -354,15 +378,16 @@ def apply_links(
         check_link(u["key"], u, by_code)
         for code in u.get("result", []):
             by_code[code]["merged_unreleased"] = True
-    for key, link in declared["released_0_42"].items():
-        check_link(key, link, by_code)
-        for code in link.get("result", []):
-            by_code[code]["released_042"] = True
-            if key in released_0421_keys:
-                by_code[code]["released_0421"] = True
-            if key in released_0422_keys:
-                by_code[code]["released_0422"] = True
-    linked = ("merged_unreleased", "released_042")
+    for section in LINK_SECTIONS:
+        for key, link in (declared.get(section) or {}).items():
+            check_link(key, link, by_code)
+    # Oldest release first, so the newest release of a result's records is the one left in released_in.
+    for release in LINKED_RELEASES:
+        for key in sorted(released_keys.get(release.name, set())):
+            for code in declared[release.section][key].get("result", []):
+                by_code[code]["released_linked"] = True
+                by_code[code]["released_in"] = release.name
+    linked = ("merged_unreleased", "released_linked")
     done_unmerged = {
         r["code"] for r in results if r["status"] == "сделано, не сверено" and not any(r.get(k) for k in linked)
     }
@@ -378,13 +403,11 @@ def apply_links(
     for r in results:
         if r["status"] != "сделано, не сверено":
             continue
-        # Done, with a record merged after 0.42 that no release holds yet.
+        # Done, with a record merged after the newest release that no release holds yet.
         if r.get("merged_unreleased"):
             r["status"] = "готово для передачи"
-        elif r.get("released_042"):
-            r["status"] = (
-                RELEASED_0422 if r.get("released_0422") else RELEASED_0421 if r.get("released_0421") else RELEASED_042
-            )
+        elif r.get("released_linked"):
+            r["status"] = RELEASE_BY_NAME[r["released_in"]].status
     for r in results:
         if r["status"] == "план" and any(r.get(k) for k in ("on_staging", *linked)):
             r["mismatch"] = "расходится: в карточке «план», но часть уже на обкатке, влита в шаблон или вышла"
@@ -509,19 +532,15 @@ STAGES = (
     ("2.1 Разрабатывается", "in-work.md", ("в работе", "возвращено из 0.42")),
     ("2.2 Проверяется Разработчиком", "at-developer.md", ("у автора",)),
     ("2.3 Готово для передачи Выпускающему", "ready.md", ("готово для передачи",)),
+    # TODO(WP-529): «взято в 0.42» and «возвращено из 0.42» name the 0.42 line; generalize them when a later
+    # release uses the «taken» stage (0.43 was cut from the whole main tip, nothing was taken one by one).
     ("2.4 Взято Выпускающим", "taken.md", ("взято в 0.42",)),
-    ("**3. Сделано**", "done.md", ("выпущено в 0.36", RELEASED_041, RELEASED_042, RELEASED_0421, RELEASED_0422)),
+    ("**3. Сделано**", "done.md", tuple(r.status for r in RELEASES)),
     ("**4. Отложено**", "deferred.md", ("отложено",)),
 )
 OUTSIDE = ("Вне выпуска шаблона", "outside-template.md", ("работает вне выпуска шаблона",))
-# Lists inside «Сделано», like OUTSIDE; the frozen releases/0.N/0.42/README.md and
-# releases/index.yaml link to the 0.37-0.41.11 page.
-RELEASED_PAGES = (
-    ("Вышло в 0.37–0.41.11", "released-0.37-0.41.11.md", (RELEASED_041,)),
-    ("Вышло в 0.42", "released-0.42.md", (RELEASED_042,)),
-    ("Вышло в 0.42.1", "released-0.42.1.md", (RELEASED_0421,)),
-    ("Вышло в 0.42.2", "released-0.42.2.md", (RELEASED_0422,)),
-)
+# Lists inside «Сделано», like OUTSIDE.
+RELEASED_PAGES = tuple((f"Вышло в {r.label}", r.page, (r.status,)) for r in PAGED_RELEASES)
 DONE_SUBSETS = (OUTSIDE, *RELEASED_PAGES)
 WORK_STAGES = tuple(row for row in STAGES if row[0].startswith(("2.1 ", "2.2 ", "2.3 ", "2.4 ")))
 STATUS_TO_STAGE = {
@@ -545,27 +564,49 @@ def record_split(links: list[dict]) -> str:
     )
 
 
-def stage_notes(results, released, released_counts, taken_records=0, released_042_links=None) -> dict[str, tuple[str, str]]:
-    """Per board row: a one-line note for the board and a fuller explanation for the list page."""
+def join_ru(items: list[str]) -> str:
+    """«a», «a и b», «a, b и c»."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " и " + items[-1]
+
+
+def linked_release_note(release: Release, released: dict, section_links: dict) -> tuple[str, str]:
+    """Board note and page caption of a release after 0.42.0: its records and what they serve."""
+    links = section_links.get(release.section) or {}
+    # Per record, like the journal count: a text repeated inside a release is two records with one key.
+    record_links = [links.get(e["key"], {}) for entries in released[release.name].values() for e in entries]
+    kinds = {kind: sum(1 for link in record_links if link.get(kind)) for kind in LINK_KINDS}
+    return (
+        f"вышло пользователям в {release.label}",
+        f"Сделанные результаты, все правки которых вышли, и хотя бы одна из них — в {release.kind} {release.label}. "
+        f"На общем табло они учитываются в [пункте 3 «Сделано»](done.md). "
+        f"Журнал выпуска {release.label} — {len(record_links)} записей "
+        f"([состав](../releases/0.N/{release.name}/shipped.md)): "
+        f"служат записанным результатам — {kinds['result']}, новым предложенным результатам — "
+        f"{kinds['proposed']}, служебные правки без видимого результата — {kinds['service']}. "
+        "Запись служит результату только по связи из файла Разработчика.",
+    )
+
+
+def stage_notes(results, released, released_counts, taken_records=0, section_links=None) -> dict[str, tuple[str, str]]:
+    """Per board row: a one-line note for the board and a fuller explanation for the list page.
+
+    section_links: section of developer-links.yaml -> its record links (released_0_42, ...).
+    """
+    section_links = section_links or {}
     in_work = [r for r in results if r["status"] == "в работе"]
     plan_mismatch = sum(1 for r in results if r["status"] == "план" and r.get("mismatch"))
-    released_part = sum(1 for r in in_work if r.get("released_041_records") or r.get("released_042"))
+    released_part = sum(1 for r in in_work if r.get("released_041_records") or r.get("released_linked"))
     merged_part = sum(1 for r in in_work if r.get("merged_unreleased"))
     staging_part = sum(1 for r in in_work if r.get("on_staging"))
     rec_041 = sum(len(e) for e in released["0.41.11"].values())
     rec_042 = sum(len(e) for e in released["0.42"].values())
-    # Per record, like the journal count: a text repeated inside 0.42.1 is two records with one key.
-    links_0421 = [(released_042_links or {}).get(e["key"], {}) for entries in released["0.42.1"].values() for e in entries]
-    rec_0421 = len(links_0421)
-    kinds_0421 = {kind: sum(1 for link in links_0421 if link.get(kind)) for kind in LINK_KINDS}
-    links_0422 = [(released_042_links or {}).get(e["key"], {}) for entries in released["0.42.2"].values() for e in entries]
-    rec_0422 = len(links_0422)
-    kinds_0422 = {kind: sum(1 for link in links_0422 if link.get(kind)) for kind in LINK_KINDS}
+    later = [r for r in LINKED_RELEASES if r.name != "0.42"]
+    fixes_042 = [r for r in later if r.section == RELEASE_BY_NAME["0.42"].section]
     c = released_counts
     linked_041 = {r["code"] for r in results if r.get("released_041_records")}
     plan = "работа не начата" + (f"; у {plan_mismatch} — расходится" if plan_mismatch else "")
     in_work_note = (
-        f"у {released_part} часть правок уже вышла (0.37–0.42.2), у {merged_part} — влита после 0.42, "
+        f"у {released_part} часть правок уже вышла (0.37–{RELEASES[-1].label}), у {merged_part} — влита после {CURRENT_LINE}, "
         f"у {staging_part} — на обкатке; остальное ещё в разработке"
     )
     return {
@@ -594,8 +635,8 @@ def stage_notes(results, released, released_counts, taken_records=0, released_04
             "Также предусмотрены опросы для переходов 1 → 2.1 и 2.1 → 2.2.",
         ),
         "2.3 Готово для передачи Выпускающему": (
-            "влито в шаблон после 0.42, ещё не выпущено; отсюда Выпускающий берёт в выпуск",
-            "Сделано целиком и влито в шаблон после выхода 0.42, готово для передачи Выпускающему. "
+            f"влито в шаблон после {CURRENT_LINE}, ещё не выпущено; отсюда Выпускающий берёт в выпуск",
+            f"Сделано целиком и влито в шаблон после выхода {CURRENT_LINE}, готово для передачи Выпускающему. "
             "Расхождения в строках показывают, что нужно сверить. "
             "Полный журнал невыпущенных правок приведён отдельно под спойлером; его число не равно числу результатов.",
         ),
@@ -604,7 +645,7 @@ def stage_notes(results, released, released_counts, taken_records=0, released_04
             if taken_records else "отобрано Выпускающим в следующий выпуск",
             f"Правок в принятом составе: {taken_records}. Здесь только готовые результаты, все связанные правки "
             "которых взяты; частично готовые остаются в 2.1. Готовые результаты без подтверждённой связи "
-            "остаются в 2.3." if taken_records else "Отобрано Выпускающим в следующий выпуск; после выхода 0.42 отбор ещё не начат.",
+            "остаются в 2.3." if taken_records else f"Отобрано Выпускающим в следующий выпуск; после выхода {CURRENT_LINE} отбор ещё не начат.",
         ),
         "Вышло в 0.37–0.41.11": (
             "вышло пользователям в 0.37–0.41.11",
@@ -625,26 +666,11 @@ def stage_notes(results, released, released_counts, taken_records=0, released_04
             f"отнёс к 0.42 вручную. На общем табло они учитываются в [пункте 3 «Сделано»](done.md). "
             f"Журнал выпуска 0.42.0 — {rec_042} записей ([состав](../releases/0.N/0.42/shipped.md)); "
             "запись служит результату только по связи из файла Разработчика. "
-            "Записи исправительных выпусков 0.42.1 и 0.42.2 сюда не входят: они на страницах [Вышло в 0.42.1](released-0.42.1.md) и [Вышло в 0.42.2](released-0.42.2.md).",
+            "Записи исправительных выпусков " + join_ru([r.label for r in fixes_042])
+            + " сюда не входят: они на " + ("страницах " if len(fixes_042) > 1 else "странице ")
+            + join_ru([f"[Вышло в {r.label}]({r.page})" for r in fixes_042]) + ".",
         ),
-        "Вышло в 0.42.1": (
-            "вышло пользователям в 0.42.1",
-            f"Сделанные результаты, все правки которых вышли, и хотя бы одна из них — в исправительном выпуске 0.42.1. "
-            f"На общем табло они учитываются в [пункте 3 «Сделано»](done.md). "
-            f"Журнал выпуска 0.42.1 — {rec_0421} записей ([состав](../releases/0.N/0.42.1/shipped.md)): "
-            f"служат записанным результатам — {kinds_0421['result']}, новым предложенным результатам — "
-            f"{kinds_0421['proposed']}, служебные правки без видимого результата — {kinds_0421['service']}. "
-            "Запись служит результату только по связи из файла Разработчика.",
-        ),
-        "Вышло в 0.42.2": (
-            "вышло пользователям в 0.42.2",
-            f"Сделанные результаты, все правки которых вышли, и хотя бы одна из них — в исправительном выпуске 0.42.2. "
-            f"На общем табло они учитываются в [пункте 3 «Сделано»](done.md). "
-            f"Журнал выпуска 0.42.2 — {rec_0422} записей ([состав](../releases/0.N/0.42.2/shipped.md)): "
-            f"служат записанным результатам — {kinds_0422['result']}, новым предложенным результатам — "
-            f"{kinds_0422['proposed']}, служебные правки без видимого результата — {kinds_0422['service']}. "
-            "Запись служит результату только по связи из файла Разработчика.",
-        ),
+        **{f"Вышло в {r.label}": linked_release_note(r, released, section_links) for r in later},
         "**3. Сделано**": (
             "сделано; незавершённых этапов 2.1–2.4 не зафиксировано",
             "Все результаты со стадией «сделано», для которых не зафиксирован незавершённый этап 2.1–2.4. "
@@ -834,13 +860,12 @@ def result_inventory_lines(source_codes: set[str], source_text: str, source_url:
 
 
 def record_inventory_lines(staging: list[dict], unreleased_links: list[dict], released: dict, results: list[dict], taken_records: int) -> list[str]:
-    old = sum(map(len, released["0.36"].values()))
-    recent = sum(map(len, released["0.41.11"].values()))
-    last = sum(map(len, released["0.42"].values()))
-    fix = sum(map(len, released["0.42.1"].values()))
-    fix2 = sum(map(len, released["0.42.2"].values()))
+    per_release = [sum(map(len, released[r.name].values())) for r in RELEASES]
     unreleased = len(unreleased_links)
-    total = old + recent + last + fix + fix2 + unreleased
+    total = sum(per_release) + unreleased
+    journals = ", ".join(
+        f"[{'до ' + r.label if r.name == '0.36' else r.label}](../releases/0.N/{r.name}/shipped.md)" for r in RELEASES
+    )
     staging_counts = {status: sum(s["staging_status"] == status for s in staging) for status in STAGING_TO_STATUS}
     testing = [s for s in staging if s["staging_status"] == "testing"]
     proposed_testing = {
@@ -858,11 +883,8 @@ def record_inventory_lines(staging: list[dict], unreleased_links: list[dict], re
         "<details>",
         f"<summary>2. Записи правок и обкатки — {total} и {len(staging)}</summary>",
         "",
-        f"**{total} = {old} + {recent} + {last} + {fix} + {fix2} + {unreleased}** записей журнала изменений шаблона: "
-        f"[до 0.36](../releases/0.N/0.36/shipped.md), [0.37–0.41.11](../releases/0.N/0.41.11/shipped.md), "
-        "[0.42](../releases/0.N/0.42/shipped.md), [0.42.1](../releases/0.N/0.42.1/shipped.md), "
-        "[0.42.2](../releases/0.N/0.42.2/shipped.md) "
-        "и [ещё не выпущенные](ready.md). "
+        f"**{total} = {' + '.join(map(str, [*per_release, unreleased]))}** записей журнала изменений шаблона: "
+        f"{journals} и [ещё не выпущенные](ready.md). "
         "Одна запись описывает правку, а не целый результат; несколько записей могут служить одному результату.",
         f"Невыпущенных записей: {unreleased}; Выпускающий взял: {taken_records}; "
         f"[полностью подтверждённых результатов в стадии 2.4: {taken_results}](taken.md). "
@@ -981,9 +1003,9 @@ def board_lines(source_date: str, source_text: str, results: list[dict], source_
         out.append(f'| {group["name"]} | {number} |')
     out += [f"| **Итого пункт 2** | **{len(work_lines)}** |", "",
             f"**{len(work_lines)} = " + " + ".join(str(len(group["codes"])) for group in groups) + "**.", "",
-            "Этап 2.3 — результаты, все правки которых [влиты в шаблон после выхода 0.42](ready.md). "
-            "Вышедшее учитывается в пункте 3 «Сделано»: [в 0.37–0.41.11](released-0.37-0.41.11.md)"
-            ", [в 0.42](released-0.42.md), [в 0.42.1](released-0.42.1.md) и [в 0.42.2](released-0.42.2.md).",
+            f"Этап 2.3 — результаты, все правки которых [влиты в шаблон после выхода {CURRENT_LINE}](ready.md). "
+            "Вышедшее учитывается в пункте 3 «Сделано»: "
+            + join_ru([f"[в {r.label}]({r.page})" for r in PAGED_RELEASES]) + ".",
             "", "</details>", ""]
     out += ["[Сверка полноты](completeness.md) · [результаты и статистика IWE](stats.md).", ""]
     return out
@@ -1125,7 +1147,7 @@ def stage_extra(page, staging, unreleased, unreleased_links, author_ahead, fmt_s
 
 def write_views(
     repo: Path, stamp: str, results, staging, unreleased, unreleased_links, released, author_ahead, released_links, released_counts,
-    released_042_links: dict,
+    section_links: dict,
     fmt_sha: str,
     source_date: str,
     source_text: str,
@@ -1135,7 +1157,7 @@ def write_views(
     lists = repo / layout.BOARD_DIR
     lists.mkdir(parents=True, exist_ok=True)
     testing = [s for s in staging if s["staging_status"] == "testing"]
-    notes = stage_notes(results, released, released_counts, taken_records, released_042_links)
+    notes = stage_notes(results, released, released_counts, taken_records, section_links)
     proposed = sorted(
         {
             (link["proposed"]["goal"], link["proposed"]["what"])
@@ -1204,9 +1226,7 @@ def write_views(
 
     write_shipped(repo, stamp, released, {
         "0.41.11": {key: released_label(link) for key, link in released_links.items()},
-        "0.42": {key: link_label(link) for key, link in released_042_links.items()},
-        "0.42.1": {key: link_label(link) for key, link in released_042_links.items()},
-        "0.42.2": {key: link_label(link) for key, link in released_042_links.items()},
+        **{r.name: {key: link_label(link) for key, link in section_links[r.section].items()} for r in LINKED_RELEASES},
     })
 
 
@@ -1480,12 +1500,9 @@ def public_url(value, name: str) -> str:
 
 
 def public_release(code: str, result: dict, declared: dict) -> str:
-    if result.get("status") == RELEASED_042 and result.get("released_042"):
-        return "0.42.0"  # derived from the 0.42 changelog records, not from a manual placement
-    if result.get("status") == RELEASED_0421 and result.get("released_0421"):
-        return "0.42.1"
-    if result.get("status") == RELEASED_0422 and result.get("released_0422"):
-        return "0.42.2"
+    linked_in = result.get("released_in")
+    if linked_in and result.get("status") == RELEASE_BY_NAME[linked_in].status:
+        return RELEASE_BY_NAME[linked_in].version  # derived from the changelog records, not from a manual placement
     placements = declared.get("placement")
     if not isinstance(placements, dict) or not isinstance(placements.get(code), dict):
         public_error(f"{code}: released result needs a placement mapping")
@@ -1749,10 +1766,9 @@ def main() -> int:
     released = {name: {} for name in RELEASED_RANGES}
     for ver, entries in sections.items():
         released[released_range(ver)][ver] = entries
-    # released_0_42 of the links file covers both 0.42.0 and 0.42.1 records.
-    released_0421_keys = frozenset(e["key"] for entries in released["0.42.1"].values() for e in entries)
-    released_0422_keys = frozenset(e["key"] for entries in released["0.42.2"].values() for e in entries)
-    released_042_keys = {e["key"] for entries in released["0.42"].values() for e in entries} | released_0421_keys | released_0422_keys
+    released_keys = {
+        r.name: {e["key"] for entries in released[r.name].values() for e in entries} for r in LINKED_RELEASES
+    }
     author_ahead = load_author_ahead(src / "author-ahead.yaml")
 
     if args.source_date:
@@ -1781,7 +1797,7 @@ def main() -> int:
         ],
     }
     links_file = args.repo / layout.DEVELOPER_LINKS
-    apply_links(results, developer["unreleased_links"], released_042_keys, staging, links_file, released_0421_keys, released_0422_keys)
+    apply_links(results, developer["unreleased_links"], released_keys, staging, links_file)
     declared = yaml.safe_load(links_file.read_text())
     stale_file_links = apply_file_links(
         author_ahead, declared.get("files", {}), {r["code"]: r for r in results}
@@ -1793,10 +1809,9 @@ def main() -> int:
         declared["released_0_41_11"],
         declared["placement"],
     )
+    section_links = {section: declared.get(section) or {} for section in LINK_SECTIONS}
     handoff_path = args.repo / layout.HANDOFF
-    released_versions = {
-        e["version"] for e in release_catalog.load_catalog(args.repo) if e["state"] == "released"
-    } if handoff_path.exists() else set()
+    released_versions = release_catalog.released_versions(args.repo) if handoff_path.exists() else set()
     handoff = load_handoff(handoff_path, unreleased, released_versions)
     taken_records = 0
     if handoff:
@@ -1829,7 +1844,7 @@ def main() -> int:
         author_ahead,
         declared["released_0_41_11"],
         released_counts,
-        declared["released_0_42"],
+        section_links,
         fmt_sha,
         today,
         sbg_text,
