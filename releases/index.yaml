@@ -4,6 +4,18 @@
 # state: released | testing | planned. as_of — когда состояние проверено, а не когда правили текст.
 schema_version: 1
 versions:
+  - version: "0.44"
+    state: planned
+    as_of: 2026-12-05
+    summary: новые возможности, не вошедшие в 0.43, и отложенное из 0.43; собирается после 0.43.1
+    links:
+      release: releases/0.N/0.44/README.md
+  - version: "0.43.1"
+    state: planned
+    as_of: 2026-12-05
+    summary: исправительный выпуск после 0.43, только исправления; новое ждёт 0.44 (решение Выпускающего 05.12.2026)
+    links:
+      release: releases/0.N/0.43.1/README.md
   - version: "0.43"
     state: released
     as_of: 2026-12-05
