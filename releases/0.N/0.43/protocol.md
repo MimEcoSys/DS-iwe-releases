@@ -23,12 +23,12 @@
 
 ## Порядок
 
-1. **Программы.** `python3 tools/check_decisions.py --release 0.43` здесь и `python3 scripts/check-changelog-fields.py --ref v0.43.0-rc.<K> --section 0.43` в шаблоне — без замечаний; задания «Validate Template» и обновления Linux/macOS с 0.36.3 и с 0.42.2 в запуске «Release Candidate» — успешны.
+1. **Программы.** `python3 tools/check_decisions.py --release 0.43` здесь и `python3 scripts/check-changelog-fields.py --ref v0.43.0-rc.<K> --section 0.43.0` в шаблоне — без замечаний; задания «Validate Template» и обновления Linux/macOS с 0.36.3 и с 0.42.2 в запуске «Release Candidate» — успешны.
 2. **Рецензия и аудит кода.** Рецензент выпуска и Аудитор кода (ИИ-агенты, только чтение) читают разницу `v0.42.2...v0.43.0-rc.<K>`; их находки и решения по ним — в [decisions.md](decisions.md).
 3. **Проверка сборки** — строки 1–14 ниже.
 4. **Независимая атака** — строка 15, навык шаблона `iwe-platform-redteam`, проверяющий не автор кода; вердикт — блоком `red_team` в `tests/rc.<K>/`.
 5. **Находка** — исправление на ветке выпуска и новая сборка с шага 1, либо оговорка, принятая Выпускающим и вписанная в анонс.
-6. **Слияние.** Перед слиянием: в шаблоне `bash scripts/check-release-branch-base.sh 0.43 origin --head` и здесь `python3 tools/check_decisions.py --release 0.43 --require-final --rc-tree <дерево последней сборки>`.
+6. **Слияние.** Перед слиянием: в шаблоне `bash scripts/check-release-branch-base.sh 0.43.0 origin --head` и здесь `python3 tools/check_decisions.py --release 0.43 --require-final --rc-tree <дерево последней сборки>`.
 7. **После выхода** — действия 17а–28 [чек-листа выпуска](../../../method/release-checklist.md). Перед записью итога (действие 28) запустить `python3 tools/release-checklist.py --closure --release 0.43`: пока программа называет открытые строки, выпуск не закрыт.
 
 ## Строки проверки
