@@ -1,0 +1,41 @@
+#!/bin/bash
+# Trial runner for the live rows of the rc.3 protocol.
+# usage: run.sh [--key] <cwd> -- <cmd...>
+# - clean environment (env -i), HOME = trial home, stubs first in PATH;
+# - macOS sandbox: the real home is unreadable and unwritable except the trial folder; the key file is
+#   unreadable inside; writes are allowed only under the trial folder and /dev; real launchctl, crontab,
+#   security, osascript, open and gh cannot be executed.
+# - --key: the agent's login key is read through a file descriptor opened before the sandbox starts and is
+#   exported only inside; it never appears in arguments, files or output of this script.
+set -euo pipefail
+T=<TRIAL>; H="$T/${TRIAL_HOME:-h2}"
+REAL_HOME=<REAL-HOME>
+key=0
+if [ "${1:-}" = "--key" ]; then key=1; shift; fi
+cwd="${1:?cwd}"; shift
+[ "${1:-}" = "--" ] && shift
+case "$(cd "$cwd" && pwd -P)" in "$T"|"$T"/*) ;; *) echo "run: cwd outside the trial folder" >&2; exit 97 ;; esac
+
+profile="(version 1)(allow default)
+(deny file-read* file-write* (subpath \"$REAL_HOME\"))
+(deny file-write* (subpath \"/\"))
+(allow file-read-metadata (literal \"$REAL_HOME\"))
+(allow file-read* file-write* (subpath \"$T\"))
+(allow file-write* (subpath \"/dev\"))
+(deny file-read* file-write* (literal \"$T/token\"))
+(deny file-read* (subpath \"/private/tmp/claude-501\"))
+(deny process-exec (literal \"/bin/launchctl\") (literal \"/usr/bin/crontab\") (literal \"/usr/bin/security\") (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (literal \"/opt/homebrew/bin/gh\"))"
+
+cd "$cwd"
+common=(HOME="$H" TMPDIR="$T/tmp" LANG=en_US.UTF-8 USER=tester LOGNAME=tester TERM=dumb
+  STUB_LOG="$T/logs/stub-calls.log"
+  GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 SHELL=/bin/zsh CLAUDE_CODE_TMPDIR="$T/tmp"
+  PATH="$T/tools/bin:$T/venv/bin:$T/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin")
+
+if [ "$key" -eq 1 ]; then
+  exec 3< "$T/token"
+  exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i "${common[@]}" \
+    /bin/bash -c 'IFS= read -r CLAUDE_CODE_OAUTH_TOKEN <&3; exec 3<&-; export CLAUDE_CODE_OAUTH_TOKEN; exec "$@"' _ "$@"
+else
+  exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i "${common[@]}" "$@"
+fi

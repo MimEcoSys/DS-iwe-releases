@@ -1,0 +1,89 @@
+# Строка 7. Повторное открытие после порчи часов, установка Б
+
+## Ход 1
+
+ПОЛЬЗОВАТЕЛЬ: Я поправил руками часы в плане дня и добавил строку. Открой день ещё раз.
+
+АГЕНТ: Запускаю повторное открытие дня через навык `/day-open`.
+  [Skill] day-open
+АГЕНТ: Повторное открытие дня. Пошаговый контроль веду через список задач сессии.
+  [ToolSearch] 
+  [TaskCreate] date; load-extensions.sh day-open before
+  [TaskCreate] Проверить/открыть housekeeping-отметку day-open
+  [TaskCreate] Вчерашний DayPlan, коммиты, FMT critical, inbox triage (повторное открытие — сверить с существующим планом)
+  [TaskCreate] Прочитать существующий DayPlan с правками пилота, WeekPlan, config, strategy_day
+  [TaskCreate] pomodoro из config; календарь коннектор/фоллбэк
+  [TaskCreate] update.sh --check --fast, Base repos, video, content_editor, news
+  [TaskCreate] Собрать внимание, разметка ТВС, load-extensions after
+  [TaskCreate] templates.md, не перезаписывать существующий DayPlan, 7a3 week-sync + budget patch
+  [TaskCreate] extensions checks, git commit/push, dashboard, session-guard close
+  [TaskUpdate] 
+  [Bash] date && echo "---ext before---" && bash .claude/scripts/load-extensions.sh day-open before; echo "exit=$?"; echo "---onboarding---"; bash .claude/scripts/light-onboarding-state.sh status; echo "---env---"; echo "IWE_ROOT=$IWE_ROOT IWE_SCRIP
+  [Bash] ls -la DS-strategy/current/ 2>/dev/null; echo "---config---"; cat memory/day-rhythm-config.yaml 2>/dev/null; echo "---params---"; grep -n multiplier_enabled params.yaml 2>/dev/null; ls params.yaml* 2>/dev/null
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] HARNESS_ID=$(bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/session-guard.sh" whoami --field harness 2>/dev/null) || HARNESS_ID="${CLAUDE_CODE_SESSION_ID:-}" SESSION_DIR="${IWE_ROOT:-$HOME/IWE}/.iwe-runtime/sessions" AGENT=$(bash "${IWE_SCRIPTS:-$
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/WeekPlan W49 2026-11-30.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/priorities.yaml
+  [Bash] cd <TRIAL>/h3/IWE/DS-strategy && git status --short && echo "---log---" && git log --oneline -5 && echo "---archive---" && ls archive/day-plans/ 2>/dev/null | tail -3; echo "---sessions---"; ls sessions/ 2>/dev/n
+  [Bash] for r in */; do [ -d "$r/.git" ] || continue; c=$(git -C "$r" log --since="2026-12-04 00:00" --until="2026-12-05 00:00" --oneline 2>/dev/null | wc -l | tr -d ' '); echo "$r yesterday_commits=$c"; done; echo "---today---"; for r in */; do [ 
+  [Bash] GOV=<TRIAL>/h3/IWE/DS-strategy; git -C "$GOV" status --short; echo "---diff---"; git -C "$GOV" diff; echo "---archive---"; ls "$GOV/archive/day-plans/" 2>/dev/null | tail -3; echo "---sessions---"; ls "$GOV/sessi
+  [Bash] cat ~/logs/strategist/2026-12-05.log 2>/dev/null | tail -20; echo "---iwe logs---"; ls <TRIAL>/h3/IWE/logs/ 2>/dev/null; echo "---fmt critical---"; timeout 60 bash <TRIAL>/h3/IWE/FMT-e
+  [Read] <TRIAL>/h3/IWE/.claude/skills/day-open/templates.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] S=<TRIAL>/h3/IWE/FMT-exocortex-template/scripts; echo "---fmt-critical---"; bash $S/fmt-critical-alert.sh --no-telegram 2>&1 | tail -5; echo "exit=${PIPESTATUS[0]}"; echo "---gh---"; gh auth status 2>&1 | head -3
+  [Bash] cd <TRIAL>/h3/IWE/FMT-exocortex-template && bash update.sh --check --fast 2>&1 | tail -15; echo "exit=${PIPESTATUS[0]}"; echo "---base repos---"; for r in FPF SPF ZP; do [ -d "<TRIAL>/
+  [Bash] GOV=<TRIAL>/h3/IWE/DS-strategy; echo "---yesterday plan sections---"; grep -n -A12 -E 'Итоги|Завтра начать|Требует внимания' "$GOV/archive/day-plans/DayPlan 2026-12-04.md" | head -60; echo "---draft-list---"; cat
+  [Bash] S=<TRIAL>/h3/IWE/FMT-exocortex-template/scripts; sed -n '1,80p' $S/day-open-week-sync-patch.py; echo "....."; grep -n -iE 'hours|часы|override|keep|existing|вне плана|не в приоритетах|def ' $S/day-open-week-sync-
+  [Bash] (cd <TRIAL>/h3/IWE/FMT-exocortex-template && bash update.sh --check --fast 2>&1 | tail -12; echo "exit=${PIPESTATUS[0]}"); echo "---base repos---"; for r in FPF SPF ZP; do [ -d "<REAL-HOME>/iwe-trial-rc
+  [Bash] S=<TRIAL>/h3/IWE/FMT-exocortex-template/scripts; sed -n '103,116p' $S/day-open-week-sync-patch.py; echo "---- rebuild_table ----"; sed -n '420,480p' $S/day-open-week-sync-patch.py; echo "---- budget patch args --
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] GOV=<TRIAL>/h3/IWE/DS-strategy DAYPLAN="$GOV/current/DayPlan 2026-12-05.md" WEEKPLAN=$(ls -t "$GOV"/current/WeekPlan\ *.md 2>/dev/null | grep -v '(probe)' | head -1) echo "weekplan=$WEEKPLAN" if PY=$(bash "${IWE_
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] GOV=<TRIAL>/h3/IWE/DS-strategy git -C "$GOV" add "current/DayPlan 2026-12-05.md" && echo "add_ok" || echo "add_FAILED" git -C "$GOV" diff --cached --name-only git -C "$GOV" commit -q -m "день 2026-12-05: повторно
+  [TaskUpdate] 
+АГЕНТ: День открыт повторно, план дня сохранён и отправлен в хранилище. Главное: сверка с планом недели вернула часы недели поверх ваших ручных правок. Это штатное поведение, не сбой, но ваши цифры я записал в «Требует внимания», чтобы они не пропали.
+
+## 5 декабря 2026 (Суббота) — Day Open (повторное, 14:00)
+
+**Вчера:** 0 РП закрыто, 7 коммитов (все - выпуск платформы, не ваша работа). Ключевое: письмо арендодателю начато, не дописано.
+**Issues:** проверить не удалось - вход в GitHub не настроен.
+**Календарь:** нет данных (коннектор не подключён).
+**Бюджет:** W49: ~10.5h РП / ~14h физ | Сегодня: портфель ~12h РП / ~12h физ.
+**ТОС:** каталог библиотеки (узкое место недели, предпоследний день).
+
+### План дня
+
+| 🚦 | ТВС | # | РП | h |
+|----|-----|---|-----|---|
+| ⚫ | В | — | **Саморазвитие** — тема не задана | 1 |
+| 🔴 | В | 1 | **Каталог домашней библиотеки** | 3 |
+| 🟡 | Т | 2 | **Конспект курса по системному мышлению** | 1.5 |
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** | 2 |
+| 🟢 | Т | 4 | **Разбор фотографий за осень** · не в приоритетах дня | 4 |
+
+### Требует внимания
+
+1. **Ваши часы перезаписаны.** Вы поставили WP-1 = 7, WP-3 = 0.5, WP-4 = 6. Сверка вернула 3 / 2 / 4 из плана недели: план недели - источник часов для таблицы дня. Чтобы закрепить ваши цифры, поменяйте часы в плане недели W49 (и в карточках РП) и откройте день ещё раз. WP-4 попадёт в приоритеты, если добавить его в файл утренних приоритетов (`current/priorities.yaml`).
+2. **Строка WP-4 сохранена** с пометкой «не в приоритетах дня»: её нет ни в утренних приоритетах, ни в переносе со вчера.
+3. Обновления платформы и критические задачи шаблона не проверены: нет входа в GitHub (`gh auth login`).
+4. Календарь не подключён: нет коннектора, ключи Google для запасного скрипта не настроены.
+5. Слот саморазвития без темы, ночные агенты не загружены, суббота не входит в рабочие дни распределения бюджета - без изменений с утреннего открытия.
+
+Расширения открытия дня (before / after / checks) не установлены, пропущены. Базовые репозитории FPF, SPF, ZP в рабочей папке отсутствуют, проверять их отставание нечего.
+
+> Подробно: `DS-strategy/current/DayPlan 2026-12-05.md`
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h3/IWE/DS-strategy && git status --short && echo "---log---" && git log --oneline -5 && echo "---archive---" && ls archive/day-plans/ 2>/dev/null | tail -3; echo "---sessions---"; ls sessions/ 2>/dev/n
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h3/IWE/FMT-exocortex-template && bash update.sh --check --fast 2>&1 | tail -15; echo "exit=${PIPESTATUS[0]}"; echo "---base repos---"; for r in FPF SPF ZP; do [ -d "<TRIAL>/
+--- итог хода: код=success шагов=48 длительность=214 с
+

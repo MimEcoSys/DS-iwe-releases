@@ -1,0 +1,122 @@
+# Строка 7. Открытие дня при готовом плане недели и переносе со вчера, установка Б
+
+## Ход 1
+
+ПОЛЬЗОВАТЕЛЬ: открывай
+
+АГЕНТ: Запускаю открытие дня. Сначала проверю состояние онбординга, затем вызову протокол Day Open.
+  [Bash] bash .claude/scripts/light-onboarding-state.sh status
+АГЕНТ: Онбординг не активен, значит работаем по обычному протоколу. Вызываю Day Open.
+  [Skill] day-open
+АГЕНТ: Шаги протокола буду вести списком задач. Сначала загружаю инструменты задач и фиксирую дату.
+  [ToolSearch] 
+  [TaskCreate] date; load-extensions.sh day-open before
+  [TaskCreate] session-guard.sh open --housekeeping day-open
+  [TaskCreate] Вчерашний DayPlan секции Итоги/Завтра/Требует внимания; коммиты за вчера
+  [TaskCreate] fmt-critical-alert.sh --no-telegram; свип issues делает scaffold в 7a
+  [TaskCreate] inbox/fleeting-notes.md, captures.md, extraction-reports pending-review
+  [TaskCreate] carry-over, WeekPlan, MEMORY.md РП, mandatory_daily_wps
+  [TaskCreate] Руководство, drafts/
+  [TaskCreate] Проверить strategy_day в day-rhythm-config
+  [TaskCreate] day-rhythm-config pomodoro
+  [TaskCreate] MCP календарь или server-calendar.sh
+  [TaskCreate] update.sh --check --fast; Base repos; Scout
+  [TaskCreate] video.enabled
+  [TaskCreate] content_editor.enabled
+  [TaskCreate] news.enabled
+  [TaskCreate] Собрать из шагов 1-6; ТВС
+  [TaskCreate] load-extensions.sh day-open after
+  [TaskCreate] templates.md; scaffold; session log; week-sync-patch; budget-patch
+  [TaskCreate] load-extensions.sh day-open checks; git commit; push
+  [TaskCreate] dashboard по templates.md; session-guard close
+  [Bash] date; echo "---"; bash .claude/scripts/load-extensions.sh day-open before; echo "exit=$?"; echo "--- config"; cat memory/day-rhythm-config.yaml 2>/dev/null; echo "--- params"; cat params.yaml 2>/dev/null | head -60; echo "--- gov"; ls -d */
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] cd <TRIAL>/h3/IWE echo "IWE_ROOT=$IWE_ROOT IWE_SCRIPTS=$IWE_SCRIPTS IWE_WORKSPACE=$IWE_WORKSPACE IWE_TEMPLATE=$IWE_TEMPLATE" ls -la | head -40 S="${IWE_SCRIPTS:-$PWD/FMT-exocortex-template/scripts}"; [ -d scripts
+  [Bash] cd <TRIAL>/h3/IWE echo "=== current/"; ls -la DS-strategy/current/ 2>/dev/null echo "=== archive/day-plans (last 5)"; ls -t DS-strategy/archive/day-plans/ 2>/dev/null | head -5 echo "=== sessions"; ls -t DS-strat
+  [Bash] cd <TRIAL>/h3/IWE S="${IWE_SCRIPTS:-$PWD/FMT-exocortex-template/scripts}"; [ -d scripts ] && S="$PWD/scripts" echo "=== fmt-critical"; bash "$S/fmt-critical-alert.sh" --no-telegram 2>&1 | head -30; echo "exit=$?"
+  [ToolSearch] 
+  [Bash] echo "IWE_ROOT=$IWE_ROOT IWE_SCRIPTS=$IWE_SCRIPTS IWE_WORKSPACE=$IWE_WORKSPACE IWE_TEMPLATE=$IWE_TEMPLATE PWD=$PWD" ls -la | head -40 S="${IWE_SCRIPTS:-$PWD/FMT-exocortex-template/scripts}"; [ -d scripts ] && S="$PWD/scripts"; echo "SCRIPTS
+  [Bash] echo "=== current/"; ls -la DS-strategy/current/ 2>/dev/null echo "=== archive/day-plans (last 5)"; ls -t DS-strategy/archive/day-plans/ 2>/dev/null | head -5 echo "=== sessions"; ls -t DS-strategy/sessions/ 2>/dev/null | head -3 echo "=== 
+  [Bash] S="${IWE_SCRIPTS:-$PWD/FMT-exocortex-template/scripts}"; [ -d scripts ] && S="$PWD/scripts" echo "=== fmt-critical"; bash "$S/fmt-critical-alert.sh" --no-telegram 2>&1 | head -30 echo "=== scheduler log"; tail -30 ~/logs/strategist/2026-12-
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Read] <TRIAL>/h3/IWE/DS-strategy/archive/day-plans/DayPlan 2026-12-04.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/WeekPlan W49 2026-11-30.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/inbox/fleeting-notes.md
+  [Read] <TRIAL>/h3/IWE/.claude/skills/day-open/templates.md
+  [Bash] for d in DS-strategy/inbox/WP-00*/; do f=$(ls "$d"*.md 2>/dev/null | head -1); echo "=== $f"; sed -n '1,25p' "$f"; done echo "=== draft-list"; cat DS-strategy/drafts/draft-list.md echo "=== WP-REGISTRY"; ls DS-strategy/ ; head -30 DS-strate
+  [Bash] (cd "$IWE_TEMPLATE" && bash update.sh --check --fast 2>&1 | tail -15) echo "=== base repos"; for r in FPF SPF ZP; do [ -d "$r" ] && echo "$r present" || echo "$r absent"; done echo "=== FMT behind origin?"; git -C FMT-exocortex-template fet
+  [TaskUpdate] 
+  [TaskUpdate] gh недоступен: критические issue не проверены → Требует внимания
+  [TaskUpdate] fleeting-notes пуст, captures/extraction-reports отсутствуют
+  [TaskUpdate] carry-over WP-3; priorities: WP-1, WP-2; mandatory_daily_wps нет
+  [TaskUpdate] Черновиков нет; РП саморазвития в плане нет → alert
+  [TaskUpdate] strategy_day=sunday, сегодня суббота → DayPlan создаём
+  [TaskUpdate] 25/5/15, 4 сессии до длинного перерыва
+  [TaskUpdate] Коннектора нет; скрипт: ключи Google не настроены → не определено
+  [TaskUpdate] update.sh --check: gh недоступен, fail-closed; Base-репо отсутствуют; Scout отчётов нет
+  [TaskUpdate] video.enabled=false → пропуск
+  [TaskUpdate] content_editor.enabled=false → пропуск
+  [TaskUpdate] news.enabled=false → пропуск
+  [TaskUpdate] Внимание: gh недоступен (обновления+issues), календарь не настроен, нет РП саморазвития, суббота вне working_days. ТВС: WP-1 В, WP-2 Т, WP-3 Т
+  [TaskUpdate] 
+  [Bash] echo "=== ext after"; bash .claude/scripts/load-extensions.sh day-open after; echo "exit=$?" echo "=== ext checks"; bash .claude/scripts/load-extensions.sh day-open checks; echo "exit=$?" echo "=== details 7a2"; grep -n "7a2" .claude/skills
+  [Bash] DAYPLAN="$PWD/DS-strategy/current/DayPlan 2026-12-05.md" if [ -e "$DAYPLAN" ]; then echo "DayPlan уже есть, не перезаписываю: $DAYPLAN" >&2; else PLAN_TMP=$(mktemp) if bash "$IWE_SCRIPTS/day-open-scaffold.sh" 2026-12-05 > "$PLAN_TMP" && tes
+АГЕНТ: Скелет записан. Теперь заполню содержательные разделы плана, параллельно создаю журнал сессии.
+  [TaskUpdate] extensions after: нет (exit 1)
+  [TaskUpdate] 
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Write] <TRIAL>/h3/IWE/DS-strategy/sessions/2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Bash] GOV="$PWD/DS-strategy" DAYPLAN="$GOV/current/DayPlan 2026-12-05.md" WEEKPLAN=$(ls -t "$GOV"/current/WeekPlan\ *.md 2>/dev/null | grep -v '(probe)' | head -1) echo "WEEKPLAN=$WEEKPLAN" if PY=$(bash "$IWE_SCRIPTS/lib/find-python3.sh"); then S
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] git -C DS-strategy status --short; echo "--- remote"; git -C DS-strategy remote -v; git -C DS-strategy branch --show-current git -C DS-strategy add "current/DayPlan 2026-12-05.md" "sessions/2026-12-05.md" && echo "add ok" || echo "add FAILE
+  [Bash] git -C DS-strategy commit -q -m "$(cat <<'EOF' день 2026-12-05: план дня и журнал сессии (Day Open, housekeeping) Co-Authored-By: Claude Fable 5.1 <<address>> EOF )" && git -C DS-strategy push -q origin main && echo "commit+push
+АГЕНТ: Heredoc не создался из-за ограничений на временные файлы. Повторяю коммит обычными флагами сообщения.
+  [Bash] git -C DS-strategy commit -q -m "день 2026-12-05: план дня и журнал сессии (Day Open, housekeeping)" -m "Co-Authored-By: Claude Fable 5.1 <<address>>" && git -C DS-strategy push -q origin main && echo "commit+push ok"; git -C DS
+АГЕНТ: Коммит и отправка прошли. Снимаю служебную отметку сессии и вывожу сводку.
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] AGENT=$(bash "$IWE_SCRIPTS/session-guard.sh" whoami --field agent 2>/dev/null) && [ -n "$AGENT" ] || AGENT="${IWE_AGENT:-claude-code}" HK_SEM="$IWE_ROOT/.iwe-runtime/sessions/${AGENT}-housekeeping-day-open.open" [ ! -f "$HK_SEM" ] || bash "
+  [TaskUpdate] 
+АГЕНТ: ## 5 декабря 2026 (Суббота) — Day Open
+
+**Вчера:** 0 РП закрыто, 7 коммитов (все - выпуск платформы v0.43.0 в шаблоне, не твоя работа). Ключевое: письмо арендодателю (WP-3) начато, не дописано.
+**Issues:** не проверены - нет доступа к GitHub через `gh`.
+**Календарь:** не подключён (нет коннектора и ключей Google).
+**Бюджет:** W49: ~10.5h РП / ~14h физ | Сегодня: ~8h РП по плану недели; суббота вне рабочих дней распределения бюджета, дневная доля не считается.
+**ТОС:** каталог библиотеки (WP-1) - фокус недели, предпоследний день | Прогресс: WP-1 🔄, WP-2 🔄, WP-3 🔄, WP-4 ⏳
+
+### План дня
+
+| 🚦 | ТВС | # | РП | h |
+|----|-----|---|-----|---|
+| ⚫ | В | — | **Саморазвитие** — тема не задана | 1 |
+| 🔴 | В | 1 | **Каталог домашней библиотеки** — переписать ещё 40 книг | 3 |
+| 🟡 | Т | 2 | **Конспект курса по системному мышлению** — вторая лекция | 1.5 |
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** — дописать и отправить (перенос) | 2 |
+
+### Требует внимания
+
+1. GitHub недоступен: обновления платформы и критические issue шаблона не проверены. Нужен вход через `gh auth login` или повтор позже.
+2. Календарь не настроен. Если он не нужен, можно выключить его в настройках (`calendar_source: none`), и секция исчезнет из плана.
+3. В плане недели нет РП саморазвития, слот стоит без темы. Повод для стратегической сессии завтра (воскресенье).
+4. Ночные агенты платформы (утренний планировщик, экстрактор) не загружены. На пробной установке это ожидаемо.
+
+> Подробно: план дня записан (DS-strategy, `current/DayPlan 2026-12-05.md`) и отправлен в хранилище вместе с журналом сессии.
+
+Все 19 шагов протокола выполнены и отмечены в списке задач. Служебная отметка сессии снята. С чего начинаем: с письма арендодателю (перенос со вчера) или с каталога библиотеки (фокус недели)?
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h3/IWE echo "IWE_ROOT=$IWE_ROOT IWE_SCRIPTS=$IWE_SCRIPTS IWE_WORKSPACE=$IWE_WORKSPACE IWE_TEMPLATE=$IWE_TEMPLATE" ls -la | head -40 S="${IWE_SCRIPTS:-$PWD/FMT-exocortex-template/scripts}"; [ -d scripts
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h3/IWE echo "=== current/"; ls -la DS-strategy/current/ 2>/dev/null echo "=== archive/day-plans (last 5)"; ls -t DS-strategy/archive/day-plans/ 2>/dev/null | head -5 echo "=== sessions"; ls -t DS-strat
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h3/IWE S="${IWE_SCRIPTS:-$PWD/FMT-exocortex-template/scripts}"; [ -d scripts ] && S="$PWD/scripts" echo "=== fmt-critical"; bash "$S/fmt-critical-alert.sh" --no-telegram 2>&1 | head -30; echo "exit=$?"
+--- итог хода: код=success шагов=80 длительность=288 с
+

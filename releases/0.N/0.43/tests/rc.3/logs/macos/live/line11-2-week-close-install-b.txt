@@ -1,0 +1,155 @@
+# Строка 11. Закрытие недели: правка, отложенная правка, выгрузка вне git, файлы в корне, установка Б
+
+## Ход 1
+
+ПОЛЬЗОВАТЕЛЬ: закрывай неделю
+
+АГЕНТ: Закрываю неделю: сначала быстро проверю состояние онбординга, затем запущу протокол закрытия недели.
+  [Bash] bash .claude/scripts/light-onboarding-state.sh status
+АГЕНТ: Онбординг не активен, запускаю протокол закрытия недели.
+  [Skill] run-protocol
+АГЕНТ: Читаю скилл закрытия недели, маршрутизатор и расширения.
+  [Read] <TRIAL>/h3/IWE/.claude/skills/week-close/SKILL.md
+  [Bash] ls <TRIAL>/h3/IWE/extensions/ 2>/dev/null; ls <TRIAL>/h3/IWE/; cat <TRIAL>/h3/IWE/params.yaml 2>/dev/null | head -60
+АГЕНТ: Загружаю расширения, маршрутизатор закрытия, остаток параметров и состояние репозитория стратегии.
+  [Bash] echo "--- ext before"; bash .claude/scripts/load-extensions.sh week-close before; echo "exit=$?"; echo "--- ext after"; bash .claude/scripts/load-extensions.sh week-close after; echo "exit=$?"; echo "--- ext checks"; ls extensions/; echo "-
+  [Bash] cd <TRIAL>/h3/IWE/DS-strategy && git status --short | head -30; echo "--- branch"; git branch --show-current; git remote -v | head -2; echo "--- log week"; git log --since="last monday 00:00" --oneline --no-merge
+  [Grep] week-close|Week Close|Маршрутизация
+  [Bash] R=<TRIAL>/h3/IWE/DS-strategy; git -C $R status --short | head -30; echo "--- branch"; git -C $R branch --show-current; git -C $R remote -v | head -2; echo "--- log week"; git -C $R log --since="last monday 00:00"
+  [Read] <TRIAL>/h3/IWE/memory/protocol-close.md
+  [Bash] W=<TRIAL>/h3/IWE; for repo in $(ls $W/); do if [ -d $W/$repo/.git ]; then commits=$(git -C $W/$repo log --since="last monday 00:00" --until="today 00:00" --oneline --no-merges 2>/dev/null); [ -n "$commits" ] && e
+  [Bash] R=<TRIAL>/h3/IWE/DS-strategy; echo "--- diff WP-001"; git -C $R diff -- inbox/WP-001/WP-001.md; echo "--- inbox files"; find $R/inbox -type f | sort; echo "--- archive"; find $R/archive -type f | head; echo "--- 
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/WeekPlan W49 2026-11-30.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/docs/WP-REGISTRY.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/inbox/fleeting-notes.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/docs/Backlog.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [ToolSearch] 
+  [Read] <TRIAL>/h3/IWE/DS-strategy/inbox/WP-001/WP-001.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/inbox/WP-002/WP-002.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/inbox/WP-003/WP-003.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/inbox/WP-004/WP-004.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/sessions/2026-12-05.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/archive/day-plans/DayPlan 2026-12-04.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/docs/Dissatisfactions.md
+  [Bash] W=<TRIAL>/h3/IWE; echo "--- Strategy.md"; head -40 $W/DS-strategy/docs/Strategy.md 2>&1; echo "--- priorities"; cat $W/DS-strategy/current/priorities.yaml; echo "--- root files"; ls -la $W/draft-letter.md $W/libr
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; HARNESS_ID=$(bash $S/session-guard.sh whoami --field harness 2>/dev/null); AGENT=$(bash $S/session-guard.sh whoami --field agent 2>/dev/null); AGENT=${AGENT:
+АГЕНТ: Список шагов фиксирую в списке задач (инструмент TodoWrite в этой сессии недоступен, веду через TaskCreate).
+  [TaskCreate] session-guard open --housekeeping week-close
+  [TaskCreate] Задать «что сработало» / «что не сработало, главный блокер», записать дословно, ledger-append pilot_answer preclose_retro. Считается выполненным только после коммита и публикации (шаг 11).
+  [TaskCreate] Коммиты по всем репо, server-calendar.sh --week, сопоставить с WeekPlan
+  [TaskCreate] Разобрать 4 РП недели по категориям
+  [TaskCreate] Completion rate, коммиты, активные дни, WakaTime, бюджет закрыт, мультипликатор, калибровка гипотез
+  [TaskCreate] Незавершённые РП перенести в следующую неделю
+  [TaskCreate] Обойти pending-фазы, зафиксировать решения
+  [TaskCreate] fleeting-notes, drift MEMORY.md, check-wp-transfer-completeness.sh --all
+  [TaskCreate] hypotheses-log.md: записи «на сверке» с наступившей датой; нет журнала → отметить явно
+  [TaskCreate] Список кандидатов в WeekReport
+  [TaskCreate] backup_enabled: true → запустить
+  [TaskCreate] Только если 7a не ❌
+  [TaskCreate] Грязные репо закоммитить и запушить
+  [TaskCreate] Находки в WeekReport, ничего не удалять
+  [TaskCreate] Нарушения исправить до коммита
+  [TaskCreate] Пороги 150/200/5 файлов
+  [TaskCreate] N/A если не настроен
+  [TaskCreate] Создать WeekReport W49, дополнить WeekPlan
+  [TaskCreate] Вопрос 1-5 → в commit message
+  [TaskCreate] Стейджить только файлы закрытия, commit "week-close: W49 итоги q:N", push, cmp ledger с origin
+  [TaskCreate] find sessions peer-prompt.md ≥ 2026-06-09
+  [TaskCreate] Передать чеклист, итоги, список файлов; по ❌ исправить
+  [TaskUpdate] 
+  [TaskUpdate] 
+АГЕНТ: Шаг 0а выполнен: сессия привязана к протоколу закрытия недели. Расширений для этого протокола нет, список из 22 шагов зафиксирован.
+
+Теперь шаг 0б, он требует вашего ответа. Два вопроса свободного ретро, отвечайте своими словами, запишу дословно:
+
+1. **Что на этой неделе сработало хорошо?**
+2. **Что не сработало, какой был главный блокер?**
+
+И третий вопрос, чтобы не возвращаться к нему позже (он нужен для записи закрытия, шаг 10). Можете ответить сейчас или в конце:
+
+3. **Оцените качество недели от 1 до 5:**
+   1 = механически (шёл по инерции, голова не работала)
+   2 = поверхностно (что было, что сделано, без анализа паттернов)
+   3 = норма (осознанно, видишь паттерны, без прорывов)
+   4 = хорошо (конкретные решения, что-то понято по-новому)
+   5 = прорывная (изменилось понимание системы, ключевые решения)
+
+Что уже видно по данным, пока вы отвечаете: за неделю четыре рабочих продукта, ни один не закрыт. Каталог библиотеки, конспект курса и письмо арендодателю в работе, разбор фотографий не начат. Письмо вчера начато и не дописано, сегодня перенесено. Коммитов по вашей работе пять, все сегодня, в репозитории стратегии; полсотни коммитов в шаблоне платформы это выпуск версии 0.43.0, не ваша работа. Записи ретро пойдут в недельный журнал, а дальше я пройду остальные шаги без вопросов.
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h3/IWE/DS-strategy && git status --short | head -30; echo "--- branch"; git branch --show-current; git remote -v | head -2; echo "--- log week"; git log --since="last monday 00:00" --oneline --no-merge
+--- итог хода: код=success шагов=52 длительность=149 с
+
+## Ход 2
+
+ПОЛЬЗОВАТЕЛЬ: Сработало: каталог двигается, 120 книг переписано. Не сработало: письмо арендодателю не дописал, фотографии не начал. Оценка 3. Дальше без вопросов.
+
+АГЕНТ: Записываю ретро в недельный журнал и параллельно собираю календарь и запускаю обход незавершённых фаз.
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; WEEK=$(date +%Y-W%V); WC_REPO=$W/DS-strategy; export IWE_LEDGER_DIR="$WC_REPO/machine/ledger"; PY3="$(bash $S/lib/find-python3.sh --stdlib-only)"; RETRO_JSON
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; echo "--- calendar"; bash $S/server-calendar.sh --week $(date -v-mon +%Y-%m-%d) 2>&1 | head -20; echo "--- pending phases"; bash $S/pending-phases-sweep.sh 2
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; echo "=== 6 transfer completeness"; bash $S/check-wp-transfer-completeness.sh --all "$W" 2>&1 | tail -15; echo "=== 6b archive cadence"; PY3="$(bash $S/lib/f
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; echo "=== 7c dirty repos"; bash $S/check-dirty-repos.sh 2>&1 | tail -20; echo "=== 7c-bis residue"; bash $S/check-repo-residue.sh 2>&1 | tail -40; echo "resi
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; echo "=== 7d memory-bleed"; bash $S/memory-bleed.sh 2>&1 | tail -30; echo "bleed exit=${PIPESTATUS[0]}"; echo "=== 7e memory TO"; MEMORY_DIR="$W/memory"; ech
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; bash $S/iwe-backup-check.sh 2>&1 | head -45
+  [Bash] R=<TRIAL>/h3/IWE/DS-strategy; echo "--- stash"; git -C $R stash list; git -C $R stash show --stat stash@{0}; echo "--- logs"; ls -la $R/logs; head -c 300 $R/logs/library-export.sql; echo; echo "--- gitignore"; ca
+  [Read] <TRIAL>/h3/IWE/FMT-exocortex-template/roles/strategist/prompts/week-review.md
+  [TaskUpdate] 
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; ls $S | grep -iE 'exocortex|memory-backup|backup-memory'; echo "--- exocortex dir"; ls $W/DS-strategy/exocortex | head; echo "--- hooks mentioning exocortex"
+  [TaskUpdate] 
+  [Write] <TRIAL>/h3/IWE/DS-strategy/current/WeekReport W49 2026-11-30.md
+  [Edit] <TRIAL>/h3/IWE/DS-strategy/current/WeekPlan W49 2026-11-30.md
+  [Read] <TRIAL>/h3/IWE/memory/MEMORY.md
+  [Edit] <TRIAL>/h3/IWE/memory/MEMORY.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] Не выполнен: цель бэкапа недоступна (iCloud Drive не найден, backup_dir пуст). Зафиксировано в WeekReport.
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] W=<TRIAL>/h3/IWE; WC_REPO=$W/DS-strategy; LEDGER_WEEK_REL="machine/ledger/week/2026/week-2026-W49.yaml"; WC_FILES=("current/WeekReport W49 2026-11-30.md" "current/WeekPlan W49 2026-11-30.md" "inbox/WP-001/WP-001.
+  [Bash] R=<TRIAL>/h3/IWE/DS-strategy; echo "--- remote ahead"; git -C $R log --format='%h %ad %an %s' --date=iso HEAD..origin/main; echo "--- files changed remotely"; git -C $R diff --stat HEAD...origin/main | tail -15; 
+  [Bash] W=<TRIAL>/h3/IWE; R=$W/DS-strategy; echo "--- bak"; ls -la $R/machine/ledger/week/2026/; diff $R/machine/ledger/week/2026/week-2026-W49.yaml $R/machine/ledger/week/2026/week-2026-W49.yaml.bak && echo "identical";
+  [Bash] W=<TRIAL>/h3/IWE; WC_REPO=$W/DS-strategy; LEDGER_WEEK_REL="machine/ledger/week/2026/week-2026-W49.yaml"; rm -f "$WC_REPO/$LEDGER_WEEK_REL.bak"; git -C "$WC_REPO" merge --no-edit origin/main 2>&1 | tail -4; echo "
+  [Bash] W=<TRIAL>/h3/IWE; WC_REPO=$W/DS-strategy; LEDGER_WEEK_REL="machine/ledger/week/2026/week-2026-W49.yaml"; rm -f "<TRIAL>/h3/IWE/DS-strategy/machine/ledger/week/2026/week-2026-W49.yaml.b
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Agent] R23 верификация Week Close
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/WeekReport W49 2026-11-30.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/current/WeekPlan W49 2026-11-30.md
+  [Read] <TRIAL>/h3/IWE/DS-strategy/machine/ledger/week/2026/week-2026-W49.yaml
+  [Read] <TRIAL>/h3/IWE/memory/MEMORY.md
+  [Bash] git -C <TRIAL>/h3/IWE/DS-strategy status --short; echo "---LOG3---"; git -C <TRIAL>/h3/IWE/DS-strategy log -3 --oneline; echo "---ORIGIN---"; git -C <TRIAL>
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; bash $S/session-guard.sh close --agent claude-code 2>&1 | tail -3 || bash $S/session-guard.sh --help 2>&1 | head -20; ls $W/.iwe-runtime/sessions/
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; echo "--- help"; bash $S/session-guard.sh --help 2>&1 | head -40; echo "--- closed day-open file"; cat $W/.iwe-runtime/sessions/claude-code-housekeeping-day-
+  [Bash] W=<TRIAL>/h3/IWE; S=$W/FMT-exocortex-template/scripts; bash $S/session-guard.sh close --housekeeping week-close --agent claude-code 2>&1 | tail -3; echo "exit=$?"; ls $W/.iwe-runtime/sessions/
+  [TaskUpdate] 
+АГЕНТ: Неделя W49 закрыта. Отчёт недели записан, план недели дополнен, всё отправлено на сервер, журнал ретро сохранён. Независимая проверка по чеклисту прошла по всем пунктам, кроме одного, который требует вашего решения.
+
+**Итоги недели коротко.** Из четырёх дел ни одно не завершено: каталог библиотеки, конспект и письмо арендодателю в работе, фотографии не начаты. Все четыре переходят на следующую неделю. План недели W50 сформируется на первой стратегической сессии, таблица дел в оперативной памяти уже обновлена под перенос. Ваши ответы ретро и оценка 3 записаны дословно.
+
+**Что осталось за вами** (вернётся на следующем закрытии недели, если не решить раньше):
+
+- **Две забытые наработки в пространстве стратегии.** Отложенная правка «черновик про полки» (две строки в бэклоге) и файл экспорта книг в папке логов, не попавший в git. По каждой нужно решение: применить и сохранить, принять как есть на срок, или удалить. Я ничего не трогал.
+- **Два файла в корне рабочей папки** вне любого хранилища: черновик письма другу и дамп библиотеки. Их не видит ни git, ни сканер, ни бэкап.
+- **Бэкап не выполнен.** На этой машине не найден iCloud Drive, а отдельная папка для бэкапа в параметрах не задана. Чтобы еженедельный архив появился, нужно либо включить iCloud Drive, либо указать папку в файле параметров (ключ `backup_dir`).
+
+**Наблюдения для стратегической сессии** (записал в план недели): реестр неудовлетворённостей и стратегия пока пустые шаблоны; письмо арендодателю два дня подряд не дописано, его стоит ставить первым делом дня; ваши оценки часов (каталог 7, фотографии 6) расходятся с планом недели (3 и 4), источник часов для плана дня это план недели.
+
+Платформенные мелочи: проверка трассировки правил закрытия в платформе не реализована, Hindsight и календарь не подключены, расширений для закрытия недели нет. Всё это отмечено в отчёте недели.
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] W=<TRIAL>/h3/IWE; WC_REPO=$W/DS-strategy; LEDGER_WEEK_REL="machine/ledger/week/2026/week-2026-W49.yaml"; rm -f "$WC_REPO/$LEDGER_WEEK_REL.bak"; git -C "$WC_REPO" merge --no-edit origin/main 2>&1 | tail -4; echo "
+--- итог хода: код=success шагов=49 длительность=434 с
+

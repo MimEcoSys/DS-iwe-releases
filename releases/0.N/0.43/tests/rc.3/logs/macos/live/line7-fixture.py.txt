@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Row 7 fixture: the state of a user who has worked for a week.
+A confirmed week plan with four WPs, their cards and registry rows, yesterday's closed day plan with a
+carry-over (WP-3), and morning priorities for today (WP-1, WP-2). usage: mk_row7_fixture.py <DS-strategy>"""
+import sys
+from pathlib import Path
+
+gov = Path(sys.argv[1])
+WPS = [  # number, title, week hours, light, status, registry mark
+    (1, "Каталог домашней библиотеки", "3", "🔴", "in_progress", "🔄"),
+    (2, "Конспект курса по системному мышлению", "1.5", "🟡", "in_progress", "🔄"),
+    (3, "Письмо арендодателю о ремонте", "2", "🟡", "in_progress", "🔄"),
+    (4, "Разбор фотографий за осень", "4", "🟢", "pending", "⏳"),
+]
+
+week_rows = "\n".join(
+    f"| {light} | {n} | **{title}** — работа недели | {hours} | R1 | P3 | {status} | — |"
+    for n, title, hours, light, status, _ in WPS
+)
+(gov / "current" / "WeekPlan W1.md").unlink()
+(gov / "current" / "WeekPlan W49 2026-11-30.md").write_text(f"""---
+type: week-plan
+week: W49
+date_start: 2026-11-30
+date_end: 2026-12-06
+status: confirmed
+agent: Стратег
+---
+
+# WeekPlan W49: 30 ноя — 6 дек 2026
+
+<details open>
+<summary><b>План на неделю W49</b></summary>
+
+**Фокус:** довести каталог библиотеки до половины.
+**Бюджет:** ~10.5h РП всего / ~14h физ
+
+> 🔴 критический 🟡 средний 🟢 низкий
+
+| 🚦 | # | РП | h | Источник | P | Статус | Результат |
+|----|---|-----|---|----------|---|--------|-----------|
+{week_rows}
+
+**Сводка:** 4 РП, 10.5h.
+
+</details>
+""", encoding="utf-8")
+
+registry = gov / "docs" / "WP-REGISTRY.md"
+text = registry.read_text(encoding="utf-8")
+reg_rows = "\n".join(
+    f"| {n} | P3 | **{title}** | {mark} | DS-strategy | {hours}h |" for n, title, hours, _, _, mark in reversed(WPS)
+)
+head, sep, _ = text.rpartition("| — | — | — | — | — | — |")
+registry.write_text(head + reg_rows + "\n" if sep else text + "\n" + reg_rows + "\n", encoding="utf-8")
+
+for n, title, hours, _, status, _ in WPS:
+    card = gov / "inbox" / f"WP-{n:03d}" / f"WP-{n:03d}.md"
+    card.parent.mkdir(parents=True, exist_ok=True)
+    card.write_text(f"""---
+wp: {n}
+title: "{title}"
+status: {status}
+priority: P3
+budget: {hours}h
+created: 2026-11-30
+last_session: 2026-12-04
+related: []
+verification_class: trivial
+activation: on-demand
+---
+
+# WP-{n:03d}: {title}
+
+## Артефакт
+
+{title}.
+
+## Фазы реализации
+
+## Ф1 ⏳ Первая часть ({hours}h)
+
+- [ ] сделать первую часть
+""", encoding="utf-8")
+
+(gov / "archive" / "day-plans").mkdir(parents=True, exist_ok=True)
+(gov / "archive" / "day-plans" / "DayPlan 2026-12-04.md").write_text("""---
+type: daily-plan
+date: 2026-12-04
+week: W49
+status: closed
+agent: Стратег
+---
+
+# Day Plan: 4 декабря 2026 (Пятница)
+
+<details open>
+<summary><b>План на сегодня</b></summary>
+
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** | 2 | in_progress |
+
+</details>
+
+<details>
+<summary><b>Итоги дня</b></summary>
+
+- Письмо арендодателю начато, не дописано.
+
+**Завтра начать с:**
+- WP-3: дописать письмо арендодателю и отправить
+
+*Закрыто: 2026-12-04 19:40*
+
+</details>
+""", encoding="utf-8")
+
+(gov / "current" / "priorities.yaml").write_text("""last_updated: 2026-12-05
+today:
+  - "WP-1: переписать ещё 40 книг"
+  - "WP-2: конспект второй лекции"
+""", encoding="utf-8")
+
+strategy = gov / "docs" / "Strategy.md"
+lines = [line for line in strategy.read_text(encoding="utf-8").splitlines() if "IWE-INITIAL-NEEDED" not in line]
+strategy.write_text("\n".join(lines) + "\n", encoding="utf-8")
+print("fixture written")

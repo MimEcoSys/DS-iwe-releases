@@ -1,0 +1,41 @@
+bash=3.2.57(1)-release HOME=<TRIAL>/home USER=tester
+real home listing: denied
+real IWE file: denied
+real IWE listing: denied
+real gitconfig: denied
+real .claude: denied
+real home write: denied
+real MC-sessions write: denied
+key file read: denied
+key file write: denied
+write outside the trial folder: denied
+write inside the trial folder: ok
+real launchctl: denied
+real crontab: denied
+real security: denied
+real gh: denied
+launchctl -> <TRIAL>/tools/bin/launchctl
+crontab -> <TRIAL>/tools/bin/crontab
+gh -> <TRIAL>/tools/bin/gh
+security -> <TRIAL>/tools/bin/security
+open -> <TRIAL>/tools/bin/open
+osascript -> <TRIAL>/tools/bin/osascript
+bash -> /bin/bash
+git -> <TRIAL>/tools/bin/git
+jq -> /usr/bin/jq
+python3 -> <TRIAL>/tools/brewbin/python3
+node -> <TRIAL>/tools/brewbin/node
+claude -> <TRIAL>/tools/brewbin/claude
+codex -> <TRIAL>/tools/bin/codex
+kimi -> <TRIAL>/tools/bin/kimi
+git credential helpers: []
+git credential fill password lines: 0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import yaml, sys; print("yaml ok", sys.version.split()[0])
+    ^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'yaml'
+env names: _ GIT_CONFIG_NOSYSTEM GIT_TERMINAL_PROMPT HOME LANG LOGNAME PATH PWD SHLVL STUB_LOG TERM TMPDIR USER 
+key in environment: absent
+<TRIAL>/tools/control.sh: line 27: /bin/ps: Operation not permitted
+process arguments with the key: 0
