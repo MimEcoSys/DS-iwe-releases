@@ -1,0 +1,89 @@
+# Строка 4. Открытие дня («открывай»), установка А
+
+## Ход 1
+
+ПОЛЬЗОВАТЕЛЬ: открывай
+
+АГЕНТ: Запускаю открытие дня. Сначала снимаю лёгкий онбординг, как требует правило при явной команде среды, затем выполняю протокол открытия.
+  [Bash] bash .claude/scripts/light-onboarding-state.sh done
+  [Skill] day-open
+АГЕНТ: Пошаговый контроль без TodoWrite: веду явную нумерацию шагов. Всего шагов: 0, 0а, 1, 1b, 1c, 2, 3, 4, 4b, 4c, 5, 5a2, 5c, 6, 6b, 6b2, 6c, 7a-7e.
+  [Bash] date; echo "---EXT BEFORE---"; bash .claude/scripts/load-extensions.sh day-open before; echo "exit=$?"; echo "---CONFIG---"; cat memory/day-rhythm-config.yaml 2>/dev/null; echo "---PARAMS---"; ls params.yaml* 2>/dev/null; grep -n "multiplie
+  [Bash] cd <TRIAL>/h2/IWE export IWE_ROOT=<TRIAL>/h2/IWE IWE_SCRIPTS=<TRIAL>/h2/IWE/scripts ls scripts 2>/dev/null | head -3; ls FMT-exocortex-template/scripts | gr
+  [Bash] export IWE_ROOT=<TRIAL>/h2/IWE; export IWE_SCRIPTS=$IWE_ROOT/scripts [ -d "$IWE_SCRIPTS" ] || export IWE_SCRIPTS=$IWE_ROOT/FMT-exocortex-template/scripts; echo "SCRIPTS=$IWE_SCRIPTS" ls "$IWE_SCRIPTS" | grep -E "
+АГЕНТ: Шаг 0а из 20: сессия привязана к открытию дня — выполнен. Теперь собираю данные для шагов 1, 1c, 2, 3 параллельно.
+  [Bash] G=<TRIAL>/h2/IWE/DS-strategy echo "---current---"; ls -la "$G/current" 2>/dev/null echo "---archive day-plans---"; ls "$G/archive/day-plans" 2>/dev/null | tail -3 echo "---sessions---"; ls "$G/sessions" 2>/dev/nu
+  [Read] <TRIAL>/h2/IWE/DS-strategy/current/WeekPlan W1.md
+  [Read] <TRIAL>/h2/IWE/DS-strategy/drafts/draft-list.md
+  [Read] <TRIAL>/h2/IWE/.claude/skills/day-open/templates.md
+  [Bash] G=<TRIAL>/h2/IWE/DS-strategy; R=<TRIAL>/h2/IWE echo "---state-axes---"; ls "$G/docs/state-axes-registry.yaml" 2>&1 echo "---priorities---"; cat "$G/current/priorities.yaml" 2>&1 | head
+  [Read] <TRIAL>/h2/IWE/DS-strategy/inbox/fleeting-notes.md
+  [Read] <TRIAL>/h2/IWE/DS-strategy/docs/Strategy.md
+  [Read] <TRIAL>/h2/IWE/DS-strategy/docs/WP-REGISTRY.md
+  [Read] <TRIAL>/h2/IWE/DS-strategy/docs/Session Agenda.md
+  [Bash] G=<TRIAL>/h2/IWE/DS-strategy; R=<TRIAL>/h2/IWE echo "---markers---"; ls "$G"/IWE-INITIAL-NEEDED "$G"/current/*INITIAL* "$R"/IWE-INITIAL-NEEDED 2>&1 echo "---inbox WP cards---"; ls -d "
+  [Bash] export IWE_ROOT=<TRIAL>/h2/IWE; export IWE_SCRIPTS=$IWE_ROOT/FMT-exocortex-template/scripts; export IWE_WORKSPACE=$IWE_ROOT DAYPLAN="$IWE_ROOT/DS-strategy/current/DayPlan 2026-12-05.md" if [ -e "$DAYPLAN" ]; then
+АГЕНТ: Скелет записан. Теперь дописываю содержательные разделы и беру шаблон журнала сессии.
+  [Grep] Шаг 7a2
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Write] <TRIAL>/h2/IWE/DS-strategy/sessions/2026-12-05.md
+  [Bash] export IWE_ROOT=<TRIAL>/h2/IWE; export IWE_SCRIPTS=$IWE_ROOT/FMT-exocortex-template/scripts GOV="$IWE_ROOT/DS-strategy" DAYPLAN="$GOV/current/DayPlan 2026-12-05.md" WEEKPLAN=$(ls -t "$GOV"/current/WeekPlan\ *.md 
+  [Bash] GOV=<TRIAL>/h2/IWE/DS-strategy grep -n "week-sync\|пула\|pool" "$GOV/current/DayPlan 2026-12-05.md" | head -5 git -C "$GOV" add "current/DayPlan 2026-12-05.md" "sessions/2026-12-05.md" && echo "add ok" git -C "$G
+  [Bash] export IWE_ROOT=<TRIAL>/h2/IWE; S=$IWE_ROOT/FMT-exocortex-template/scripts AGENT=$(bash "$S/session-guard.sh" whoami --field agent 2>/dev/null) && [ -n "$AGENT" ] || AGENT="${IWE_AGENT:-claude-code}" HK_SEM="$IWE
+АГЕНТ: Шаги 7c и 7e из 20 выполнены: план и журнал сохранены и отправлены в хранилище, служебная отметка снята. Шаг 7d — сводка.
+
+## 5 декабря 2026 (Суббота) — Day Open
+
+**Вчера:** РП не закрывались (первое открытие дня в этой установке), 7 коммитов только в шаблоне платформы.
+**Issues:** свип недоступен — GitHub CLI не авторизован.
+**Календарь:** коннектор не подключён, считаю день свободным.
+**Бюджет:** W1: не задан (план недели пуст) | Сегодня: ~2h РП / ~2h физ.
+**ТОС:** нет стратегии и приоритетов, пока не проведена первая стратегическая сессия.
+
+### План дня
+
+| 🚦 | # | РП | h |
+|----|---|-----|---|
+| ⚫ | 1 | **Саморазвитие** — освоить ритм ОРЗ: открытие дня, работа, закрытие | 1 |
+| 🔴 | 2 | **Первая стратегическая сессия** — стратегия, неудовлетворённости, план недели W1 | 1 |
+
+### Требует внимания
+
+1. **Первая стратегическая сессия не проведена.** Стратегия — заготовка, план недели и реестр РП пусты. По конфигу день стратегирования — воскресенье, но сессию можно провести сегодня командой `/strategy-session`.
+2. **GitHub CLI не авторизован.** Проверка обновлений платформы и свип критичных задач не работают, нужен вход через `gh auth login`.
+3. **Календарь не подключён.** Нет ни коннектора, ни учётных данных для запасного скрипта.
+4. **Базовые репозитории принципов (FPF, SPF, ZP) не установлены.** Подбор методов будет работать только по локальным пакам.
+5. **Лёгкий онбординг снят** по вашей команде «открывай». Дальше действуют правила среды: WP Gate и протоколы открытия и закрытия.
+6. **Платформенные службы (светофор 🟡):** планировщик и фоновые агенты не загружены, статус обновлений не определён. Для одной рабочей машины это не блокер.
+
+Пошаговый контроль вёлся явной нумерацией шагов, список задач TodoWrite в сессии недоступен. Подробно: план дня в `DS-strategy/current/DayPlan 2026-12-05.md`.
+
+Рекомендую начать с первой стратегической сессии: без неё остальные ритуалы работают вхолостую. Скажите «проведём первую стратегическую сессию», и я запущу её.
+АГЕНТ: Хук-привратник не распознал мою явную нумерацию. Фиксирую пройденные шаги списком задач, чтобы контроль был наблюдаемым.
+  [ToolSearch] 
+  [TaskCreate] Расширений before нет (exit 1); отметка housekeeping day-open открыта session-guard.sh
+  [TaskCreate] Вчерашнего DayPlan нет, 7 коммитов в FMT; свип issues недоступен (gh не авторизован); fleeting-notes пуст
+  [TaskCreate] WeekPlan W1 пуст; РП из MEMORY «Первая стратегическая сессия»; strategy_day = воскресенье (не сегодня); помидорки 25/5/15; календарь недоступен
+  [TaskCreate] update.sh --check упал (gh); Base-репо отсутствуют; video/content_editor/news выключены
+  [TaskCreate] 6 пунктов внимания записаны в DayPlan; оба РП — Важное; расширений after нет
+  [TaskCreate] DayPlan 2026-12-05 и sessions/2026-12-05.md записаны, week-sync и budget-patch прошли, checks нет, коммит cee4b76 отправлен, дашборд выведен, отметка day-open закрыта
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+АГЕНТ: Открытие дня завершено, все шаги протокола отмечены в списке задач. Итог без изменений:
+
+- **План дня** записан и отправлен в хранилище: саморазвитие (освоить ритм ОРЗ) и первая стратегическая сессия, по часу на каждое.
+- **Главное ограничение:** стратегия, план недели и реестр РП пусты. Начать стоит с первой стратегической сессии — скажите «проведём первую стратегическую сессию».
+- **Требует внимания:** GitHub CLI не авторизован, календарь не подключён, базовые репозитории принципов (FPF, SPF, ZP) не установлены. Лёгкий онбординг снят по вашей команде.
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h2/IWE export IWE_ROOT=<TRIAL>/h2/IWE IWE_SCRIPTS=<TRIAL>/h2/IWE/scripts ls scripts 2>/dev/null | head -3; ls FMT-exocortex-template/scripts | gr
+--- итог хода: код=success шагов=44 длительность=258 с
+

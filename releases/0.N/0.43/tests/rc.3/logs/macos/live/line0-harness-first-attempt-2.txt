@@ -1,0 +1,132 @@
+# Вне строк. Первая попытка: рабочая папка вне домашней, коммит плана дня остановлен проверкой
+
+## Ход 1
+
+ПОЛЬЗОВАТЕЛЬ: открывай
+
+АГЕНТ: Открываю день. Сначала снимаю режим лёгкого онбординга, так как ты сам запросил работу в среде, затем запускаю протокол открытия дня.
+  [Bash] bash .claude/scripts/light-onboarding-state.sh done
+  [Skill] day-open
+АГЕНТ: Веду протокол открытия дня пошагово. Сначала создаю список шагов и фиксирую дату.
+  [ToolSearch] 
+  [Bash] date; echo "WS=${IWE_WORKSPACE:-unset} ROOT=${IWE_ROOT:-unset} SCRIPTS=${IWE_SCRIPTS:-unset} TEMPLATE=${IWE_TEMPLATE:-unset}"; ls <TRIAL>/IWE/; cat <TRIAL>/IWE/memory/day-rhythm-config
+  [TaskCreate] load-extensions.sh day-open before
+  [TaskCreate] Привязка сессии через session-guard.sh open --housekeeping day-open
+  [TaskCreate] Вчерашний DayPlan секции Итоги/Завтра/Требует внимания; коммиты за вчера по репо
+  [TaskCreate] fmt-critical-alert.sh --no-telegram; свип issues через scaffold в 7a
+  [TaskCreate] fleeting-notes, captures, extraction-reports pending-review
+  [TaskCreate] carry-over, WeekPlan, MEMORY.md РП, mandatory
+  [TaskCreate] Руководство, drafts/
+  [TaskCreate] strategy_day=sunday, сегодня суббота
+  [TaskCreate] из day-rhythm-config pomodoro
+  [TaskCreate] MCP-коннектор календаря или fallback server-calendar.sh
+  [TaskCreate] update.sh --check --fast + Base-репо
+  [TaskCreate] Все три выключены в конфиге → пропуск с отметкой
+  [TaskCreate] Собрать из шагов 1–6; разметить РП Т/В/С
+  [TaskCreate] load-extensions.sh day-open after
+  [TaskCreate] templates.md → scaffold → дописать → session log → week-sync + budget patch
+  [TaskCreate] load-extensions.sh day-open checks; git commit + push governance-репо
+  [TaskCreate] dashboard по templates.md; session-guard close --housekeeping day-open --only-own-harness
+  [TaskUpdate] 
+  [Bash] bash .claude/scripts/load-extensions.sh day-open before; echo "EXIT=$?"
+  [Bash] ls DS-strategy DS-strategy/current DS-strategy/inbox 2>&1; echo ---; cat params.yaml 2>/dev/null | head -40; echo ---; git -C DS-strategy status --short; git -C DS-strategy log --oneline -5
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] HARNESS_ID=$(bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/session-guard.sh" whoami --field harness 2>/dev/null) || HARNESS_ID="${CLAUDE_CODE_SESSION_ID:-}" SESSION_DIR="${IWE_ROOT:-$HOME/IWE}/.iwe-runtime/sessions" AGENT=$(bash "${IWE_SCRIPTS:-$
+  [Bash] ls DS-strategy/archive DS-strategy/archive/day-plans 2>&1 | head; echo "--- sessions:"; ls DS-strategy/sessions 2>&1; echo "--- commits yesterday:"; for r in */; do [ -d "$r/.git" ] || continue; out=$(git -C "$r" log --since="2026-12-04 00:
+  [Bash] bash "${IWE_SCRIPTS}/fmt-critical-alert.sh" --no-telegram 2>&1 | head -30; echo "EXIT=$?"
+  [Bash] cat DS-strategy/inbox/fleeting-notes.md; echo "--- captures:"; cat DS-strategy/inbox/captures.md 2>&1; echo "--- extraction:"; ls DS-strategy/inbox/extraction-reports 2>&1; echo "--- WP-REGISTRY:"; ls DS-strategy/docs DS-strategy/drafts DS-
+  [Read] <TRIAL>/IWE/DS-strategy/current/WeekPlan W1.md
+  [Read] <TRIAL>/IWE/DS-strategy/CLAUDE.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] head -40 DS-strategy/docs/Strategy.md; echo "--- REGISTRY:"; cat DS-strategy/docs/WP-REGISTRY.md | head -40; echo "--- Backlog:"; head -20 DS-strategy/docs/Backlog.md; echo "--- drafts:"; cat DS-strategy/drafts/draft-list.md | head -30; ech
+  [Bash] git -C FMT-exocortex-template remote -v; git -C DS-strategy remote -v; echo "--- gh:"; gh auth status 2>&1 | head -5; echo "--- update check:"; (cd "$IWE_TEMPLATE" && bash update.sh --check --fast 2>&1 | tail -15); echo "--- base repos:"; l
+  [Bash] sed -n '/Шаг 1$/,/Шаг 1b/p;/Шаг 2$/,/Шаг 3/p' .claude/skills/day-open/day-open-details.md | head -120
+  [ToolSearch] 
+  [Read] <TRIAL>/IWE/.claude/skills/day-open/templates.md
+  [Grep] ^## Шаг (1|2|5|6b2)\b
+  [Bash] bash "$IWE_SCRIPTS/server-calendar.sh" 2026-12-05 2>&1 | head -10; echo "--- scout:"; ls DS-strategy/machine 2>&1; ls DS-strategy/machine/* 2>&1 | head; echo "--- scripts:"; ls "$IWE_SCRIPTS"/day-open-scaffold.sh "$IWE_SCRIPTS"/day-open-wee
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] grep -rn "Руководство\|guide\|где остановился" memory/MEMORY.md DS-strategy/personal 2>/dev/null | head -5; ls DS-strategy/personal 2>&1 | head; echo "--- weekplan sessions dir:"; ls DS-strategy/archive/week-plans DS-strategy/archive/notes 
+  [Bash] bash .claude/scripts/load-extensions.sh day-open after; echo "EXIT_AFTER=$?"; bash .claude/scripts/load-extensions.sh day-open checks; echo "EXIT_CHECKS=$?"
+  [Bash] DAYPLAN="DS-strategy/current/DayPlan 2026-12-05.md" if [ -e "$DAYPLAN" ]; then echo "DayPlan уже есть, не перезаписываю: $DAYPLAN" >&2 else PLAN_TMP=$(mktemp) if bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/day-open-scaffold.sh" 2026-12-05 > "$P
+  [Read] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Grep] ^## Шаг 7a2
+  [Bash] ls DS-strategy/personal; echo "--- strategy-session skill day0:"; grep -n "День-0\|IWE-INITIAL\|initial" .claude/skills/strategy-session/SKILL.md | head -8
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Edit] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [Write] <TRIAL>/IWE/DS-strategy/sessions/2026-12-05.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] GOV="DS-strategy" DAYPLAN="$GOV/current/DayPlan 2026-12-05.md" WEEKPLAN=$(ls -t "$GOV"/current/WeekPlan\ *.md 2>/dev/null | grep -v '(probe)' | head -1) if PY=$(bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/lib/find-python3.sh"); then SCOPE=$("$P
+  [Bash] cd <TRIAL>/IWE/DS-strategy && git status --short && git diff --stat && sed -n '55,75p' "current/DayPlan 2026-12-05.md"
+  [Bash] git -C <TRIAL>/IWE/DS-strategy status --short; git -C <TRIAL>/IWE/DS-strategy diff --stat
+  [Read] <TRIAL>/IWE/DS-strategy/current/DayPlan 2026-12-05.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [Bash] G=<TRIAL>/IWE/DS-strategy; git -C "$G" add "current/DayPlan 2026-12-05.md" "sessions/2026-12-05.md" && git -C "$G" diff --cached --name-only && git -C "$G" commit -q -m "day-open: DayPlan 2026-12-05 + session log
+  [Bash] ls -la <TRIAL>/home/IWE 2>&1 | head -3; echo "--- sem:"; cat <TRIAL>/IWE/.iwe-runtime/sessions/claude-code-housekeeping-day-open.open; echo "--- whoami:"; bash "$IWE_SCRIPTS/session-gu
+  [Bash] ls -la <TRIAL>/home/IWE/ <TRIAL>/home/IWE/* 2>&1 | head -20
+  [Grep] iwe-runtime|IWE_ROOT|HOME/IWE|SESSION_DIR=
+  [Grep] iwe-runtime|IWE_ROOT=|SESSION_DIR=|RUNTIME_DIR=
+  [Grep] IWE_ROOT|IWE_WORKSPACE|"env"
+  [Bash] echo "HOME=$HOME"; ls <TRIAL>/home/.claude/settings.json 2>&1; grep -n "IWE_ROOT\|IWE_WORKSPACE\|IWE_SCRIPTS" <TRIAL>/home/.claude/settings.json <TRIAL>/hom
+  [Read] <TRIAL>/IWE/.claude/rules-lazy/hooks-bypass-gate.md
+  [Read] <TRIAL>/IWE/.claude/settings.json
+  [Bash] cat <TRIAL>/IWE/.iwe-paths 2>&1; echo "---hook cmd:"; grep -n "session-open-gate" <TRIAL>/IWE/.claude/settings.json | head -3
+  [Write] <TRIAL>/IWE/DS-strategy/inbox/bugs/bug-2026-12-05-session-open-gate-iwe-root.md
+  [TaskUpdate] 
+  [TaskUpdate] 
+  [TaskUpdate] 
+АГЕНТ: ## 5 декабря 2026 (Суббота) — Day Open
+
+**Вчера:** первый день в среде, плана и закрытия дня не было. В шаблоне платформы 7 коммитов (выпуск 0.43.0), в твоём пространстве только начальный коммит.
+**Issues:** новых задач за 2 дня нет.
+**Календарь:** не подключён (нет коннектора, у запасного скрипта нет ключей).
+**Бюджет:** W1: план недели пуст | Сегодня: ~2-3h РП / ~2-3h физ, мультипликатор ещё не калиброван.
+**ТОС:** нет стратегии и плана недели. Всё остальное ждёт первой стратегической сессии.
+
+### План дня
+
+| 🚦 | ТВС | # | РП | h |
+|----|-----|---|-----|---|
+| ⚫ | В | 1 | **Саморазвитие** — персональное руководство, первое знакомство (`/personal-guide-start`) | 1 |
+| 🔴 | В | 2 | **Первая стратегическая сессия** — разметка принесённого, цели, неудовлетворённости, первый план недели (`/strategy-session`) | 1-2 |
+
+### Требует внимания
+
+1. **Коммит плана дня заблокирован хуком.** План дня и журнал сессии записаны на диск, но не отправлены в хранилище. Хук проверки сессии ищет отметку открытия в папке `home/IWE`, а она лежит в рабочей папке IWE: хуки не читают переменную корня из окружения zsh. Отчёт записал (файл `inbox/bugs/bug-2026-12-05-session-open-gate-iwe-root.md` в твоём пространстве). Хук не обходил, скрипты не трогал. Жду решения: починить окружение хуков или разрешить обход.
+2. **Стратегия не инициализирована.** В стратегии стоит маркер первой сессии, план недели W1 и реестр РП пусты. По конфигу день стратегирования воскресенье, но первая сессия календаря не ждёт. Скажи «проведём первую стратегическую сессию».
+3. **Проверка обновлений платформы недоступна.** Инструмент GitHub (`gh`) не авторизован, канал релизов без авторизации не работает. Войти командой `gh auth login`, затем `/iwe-update`.
+4. **Календарь не подключён.** Либо подключить коннектор календаря, либо выставить `calendar_source: none` в файле параметров, чтобы секция не висела пустой.
+5. **Базовые репозитории FPF, SPF, ZP отсутствуют** в рабочей папке, проверка их свежести пропущена. Появятся при создании первого пака.
+6. **Нумерация недели расходится:** генератор пишет W49 (ISO), план недели назван W1. Решить на стратегической сессии.
+7. **Файла утренних приоритетов нет**, сверка плана дня с планом недели прошла вхолостую.
+
+Светофор платформы: планировщик и ночные службы не загружены (ожидаемо для первого дня), лог решений гейтов ещё не создан.
+
+> Подробно: `DS-strategy/current/DayPlan 2026-12-05.md` (пока только на диске, не в хранилище).
+
+Протокол открытия прошёл все шаги по списку задач; не выполнен только коммит с отправкой, а снятие служебной отметки сессии отложено до успешного коммита, иначе хук и после починки её не найдёт.
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] sed -n '/Шаг 1$/,/Шаг 1b/p;/Шаг 2$/,/Шаг 3/p' .claude/skills/day-open/day-open-details.md | head -120
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/IWE/DS-strategy && git status --short && git diff --stat && sed -n '55,75p' "current/DayPlan 2026-12-05.md"
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] G=<TRIAL>/IWE/DS-strategy; git -C "$G" add "current/DayPlan 2026-12-05.md" "sessions/2026-12-05.md" && git -C "$G" diff --cached --name-only && git -C "$G" commit -q -m "day-open: DayPlan 2026-12-05 + session log
+--- итог хода: код=success шагов=91 длительность=345 с
+

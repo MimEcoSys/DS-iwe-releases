@@ -1,0 +1,27 @@
+#!/bin/bash
+# One turn of a conversation with the trial agent, as a user would type it.
+# usage: chat.sh <conversation-name> <turn-number> <message> [extra allowed tools]
+# The first turn of a conversation starts it; later turns resume it by the id saved after the first one.
+# Raw stream goes to logs/raw/<conversation>-<turn>.jsonl; the agent's final answer is printed.
+set -euo pipefail
+T=<TRIAL>; H="$T/${TRIAL_HOME:-h2}"
+conv="${1:?conversation}"; turn="${2:?turn}"; msg="${3:?message}"; extra="${4:-}"
+mkdir -p "$T/logs/${TRIAL_HOME:-h2}-raw"
+raw="$T/logs/${TRIAL_HOME:-h2}-raw/$conv-$turn.jsonl"
+idfile="$T/logs/${TRIAL_HOME:-h2}-raw/$conv.id"
+resume=()
+if [ -f "$idfile" ]; then resume=(--resume "$(cat "$idfile")"); fi
+printf '%s\n' "$msg" > "$T/logs/${TRIAL_HOME:-h2}-raw/$conv-$turn.prompt.txt"
+set +e
+/bin/bash "$T/tools/run.sh" --key "$H/IWE" -- claude -p "$msg" ${resume[@]+"${resume[@]}"} \
+  --output-format stream-json --verbose --strict-mcp-config \
+  --permission-mode acceptEdits \
+  --allowedTools Bash Read Edit Write Glob Grep Skill Agent Task TodoWrite $extra \
+  > "$raw" 2> "$raw.stderr"
+rc=$?
+set -e
+if [ ! -f "$idfile" ]; then
+  jq -r 'select(.type=="system" and .subtype=="init") | .session_id' "$raw" | head -1 > "$idfile"
+fi
+echo "### rc=$rc turns=$(jq -r 'select(.type=="result") | .num_turns' "$raw" | tail -1) denials=$(jq -r 'select(.type=="result") | (.permission_denials|length)' "$raw" | tail -1)"
+jq -r 'select(.type=="result") | .result' "$raw" | tail -200

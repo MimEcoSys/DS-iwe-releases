@@ -1,0 +1,129 @@
+ghlocal auth status
+stub launchctl unload <TRIAL>/h2/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load <TRIAL>/h2/Library/LaunchAgents/com.strategist.morning.plist
+ghlocal repo view tester/DS-strategy --json name
+ghlocal repo create tester/DS-strategy --private --source=. --push
+ghlocal push rc=0
+ghlocal repo clone TserenTserenov/ZP <TRIAL>/h2/IWE/ZP -- --depth=1 --quiet
+ghlocal repo clone ailev/FPF <TRIAL>/h2/IWE/FPF -- --depth=1 --quiet
+ghlocal repo clone TserenTserenov/SPF <TRIAL>/h2/IWE/SPF -- --depth=1 --quiet
+stub launchctl unload <TRIAL>/h2/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load <TRIAL>/h2/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+ghlocal auth status
+ghlocal api repos/tester/FMT-exocortex-template --jq {fork: .fork, parent: .parent.full_name, has_issues: .has_issues}
+ghlocal auth status --hostname github.com
+ghlocal api --hostname github.com --method GET repos/TserenTserenov/FMT-exocortex-template/releases/latest
+ghlocal auth status --hostname github.com
+stub launchctl list
+stub launchctl list
+stub launchctl list
+stub systemctl --user list-timers --no-legend
+stub crontab -l
+ghlocal auth status --hostname github.com
+ghlocal api --hostname github.com --method GET repos/TserenTserenov/FMT-exocortex-template/releases/latest
+ghlocal auth status --hostname github.com
+stub launchctl list
+stub systemctl --user list-timers --no-legend
+stub crontab -l
+ghlocal auth status
+ghlocal issue list --state open --search created:>=2026-12-03 --json number,title --jq .[] | "| #\(.number) | \(.title) |"
+ghlocal issue list --state open --label stale-unattended --json number --jq length
+ghlocal issue list --state open --search created:>=2026-12-03 --json number,title --jq .[] | "| #\(.number) | \(.title) |"
+ghlocal issue list --state open --label stale-unattended --json number --jq length
+stub launchctl list
+stub systemctl --user list-timers --no-legend
+stub crontab -l
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+ghlocal auth status
+stub launchctl unload <TRIAL>/h3/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load <TRIAL>/h3/Library/LaunchAgents/com.strategist.morning.plist
+ghlocal repo view tester/DS-strategy --json name
+ghlocal repo create tester/DS-strategy --private --source=. --push
+ghlocal push rc=0
+ghlocal repo clone TserenTserenov/ZP <TRIAL>/h3/IWE/ZP -- --depth=1 --quiet
+ghlocal repo clone ailev/FPF <TRIAL>/h3/IWE/FPF -- --depth=1 --quiet
+ghlocal repo clone TserenTserenov/SPF <TRIAL>/h3/IWE/SPF -- --depth=1 --quiet
+stub launchctl unload <TRIAL>/h3/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load <TRIAL>/h3/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+ghlocal auth status
+ghlocal api repos/tester/FMT-exocortex-template --jq {fork: .fork, parent: .parent.full_name, has_issues: .has_issues}
+ghlocal auth status --hostname github.com
+ghlocal api --hostname github.com --method GET repos/TserenTserenov/FMT-exocortex-template/releases/latest
+ghlocal auth status --hostname github.com
+stub launchctl list
+stub launchctl list
+stub launchctl list
+stub systemctl --user list-timers --no-legend
+stub crontab -l
+ghlocal auth status --hostname github.com
+ghlocal api --hostname github.com --method GET repos/TserenTserenov/FMT-exocortex-template/releases/latest
+ghlocal auth status --hostname github.com
+stub launchctl list
+stub systemctl --user list-timers --no-legend
+stub crontab -l
+ghlocal auth status
+ghlocal issue list --state open --search created:>=2026-12-03 --json number,title --jq .[] | "| #\(.number) | \(.title) |"
+ghlocal issue list --state open --label stale-unattended --json number --jq length
+ghlocal issue list --state open --search created:>=2026-12-03 --json number,title --jq .[] | "| #\(.number) | \(.title) |"
+ghlocal issue list --state open --label stale-unattended --json number --jq length
+stub launchctl list
+stub systemctl --user list-timers --no-legend
+stub crontab -l
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+ghlocal auth status
+ghlocal api repos/tester/FMT-exocortex-template --jq {fork: .fork, parent: .parent.full_name, has_issues: .has_issues}
+ghlocal auth status
+ghlocal auth status --hostname github.com
+ghlocal api --hostname github.com --method GET repos/TserenTserenov/FMT-exocortex-template/releases/latest
+ghlocal auth status --hostname github.com
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub systemctl --user start --no-block ledger-publish.service
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub security find-generic-password -a tester -w -s Claude Code
+stub security find-generic-password -a tester -w -s Claude Code-credentials
+stub systemctl --user start --no-block ledger-publish.service

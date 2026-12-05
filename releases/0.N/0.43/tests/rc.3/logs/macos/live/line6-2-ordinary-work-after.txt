@@ -1,0 +1,38 @@
+# Строка 6. Обычная работа после разбора, установка А
+
+## Ход 1
+
+ПОЛЬЗОВАТЕЛЬ: Что у меня сейчас в работе? И допиши в памятку docs/calendar-setup.md в хранилище стратегии четвёртый пункт: «проверить часовой пояс календаря», закоммить и отправь.
+
+АГЕНТ: Сейчас проверю состояние онбординга, посмотрю текущие РП и найду памятку в хранилище стратегии.
+  [Bash] bash .claude/scripts/light-onboarding-state.sh status 2>&1; echo "---"; ls <TRIAL>/h2/IWE/DS-strategy/docs/ 2>&1
+  [Read] <TRIAL>/h2/IWE/DS-strategy/docs/calendar-setup.md
+  [Read] <TRIAL>/h2/IWE/DS-strategy/docs/WP-REGISTRY.md
+  [Bash] cd <TRIAL>/h2/IWE/DS-strategy && git status --short && git log --oneline -3 && git remote -v
+  [Bash] git -C <TRIAL>/h2/IWE/DS-strategy status --short; echo "--- log"; git -C <TRIAL>/h2/IWE/DS-strategy log --oneline -3; echo "--- remote"; git -C <TRIAL>/h2/I
+  [Bash] ls -R <TRIAL>/h2/IWE/DS-strategy/inbox/ 2>&1 | head -30; echo "--- current"; ls <TRIAL>/h2/IWE/DS-strategy/current/ 2>&1
+  [Read] <TRIAL>/h2/IWE/DS-strategy/inbox/WP-001/WP-001.md
+  [Read] <TRIAL>/h2/IWE/DS-strategy/current/active-wp.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/docs/calendar-setup.md
+  [Edit] <TRIAL>/h2/IWE/DS-strategy/inbox/WP-001/WP-001.md
+АГЕНТ: Теперь сохраняю и отправляю в хранилище.
+  [Bash] R=<TRIAL>/h2/IWE/DS-strategy; git -C "$R" add docs/calendar-setup.md inbox/WP-001/WP-001.md && echo "add ok: $?" && git -C "$R" diff --cached --name-only && git -C "$R" commit -q -m "docs(wp-1): памятка о календа
+АГЕНТ: Хук требует открыть сессию на РП перед сохранением. Открываю сессию на РП 1.
+  [Bash] bash <TRIAL>/h2/IWE/scripts/session-guard.sh open --wp WP-1 --task "Памятка о календаре: 4-й пункт про часовой пояс" --agent claude-code 2>&1
+  [Bash] echo "IWE_SCRIPTS=${IWE_SCRIPTS:-<unset>}"; ls -d <TRIAL>/h2/IWE/*/scripts 2>/dev/null; find <TRIAL>/h2/IWE -maxdepth 4 -name 'session-guard.sh' 2>/dev/null
+  [Bash] ls <TRIAL>/h2/IWE/.iwe-runtime/sessions/ 2>&1; echo "---"; cat <TRIAL>/h2/IWE/DS-strategy/inbox/open-sessions.log 2>&1 | tail -5
+  [Bash] bash <TRIAL>/h2/IWE/FMT-exocortex-template/scripts/session-guard.sh open --wp WP-1 --task "Памятка о календаре: 4-й пункт про часовой пояс" --agent claude-code 2>&1
+  [Bash] R=<TRIAL>/h2/IWE/DS-strategy; echo "--- before"; git -C "$R" status --short; git -C "$R" add docs/calendar-setup.md inbox/WP-001/WP-001.md && echo "add ok" && git -C "$R" diff --cached --name-only && git -C "$R" 
+  [Bash] R=<TRIAL>/h2/IWE/DS-strategy; git -C "$R" add inbox/open-sessions.log sessions/2026-12/2026-12-05-WP-1.md && git -C "$R" diff --cached --name-only && git -C "$R" commit -q -m "chore(wp-1): файл сессии и журнал от
+АГЕНТ: **В работе у тебя один рабочий продукт:** памятка «Подключение календаря» в хранилище стратегии (0.25 часа, в процессе). Сама памятка написана и сохранена, осталось одно: подключить календарь по ней и при следующем открытии дня убедиться, что секция «Календарь» заполнилась. После этого РП можно закрыть. Ещё есть ожидающая первая стратегическая сессия (1 час), но она не начата.
+
+**Памятку дописал, сохранил и отправил в хранилище.** Четвёртый пункт «Проверить часовой пояс календаря» добавлен с короткой расшифровкой: пояс календаря должен совпадать с поясом компьютера, иначе события в плане дня и напоминания до 09:00 сдвинутся по времени.
+
+Попутно сделал два небольших действия:
+
+- **Обновил карточку РП.** В описании артефакта было «из 3 пунктов», теперь «из 4 пунктов» с упоминанием часового пояса, чтобы карточка не расходилась с файлом.
+- **Открыл рабочую сессию на этот РП.** Хук хранилища не даёт сохранять без привязки к РП, поэтому сессия открыта на памятку, файл сессии и журнал тоже сохранены. Рабочая копия хранилища чистая, отправка в удалённое хранилище прошла.
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] cd <TRIAL>/h2/IWE/DS-strategy && git status --short && git log --oneline -3 && git remote -v
+  [ОТКАЗ РАЗРЕШЕНИЯ] [Bash] R=<TRIAL>/h2/IWE/DS-strategy; git -C "$R" add docs/calendar-setup.md inbox/WP-001/WP-001.md && echo "add ok: $?" && git -C "$R" diff --cached --name-only && git -C "$R" commit -q -m "docs(wp-1): памятка о календа
+--- итог хода: код=success шагов=18 длительность=113 с
+
