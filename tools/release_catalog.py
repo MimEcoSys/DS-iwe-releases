@@ -150,6 +150,21 @@ def load_catalog(repo: Path, today: dt.date | None = None) -> list[dict]:
     return entries
 
 
+def released_versions(repo: Path) -> set[str]:
+    """Versions declared released, read before the build writes their shipped.md and composition page.
+
+    A version that has just come out links pages the same build writes later, so load_catalog would refuse it
+    here. The whole catalog is validated by load_catalog at the end of a build with a public board
+    (now_page_text, then write_outputs); a catalog error then stops the build after the pages are written,
+    and a rerun after the fix rewrites them.
+    """
+    raw = yaml.safe_load(repo_file(repo, str(CATALOG_PATH), "catalog").read_text(encoding="utf-8"))
+    versions = raw.get("versions") if isinstance(raw, dict) else None
+    if not isinstance(versions, list):
+        catalog_error("expected schema_version: 1 and a list `versions`")
+    return {str(e.get("version")) for e in versions if isinstance(e, dict) and e.get("state") == "released"}
+
+
 def last_released(entries: list[dict]) -> dict | None:
     return next((entry for entry in entries if entry["state"] == "released"), None)
 

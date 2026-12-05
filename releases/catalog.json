@@ -4,13 +4,23 @@
   "versions": [
     {
       "version": "0.43",
-      "state": "planned",
-      "as_of": "2026-11-21",
-      "summary": "новые возможности по итогам голосования; состав утверждён 21.11, срок не объявлен (после выхода 0.42.2)",
+      "state": "released",
+      "as_of": "2026-12-05",
+      "summary": "новые возможности по итогам голосования; выпущена проверенная сборка rc.3 с оговорками, принятыми Выпускающим",
+      "published_tag": "v0.43.0",
       "links": {
         "release": "releases/0.N/0.43/README.md",
-        "decisions": "releases/0.N/0.43/decisions.md"
-      }
+        "decisions": "releases/0.N/0.43/decisions.md",
+        "shipped": "releases/0.N/0.43/shipped.md"
+      },
+      "composition_page": "board/released-0.43.md",
+      "result_codes": [
+        "Ц34-02",
+        "Ц37-02",
+        "Ц78-01",
+        "Ц82-07",
+        "Ц96-11"
+      ]
     },
     {
       "version": "0.42.2",
