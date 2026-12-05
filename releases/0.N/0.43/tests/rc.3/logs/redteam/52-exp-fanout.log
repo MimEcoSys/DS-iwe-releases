@@ -1,0 +1,18 @@
+== 0. delivered smoke test
+ok - both axb and a.b produced results
+
+=== peer-fanout smoke: PASS=24 FAIL=0 ===
+== 1. control: the out-dir itself is a link
+PREFLIGHT FAIL: out-dir is a symlink, refusing to follow: <RT>/fx/fresh2/rt-fanout/out-link
+rc=1
+== 2. links planted inside an existing out-dir
+=== fan-out summary (done) ===
+id                   | vendor   | status       | bytes    | elapsed_s
+t1                   | claude   | ok           | 12       | 0
+t2                   | claude   | ok           | 12       | 0
+---
+ok=2 total=2 out_dir=<RT>/fx/fresh2/rt-fanout/out wall_s=0
+rc=0
+victim-err.txt now: stub stderr line
+victim-status.txt now: ok
+file created through the dangling t2.md link: stub answer

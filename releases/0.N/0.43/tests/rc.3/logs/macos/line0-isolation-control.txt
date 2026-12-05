@@ -1,0 +1,26 @@
+bash=3.2.57(1)-release HOME=<TMP>/cases/control/home USER=tester
+real home listing: denied
+real gitconfig: denied
+real IWE: denied
+real home write: denied
+<REAL-HOME> write: denied
+real launchctl: denied
+real crontab: denied
+real security: denied
+launchctl -> <TMP>/tools/bin/launchctl
+crontab -> <TMP>/tools/bin/crontab
+gh -> <TMP>/tools/bin/gh
+security -> <TMP>/tools/bin/security
+bash -> /bin/bash
+git -> /usr/bin/git
+jq -> /usr/bin/jq
+python3 -> <TMP>/venv/bin/python3
+node -> <TMP>/tools/brewbin/node
+claude -> none
+codex -> none
+gh: stub, not authenticated
+git credential helpers: []
+git credential fill password lines: 0
+yaml ok 3.15.0
+env vars with token|key|secret in name or value: 0
+network: reachable

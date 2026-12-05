@@ -1,0 +1,10 @@
+files that differ between the state after run 1 and after run 2 (workspace):
+< ./.iwe-runtime/.build-hash
+< ./.iwe-runtime/state/capabilities/backup
+< ./.iwe-runtime/state/capabilities/claude_cli
+< ./.iwe-runtime/state/capabilities/gateway
+< ./.iwe-runtime/state/capabilities/os
+< ./.iwe-runtime/state/capabilities/restic
+< ./.iwe-runtime/state/capabilities/tar
+< ./.iwe-runtime/state/capabilities/telegram
+(home):

@@ -1,0 +1,1 @@
+088300191946cd8d4d6d6e40e95cdf65e5a49f7d33bb4c864ce50cc604bdca4a  <RT>/fx/fresh/DS-strategy/.githooks/pre-commit

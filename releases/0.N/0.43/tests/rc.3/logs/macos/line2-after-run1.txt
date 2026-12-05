@@ -1,0 +1,33 @@
+template: HEAD v0.42.2 (78ada1378890); git status lines: 198
+version in update-manifest.json: "version":"0.43.0"
+files of v0.43.0-rc.3 on disk in the template clone: differ=44 missing=95 of 1502
+files on disk that v0.43.0-rc.3 does not have: 53
+  docs/BRANCH-PROTECTION-EMERGENCY.md
+  docs/RELEASE-PROCESS.md
+  docs/SCRIPT-PROMOTION.md
+  docs/maintaining-skills.md
+  docs/release-audit-log.md
+  scripts/test-route-task.sh
+  scripts/test-session-guard-yaml-task-escaping.sh
+  scripts/test_archive_cadence_sweep.py
+  scripts/test_external_tracker.py
+  setup/smoke-test-fresh-install.sh
+  setup/test-apply-op.sh
+  setup/test-attestation-build-statement.sh
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт
+own hook in .codex/hooks.json: 1
+governance hooks against seed of v0.43.0-rc.3:
+  .githooks/pre-commit: равен версии v0.43.0-rc.3; sha256 ad0d8f6d6c92d411; mentions wp-inbox-close-gate: 2
+  .githooks/pre-push: равен версии v0.43.0-rc.3; sha256 27c4214284756f40; mentions wp-inbox-close-gate: 4
+  scripts/install-hooks.sh: равен версии v0.43.0-rc.3; sha256 e6ce599779f4be99; mentions wp-inbox-close-gate: 0
+scripts/wp-inbox-close-gate.sh in the template: present
+governance repo: hooksPath=.githooks; status lines: 5
+   M .githooks/pre-commit
+   M .githooks/pre-push
+   M scripts/executor-catalog.yaml
+   M scripts/install-hooks.sh
+   M scripts/update-derived-snapshot.py
+hook backups in the governance repo: 0
+skill folders new in 0.43: pack-subscribe=есть(8 файлов) peer-fanout=есть(1 файлов) project-analysis=есть(1 файлов) 

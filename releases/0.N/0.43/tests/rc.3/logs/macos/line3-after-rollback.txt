@@ -1,0 +1,17 @@
+template: HEAD v0.42.2 (78ada1378890); git status lines: 0
+version in update-manifest.json: "version":"0.42.2"
+files of v0.42.2 on disk in the template clone: differ=0 missing=0 of 1405
+files on disk that v0.42.2 does not have: 0
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт
+own hook in .codex/hooks.json: 1
+governance hooks against seed of v0.42.2:
+  .githooks/pre-commit: равен версии v0.42.2; sha256 6c54749ea157afa4; mentions wp-inbox-close-gate: 0
+  .githooks/pre-push: равен версии v0.42.2; sha256 d2fc416595518b4b; mentions wp-inbox-close-gate: 0
+  scripts/install-hooks.sh: равен версии v0.42.2; sha256 80f856ba356a49b4; mentions wp-inbox-close-gate: 0
+scripts/wp-inbox-close-gate.sh in the template: absent
+governance repo: hooksPath=.githooks; status lines: 1
+   M scripts/executor-catalog.yaml
+hook backups in the governance repo: 0
+skill folders new in 0.43: pack-subscribe=есть(0 файлов) peer-fanout=есть(0 файлов) project-analysis=есть(0 файлов) 

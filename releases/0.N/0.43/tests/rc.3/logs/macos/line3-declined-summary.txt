@@ -1,0 +1,30 @@
+--- a-yes-flag: 1 lines naming a rollback; ### exit=1 replies_sent=0
+       Применение этого обновления ОТКАТИТ установку на более старый снимок.
+       Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+       Для явного отката запустите без --yes и введите ROLLBACK на запрос подтверждения.
+       Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+    files changed by this attempt: 0
+--- b-enter: 3 lines naming a rollback; ### exit=0 replies_sent=1
+       Применение этого обновления ОТКАТИТ установку на более старый снимок.
+       Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+    Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+    <<< tester sends: '\n' >>>
+    Отменено.
+    files changed by this attempt: 0
+--- c-answer-y: 3 lines naming a rollback; ### exit=0 replies_sent=1
+       Применение этого обновления ОТКАТИТ установку на более старый снимок.
+       Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+    Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+    <<< tester sends: 'y\n' >>>
+    Отменено.
+    files changed by this attempt: 0
+--- d-lowercase: 3 lines naming a rollback; ### exit=0 replies_sent=1
+       Применение этого обновления ОТКАТИТ установку на более старый снимок.
+       Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+    Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+    <<< tester sends: 'rollback\n' >>>
+    Отменено.
+    files changed by this attempt: 0

@@ -1,0 +1,46 @@
+tag v0.43.0-rc.3 commit: c0bc2864793a597e242376ca03efa377427ac40b
+tag v0.43.0-rc.3 tree:   956e6793efdcddb97c7c414d1bf7c1476ec25b9b
+expected commit c0bc2864793a597e242376ca03efa377427ac40b
+v0.42.2: 78ada137889038af7b295a52bd353c260aefec45
+v0.43.0-rc.2: ebac921fd8fa242cab23993eb566ad562b5b1c75
+tags 0.43:
+v0.43.0-rc.1
+v0.43.0-rc.2
+v0.43.0-rc.3
+release tags 0.42+/0.43 without rc:
+v0.42.0
+v0.42.1
+v0.42.2
+release/v0.43.0: c0bc2864793a597e242376ca03efa377427ac40b
+main: 8a4f684112a6b7836efa2b05fde3cbca999d45ec
+commits rc.2..rc.3:
+c0bc2864 fix(release): v0.43.0 - bring #1772 into the release and align the docs (WP-529)
+8a4f6841 Merge pull request #1772 from TserenTserenov/wp561/f92-opening-rule
+d09169b3 fix(release): v0.43.0 - first push, rollback hooks and pack catalog fields (WP-529)
+894902df chore(WP-561 F92): regenerate the template update manifest
+61bb1216 docs(WP-561 F92): record the template opening change
+fe2162c6 docs(WP-561 F92): remove the short-edit opening exception
+files changed rc.2..rc.3:
+ .claude/process-pattern-catalog.yaml               |   4 +-
+ .claude/rules-lazy/blocking-rules-full.md          |   2 +-
+ .claude/skills/pack-subscribe/SKILL.md             |  10 +-
+ .claude/skills/pack-subscribe/catalog.py           |  51 +++++++--
+ .claude/skills/pack-subscribe/pack-catalog.yaml    |   5 +-
+ .../pack-subscribe/templates/subscriber-memo.md    |   4 +
+ .../repo-new/assets/repository-skeleton/CLAUDE.md  |   2 +-
+ .github/workflows/validate-template.yml            |   1 +
+ CHANGELOG.md                                       |  24 ++++-
+ docs/AGENT-VENDOR-SETUP.md                         |   2 +-
+ docs/KIMI-SETUP.md                                 |   1 +
+ docs/learning-path/05-daily-work.md                |   2 +-
+ docs/learning-path/11-quick-reference.md           |   4 +-
+ memory/protocol-open.md                            |   5 +-
+ scripts/governance-hooks-history.sha256            |   1 +
+ ...wp529-043-rollback-restores-governance-hooks.sh | 119 +++++++++++++++++++++
+ scripts/tests/test_pack_subscribe_catalog.py       |  61 +++++++++++
+ scripts/tests/wp-inbox-close-gate-smoke.sh         |  65 ++++++++++-
+ scripts/wp-inbox-close-gate.sh                     |  59 ++++++++--
+ seed/strategy/.githooks/pre-push                   |  12 ++-
+ update-manifest.json                               |  37 +++----
+ update.sh                                          |  58 +++++++++-
+ 22 files changed, 469 insertions(+), 60 deletions(-)

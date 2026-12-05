@@ -1,0 +1,53 @@
+hooksPath=.githooks branch=main
+installed pre-push == candidate seed
+== 1. first push to an empty remote named origin
+To <RT>/fx/fresh/rt-push/origin.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+push rc=0
+5f6793e
+== 2. ordinary push after that; then a closing with an unprocessed entry
+commit rc=0
+To <RT>/fx/fresh/rt-push/origin.git
+   5f6793e..47d60cf  main -> main
+push rc=0
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 907 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+closing commit through pre-commit rc=1
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<RT>/fx/fresh/rt-push/origin.git'
+ordinary push of the closing rc=1 (expected 1)
+== 3. the same closing commit through paths with no base
+-- 3a. new branch, origin/main known (control: must refuse)
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<RT>/fx/fresh/rt-push/origin.git'
+rc=1
+-- 3b. a second remote with another name, empty
+   Затем: wp-inbox.sh mark --wp 907 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<RT>/fx/fresh/rt-push/second.git'
+rc=1
+-- 3c. tracking refs of origin removed locally (git remote rename origin old), new branch on the same server
+⚠️  РП-907: в архиве неразобранные входящие (отправка не отменяется):
+## И-1 · 2026-11-10 · из РП-1 · новое
+To <RT>/fx/fresh/rt-push/origin.git
+ * [new branch]      HEAD -> rt-new2
+rc=0
+server refs: main rt-new2 
+-- 3d. and then a fast-forward of main from that server branch is an ordinary push with a known remote tip
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+❌ Push blocked: отправляемые коммиты закрывают РП с неразобранным ящиком входящих (РП-503 Ф110).
+error: failed to push some refs to '<RT>/fx/fresh/rt-push/origin.git'
+rc=1
+== 4. gate program missing (IWE_SCRIPTS unset, template folder hidden): fallback branch of the hook
+WARN: wp-inbox-close-gate.sh not found — inbound mailboxes are not checked (update the template: /iwe-update).
+❌ Push blocked (refs/heads/main): the commits close a WP with an inbound mailbox, and wp-inbox-close-gate.sh is missing to check it (/iwe-update).
+error: failed to push some refs to '<RT>/fx/fresh/rt-push/third.git'
+first push without gate rc=1
+WARN: wp-inbox-close-gate.sh not found — inbound mailboxes are not checked (update the template: /iwe-update).
+❌ Push blocked (refs/heads/rt-new3): the commits close a WP with an inbound mailbox, and wp-inbox-close-gate.sh is missing to check it (/iwe-update).
+error: failed to push some refs to '<RT>/fx/fresh/rt-push/origin.git'
+new branch with closing, without gate rc=1 (expected 1)

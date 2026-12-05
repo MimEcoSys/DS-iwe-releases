@@ -1,0 +1,94 @@
+
+=== 1. housekeeping session for day open
+Housekeeping OPEN: <TMP>/cases/c1/ws/.iwe-runtime/sessions/claude-code-housekeeping-day-open.open (reason: day-open)
+rc=0
+
+=== 2. day plan skeleton
+rc=0 bytes=12836 headings=1 pending=15
+stderr lines: 0
+
+=== 3. day open smoke
+| Scheduler/триаж | 🔴 | Mode A: scheduler не зарегистрирован (launchd/systemd) |
+| KE-очередь | 🟢 | 0 отчётов, oldest -1д |
+| Core smoke elapsed | — | 0s |
+rc=0
+
+=== 4. commit of the day plan in the governance repo (through the installed hooks)
+⛔ PROTOCOL ARTIFACT VALIDATION FAILED (pre-commit, staged blob):
+  - DayPlan current/DayPlan 2026-12-04.md: мультипликатор не найден — нужен '~N.Nx' в строке бюджета или явная оговорка «мультипликатор не считаю»
+  - DayPlan current/DayPlan 2026-12-04.md: бюджет дня не в формате '~Xч РП / ~Yч физ'
+Проверяется содержимое ИНДЕКСА (git show :path), не рабочего дерева —
+после правки файла повтори git add.
+rc=1
+
+=== 5. close the housekeeping session
+Housekeeping CLOSE: day-open ✅
+rc=0
+
+=== 6. commit without any open session (the gate is expected to refuse or warn)
+⛔ PROTOCOL ARTIFACT VALIDATION FAILED (pre-commit, staged blob):
+  - DayPlan current/DayPlan 2026-12-04.md: мультипликатор не найден — нужен '~N.Nx' в строке бюджета или явная оговорка «мультипликатор не считаю»
+  - DayPlan current/DayPlan 2026-12-04.md: бюджет дня не в формате '~Xч РП / ~Yч физ'
+Проверяется содержимое ИНДЕКСА (git show :path), не рабочего дерева —
+после правки файла повтори git add.
+rc=1
+
+=== 7. day close digest
+rc=0 lines=52
+=== DAY CLOSE DIGEST 2026-12-04 (now 2026-12-04 19:45, date from: clock) ===
+--- 1. COMMITS TODAY (filtered) ---
+=== DS-strategy ===
+fb44f91 wp-804: close around the hook
+6f9e110 wp-804: mailbox
+943eabb wp-804: card
+42cd290 wp-803: close
+70522fe wp-803: card
+e701e9b wp-802: close
+4730201 wp-802: mailbox processed
+878e0f7 wp-802: card
+0a8e7d8 wp-801: close
+9a60a1a wp-801: entry processed
+b9294fe wp-801: mailbox
+9b16f2c wp-801: card
+9e0475d note: probe on a branch
+aa5518d note: probe
+9242f69 note: probe
+ed40a2d Initial exocortex: DS-strategy governance hub
+=== FMT-exocortex-template ===
+d09169b3 fix(release): v0.43.0 - first push, rollback hooks and pack catalog fields (WP-529)
+ebac921f fix(release): v0.43.0 - widen the Kimi guard boundary note and fix a moved doc path (WP-529)
+--- 2. DIRTY REPOS ---
+🔍 Скан IWE репозиториев...
+
+⚠️  DS-strategy: 2 незакоммиченных файлов
+ M archive/wp-contexts/WP-801/WP-801.md
+A  "current/DayPlan 2026-12-04.md"
+↗️  DS-strategy: 13 незапушенных коммитов
+
+⚠️  1 репо с незакоммиченными изменениями
+↗️  1 репо с незапушенными коммитами
+--- 3. OPEN SESSIONS LOG ---
+(empty or absent)
+--- 4. MEMORY DRIFT ---
+(no drift patterns found)
+--- 5. INDEX HEALTH ---
+Index health scan — root: <TMP>/cases/c1/ws
+Scanned: 9 files (0 FAIL, 0 WARN, 9 OK, 0 skip)
+--- 6. LESSON / MEMORY STATS ---
+
+=== 8. day close mechanical steps
+rc=0 lines=14
+[day-close] === Day Close (автоматические шаги) ===
+[day-close] Шаг 1/3: Backup memory/ → снимок (DS-strategy заморожен, канон не пишется)
+[day-close] Шаг 1/3: Backup memory/ → <TMP>/cases/c1/ws/.iwe-runtime/exocortex-publish/snapshot/
+[day-close]   Синхронизировано: 37 файлов → <TMP>/cases/c1/ws/.iwe-runtime/exocortex-publish/snapshot/
+[day-close]   снимок памяти сохранён, публикация запущена в фоне (или поставлена в очередь)
+[day-close]   ⚠ снимок памяти не опубликован дольше 24 ч (последняя успешная публикация: никогда); снимок сохранён, повтор при следующем запуске
+[day-close] Шаг 2/3: Knowledge-MCP reindex
+[day-close]   selective-reindex.sh не найден: <TMP>/cases/c1/ws/DS-MCP/knowledge-mcp/scripts/selective-reindex.sh — пропуск
+[day-close] Шаг 3/3: Linear sync
+[day-close]   linear-sync.sh не найден:  — пропуск
+[day-close] Шаг 4/4: Консолидация сессий дня
+[day-close]   Папка <TMP>/cases/c1/ws/DS-strategy/sessions/2026-12 не найдена — пропуск
+[day-close] === Готово ===
+[day-close]   backup=warn  reindex=skip  linear=skip  sessions=skip

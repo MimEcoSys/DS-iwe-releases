@@ -1,0 +1,30 @@
+candidate: v0.43.0-rc.3 c0bc2864793a
+
+== memory/protocol-open.md (source)
+33:**Порядок открытия разговора.** Беседу без изменений можно начать без Ритуала и отметки. Перед первым изменением рабочего продукта примени порядок открытия ниже. При аварии открой отметку перед правкой, а Ритуал проведи после работы.
+135:- Вопрос, исследование и проверка без изменений идут без Ритуала и отметки независимо от длительности.
+
+== docs/learning-path/05-daily-work.md
+82:**Без изменений — без Ритуала:** вопрос, исследование и проверка идут без Ритуала и отметки независимо от длительности. Перед первым изменением рабочего продукта действует порядок выше, включая короткие правки. При аварии отметку открывают перед правкой, а Ритуал проводят после работы.
+
+== docs/learning-path/11-quick-reference.md
+12:| Можно ли пропустить WP Gate? | Только без изменений: вопрос, исследование, проверка. Перед первым изменением действует порядок открытия, даже для короткой правки | [protocol-open.md](../../memory/protocol-open.md) |
+122:4. **Был ли запрос на изменение?** Вопрос и проверка без изменений идут без Ритуала, так и задумано. Перед первым изменением порядок открытия обязателен при любой длительности.
+link target of the quick reference row: exists
+
+== three statements, one line per file: 1) no change -> no ritual, no mark; 2) before the first change the opening order applies, short edits included; 3) emergency: mark before the edit, ritual after
+memory/protocol-open.md: 1=2 2=1 3=1
+docs/learning-path/05-daily-work.md: 1=1 2=1 3=1
+docs/learning-path/11-quick-reference.md: 1=2 2=2 3=0
+
+== old wording (exception for tasks of 15 minutes or less, urgent bug fixes, "перерастает в РП") left in the opening rule anywhere in docs/learning-path, protocol-open, CLAUDE.md, AGENTS.md:
+(none)
+
+== for the record: the core wording of the gate in CLAUDE.md / AGENTS.md
+CLAUDE.md:99:## WP Gate — CRITICAL
+CLAUDE.md-100-
+CLAUDE.md-101-**ЛЮБОЕ задание → протокол Открытия → ДО начала работы.** При создании нового РП: объявить роль, работу, РП, класс верификации, метод, оценку, модель. Дождаться согласования пилота.
+--
+AGENTS.md:7:## WP Gate — CRITICAL
+AGENTS.md-8-
+AGENTS.md-9-**ЛЮБОЕ задание → протокол Открытия → ДО начала работы.** При создании нового РП: объявить роль, работу, РП, класс верификации, метод, оценку, модель. Дождаться согласования пилота.

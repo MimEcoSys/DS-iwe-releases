@@ -1,0 +1,44 @@
+files of v0.43.0-rc.3: 1502; missing on disk: 95; different on disk: 44
+missing, by folder:
+  81 scripts/tests
+   7 docs/developer
+   2 seed/strategy/docs
+   2 .githooks
+   1 templates/strategy-skeleton/docs
+   1 seed/strategy/machine
+   1 .github/workflows
+missing, outside test folders:
+.githooks/test-urgent-action-check.py
+.githooks/urgent-action-check
+.github/workflows/urgent-sender-action.yml
+docs/developer/BRANCH-PROTECTION-EMERGENCY.md
+docs/developer/PACK-SUBSCRIBE-LIVE-CHECK.md
+docs/developer/PEER-FANOUT-LIVE-CHECK.md
+docs/developer/RELEASE-PROCESS.md
+docs/developer/SCRIPT-PROMOTION.md
+docs/developer/maintaining-skills.md
+docs/developer/release-audit-log.md
+seed/strategy/docs/Backlog.md
+seed/strategy/docs/Routing-Map.md
+seed/strategy/machine/repo-residue-accepted.tsv
+templates/strategy-skeleton/docs/Routing-Map.md
+different, outside test folders:
+.github/workflows/changelog-gate.yml
+.github/workflows/release-candidate.yml
+README.md
+docs/developer/README.md
+docs/developer/developer-guide.md
+params.yaml.example
+promotion-status.yaml
+scripts/release-notice-build.py
+scripts/verify-template-integrity.sh
+seed/strategy/CLAUDE.md
+setup/detector-fixtures/README.md
+setup/release-audit-prompt.md
+setup/update-write-sites.tsv
+setup/wp529-f21-toggle-required-review.sh
+templates/strategy-skeleton/CLAUDE.md
+templates/strategy-skeleton/docs/Backlog.md
+translation/glossary-local.csv
+translation/glossary-snapshot.csv
+translation/glossary-snapshot.meta.json

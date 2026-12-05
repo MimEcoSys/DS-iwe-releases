@@ -1,0 +1,29 @@
+after the confirmed rollback (install u1): empty folders left in the workspace
+<TMP>/cases/u1/ws/.codex/hooks
+<TMP>/cases/u1/ws/.claude/skills/peer-fanout
+<TMP>/cases/u1/ws/.claude/skills/project-analysis
+<TMP>/cases/u1/ws/.claude/skills/pack-subscribe/templates
+.codex/hooks.json after the rollback (only the person's own hook is left):
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo tester-own-hook"
+          }
+        ]
+      }
+    ]
+  }
+}
+backups made by the rollback:
+deprecated
+governance-script-pre-update
+hooks-pre-update
+memory-pre-update
+rules-pre-update
+settings-merge
+lines of the rollback output with 'Not a git repo' or '--check-secret-scan': 0

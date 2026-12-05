@@ -1,0 +1,25 @@
+clone rc=0
+setup 0.42.2 (SETUP_CI=1) rc=0
+    Setup Complete — with a warning (see above).
+    DS-strategy is local-only: not pushed to GitHub.
+    Канал поставки: кандидат v0.43.0-rc.3 (снимок c0bc2864793a)
+  ### exit=0 replies_sent=1
+after update: pre-commit ad0d8f6d6c92d411 pre-push 27c4214284756f40
+edited:       pre-commit cd8ee0a5dd603ff2 (own line appended), pre-push untouched
+  <<< tester sends: 'ROLLBACK\n' >>>
+  ROLLBACK
+  
+  
+  --
+    ⚠ pre-commit репозитория управления изменён вами и вызывает программу, которой в этом релизе нет:
+      закрытие рабочего продукта будет отклоняться. Заменить копией релиза (ваши правки пропадут):
+      cp "<WS>/FMT-exocortex-template/seed/strategy/.githooks/pre-commit" "<WS>/DS-strategy/.githooks/pre-
+    ✓ pre-push репозитория управления возвращён к версии этого релиза.
+  ⚠️  pre-commit отличается от канонического шаблона — оставляю локальную версию (не самолечу контент, см. WP-484 в комментарии выше).
+  ✅ Hooks wired: <WS>/DS-strategy/.githooks
+     core.hooksPath = .githooks
+  --
+  ### exit=0 replies_sent=1
+after rollback: pre-commit НЕ равен версии 0.42.2; own line: 1; mentions wp-inbox-close-gate: 2
+after rollback: pre-push равен версии 0.42.2; own line: 0; mentions wp-inbox-close-gate: 0
+template: "version":"0.42.2"; git status lines: 0

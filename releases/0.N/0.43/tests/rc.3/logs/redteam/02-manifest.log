@@ -1,0 +1,9 @@
+version 0.43.0 schema 2 files 941 deprecated 44
+manifest sha256 27f78641cffac3e0245ffe9f8a7debfe60ae54c6a984a1cf448607fa81e3a73a
+duplicates 0
+missing 0 hash mismatches 0
+delivered AND deprecated []
+tree files 1502 not in manifest 561
+{'.gitattributes': 1, '.githooks': 2, '.github': 20, 'CITATION.cff': 1, 'CODEOWNERS': 1, 'CODE_OF_CONDUCT.md': 1, 'CONTRIBUTING.md': 1, 'LICENSE': 1, 'PRIVACY.md': 1, 'README.en.md': 1, 'README.md': 1, 'SECURITY.md': 1, 'docs': 15, 'extensions': 7, 'guide-kit': 1, 'params.yaml.example': 1, 'promotion-status.yaml': 1, 'roles': 1, 'scripts': 381, 'seed': 34, 'setup': 69, 'templates': 14, 'translation': 4, 'update-manifest.json': 1}
+symlinks in tree []
+keys of a file entry ['path', 'sha256']
