@@ -1,0 +1,3 @@
+$ bash .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh
+guard-file-writes: 72 passed, 0 failed
+exit=0

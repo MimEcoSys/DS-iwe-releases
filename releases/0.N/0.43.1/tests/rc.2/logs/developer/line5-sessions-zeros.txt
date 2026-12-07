@@ -1,0 +1,3 @@
+$ bash scripts/tests/test_issue_1367_sessions.sh
+OK: #1367 session consolidation
+exit=0

@@ -1,0 +1,40 @@
+$ bash scripts/tests/test-wp529-043-setup-rerun-keeps-own-files.sh
+== first install ==
+  ok: no 'source: filename argument required' in the output
+  ok: the comment of .exocortex.env keeps its word
+== repeated install ==
+  ok: own .codex/config.toml stays byte for byte
+  ok: kept config.toml is named
+  ok: the missing agent label is named
+
+  ok: hooks.json merged: platform entries == template, own entries kept in place
+  ok: the previous hooks.json is kept in the backup
+  ok: the kept own entries are named
+  ok: the edited hook is the template's again
+  ok: the edited hook is kept in the backup
+  ok: the replaced hook is named with its copy
+  ok: the edited settings.json is kept in the backup and named
+  ok: one backup folder for the run
+== a further install, nothing changed ==
+  ok: hooks.json stays byte for byte
+  ok: no new backup folder
+== .codex/config.toml is a folder of the user's (review F6) ==
+  ok: no 'Is a directory' noise
+  ok: the folder stays and is named
+== hooks.json and a hook are links to personal files (0.43 code audit, install-4) ==
+  ok: .codex/hooks.json: the personal file is not changed
+  ok: .codex/hooks.json: the link is replaced by a regular file
+  ok: .codex/hooks.json: the link and its target are named
+  ok: .claude/hooks/destructive-guard.sh: the personal file is not changed
+  ok: .claude/hooks/destructive-guard.sh: the link is replaced by a regular file
+  ok: .claude/hooks/destructive-guard.sh: the link and its target are named
+  ok: the hook is the template's
+  ok: hooks.json keeps the own entries read through the link
+== a hook linked to a file with the template's content, and the hooks folder linked outside (0.43.1 code audit) ==
+  ok: a link to the same content is replaced by a regular file
+  ok: the outside hooks folder is not written
+  ok: the linked hooks folder is named
+  ok: named once, not per file
+
+setup-rerun-keeps-own-files: 29 passed, 0 failed
+exit=0

@@ -1,0 +1,105 @@
+$ bash scripts/tests/test_codex_hooks_update_merge.sh
+--- U: the merge script alone ---
+  ✅ PASS: U: the template's own file merges to the same bytes, nothing reported
+  ✅ PASS: U: layout 0a74508a merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: layout 280802c7 merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: layout 3b79fee1 merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: layout 740a8376 merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: layout a098b823 merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: layout e08d29c6 merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: layout e5594b69 merges to the template byte for byte, nothing kept or removed
+  ✅ PASS: U: nearest-walk layout with own entries: every platform line becomes the template's
+  ✅ PASS: U: nearest-walk layout with own entries: both own entries kept
+  ✅ PASS: U: own handlers that run or mention update-pack.sh --migrate stay, in every event
+  ✅ PASS: U: own handlers that run or mention update-pack.sh --migrate are named as kept, none removed
+  ✅ PASS: U: a platform guard the user deleted comes back
+  ✅ PASS: U: the user's own guard wired through the adapter stays
+  ✅ PASS: U: a platform guard under the user's own filter is dropped, the user's handler there stays
+  ✅ PASS: U: the report keeps the own guard and the own handler
+  ✅ PASS: U: the report names the dropped platform guard, and only it
+  ✅ PASS: U: a second merge gives the same bytes
+  ✅ PASS: U: shape list: exit 2, nothing written
+  ✅ PASS: U: shape null-hooks: exit 2, nothing written
+  ✅ PASS: U: shape group-without-hooks: exit 2, nothing written
+  ✅ PASS: U: shape empty: exit 2, nothing written
+  ✅ PASS: U: shape not-json: exit 2, nothing written
+  ✅ PASS: U: an own handler at place 0 of the platform Bash group stays at place 0
+  ✅ PASS: U: an own handler at place 1 of the platform Bash group stays at place 1
+  ✅ PASS: U: an own handler at place 7 of the platform Bash group stays at place 7
+  ✅ PASS: U: older launch line: the own handler stays second, the platform lines become the template's
+  ✅ PASS: U: an own handler kept in place: a second merge gives the same bytes
+  ✅ PASS: U: --own-only: only the own handlers stay, each in its group
+  ✅ PASS: U: --own-only: other top-level keys stay
+  ✅ PASS: U: --own-only: the report names the kept handlers and every own adapter call as removed
+  ✅ PASS: U: --own-only: a file of platform entries alone leaves no hooks and reports nothing
+--- F: no merge possible (update.sh functions, stubbed lookups) ---
+  ✅ PASS: F/nopython: the working file is the template's, byte for byte
+  ✅ PASS: F/nopython: no other file next to it
+  ✅ PASS: F/nopython: the user's file is kept byte for byte
+  ✅ PASS: F/nopython: named as replaced as a whole, with the reason
+  ✅ PASS: F/nopython: the file is listed for the summary
+  ✅ PASS: F/fail: the working file is the template's, byte for byte
+  ✅ PASS: F/fail: no other file next to it
+  ✅ PASS: F/fail: the user's file is kept byte for byte
+  ✅ PASS: F/fail: named as replaced as a whole, with the reason
+  ✅ PASS: F/fail: the file is listed for the summary
+  ✅ PASS: F/killed: the working file is the template's, byte for byte
+  ✅ PASS: F/killed: no other file next to it
+  ✅ PASS: F/killed: the user's file is kept byte for byte
+  ✅ PASS: F/killed: named as replaced as a whole, with the reason
+  ✅ PASS: F/killed: the file is listed for the summary
+--- A: Step 5 propagation, own entries next to the old platform entries ---
+  ✅ PASS: A: update exits 0 (rc=0)
+  ✅ PASS: A: own entries kept in place, platform entries == template, no duplicates
+  ✅ PASS: A: exactly one copy of the user's file, byte for byte
+  ✅ PASS: A: one line names the kept entries
+  ✅ PASS: A: no 'return your lines from the copy' warning
+--- B: a second update changes nothing ---
+  ✅ PASS: B: update exits 0 (rc=0)
+  ✅ PASS: B: the file is byte-identical
+  ✅ PASS: B: no new copy
+  ✅ PASS: B: the file is not mentioned
+--- S: stale repair (template already up to date) ---
+  ✅ PASS: S: update exits 0 (rc=0)
+  ✅ PASS: S: the 'всё актуально' path
+  ✅ PASS: S: own entries kept in place, platform entries == template, no duplicates
+  ✅ PASS: S: exactly one copy of the user's file, byte for byte
+  ✅ PASS: S: a second run leaves the file byte-identical
+  ✅ PASS: S: a second run keeps no new copy
+--- D: the user's file is not JSON ---
+  ✅ PASS: D: update exits 0 (rc=0)
+  ✅ PASS: D: the file is the template's
+  ✅ PASS: D: the broken file is kept byte for byte
+  ✅ PASS: D: the output says the file is not read as JSON and replaced
+  ✅ PASS: D: the summary tells to return own entries from the copy
+--- E: no user file ---
+  ✅ PASS: E: update exits 0 (rc=0)
+  ✅ PASS: E: the file is created from the template
+  ✅ PASS: E: no copy
+--- R: a deleted platform guard, an own guard through the adapter, a platform guard under an own filter ---
+  ✅ PASS: R: update exits 0 (rc=0)
+  ✅ PASS: R: the workspace file is the merge of the user's file
+  ✅ PASS: R: one copy of the user's file
+  ✅ PASS: R: the kept line names both own entries
+  ✅ PASS: R: one line names the dropped platform guard and the copy
+--- L: the workspace file is a link to a personal file (0.43 code audit, install-4) ---
+  ✅ PASS: L: update exits 0 (rc=0)
+  ✅ PASS: L: the personal file is not changed
+  ✅ PASS: L: the link is replaced by a regular file
+  ✅ PASS: L: own entries kept in place, platform entries == template, no duplicates
+  ✅ PASS: L: the output names the link and its target
+  ✅ PASS: L: no temporary file left next to it
+--- L2: a link to a file that does not exist ---
+  ✅ PASS: L2: update exits 0 (rc=0)
+  ✅ PASS: L2: nothing is created where the link pointed
+  ✅ PASS: L2: the workspace file is a regular file
+  ✅ PASS: L2: the workspace file is the template's
+--- L3: a link to a file with the template's content (0.43.1 code audit, P2) ---
+  ✅ PASS: L3: update exits 0 (rc=0)
+  ✅ PASS: L3: the link is replaced by a regular file
+  ✅ PASS: L3: the linked file is not changed
+--- L4: the .codex folder is a link to a folder outside the workspace (0.43.1 code audit, P1) ---
+  ✅ PASS: L4: the file in the outside folder is not changed
+  ✅ PASS: L4: the output names the folder and why
+codex-hooks-update-merge: 90 passed, 0 failed
+exit=0

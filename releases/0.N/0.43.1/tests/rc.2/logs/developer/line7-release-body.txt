@@ -1,0 +1,8 @@
+$ bash .github/scripts/test-release-body.sh
+PASS: exact version description is used
+PASS: X.Y.0 takes the X.Y description
+PASS: X.Y.1 takes its own CHANGELOG section, not the X.Y description
+PASS: a body over the limit is cut at a line boundary (1966 chars) and links the full section
+PASS: missing section gives a pointer
+ALL PASS
+exit=0

@@ -1,0 +1,54 @@
+# Отметки Разработчика (ИИ-агент) по своим строкам, кандидат v0.43.1-rc.2
+# Метка: коммит 68bc847a4903948c5eef2ff2a9abec3f1f920742, дерево 9956603879fe89cb6e9fac6b152aa6ae80fb60c3
+# (logs/developer/line0-identity.txt).
+# Номера line — строки releases/0.N/0.43.1/protocol.md.
+# Программы запущены 07.12.2026 на копии ветки release/v0.43.1 в коммите метки, macOS; каждая программа сама
+# работает в одноразовой папке. Журналы — logs/developer/, пути локальной машины заменены на $TEMPLATE, $HOME, $TMP.
+build: 0.43.1-rc.2
+marks:
+  - line: 2
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      Программы части строки об исправлениях rc.2: test_codex_hooks_update_merge.sh — 90 прошло (в том числе ссылка
+      на файл с тем же содержимым и папка .codex, ведущая по ссылке наружу); test-wp529-043-setup-rerun-keeps-own-files.sh —
+      29 прошло. Живое обновление на установке — у тестировщика.
+  - line: 4
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-wp529-043-rollback-restores-governance-hooks.sh — все проверки, в том числе возврат, прерванный до
+      возврата проверок git; test_issue_rollback_kimi.sh — все проверки, в том числе чтение настроек Kimi как
+      текста; test-update-write-sites.sh — все места записи описаны.
+  - line: 5
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-postman.py — все 9 групп (WP-0044); test_issue_1367_sessions.sh — сессия с номером РП с нулями в сводке
+      дня; test_issue_1773_sessions_root.sh — все проверки, в том числе отсутствующая папка IWE_SESSIONS_ROOT.
+      Программа /consent с rc.1 не менялась: проверка rc.1 (tests/rc.1/macos-developer-agent.yaml) остаётся в силе.
+  - line: 6
+    result: пройдено
+    tester: developer-agent
+    note: test_issue_1787_cp1251.sh — создание РП при консоли cp1251 у вызывающего.
+  - line: 7
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-release-body.sh, test_issue_watchdog_repo.sh — все проверки; test_release_notice_build.py — 43 прошло
+      (в том числе незакрытая и перепутанная разметка готового анонса). Страница выпуска на rc.2 собирается из
+      docs/releases/0.43.1/README.md.
+  - line: 8
+    result: пройдено
+    tester: developer-agent
+    note: Ссылки журнала аудитов ведут на существующие файлы.
+  - line: 9
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-destructive-guard-guard-file-writes.sh — 72 прошло, в том числе перенос и удаление папок .claude и .codex
+      целиком; все 15 программ проверки опасных команд прошли.
+  - line: 12
+    result: не проверялось
+    tester: developer-agent
+    note: Windows не обещается, строка выпуск не блокирует (решение Выпускающего 06.12.2026).
