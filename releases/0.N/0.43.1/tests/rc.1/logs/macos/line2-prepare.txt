@@ -1,0 +1,7 @@
+installed: "version":"0.43.0"; template HEAD v0.43.0
+lrwxr-xr-x@ .codex/hooks.json -> <HOME>/own-dotfiles/codex-hooks.json
+skill files edited: .claude/skills/day-open/day-open-details.md:1 .claude/skills/day-open/templates.md:1 
+.backups before the update: 
+link target outside the install: yes; own hook in it: 1
+day-open-details.md: differs between v0.43.0 and v0.43.1-rc.1
+templates.md: same text in v0.43.0 and v0.43.1-rc.1

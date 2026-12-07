@@ -1,0 +1,6 @@
+requests served by the curl stand-in:     2497
+by host:
+  82 api.github.com
+2414 raw.githubusercontent.com
+   1 staged one-off failure for update.sh
+1

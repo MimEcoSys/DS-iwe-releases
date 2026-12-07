@@ -1,0 +1,124 @@
+2026-12-07T05:34:11Z
+origin: https://github.com/TserenTserenov/FMT-exocortex-template.git
+tag v0.43.1-rc.1 commit: b5f607298d1b1d5b7f997f79a0737aa3b364091f
+tag v0.43.1-rc.1 tree:   5894a2378da5bc87b84c0225f9fa5bf3fff95fc7
+expected commit b5f607298d1b1d5b7f997f79a0737aa3b364091f, tree 5894a2378da5bc87b84c0225f9fa5bf3fff95fc7
+identity: MATCH
+v0.43.0: 24dc1dfd9ce9af058a44780402f4a79886e43d75   v0.42.2: 78ada137889038af7b295a52bd353c260aefec45
+tags 0.43*:
+v0.43.0
+v0.43.0-rc.1
+v0.43.0-rc.2
+v0.43.0-rc.3
+v0.43.1-rc.1
+release/v0.43.1: b5f607298d1b1d5b7f997f79a0737aa3b364091f
+main: c904e7c762e0f0f2a52b13b0c25a1dcb704a2380
+commits v0.43.0..v0.43.1-rc.1: 114
+b5f60729 chore(release): v0.43.1 from snapshot c904e7c762e0f0f2a52b13b0c25a1dcb704a2380
+c904e7c7 Merge pull request #1793 from TserenTserenov/fix/wp529-1787-create-wp-utf8
+d548e5c5 docs(changelog): #1793 — create-wp.sh on a cp1251 console (#1787)
+79a5d3a5 fix(create-wp): UTF-8 output for the inline Python steps on a cp1251 console (#1787)
+fc187d26 Merge pull request #1791 from TserenTserenov/fix/wp529-rollback-kimi-guards
+6a11c13c merge main into the #1791 branch; changelog entry kept
+f5d60b6d Merge pull request #1790 from TserenTserenov/fix/wp529-rollback-hooks-before-manifest
+1fd32443 merge main into the #1791 branch; changelog entry kept
+6d39fd3a merge main into the #1790 branch; changelog entry kept
+ffb86c4a Merge pull request #1789 from TserenTserenov/fix/wp529-codex-hooks-link
+cc20deb6 merge main into the #1791 branch; changelog entry kept
+6792988d merge main into the #1790 branch; changelog entry kept
+e3218162 merge main into the #1789 branch; changelog entry kept
+a1292e43 Merge pull request #1788 from TserenTserenov/wp529-wp-number-zeros
+2aac0318 merge main into the #1791 branch; changelog entry kept
+50431321 merge main into the #1790 branch; changelog entry kept
+52b2cf3b merge main into the #1789 branch; changelog entry kept
+bef2498d merge main into the #1788 branch; changelog entry kept
+2ef12dda Merge pull request #1784 from TserenTserenov/wp529-notify-ready-text
+c6e3f468 merge main into the #1791 branch; changelog entry kept
+a3086101 merge main into the #1790 branch; changelog entry kept
+2a8f82cb merge main into the #1789 branch; changelog entry kept
+06cc0e56 merge main into the #1788 branch; changelog entry kept
+2aba70d5 merge main into the #1784 branch; changelog entry kept
+089659f6 Merge pull request #1783 from TserenTserenov/wp529-release-watchdog-repo
+fea22f5f merge main into the #1791 branch; changelog entry kept
+0bbe25d4 merge main into the #1790 branch; changelog entry kept
+abdafc10 merge main into the #1789 branch; changelog entry kept
+596a2c28 merge main into the #1788 branch; changelog entry kept
+790f60e0 merge main into the #1784 branch; changelog entry kept
+4b10e09f merge main into the #1783 branch; changelog entry kept
+aecbf4ec Merge pull request #1782 from TserenTserenov/wp529-release-page-long-changelog
+755ce26e merge main into the #1791 branch; changelog entry kept
+c1724d67 merge main into the #1790 branch; changelog entry kept
+39e85a8f merge main into the #1789 branch; changelog entry kept
+e4e3f0e0 merge main into the #1788 branch; changelog entry kept
+b36fcbe1 merge main into the #1784 branch; changelog entry kept
+92e22029 merge main into the #1783 branch; changelog entry kept
+0e68e44b merge main into the #1782 branch; changelog entry kept
+81dccb03 Merge pull request #1781 from TserenTserenov/wp529-update-leftover-tests
+files changed v0.43.0..v0.43.1-rc.1:
+ .claude/hooks/destructive-guard.sh                 | 163 +++++++++--
+ .claude/hooks/rule-engine.sh                       |   9 +-
+ .../test-destructive-guard-guard-file-writes.sh    | 127 ++++++++
+ .claude/skills/consent/SKILL.md                    |  12 +-
+ .claude/skills/day-close/SKILL.md                  |   2 +-
+ .claude/skills/day-close/day-close-details.md      |   4 +-
+ .claude/skills/day-open/SKILL.md                   |   4 +-
+ .claude/skills/day-open/day-open-details.md        |   2 +-
+ .claude/skills/week-close/SKILL.md                 |   3 +-
+ .github/scripts/release-body.sh                    |  61 ++++
+ .github/scripts/test-release-body.sh               |  71 +++++
+ .github/workflows/notify-security.yml              |  19 +-
+ .github/workflows/notify-update.yml                |  18 +-
+ .github/workflows/release-watchdog.yml             |  21 +-
+ .github/workflows/release.yml                      |  51 ++--
+ .github/workflows/validate-template.yml            |  11 +
+ CHANGELOG.md                                       |  81 ++++++
+ README.md                                          |   2 +-
+ docs/DESTRUCTIVE-GUARD.md                          |   3 +-
+ docs/KIMI-SETUP.md                                 |   2 +-
+ docs/developer/RELEASE-PROCESS.md                  |  10 +
+ docs/developer/release-audit-log.md                |   1 +
+ generate-manifest.sh                               |   4 +
+ memory/protocol-close.md                           |   2 +-
+ scripts/changelog-diff-lines.sh                    |  56 +++-
+ scripts/check-changelog-entry.sh                   |  14 +
+ scripts/create-wp.sh                               |   5 +
+ scripts/day-close-prepare.sh                       |  10 +-
+ scripts/day-open-budget-patch.py                   |   9 +-
+ scripts/iwe-consent.sh                             |  66 ++++-
+ scripts/peer-session-finalize.sh                   |   5 +-
+ scripts/postman-address-book.py                    |  18 +-
+ scripts/release-notice-build.py                    |  52 +++-
+ scripts/security-notice-build.py                   |  14 +-
+ scripts/tests/iwe-consent-smoke.sh                 |  96 ++++++
+ scripts/tests/test-check-changelog-entry.sh        |  76 ++++-
+ scripts/tests/test-postman.py                      |  17 +-
+ scripts/tests/test-update-modified-skill-file.sh   | 324 +++++++++++++++++++++
+ scripts/tests/test-update-modified-skill.sh        |   4 +-
+ ...wp529-043-rollback-restores-governance-hooks.sh |  29 +-
+ .../test-wp529-043-setup-rerun-keeps-own-files.sh  |  29 +-
+ scripts/tests/test_codex_hooks_update_merge.sh     |  27 ++
+ scripts/tests/test_day_close_prepare.py            |  33 +++
+ scripts/tests/test_day_open_week_sync_patch.py     |  14 +
+ scripts/tests/test_issue_1010_update_idem.sh       |  16 +-
+ scripts/tests/test_issue_1773_sessions_root.sh     |  73 +++++
+ scripts/tests/test_issue_1787_cp1251.sh            |  60 ++++
+ scripts/tests/test_issue_leftover_scan.sh          |  50 ++++
+ scripts/tests/test_issue_rollback_kimi.sh          | 112 +++++++
+ scripts/tests/test_issue_watchdog_repo.sh          |  80 +++++
+ scripts/tests/test_release_notice_build.py         |  56 ++++
+ scripts/tests/test_security_notice_build.py        |  33 +--
+ seed/strategy/scripts/day-open-budget-patch.py     |   9 +-
+ setup.sh                                           |  29 +-
+ setup/install-kimi-guards.py                       |  31 +-
+ setup/update-write-sites.tsv                       |   1 +
+ setup/validate-template.sh                         |   5 +-
+ update-manifest.json                               |  87 ++++--
+ update.sh                                          | 130 +++++++--
+ 59 files changed, 2150 insertions(+), 203 deletions(-)
+--- release channel (anonymous GitHub API)
+v0.43.0	prerelease=false	draft=false	2026-12-05T13:55:59Z
+v0.42.2	prerelease=false	draft=false	2026-11-25T18:41:11Z
+v0.42.1	prerelease=false	draft=false	2026-11-20T14:15:28Z
+v0.42.0	prerelease=false	draft=false	2026-11-16T09:18:02Z
+v0.41.11	prerelease=false	draft=false	2026-11-02T20:23:39Z
+latest: v0.43.0

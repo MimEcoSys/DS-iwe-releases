@@ -1,0 +1,10 @@
+exit=6   scripts/tests/test-update-modified-skill-file.sh
+      last:   (KEEP=1 оставит $RT/tmp/iwe-modified-skill-file-test.WA7oun для разбора)
+exit=2   scripts/tests/test_issue_rollback_kimi.sh
+      last: FATAL: refuse_rollback_with_kimi_guards not found in update.sh
+exit=2   scripts/tests/test-wp529-043-rollback-restores-governance-hooks.sh
+      last: FATAL: restore_rollback_hooks_before_manifest not found in update.sh
+exit=1   scripts/tests/test_codex_hooks_update_merge.sh
+      last: codex-hooks-update-merge: 72 passed, 5 failed
+exit=1   scripts/tests/test-wp529-043-setup-rerun-keeps-own-files.sh
+      last: 69:  ✓ .codex/ → $RT/tmp/iwe-043-setup-rerun.B0kr4b/workspace/.codex/

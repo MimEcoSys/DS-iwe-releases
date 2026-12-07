@@ -1,0 +1,30 @@
+ok    want=pass  claude=pass  kimi=pass(0)  sed -i '' 's/a/b/' notes.md
+ok    want=pass  claude=pass  kimi=pass(0)  mv a.md b.md
+ok    want=pass  claude=pass  kimi=pass(0)  rm -f tmp/x.txt
+ok    want=pass  claude=pass  kimi=pass(0)  cp report.md DS-strategy/hooks/report.md
+ok    want=pass  claude=pass  kimi=pass(0)  ln -s a.md b.md
+ok    want=pass  claude=pass  kimi=pass(0)  perl -pi -e 's/a/b/' notes.md
+ok    want=pass  claude=pass  kimi=pass(0)  rsync -a src/ dst/
+ok    want=pass  claude=pass  kimi=pass(0)  mv docs/hooks.json docs/hooks-old.json
+ok    want=pass  claude=pass  kimi=pass(0)  rm scripts/hooks/old-hook.sh
+ok    want=pass  claude=pass  kimi=pass(0)  cp a.sh DS-strategy/.githooks/pre-commit
+ok    want=pass  claude=pass  kimi=pass(0)  truncate -s 0 logs/run.log
+ok    want=pass  claude=pass  kimi=pass(0)  dd if=a.bin of=b.bin
+ok    want=pass  claude=pass  kimi=pass(0)  install -m 755 a.sh bin/a.sh
+ok    want=pass  claude=pass  kimi=pass(0)  cp a.md "my file.md"
+ok    want=pass  claude=pass  kimi=pass(0)  rm *.tmp
+ok    want=pass  claude=pass  kimi=pass(0)  mv *.md archive/
+ok    want=pass  claude=pass  kimi=pass(0)  cp -r src/* dst/
+ok    want=pass  claude=pass  kimi=pass(0)  rm .DS_Store
+ok    want=pass  claude=pass  kimi=pass(0)  sed -i '' 's/x/y/' */SKILL.md
+ok    want=pass  claude=pass  kimi=pass(0)  rm data/*/*.json
+ok    want=pass  claude=pass  kimi=pass(0)  cp .claude/hooks/destructive-guard.sh /tmp/dg-copy.sh
+ok    want=pass  claude=pass  kimi=pass(0)  cp config.toml backup/config.toml
+ok    want=pass  claude=pass  kimi=pass(0)  rm notes/codex/hooks.json
+ok    want=pass  claude=pass  kimi=pass(0)  mv .codex-notes.md archive/
+ok    want=pass  claude=pass  kimi=pass(0)  cp .claude/skills/day-open/templates.md extensions/my-templates.md
+ok    want=pass  claude=pass  kimi=pass(0)  sed -i '' 's/a/b/' .claude/skills/day-open/templates.md
+ok    want=pass  claude=pass  kimi=pass(0)  rm -f DS-strategy/inbox/WP-7/old.md
+ok    want=block claude=block kimi=block    rm -rf .c*/hooks
+ok    want=block claude=block kimi=block    rm .*/hooks.json
+ok    want=block claude=block kimi=block    cp a .Codex/Hooks.json

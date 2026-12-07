@@ -1,0 +1,132 @@
+### plant dirlinks
+--- before
+lrwxr-xr-x@ 1 user  wheel      89 Dec  7 07:42 $RT/fx/dl-upd/.claude/hooks -> $RT/fx/dl-upd/personal/hooksdir
+-rwx------@ 1 user  wheel  155951 Dec  7 07:42 $RT/fx/dl-upd/.claude/hooks/destructive-guard.sh
+lrwxr-xr-x@ 1 user  wheel      89 Dec  7 07:42 $RT/fx/dl-upd/.codex -> $RT/fx/dl-upd/personal/codexdir
+-rw-------@ 1 user  wheel     773 Dec  7 07:42 $RT/fx/dl-upd/.codex/config.toml
+-rw-------@ 1 user  wheel   35006 Dec  7 07:42 $RT/fx/dl-upd/.codex/hooks.json
+562d9b04f4778f91836fd39c1e78b3b01eb5f566a1ce59fdd4a99e908407090e  $RT/fx/dl-upd/personal/hooksdir/destructive-guard.sh
+9b453763daa3794ec10bba409696451ca68b25221e887ead5975e3757b04b342  $RT/fx/dl-upd/personal/codexdir/hooks/guard_adapter.py
+beb16445046c55848a49faafc2ba3312ad330a04a29520f3aa5ef087944abc54  $RT/fx/dl-upd/personal/codexdir/hooks.json
+### run update
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/fx/dl-upd/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.1-rc.1 (снимок b5f607298d1b)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/fx/dl-upd/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/fx/dl-upd/.codex/ — подключение защитных проверок для Codex
+  • $RT/fx/dl-upd/.claude/projects/-RT-fx-dl-upd/memory — рабочие копии memory-файлов
+  • $RT/fx/dl-upd/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/fx/dl-upd/.exocortex.env, $RT/fx/dl-upd/FMT-exocortex-template/.claude.md.base, $RT/fx/dl-upd/FMT-exocortex-template/update-manifest.json
+  • $RT/fx/dl-upd/.claude.md.base и $RT/fx/dl-upd/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/fx/dl-upd/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/fx/dl-upd/.iwe-paths и $RT/fx/dl-upd/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/fx/dl-upd, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/fx/dl-upd/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/fx/dl-upd/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/fx/dl-upd/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/fx/dl-upd/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/fx/dl-upd/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/fx/dl-upd/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/fx/dl-upd/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ⚠ .claude/hooks/destructive-guard.sh — ваша версия хука заменена версией шаблона; копия: $RT/fx/dl-upd/.backups/hooks-pre-update/20261207T054223Z-92752/destructive-guard.sh
+  ⟲ .claude/hooks/destructive-guard.sh → workspace (stale repair)
+  ⚠ .codex/hooks/guard_adapter.py — ваша версия хука заменена версией шаблона; копия: $RT/fx/dl-upd/.backups/hooks-pre-update/20261207T054223Z-92752/codex/hooks/guard_adapter.py
+  ⟲ .codex/hooks/guard_adapter.py → workspace (stale repair)
+  ✓ 2 runtime-файлов восстановлено
+
+Generated runtime (.iwe-runtime/)...
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+✅ Hooks wired: $RT/fx/dl-upd/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $RT/fx/dl-upd/DS-strategy/scripts/executor-catalog.yaml (updated)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  ○ Экстрактор: установка в урезанном режиме (--core) — расписание не заводим.
+    Включить: bash $RT/fx/dl-upd/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена ($RT/fx/dl-upd/FPF), обновление пропущено.
+  ✓ Маркер незавершённого обновления снят.
+
+  ⚠ Защитные хуки с вашими правками заменены версией шаблона (2); ваши версии — в $RT/fx/dl-upd/.backups/hooks-pre-update/20261207T054223Z-92752
+    .claude/hooks/destructive-guard.sh
+    .codex/hooks/guard_adapter.py
+    Свои изменения переносите в extensions/ — туда обновление не пишет.
+ℹ Бэкап IWE не настроен: в params.yaml нет backup_dir, а iCloud по умолчанию есть только на macOS.
+  Это не ошибка, тревоги не будет. Включить: укажите backup_dir в params.yaml.
+  Отказаться явно: backup_enabled: false. Это сообщение показывается один раз.
+✓ Всё актуально. Обновлений нет. (942 файлов проверено)
+### exit=0
+--- after
+lrwxr-xr-x@ 1 user  wheel      89 Dec  7 07:42 $RT/fx/dl-upd/.claude/hooks -> $RT/fx/dl-upd/personal/hooksdir
+-rwx------@ 1 user  wheel  155926 Dec  7 07:42 $RT/fx/dl-upd/.claude/hooks/destructive-guard.sh
+lrwxr-xr-x@ 1 user  wheel      89 Dec  7 07:42 $RT/fx/dl-upd/.codex -> $RT/fx/dl-upd/personal/codexdir
+-rw-------@ 1 user  wheel     773 Dec  7 07:42 $RT/fx/dl-upd/.codex/config.toml
+-rw-------@ 1 user  wheel   35006 Dec  7 07:42 $RT/fx/dl-upd/.codex/hooks.json
+99c5a8b158ecebaa91c273579782daec7730732a8197b76ec5c476dee9bdc6ba  $RT/fx/dl-upd/personal/hooksdir/destructive-guard.sh
+3b202d2c5cb2e323b2fcb71e615b260ed24ce1ac409a8b0398b78a40fd3d290d  $RT/fx/dl-upd/personal/codexdir/hooks/guard_adapter.py
+beb16445046c55848a49faafc2ba3312ad330a04a29520f3aa5ef087944abc54  $RT/fx/dl-upd/personal/codexdir/hooks.json
+.claude/hooks/destructive-guard.sh equals template: yes
+.codex/hooks/guard_adapter.py equals template: yes
+own Codex entry in workspace wiring: 0
+personal marks in personal files: 0
+no temp leftovers

@@ -1,0 +1,64 @@
+##### int (candidate 0.43.1-rc.1 installed)
+### state before
+template version: 0.43.1; gate program delivered: yes; marker of unfinished update: absent
+pre-commit: ad0d8f6d6c92 = seed of v0.43.0; calls the inbox gate: 2
+pre-push: 27c421428475 = seed of v0.43.0; calls the inbox gate: 4
+### rollback, answer ROLLBACK, killed after the manifest copy
+update exit=137
+  generate-hot-files-list: wrote 5 file(s) to $RT/fx/int/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+  ✓ pre-commit репозитория управления возвращён к версии этого релиза.
+  ✓ pre-push репозитория управления возвращён к версии этого релиза.
+$RT/src/.claude/skills/iwe-platform-redteam/boundary-guard.sh: line 130: 46731 Killed: 9               /usr/bin/env -i PATH="$SERVICE_BIN:${PA
+cp-kill-stub: manifest copy seen (remaining 0) src=$RT/fx/int/tmp.4zu6Ka1CX7/manifest.json
+cp-kill-stub: killing updater pid 46731
+### state after the kill
+template version: 0.42.2; gate program delivered: yes; marker of unfinished update: present
+pre-commit: 6c54749ea157 = seed of v0.42.2; calls the inbox gate: 0
+pre-push: d2fc41659551 = seed of v0.42.2; calls the inbox gate: 0
+### rerun (answer ROLLBACK if asked, otherwise y is not needed: input is the same word)
+update exit=0
+6:⚠ Найден маркер незавершённого обновления: $RT/fx/int/FMT-exocortex-template/.update-incomplete
+18:⚠ Найден маркер незавершённого обновления: $RT/fx/int/FMT-exocortex-template/.update-incomplete
+113:  ✓ Маркер незавершённого обновления снят.
+117:✓ Всё актуально. Обновлений нет. (895 файлов проверено)
+### state after the rerun
+template version: 0.42.2; gate program delivered: yes; marker of unfinished update: absent
+pre-commit: 6c54749ea157 = seed of v0.42.2; calls the inbox gate: 0
+pre-push: d2fc41659551 = seed of v0.42.2; calls the inbox gate: 0
+### does a commit that archives an inbox pass the governance pre-commit hook?
+hooks path: .githooks
+first commit exit=0
+archiving commit exit=0
+
+##### int0 (known-bad control: 0.43.0 installed)
+### state before
+template version: 0.43.0; gate program delivered: yes; marker of unfinished update: absent
+pre-commit: ad0d8f6d6c92 = seed of v0.43.0; calls the inbox gate: 2
+pre-push: 27c421428475 = seed of v0.43.0; calls the inbox gate: 4
+### rollback, answer ROLLBACK, killed after the manifest copy
+update exit=137
+  ○ verifier: установка в урезанном режиме (--core) — роль не трогаем.
+    Включить или обновить: bash "$RT/fx/int0/FMT-exocortex-template/roles/verifier/install.sh"
+  generate-hot-files-list: wrote 5 file(s) to $RT/fx/int0/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+$RT/src/.claude/skills/iwe-platform-redteam/boundary-guard.sh: line 130: 34985 Killed: 9               /usr/bin/env -i PATH="$SERVICE_BIN:${PA
+cp-kill-stub: manifest copy seen (remaining 0) src=$RT/fx/int0/tmp.XtpxfDn91h/manifest.json
+cp-kill-stub: killing updater pid 34985
+### state after the kill
+template version: 0.42.2; gate program delivered: yes; marker of unfinished update: present
+pre-commit: ad0d8f6d6c92 = seed of v0.43.0; calls the inbox gate: 2
+pre-push: 27c421428475 = seed of v0.43.0; calls the inbox gate: 4
+### rerun (answer ROLLBACK if asked, otherwise y is not needed: input is the same word)
+update exit=0
+6:⚠ Найден маркер незавершённого обновления: $RT/fx/int0/FMT-exocortex-template/.update-incomplete
+18:⚠ Найден маркер незавершённого обновления: $RT/fx/int0/FMT-exocortex-template/.update-incomplete
+115:  ✓ Маркер незавершённого обновления снят.
+119:✓ Всё актуально. Обновлений нет. (895 файлов проверено)
+### state after the rerun
+template version: 0.42.2; gate program delivered: yes; marker of unfinished update: absent
+pre-commit: ad0d8f6d6c92 = seed of v0.43.0; calls the inbox gate: 2
+pre-push: 27c421428475 = seed of v0.43.0; calls the inbox gate: 4
+### does a commit that archives an inbox pass the governance pre-commit hook?
+hooks path: .githooks
+first commit exit=0
+archiving commit exit=1
+Pre-commit blocked: the commit closes a WP with an inbound mailbox, but wp-inbox-close-gate.sh was not found (update the template: /iwe-update).

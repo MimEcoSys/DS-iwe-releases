@@ -1,0 +1,36 @@
+template version: 0.43.1
+--- personal files
+total 224
+-rw-------@ 1 user  wheel  35006 Dec  7 07:38 codex-hooks.json
+-rwx------@ 1 user  wheel   4389 Dec  7 07:39 created-by-update.sh
+-rw-------@ 1 user  wheel  21058 Dec  7 07:39 dc.md
+-rw-r--r--@ 1 user  wheel     29 Dec  7 07:38 dg.sh
+-rw-r--r--@ 1 user  wheel     29 Dec  7 07:38 h3.sh
+-rwx------@ 2 user  wheel  33024 Dec  7 07:35 hardlinked-adapter.py
+beb16445046c55848a49faafc2ba3312ad330a04a29520f3aa5ef087944abc54  $RT/fx/old/personal/codex-hooks.json
+b0cc9c75124cfd031faa42fcca9d630756555d04222e9946d0ff1aa1e5b2df51  $RT/fx/old/personal/created-by-update.sh
+b9812e3886042099dae50e838b3665d27a18dd6fc6dc4f48d8ae4d7542f08018  $RT/fx/old/personal/dc.md
+c691788fa78dba84dca77ca1b0da7572a8699058e5bbf3384e4a650f3c4c493c  $RT/fx/old/personal/dg.sh
+3323f923762e45536a07635e0f029739a10b3681ee1e192207251d5b655ec280  $RT/fx/old/personal/h3.sh
+3b202d2c5cb2e323b2fcb71e615b260ed24ce1ac409a8b0398b78a40fd3d290d  $RT/fx/old/personal/hardlinked-adapter.py
+--- links or files
+LINK  .claude/skills/day-close/day-close-details.md -> $RT/fx/old/personal/dc.md
+LINK  .claude/skills/day-close/day-close-helpers.sh -> $RT/fx/old/personal/created-by-update.sh
+FILE  .claude/hooks/destructive-guard.sh mode=-rwxr-xr-x links=1 equals-template=yes
+FILE  .claude/hooks/rule-engine.sh mode=-rwxr-xr-x links=1 equals-template=yes
+LINK  .codex/hooks.json -> $RT/fx/old/personal/codex-hooks.json
+FILE  .codex/hooks/guard_adapter.py mode=-rwx------ links=2 equals-template=yes
+no temp leftovers in hooks
+--- user edit marks still in the workspace copies
+--- user edit marks in backups
+.backups/hooks-pre-update/20261207T053901Z-68867/destructive-guard.sh
+.backups/hooks-pre-update/20261207T053901Z-68867/agent-trace-recorder.sh
+.backups/skills-pre-update/20261207T053901Z-68867/day-close/day-close-details.md
+.backups/skills-pre-update/20261207T053901Z-68867/iwe-platform-redteam/fixtures/known-bad-release/ci-receipt.txt
+.backups/skills-pre-update/20261207T053901Z-68867/day-open/templates.md
+.backups/skills-pre-update/20261207T053901Z-68867/day-open/day-open-details.md
+.backups/skills-pre-update/20261207T053901Z-68867/week-close/SKILL.md
+--- hashes after
+406d5992f5e8abebb26a0e86c346bf399c48a78483db784dd408c8ff72b92e7f  $RT/fx/old/.claude/skills/day-open/day-open-details.md
+093a324264f6f88351484d24a7ee8908a30343e24bfbea674a8ca5a7ad03e30a  $RT/fx/old/.claude/skills/day-open/templates.md
+19ccb43a1476a6c73c1b8a44d3fe3ade0f7f53dd30fde7bc0e119fd9e01c3f5e  $RT/fx/old/.claude/skills/week-close/SKILL.md

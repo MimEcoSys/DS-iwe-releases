@@ -1,0 +1,371 @@
+warning: refs/tags/v0.43.1-rc.1 01657822d3fd1466ab6f619d1aad25f4da9605d3 is not a commit!
+
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+
+
+
+
+clone rc=0
+HEAD: b5f607298d1b1d5b7f997f79a0737aa3b364091f (v0.43.1-rc.1)
+==========================================
+  Exocortex Setup v0.7.0
+==========================================
+
+Template: $RT/cases/c1/home/IWE/FMT-exocortex-template
+
+Checking prerequisites...
+  ✓ Git: /usr/bin/git
+  ✓ Git identity: задана
+  ✓ jq: /usr/bin/jq
+  ✓ GitHub CLI: $RT/tools/ghbin/gh
+  ✓ Node.js: $RT/tools/brewbin/node
+  ✓ npm: $RT/tools/bin/npm
+  ✓ AI Agent: claude ($RT/tools/bin/claude)
+  ✓ GitHub CLI: authenticated
+
+GitHub username (или Enter для пропуска): 
+<<< tester sends: 'tester\n' >>>
+tester
+Workspace directory [$RT/cases/c1/home/IWE]: 
+<<< tester sends: '\n' >>>
+
+Claude CLI path [$RT/tools/bin/claude]: 
+<<< tester sends: '\n' >>>
+
+Strategist launch hour, местное время машины (0-23) [4]: 
+<<< tester sends: '\n' >>>
+
+Timezone description (e.g. '7:00 MSK') [4:00 (местное время)]: 
+<<< tester sends: '\n' >>>
+
+
+Configuration:
+  GitHub user:    tester
+  Workspace:      $RT/cases/c1/home/IWE
+  Claude path:    $RT/tools/bin/claude
+  Schedule hour:  4 (местное время)
+  Time desc:      4:00 (местное время)
+  Home dir:       $RT/cases/c1/home
+  Project slug:   <RT-SLUG>-cases-c1-home-IWE
+
+Data Policy
+  IWE collects and processes data as described in docs/DATA-POLICY.md
+  Summary: profile, sessions, and learning data are stored on the platform (Neon DB).
+  Your personal/ files stay local. Claude API receives prompts + profile context.
+  You can view your data (/mydata) and delete it at any time.
+
+  Full policy: docs/DATA-POLICY.md
+
+I have read and agree to the Data Policy (y/n): 
+<<< tester sends: 'y' >>>
+y
+
+Continue with setup? (y/n) 
+<<< tester sends: 'y' >>>
+y
+  Configuration saved to $RT/cases/c1/home/IWE/.exocortex.env
+
+[1/6] Building generated runtime...
+  === build-runtime ===
+    Template: $RT/cases/c1/home/IWE/FMT-exocortex-template
+    Workspace: $RT/cases/c1/home/IWE
+    Env file: $RT/cases/c1/home/IWE/.exocortex.env
+    Runtime: $RT/cases/c1/home/IWE/.iwe-runtime
+  
+    ⚠ params.yaml отсутствовал в $RT/cases/c1/home/IWE — засеян значениями шаблона. Ваши прежние настройки в нём НЕ восстановлены.
+  ✓ runtime: 27 файлов в $RT/cases/c1/home/IWE/.iwe-runtime/
+  ✓ workspace: 2 файлов обновлено / 2 проверено
+    Build hash: 49e255a7f2dbeecc...
+    FMT version: 0.43.1
+  Pre-commit hook enabled (.githooks/)
+[2/6] Installing CLAUDE.md + AGENTS.md...
+  Copied CLAUDE.md (+ merge base) and AGENTS.md (substituted)
+[3/6] Installing memory...
+  Copied to $RT/cases/c1/home/.claude/projects/<RT-SLUG>-cases-c1-home-IWE/memory
+  Symlink: $RT/cases/c1/home/IWE/memory → $RT/cases/c1/home/.claude/projects/<RT-SLUG>-cases-c1-home-IWE/memory
+[4/6] Installing Claude settings...
+  WARN: settings.local.json not found in template, skipping.
+  Знаниевые MCP-серверы подключаются через Gateway (автоматически):
+
+  .mcp.json содержит iwe-knowledge → https://mcp.aisystant.com/mcp
+  При первом запуске откроется браузер (OAuth через Ory).
+  Необходима подписка «Инженерия интеллекта» (ранее «Бесконечное развитие»).
+  После входа: /mcp в Claude Code.
+[4b] Installing skills, hooks, rules, rules-lazy, lib, bin, config, detectors, scripts, styles...
+  ✓ .claude/skills/ → $RT/cases/c1/home/IWE/.claude/skills/
+  ✓ .claude/hooks/ → $RT/cases/c1/home/IWE/.claude/hooks/
+  ✓ .claude/rules/ → $RT/cases/c1/home/IWE/.claude/rules/
+  ✓ .claude/rules-lazy/ → $RT/cases/c1/home/IWE/.claude/rules-lazy/
+  ✓ .claude/lib/ → $RT/cases/c1/home/IWE/.claude/lib/
+  ✓ .claude/bin/ → $RT/cases/c1/home/IWE/.claude/bin/
+  ✓ .claude/config/ → $RT/cases/c1/home/IWE/.claude/config/
+  ✓ .claude/detectors/ → $RT/cases/c1/home/IWE/.claude/detectors/
+  ✓ .claude/scripts/ → $RT/cases/c1/home/IWE/.claude/scripts/
+  ✓ .claude/agents/ → $RT/cases/c1/home/IWE/.claude/agents/
+  ✓ .claude/styles/ → $RT/cases/c1/home/IWE/.claude/styles/
+  ✓ .claude/templates/ → $RT/cases/c1/home/IWE/.claude/templates/
+  ✓ .claude/settings.json
+  ✓ .claude/capture-config.sh.example
+  ✓ .claude/parity-contract.yaml
+  ✓ .claude/process-pattern-catalog.yaml
+  ✓ .claude/rules-registry.yaml
+  ✓ .claude/runtime-overlay.yaml
+  ✓ .claude/skills-catalog.yaml
+  ✓ .claude/sync-manifest.yaml
+  ✓ .codex/ → $RT/cases/c1/home/IWE/.codex/
+[4c] Configuring .mcp.json...
+  ✓ $RT/cases/c1/home/IWE/.mcp.json → iwe-knowledge (браузерный OAuth, tier=T1)
+[4d] Installing IWE environment variables...
+    ✓ $RT/cases/c1/home/IWE/.iwe-paths written (workspace=$RT/cases/c1/home/IWE)
+    ✓ $RT/cases/c1/home/.zshenv → sources $WORKSPACE_DIR/.iwe-paths
+    ✓ $RT/cases/c1/home/.bashrc → sources $WORKSPACE_DIR/.iwe-paths
+  ℹ  Restart shell or run: source $RT/cases/c1/home/.zshenv
+[4f] Regenerating hot-files.list...
+  generate-hot-files-list: wrote 5 file(s) to $RT/cases/c1/home/IWE/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+[4g] Connecting template skills to DeepSeek Harness...
+    ○ DSH не установлен ($RT/cases/c1/home/.dsh/profiles) — подключать нечего.
+[4h] Connecting template skills to Codex...
+  skill links: 37 new, 0 kept, 0 removed, 0 conflicts, 0 refused
+[5/6] Installing roles...
+Auditor role installed (on-demand, no scheduled jobs).
+  Auto:  Day Open → plan consistency check
+  Auto:  Strategy session → full WP audit
+  Usage: 'проверь покрытие X' or 'аудит планов'
+  Prompts: $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/auditor/prompts/
+  ✓ auditor installed
+Installing Strategist Agent launchd jobs...
+  LAUNCHD_DIR: $RT/cases/c1/home/IWE/.iwe-runtime/roles/strategist/scripts/launchd
+  ⚠ strategist не установлена (нет планировщика?) — повторите позже: bash $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/strategist//install.sh
+Verifier role installed (on-demand, no scheduled jobs).
+  Usage: /verify [artifact] — verify artifact against Pack reference
+  Auto:  Session Close → Verification Gate (open-loop/problem-framing)
+  Prompts: $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/verifier/prompts/
+  ✓ verifier installed
+
+  Additional roles (install later when ready):
+  - Экстрактор: bash $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/extractor//install.sh
+  - strategist: bash $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/strategist//install.sh
+  - Синхронизатор: bash $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/synchronizer//install.sh
+  See: $RT/cases/c1/home/IWE/FMT-exocortex-template/roles/ROLE-CONTRACT.md
+[6/6] Setting up DS-strategy...
+[6a] Generating executor-catalog.yaml...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $RT/cases/c1/home/IWE/DS-strategy/scripts/executor-catalog.yaml (updated)
+Initialized empty Git repository in $RT/cases/c1/home/IWE/DS-strategy/.git/
+[main (root-commit) 70e88eb] Initial exocortex: DS-strategy governance hub
+ 72 files changed, 14299 insertions(+)
+ create mode 100755 .githooks/pre-commit
+ create mode 100755 .githooks/pre-commit-deny-legacy-sessions.sh
+ create mode 100755 .githooks/pre-push
+ create mode 100644 .gitignore
+ create mode 100644 CLAUDE.md
+ create mode 100644 REPO-TYPE.md
+ create mode 100644 archive/.gitkeep
+ create mode 100644 archive/day-plans/.gitkeep
+ create mode 100644 archive/notes/.gitkeep
+ create mode 100644 archive/week-plans/.gitkeep
+ create mode 100644 archive/week-reports/.gitkeep
+ create mode 100644 archive/wp-contexts/.gitkeep
+ create mode 100644 current/.gitkeep
+ create mode 100644 current/WeekPlan W1.md
+ create mode 100644 decisions/.gitkeep
+ create mode 100644 docs/Backlog.md
+ create mode 100644 docs/Dissatisfactions.md
+ create mode 100644 docs/Routing-Map.md
+ create mode 100644 docs/Session Agenda.md
+ create mode 100644 docs/Strategy.md
+ create mode 100644 docs/WP-REGISTRY.md
+ create mode 100644 drafts/README.md
+ create mode 100644 drafts/draft-list.md
+ create mode 100644 exocortex/.gitkeep
+ create mode 100644 exocortex/agent-fault-profile/.gitignore
+ create mode 100644 inbox/.gitkeep
+ create mode 100644 inbox/fleeting-notes.md
+ create mode 100644 machine/repo-residue-accepted.tsv
+ create mode 100644 personal/.gitkeep
+ create mode 100755 scripts/agent_fault_remind.py
+ create mode 100755 scripts/agent_fault_remind.sh
+ create mode 100755 scripts/day-open-bottleneck-patch.sh
+ create mode 100755 scripts/day-open-budget-patch.py
+ create mode 100755 scripts/day-open-checks-runner.sh
+ create mode 100755 scripts/day-open-close-error-patch.py
+ create mode 100755 scripts/day-open-hooks-runner.sh
+ create mode 100755 scripts/day-open-ledger-render-patch.py
+ create mode 100755 scripts/day-open-llm-fill.py
+ create mode 100755 scripts/day-open-multiplier-backfill-patch.py
+ create mode 100755 scripts/day-open-pipeline.sh
+ create mode 100755 scripts/day-open-priorities-patch.py
+ create mode 100755 scripts/day-open-scaffold.sh
+ create mode 100755 scripts/day-open-sync-banner-patch.py
+ create mode 100755 scripts/day-open-version-check-patch.py
+ create mode 100755 scripts/day-open-week-sync-patch.py
+ create mode 100755 scripts/ds-publish.sh
+ create mode 100644 scripts/executor-catalog.yaml
+ create mode 100755 scripts/generate-executor-catalog.py
+ create mode 100755 scripts/install-hooks.sh
+ create mode 100755 scripts/isolate-push.sh
+ create mode 100755 scripts/iwe_checklist_memory.py
+ create mode 100755 scripts/ledger-append.sh
+ create mode 100755 scripts/lib/common.sh
+ create mode 100644 scripts/lib/compact_dashboard.py
+ create mode 100755 scripts/lib/day-open-hooks.sh
+ create mode 100644 scripts/lib/day_open_attention.py
+ create mode 100644 scripts/lib/dayplan_sections.py
+ create mode 100755 scripts/lib/find-python3.sh
+ create mode 100755 scripts/lib/ledger-path.sh
+ create mode 100755 scripts/lib/ledger-publish-kick.sh
+ create mode 100644 scripts/lib/ledger_path.py
+ create mode 100755 scripts/lib/network-wait.sh
+ create mode 100755 scripts/lib/notification-render.sh
+ create mode 100644 scripts/lib/plan_hours.py
+ create mode 100644 scripts/lib/plan_table.py
+ create mode 100755 scripts/lib/publish-gate.sh
+ create mode 100755 scripts/lib/telegram.sh
+ create mode 100644 scripts/lib/week_pool.py
+ create mode 100644 scripts/lib/wp_inbox.py
+ create mode 100755 scripts/llm-proxy-launcher.sh
+ create mode 100755 scripts/sync_feedback_to_memory.py
+ create mode 100755 scripts/update-derived-snapshot.py
+  Pre-commit hook enabled (.githooks/)
+branch 'main' set up to track 'origin/main'.
+[7/7] Installing Base repos (ZP, FPF, SPF)...
+  ⚠ ZP: не удалось клонировать — проверьте сеть или доступ к TserenTserenov/ZP
+    Клонировать вручную: gh repo clone TserenTserenov/ZP $RT/cases/c1/home/IWE/ZP -- --depth=1
+  ⚠ FPF: не удалось клонировать — проверьте сеть или доступ к ailev/FPF
+    Клонировать вручную: gh repo clone ailev/FPF $RT/cases/c1/home/IWE/FPF -- --depth=1
+  ⚠ SPF: не удалось клонировать — проверьте сеть или доступ к TserenTserenov/SPF
+    Клонировать вручную: gh repo clone TserenTserenov/SPF $RT/cases/c1/home/IWE/SPF -- --depth=1
+[8/8] Enabling Knowledge Extractor feeders...
+[setup-extractor] 1/4 Проверка зависимостей
+  ✅ extractor.sh найден
+  ✅ claude CLI: $RT/tools/bin/claude
+[setup-extractor] Платформа: macOS (используем launchd)
+[setup-extractor] 2/4 Git-templates для post-commit hook
+  ✅ post-commit hook установлен в $RT/cases/c1/home/.git-templates/hooks/post-commit
+[setup-extractor]   Применить к существующим репо: cd <repo> && git init
+[setup-extractor] 3/4 Cron для git-diff-feed
+  ⚠️  launchctl unload: задача не была загружена (норма при первой установке)
+  ⚠️  launchctl load failed (повторите вручную)
+  ✅ launchd plist установлен в $RT/cases/c1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+[setup-extractor] 4/4 Fleeting-notes inbox
+  ✅ fleeting-notes.md уже существует
+
+[setup-extractor] Готово.
+[setup-extractor] Что включено (по результатам):
+[setup-extractor]  - post-commit hook на изменения captures/fleeting-notes (для нового clone — git init)
+[setup-extractor]  - cron 09:00 + 21:00 для git-diff-feed (на этой машине)
+[setup-extractor]  - fleeting-notes.md inbox создан
+[setup-extractor] 
+[setup-extractor] Что НЕ требует настройки (работает автоматически после update.sh):
+[setup-extractor]  - regex fix в pending counter (WP-7 Ф-EXTRACTOR-FP)
+[setup-extractor]  - inbox-check читает fleeting-notes как 2-й inbox (Ф-MULTI-SOURCE.3)
+[setup-extractor]  - session-close-feed вызывается из Quick Close шаг 2.6 (Ф-MULTI-SOURCE.1)
+[setup-extractor] 
+[setup-extractor] Проверка: $RT/cases/c1/home/IWE/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --check
+[setup-extractor] Удалить:  $RT/cases/c1/home/IWE/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --uninstall
+[8b] Настройка VS Code (режим Auto по умолчанию)...
+[8c] Определение возможностей установки...
+ℹ Бэкап IWE не настроен: в params.yaml нет backup_dir, а iCloud по умолчанию есть только на macOS.
+  Это не ошибка, тревоги не будет. Включить: укажите backup_dir в params.yaml.
+  Отказаться явно: backup_enabled: false. Это сообщение показывается один раз.
+
+==========================================
+  Setup Complete!
+==========================================
+
+Verify installation:
+  ✓ CLAUDE.md:   $RT/cases/c1/home/IWE/CLAUDE.md
+  ✓ Memory:      $RT/cases/c1/home/.claude/projects/<RT-SLUG>-cases-c1-home-IWE/memory/ (33 files)
+  ✓ Symlink:     $RT/cases/c1/home/IWE/memory → $RT/cases/c1/home/.claude/projects/<RT-SLUG>-cases-c1-home-IWE/memory
+  ✓ DS-strategy: $RT/cases/c1/home/IWE/DS-strategy/
+  ✓ Template:    $RT/cases/c1/home/IWE/FMT-exocortex-template/
+
+Next steps:
+  1. cd $RT/cases/c1/home/IWE
+  2. claude
+  3. Ask Claude: «Проведём первую стратегическую сессию»
+
+Strategist will run automatically:
+  - Morning at 4:00 (местное время): strategy (Mon) / day-plan (Tue-Sun)
+  - Sunday night: week review
+
+Developer onboarding (T4+) — single entry point:
+  cat docs/developer/README.md
+
+Update from upstream:
+  cd $RT/cases/c1/home/IWE/FMT-exocortex-template && bash update.sh
+
+Личные (PD-*) и служебные (MC-*) репозитории (WP-526/WP-527):
+  создаются по запросу, не при установке — см. README.md § «5 семей репозиториев»
+
+Финальная проверка инсталляции (рекомендуется):
+  validate-режим setup.sh проверит: env-конфиг, обязательные файлы,
+  extensions, доступность MCP, структурные инварианты.
+
+Запустить проверку сейчас? (y/n) 
+<<< tester sends: 'y' >>>
+y
+
+==========================================
+  Exocortex Validate v0.7.0
+==========================================
+
+[1/4] Env-конфиг... ✓ .exocortex.env найден ($RT/cases/c1/home/IWE/.exocortex.env)
+[2/4] Файлы...
+  ✓ CLAUDE.md
+  ✓ memory/MEMORY.md
+  ✓ memory/protocol-open.md
+  ✓ memory/protocol-close.md
+  ✓ memory/protocol-work.md
+  ✓ memory/navigation.md
+  ✓ memory/roles.md
+[3/4] Extensions...
+  ✓ extensions/ (20 файлов)
+  ✓ params.yaml.example (образец параметров)
+[4/4] MCP-доступность...
+  MCP подключается через claude.ai/settings/connectors
+  Проверьте командой /mcp в Claude Code
+
+[5/5] Структурные инварианты (delegate → validate-template.sh --mode=installed)...
+  === Validating: $RT/cases/c1/home/IWE/FMT-exocortex-template (mode=installed) ===
+  [1/5] Author-specific content... PASS
+  [2/5] Hardcoded <REAL-HOME> or C:\Users\ paths... SKIP (installed mode — путь подставлен setup'ом)
+  [3/5] Hardcoded /opt/homebrew paths... SKIP (installed mode — CLAUDE_PATH может быть /opt/homebrew/...)
+  [4/5] MEMORY.md is skeleton... SKIP (installed mode — MEMORY заполняется работой)
+  [5/5] Required files... PASS
+  [6/6] Hardcoded script paths in protocols/skills... PASS
+  [7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+    WARN: hook agent-trace-recorder.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+    WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — пользовательская память может содержать исторические цитаты)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === ALL CHECKS PASSED ===
+
+✓ Валидация пройдена
+
+
+### exit=0 replies_sent=8
