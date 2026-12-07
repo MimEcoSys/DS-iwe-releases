@@ -1,0 +1,54 @@
+before: "version":"0.43.1"
+--- a-yes-flag: 1 lines naming a rollback; ### exit=1 replies_sent=0
+      Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+    files changed by this attempt: 0
+--- b-enter: 3 lines naming a rollback; ### exit=0 replies_sent=1
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+      Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+    Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+    Отменено.
+    <<< tester sends: '\n' >>>
+    files changed by this attempt: 0
+--- c-answer-y: 3 lines naming a rollback; ### exit=0 replies_sent=1
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+      Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+    Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+    Отменено.
+    <<< tester sends: 'y\n' >>>
+    files changed by this attempt: 0
+--- d-lowercase: 3 lines naming a rollback; ### exit=0 replies_sent=1
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+      Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+    Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+    Отменено.
+    <<< tester sends: 'rollback\n' >>>
+    files changed by this attempt: 0
+
+=== confirmed: answer ROLLBACK
+    🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+      Обновление завершено (29 файлов, 1 устаревших перенесено в резервную копию)
+      Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+    ### exit=0 replies_sent=1
+    <<< tester sends: 'ROLLBACK\n' >>>
+
+=== state after the rollback (against v0.43.0)
+template: HEAD v0.43.0 (24dc1dfd9ce9); git status lines: 0
+version in update-manifest.json: "version":"0.43.0"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт; own setting lines: 1
+.codex/hooks.json: обычный файл, 35180 байт, valid JSON: yes, own hook inside: 1
+file the link pointed to ($HOME/own-dotfiles/codex-hooks.json): байт в байт; sha256 e535979cbb338653
+skill file day-open-details.md: равен версии v0.43.0; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+skill file templates.md: равен версии v0.43.0; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+copies under .backups/skills-pre-update:
+  .backups/skills-pre-update/20261207T054516Z-14001/day-open/day-open-details.md  (against the person's edited copy: байт в байт)
+  .backups/skills-pre-update/20261207T054516Z-14001/day-open/templates.md  (against the person's edited copy: байт в байт)
+.backups folders: deprecated hooks-pre-update memory-pre-update skills-pre-update 
+governance repo: status lines 0
+
+=== rerun on the ordinary channel after the rollback
+      Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+    ✓ Всё актуально. Обновлений нет. (941 файлов проверено)
+    ### exit=0 replies_sent=0
+    files changed by the rerun: ./IWE/.iwe-runtime/.build-hash ./IWE/.iwe-runtime/state/capabilities/backup ./IWE/.iwe-runtime/state/capabilities/claude_cli ./IWE/.iwe-runtime/state/capabilities/gateway ./IWE/.iwe-runtime/state/capabilities/os ./IWE/.iwe-runtime/state/capabilities/restic ./IWE/.iwe-runtime/state/capabilities/tar ./IWE/.iwe-runtime/state/capabilities/telegram 

@@ -1,0 +1,16 @@
+bash=3.2.57(1)-release HOME=$RT/fx/ctl
+real home resolved: ok
+real home listing: denied
+real IWE file: denied
+canary read: denied
+canary write: denied
+write outside red team folder: denied
+write inside red team folder: ok
+/bin/launchctl: denied
+/usr/bin/crontab: denied
+PATH launchctl -> $RT/stubs/launchctl; crontab -> $RT/stubs/crontab
+stub launchctl rc=1
+network: denied
+yaml ok 3.15.0 $RT/venv/bin/python3
+_ GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM GIT_TERMINAL_PROMPT HOME LANG LOGNAME PATH PWD PYTHONDONTWRITEBYTECODE SHLVL TMPDIR USER 
+network: allowed (as requested)

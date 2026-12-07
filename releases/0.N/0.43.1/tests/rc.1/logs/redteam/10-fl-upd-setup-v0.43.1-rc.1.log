@@ -1,0 +1,189 @@
+==========================================
+  Exocortex Setup v0.7.0 (core)
+==========================================
+
+Template: $RT/fx/fl-upd/FMT-exocortex-template
+
+Checking prerequisites...
+  ✓ Git: $RT/stubs/git
+  ✓ Git identity: задана
+  ✓ jq: /usr/bin/jq
+
+  Режим --core: проверяются только обязательные зависимости (git).
+  GitHub CLI, Node.js, Claude Code — не требуются.
+
+  [CI] GITHUB_USER=smoke-test WORKSPACE_DIR=$RT/fx/fl-upd
+
+Configuration:
+  GitHub user:    smoke-test
+  Workspace:      $RT/fx/fl-upd
+  Mode:           core (offline)
+  Home dir:       $RT/fx/fl-upd
+  Project slug:   -RT-fx-fl-upd
+
+  Configuration saved to $RT/fx/fl-upd/.exocortex.env
+
+[1/6] Building generated runtime...
+  === build-runtime ===
+    Template: $RT/fx/fl-upd/FMT-exocortex-template
+    Workspace: $RT/fx/fl-upd
+    Env file: $RT/fx/fl-upd/.exocortex.env
+    Runtime: $RT/fx/fl-upd/.iwe-runtime
+  
+    ⚠ params.yaml отсутствовал в $RT/fx/fl-upd — засеян значениями шаблона. Ваши прежние настройки в нём НЕ восстановлены.
+  ✓ runtime: 27 файлов в $RT/fx/fl-upd/.iwe-runtime/
+  ✓ workspace: 2 файлов обновлено / 2 проверено
+    Build hash: 5b615dc80699dd57...
+    FMT version: 0.43.1
+  Pre-commit hook enabled (.githooks/)
+[2/6] Installing CLAUDE.md + AGENTS.md...
+  Copied CLAUDE.md (+ merge base) and AGENTS.md (substituted)
+[3/6] Installing memory...
+  Copied to $RT/fx/fl-upd/.claude/projects/-RT-fx-fl-upd/memory
+  Symlink: $RT/fx/fl-upd/memory → $RT/fx/fl-upd/.claude/projects/-RT-fx-fl-upd/memory
+[4/6] Claude settings... пропущено (core mode)
+[4b] Installing skills, hooks, rules, rules-lazy, lib, bin, config, detectors, scripts, styles...
+  ✓ .claude/skills/ → $RT/fx/fl-upd/.claude/skills/
+  ✓ .claude/hooks/ → $RT/fx/fl-upd/.claude/hooks/
+  ✓ .claude/rules/ → $RT/fx/fl-upd/.claude/rules/
+  ✓ .claude/rules-lazy/ → $RT/fx/fl-upd/.claude/rules-lazy/
+  ✓ .claude/lib/ → $RT/fx/fl-upd/.claude/lib/
+  ✓ .claude/bin/ → $RT/fx/fl-upd/.claude/bin/
+  ✓ .claude/config/ → $RT/fx/fl-upd/.claude/config/
+  ✓ .claude/detectors/ → $RT/fx/fl-upd/.claude/detectors/
+  ✓ .claude/scripts/ → $RT/fx/fl-upd/.claude/scripts/
+  ✓ .claude/agents/ → $RT/fx/fl-upd/.claude/agents/
+  ✓ .claude/styles/ → $RT/fx/fl-upd/.claude/styles/
+  ✓ .claude/templates/ → $RT/fx/fl-upd/.claude/templates/
+  ✓ .claude/settings.json
+  ✓ .claude/capture-config.sh.example
+  ✓ .claude/parity-contract.yaml
+  ✓ .claude/process-pattern-catalog.yaml
+  ✓ .claude/rules-registry.yaml
+  ✓ .claude/runtime-overlay.yaml
+  ✓ .claude/skills-catalog.yaml
+  ✓ .claude/sync-manifest.yaml
+  ✓ .codex/ → $RT/fx/fl-upd/.codex/
+[4c] Configuring .mcp.json...
+  ✓ $RT/fx/fl-upd/.mcp.json → iwe-knowledge (браузерный OAuth, tier=T1)
+[4d] Installing IWE environment variables...
+    ✓ $RT/fx/fl-upd/.iwe-paths written (workspace=$RT/fx/fl-upd)
+    ✓ $RT/fx/fl-upd/.zshenv → sources $WORKSPACE_DIR/.iwe-paths
+    ✓ $RT/fx/fl-upd/.bashrc → sources $WORKSPACE_DIR/.iwe-paths
+  ℹ  Restart shell or run: source $RT/fx/fl-upd/.zshenv
+[4f] Regenerating hot-files.list...
+  generate-hot-files-list: wrote 5 file(s) to $RT/fx/fl-upd/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+[4g] Connecting template skills to DeepSeek Harness...
+    ○ DSH не установлен ($RT/fx/fl-upd/.dsh/profiles) — подключать нечего.
+[4h] Connecting template skills to Codex...
+  skill links: 37 new, 0 kept, 0 removed, 0 conflicts, 0 refused
+[5/6] Автоматизация... пропущена (core mode)
+[6/6] Setting up DS-strategy...
+[6a] executor-catalog.yaml... пропущено (core mode, нет агента для маршрутизации)
+Initialized empty Git repository in $RT/fx/fl-upd/DS-strategy/.git/
+[main (root-commit) 2511750] Initial exocortex: DS-strategy governance hub
+ 71 files changed, 13726 insertions(+)
+ create mode 100755 .githooks/pre-commit
+ create mode 100755 .githooks/pre-commit-deny-legacy-sessions.sh
+ create mode 100755 .githooks/pre-push
+ create mode 100644 .gitignore
+ create mode 100644 CLAUDE.md
+ create mode 100644 REPO-TYPE.md
+ create mode 100644 archive/.gitkeep
+ create mode 100644 archive/day-plans/.gitkeep
+ create mode 100644 archive/notes/.gitkeep
+ create mode 100644 archive/week-plans/.gitkeep
+ create mode 100644 archive/week-reports/.gitkeep
+ create mode 100644 archive/wp-contexts/.gitkeep
+ create mode 100644 current/.gitkeep
+ create mode 100644 current/WeekPlan W1.md
+ create mode 100644 decisions/.gitkeep
+ create mode 100644 docs/Backlog.md
+ create mode 100644 docs/Dissatisfactions.md
+ create mode 100644 docs/Routing-Map.md
+ create mode 100644 docs/Session Agenda.md
+ create mode 100644 docs/Strategy.md
+ create mode 100644 docs/WP-REGISTRY.md
+ create mode 100644 drafts/README.md
+ create mode 100644 drafts/draft-list.md
+ create mode 100644 exocortex/.gitkeep
+ create mode 100644 exocortex/agent-fault-profile/.gitignore
+ create mode 100644 inbox/.gitkeep
+ create mode 100644 inbox/fleeting-notes.md
+ create mode 100644 machine/repo-residue-accepted.tsv
+ create mode 100644 personal/.gitkeep
+ create mode 100755 scripts/agent_fault_remind.py
+ create mode 100755 scripts/agent_fault_remind.sh
+ create mode 100755 scripts/day-open-bottleneck-patch.sh
+ create mode 100755 scripts/day-open-budget-patch.py
+ create mode 100755 scripts/day-open-checks-runner.sh
+ create mode 100755 scripts/day-open-close-error-patch.py
+ create mode 100755 scripts/day-open-hooks-runner.sh
+ create mode 100755 scripts/day-open-ledger-render-patch.py
+ create mode 100755 scripts/day-open-llm-fill.py
+ create mode 100755 scripts/day-open-multiplier-backfill-patch.py
+ create mode 100755 scripts/day-open-pipeline.sh
+ create mode 100755 scripts/day-open-priorities-patch.py
+ create mode 100755 scripts/day-open-scaffold.sh
+ create mode 100755 scripts/day-open-sync-banner-patch.py
+ create mode 100755 scripts/day-open-version-check-patch.py
+ create mode 100755 scripts/day-open-week-sync-patch.py
+ create mode 100755 scripts/ds-publish.sh
+ create mode 100755 scripts/generate-executor-catalog.py
+ create mode 100755 scripts/install-hooks.sh
+ create mode 100755 scripts/isolate-push.sh
+ create mode 100755 scripts/iwe_checklist_memory.py
+ create mode 100755 scripts/ledger-append.sh
+ create mode 100755 scripts/lib/common.sh
+ create mode 100644 scripts/lib/compact_dashboard.py
+ create mode 100755 scripts/lib/day-open-hooks.sh
+ create mode 100644 scripts/lib/day_open_attention.py
+ create mode 100644 scripts/lib/dayplan_sections.py
+ create mode 100755 scripts/lib/find-python3.sh
+ create mode 100755 scripts/lib/ledger-path.sh
+ create mode 100755 scripts/lib/ledger-publish-kick.sh
+ create mode 100644 scripts/lib/ledger_path.py
+ create mode 100755 scripts/lib/network-wait.sh
+ create mode 100755 scripts/lib/notification-render.sh
+ create mode 100644 scripts/lib/plan_hours.py
+ create mode 100644 scripts/lib/plan_table.py
+ create mode 100755 scripts/lib/publish-gate.sh
+ create mode 100755 scripts/lib/telegram.sh
+ create mode 100644 scripts/lib/week_pool.py
+ create mode 100644 scripts/lib/wp_inbox.py
+ create mode 100755 scripts/llm-proxy-launcher.sh
+ create mode 100755 scripts/sync_feedback_to_memory.py
+ create mode 100755 scripts/update-derived-snapshot.py
+  Pre-commit hook enabled (.githooks/)
+  Локальный репозиторий создан. Для публикации на GitHub:
+    cd $RT/fx/fl-upd/DS-strategy && gh repo create smoke-test/DS-strategy --private --source=. --push
+[7/7] Installing Base repos (ZP, FPF, SPF)...
+  пропущено (core mode)
+[8/8] Enabling Knowledge Extractor feeders...
+  пропущено (core mode)
+
+==========================================
+  Setup Complete! (core)
+==========================================
+
+Verify installation:
+  ✓ CLAUDE.md:   $RT/fx/fl-upd/CLAUDE.md
+  ✓ Memory:      $RT/fx/fl-upd/.claude/projects/-RT-fx-fl-upd/memory/ (33 files)
+  ✓ Symlink:     $RT/fx/fl-upd/memory → $RT/fx/fl-upd/.claude/projects/-RT-fx-fl-upd/memory
+  ✓ DS-strategy: $RT/fx/fl-upd/DS-strategy/
+  ✓ Template:    $RT/fx/fl-upd/FMT-exocortex-template/
+
+Next steps:
+  1. cd $RT/fx/fl-upd
+  2. Запустите ваш AI CLI (Claude Code, Codex, Aider, Continue.dev и др.)
+  3. Скажите: «Проведём первую стратегическую сессию»
+
+Developer onboarding (T4+) — single entry point:
+  cat docs/developer/README.md
+
+Update from upstream:
+  cd $RT/fx/fl-upd/FMT-exocortex-template && bash update.sh
+
+Личные (PD-*) и служебные (MC-*) репозитории (WP-526/WP-527):
+  создаются по запросу, не при установке — см. README.md § «5 семей репозиториев»
+

@@ -1,0 +1,89 @@
+version in update-manifest.json: "version":"0.43.1"; template HEAD v0.42.2; git status lines: 212
+extensions/test-marker.md: байт в байт; params.yaml: байт в байт
+tests still lying in setup/ of the clone (left from 0.42.2):
+  smoke-test-fresh-install.sh
+  test-apply-op.sh
+  test-attestation-build-statement.sh
+  test-attestation-canonical-digest.sh
+  test-build-runtime-author-sourced.sh
+  test-build-runtime-preserves-live-state.sh
+  test-check-changelog-entry.sh
+  test-day-open-delivery-closure.sh
+  test-delivery-route-label.sh
+  test-detectors.sh
+  test-ds-publish.sh
+  test-extractor-subscription-env.sh
+  test-hook-dayplan-validator.sh
+  test-i18n.sh
+  test-issue-1216-env-merge-and-seed.sh
+  test-issue-1217-download-batch-curl-k-path.sh
+  test-issue-1441-roles-on-linux.sh
+  test-next-rc-tag.sh
+  test-rc-upgrade-from-release.sh
+  test-scheduler-interval-slack.sh
+  test-strategist-isolated-scenarios.sh
+  test-strategist-mark-done.sh
+  test-strategist-notereview-migration.py
+  test-update-author-readonly-mirror.sh
+  test-update-channel-enum.sh
+  test-update-check-verdict.sh
+  test-update-ds-publish-delivery.sh
+  test-update-edge-cases.sh
+  test-update-f220-changelog-dry-run-strict.sh
+  test-update-install-path-provenance.sh
+  test-update-issue-1143.sh
+  test-update-issue-226.sh
+  test-update-legacy-template-base.sh
+  test-update-linux-scheduler.sh
+  test-update-manifest-fetch.sh
+  test-update-modified-hook.sh
+  test-update-plan-executor.sh
+  test-update-publish-gate-delivery.sh
+  test-update-rc-channel.sh
+  test-update-release-channel.sh
+  test-update-self-overwrite.sh
+  test-update-step0-staged-rename.sh
+  test-update-write-sites.sh
+  test-week-review-delivery-postcondition.sh
+the same names in the candidate tree under setup/: 0 (0 = moved away)
+
+$ bash setup.sh --validate
+==========================================
+  Exocortex Validate v0.7.0
+==========================================
+
+[1/4] Env-конфиг... ✓ .exocortex.env найден ($RT/cases/u2/home/IWE/.exocortex.env)
+[2/4] Файлы...
+  ✓ CLAUDE.md
+  ✓ memory/MEMORY.md
+  ✓ memory/protocol-open.md
+  ✓ memory/protocol-close.md
+  ✓ memory/protocol-work.md
+  ✓ memory/navigation.md
+  ✓ memory/roles.md
+[3/4] Extensions...
+  ✓ extensions/ (20 файлов)
+  ✓ params.yaml.example (образец параметров)
+[4/4] MCP-доступность...
+  MCP подключается через claude.ai/settings/connectors
+  Проверьте командой /mcp в Claude Code
+
+[5/5] Структурные инварианты (delegate → validate-template.sh --mode=installed)...
+  === Validating: $RT/cases/u2/home/IWE/FMT-exocortex-template (mode=installed) ===
+  [1/5] Author-specific content... PASS
+  [2/5] Hardcoded <REAL-HOME> or C:\Users\ paths... SKIP (installed mode — путь подставлен setup'ом)
+  [3/5] Hardcoded /opt/homebrew paths... SKIP (installed mode — CLAUDE_PATH может быть /opt/homebrew/...)
+  [4/5] MEMORY.md is skeleton... SKIP (installed mode — MEMORY заполняется работой)
+  [5/5] Required files... PASS
+  [6/6] Hardcoded script paths in protocols/skills... PASS
+  [7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+    WARN: hook agent-trace-recorder.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+    WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — пользовательская память может содержать исторические цитаты)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === ALL CHECKS PASSED ===
+
+✓ Валидация пройдена
+rc=0

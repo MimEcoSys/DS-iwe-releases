@@ -1,0 +1,136 @@
+# calls that reached the stubs (launchctl, crontab, security, open, osascript, npm, claude, gh) and the local gh stand-in
+== case c1
+ghlocal auth status
+stub launchctl unload $RT/cases/c1/home/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load $RT/cases/c1/home/Library/LaunchAgents/com.strategist.morning.plist
+ghlocal repo view tester/DS-strategy --json name
+ghlocal repo create tester/DS-strategy --private --source=. --push
+ghlocal push rc=0
+ghlocal repo clone TserenTserenov/ZP $RT/cases/c1/home/IWE/ZP -- --depth=1 --quiet
+ghlocal repo clone ailev/FPF $RT/cases/c1/home/IWE/FPF -- --depth=1 --quiet
+ghlocal repo clone TserenTserenov/SPF $RT/cases/c1/home/IWE/SPF -- --depth=1 --quiet
+stub launchctl unload $RT/cases/c1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/c1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list
+stub launchctl list
+stub launchctl list
+stub crontab -l
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list
+stub crontab -l
+stub gh auth status
+stub launchctl list
+stub crontab -l
+stub launchctl list
+stub launchctl list
+stub launchctl list
+stub crontab -l
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list
+stub crontab -l
+stub gh auth status
+stub launchctl list
+stub crontab -l
+== case u1
+ghlocal auth status
+stub launchctl unload $RT/cases/u1/home/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load $RT/cases/u1/home/Library/LaunchAgents/com.strategist.morning.plist
+ghlocal repo view tester/DS-strategy --json name
+ghlocal repo create tester/DS-strategy --private --source=. --push
+ghlocal push rc=0
+ghlocal repo clone TserenTserenov/ZP $RT/cases/u1/home/IWE/ZP -- --depth=1 --quiet
+ghlocal repo clone ailev/FPF $RT/cases/u1/home/IWE/FPF -- --depth=1 --quiet
+ghlocal repo clone TserenTserenov/SPF $RT/cases/u1/home/IWE/SPF -- --depth=1 --quiet
+stub launchctl unload $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list com.extractor.git-diff-feed
+stub launchctl unload $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list com.extractor.git-diff-feed
+stub launchctl unload $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list com.extractor.git-diff-feed
+stub launchctl unload $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list com.extractor.git-diff-feed
+stub launchctl unload $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+== case u2
+ghlocal auth status
+stub launchctl unload $RT/cases/u2/home/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load $RT/cases/u2/home/Library/LaunchAgents/com.strategist.morning.plist
+ghlocal repo view tester/DS-strategy --json name
+ghlocal repo create tester/DS-strategy --private --source=. --push
+ghlocal push rc=0
+ghlocal repo clone TserenTserenov/ZP $RT/cases/u2/home/IWE/ZP -- --depth=1 --quiet
+ghlocal repo clone ailev/FPF $RT/cases/u2/home/IWE/FPF -- --depth=1 --quiet
+ghlocal repo clone TserenTserenov/SPF $RT/cases/u2/home/IWE/SPF -- --depth=1 --quiet
+stub launchctl unload $RT/cases/u2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl unload $RT/cases/u2/home/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load $RT/cases/u2/home/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl list com.extractor.git-diff-feed
+stub launchctl unload $RT/cases/u2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/u2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+== case c2
+ghlocal auth status
+stub launchctl unload $RT/cases/c2/home/Library/LaunchAgents/com.strategist.morning.plist
+stub launchctl load $RT/cases/c2/home/Library/LaunchAgents/com.strategist.morning.plist
+ghlocal repo view tester/DS-strategy --json name
+ghlocal repo create tester/DS-strategy --private --source=. --push
+ghlocal push rc=0
+ghlocal repo clone TserenTserenov/ZP $RT/cases/c2/home/IWE/ZP -- --depth=1 --quiet
+ghlocal repo clone ailev/FPF $RT/cases/c2/home/IWE/FPF -- --depth=1 --quiet
+ghlocal repo clone TserenTserenov/SPF $RT/cases/c2/home/IWE/SPF -- --depth=1 --quiet
+stub launchctl unload $RT/cases/c2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl load $RT/cases/c2/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+stub launchctl list
+stub launchctl list
+stub launchctl list
+stub crontab -l
+stub gh auth status --hostname github.com
+stub gh auth status --hostname github.com
+stub launchctl list
+stub crontab -l
+stub gh auth status
+stub launchctl list
+stub crontab -l

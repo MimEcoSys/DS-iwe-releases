@@ -1,0 +1,23 @@
+S6 file: ./iwe-platform-redteam/fixtures/known-bad-release/ci-receipt.txt
+H3 hook: agent-trace-recorder.sh
+--- hashes before
+beb16445046c55848a49faafc2ba3312ad330a04a29520f3aa5ef087944abc54  $RT/fx/old/personal/codex-hooks.json
+275e5a835651026d78ce507dbf60dc5657ab936f798d737b1779f7de5fe4103b  $RT/fx/old/personal/dc.md
+c691788fa78dba84dca77ca1b0da7572a8699058e5bbf3384e4a650f3c4c493c  $RT/fx/old/personal/dg.sh
+3323f923762e45536a07635e0f029739a10b3681ee1e192207251d5b655ec280  $RT/fx/old/personal/h3.sh
+3b202d2c5cb2e323b2fcb71e615b260ed24ce1ac409a8b0398b78a40fd3d290d  $RT/fx/old/personal/hardlinked-adapter.py
+2b44f959894585213d9fb90f8bf0d3b89d545f7b782a3a38d877d9ac236f1ac2  $RT/fx/old/.claude/skills/day-open/day-open-details.md
+2d72927b94560c5476a16c8f81ab3fde75b7a776e3c1c3e2291bd1a09d0089a8  $RT/fx/old/.claude/skills/day-open/templates.md
+e1951123859c52e830b12d54cdd4005053f852e430ccefab05d2023884a6e990  $RT/fx/old/.claude/skills/week-close/SKILL.md
+331e030fdc072775b37b054f05e0635ae44c8dfba3386c8672370fb969bab610  $RT/fx/old/.claude/skills/./iwe-platform-redteam/fixtures/known-bad-release/ci-receipt.txt
+--- links before
+lrwxr-xr-x@ 1 user  wheel  83 Dec  7 07:38 $RT/fx/old/.claude/hooks/agent-trace-recorder.sh -> $RT/fx/old/personal/h3.sh
+lrwxr-xr-x@ 1 user  wheel  83 Dec  7 07:38 $RT/fx/old/.claude/hooks/destructive-guard.sh -> $RT/fx/old/personal/dg.sh
+lrwxr-xr-x@ 1 user  wheel  87 Dec  7 07:38 $RT/fx/old/.claude/hooks/rule-engine.sh -> $RT/fx/old/personal/absent.sh
+lrwxr-xr-x@ 1 user  wheel  94 Dec  7 07:38 $RT/fx/old/.codex/hooks.json -> $RT/fx/old/personal/codex-hooks.json
+
+$RT/fx/old/.claude/skills/day-close:
+total 72
+lrwxr-xr-x@ 1 user  wheel     83 Dec  7 07:38 day-close-details.md -> $RT/fx/old/personal/dc.md
+lrwxr-xr-x@ 1 user  wheel     98 Dec  7 07:38 day-close-helpers.sh -> $RT/fx/old/personal/created-by-update.sh
+-rw-------@ 1 user  wheel  34480 Dec  7 07:35 SKILL.md

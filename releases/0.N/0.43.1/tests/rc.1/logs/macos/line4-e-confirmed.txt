@@ -1,0 +1,277 @@
+$ bash update.sh    [answer: ROLLBACK]
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/cases/u1/home/IWE/FMT-exocortex-template
+
+  Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — не заменяю его: сначала решение об откате.
+
+[1] Загрузка манифеста...
+tr: stdout: Broken pipe
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.0
+
+[2] Сравнение файлов...
+  Скачиваю 30 файлов (до 8 параллельно)...
+  (1/30) .claude/hooks/destructive-guard.sh  (2/30) .claude/hooks/rule-engine.sh  (3/30) .claude/skills/consent/SKILL.md  (4/30) .claude/skills/day-close/SKILL.md  (5/30) .claude/skills/day-close/day-close-details.md  (6/30) .claude/skills/day-open/SKILL.md  (7/30) .claude/skills/day-open/day-open-details.md  (8/30) .claude/skills/week-close/SKILL.md  (9/30) .github/workflows/notify-security.yml  (10/30) .github/workflows/notify-update.yml  (11/30) .github/workflows/validate-template.yml  (12/30) CHANGELOG.md  (13/30) docs/DESTRUCTIVE-GUARD.md  (14/30) docs/KIMI-SETUP.md  (15/30) generate-manifest.sh  (16/30) memory/protocol-close.md  (17/30) scripts/changelog-diff-lines.sh  (18/30) scripts/check-changelog-entry.sh  (19/30) scripts/create-wp.sh  (20/30) scripts/day-close-prepare.sh  (21/30) scripts/day-open-budget-patch.py  (22/30) scripts/iwe-consent.sh  (23/30) scripts/peer-session-finalize.sh  (24/30) scripts/postman-address-book.py  (25/30) scripts/security-notice-build.py  (26/30) seed/strategy/scripts/day-open-budget-patch.py  (27/30) setup.sh  (28/30) setup/install-kimi-guards.py  (29/30) setup/validate-template.sh  (30/30) update.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.0)
+==========================================
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+Обновлённые файлы (30):
+  ~ .claude/hooks/destructive-guard.sh            — 163 строк изменено
+  ~ .claude/hooks/rule-engine.sh                  — 9 строк изменено
+  ~ .claude/skills/consent/SKILL.md               — 12 строк изменено
+  ~ .claude/skills/day-close/SKILL.md             — 2 строк изменено
+  ~ .claude/skills/day-close/day-close-details.md — 4 строк изменено
+  ~ .claude/skills/day-open/SKILL.md              — 4 строк изменено
+  ~ .claude/skills/day-open/day-open-details.md   — 2 строк изменено
+  ~ .claude/skills/week-close/SKILL.md            — 3 строк изменено
+  ~ .github/workflows/notify-security.yml         — 19 строк изменено
+  ~ .github/workflows/notify-update.yml           — 20 строк изменено
+  ~ .github/workflows/validate-template.yml       — 11 строк изменено
+  ~ CHANGELOG.md                                  — 81 строк изменено
+  ~ docs/DESTRUCTIVE-GUARD.md                     — 3 строк изменено
+  ~ docs/KIMI-SETUP.md                            — 2 строк изменено
+  ~ generate-manifest.sh                          — 4 строк изменено
+  ~ memory/protocol-close.md                      — 2 строк изменено
+  ~ scripts/changelog-diff-lines.sh               — 56 строк изменено
+  ~ scripts/check-changelog-entry.sh              — 14 строк изменено
+  ~ scripts/create-wp.sh                          — 5 строк изменено
+  ~ scripts/day-close-prepare.sh                  — 10 строк изменено
+  ~ scripts/day-open-budget-patch.py              — 9 строк изменено
+  ~ scripts/iwe-consent.sh                        — 66 строк изменено
+  ~ scripts/peer-session-finalize.sh              — 5 строк изменено
+  ~ scripts/postman-address-book.py               — 18 строк изменено
+  ~ scripts/security-notice-build.py              — 14 строк изменено
+  ~ seed/strategy/scripts/day-open-budget-patch.py — 9 строк изменено
+  ~ setup.sh                                      — 29 строк изменено
+  ~ setup/install-kimi-guards.py                  — 31 строк изменено
+  ~ setup/validate-template.sh                    — 5 строк изменено
+  ~ update.sh                                     — 130 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/cases/u1/home/IWE/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/cases/u1/home/IWE/.codex/ — подключение защитных проверок для Codex
+  • $RT/cases/u1/home/.claude/projects/<RT-SLUG>-cases-u1-home-IWE/memory — рабочие копии memory-файлов
+  • $RT/cases/u1/home/IWE/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/cases/u1/home/IWE/.exocortex.env, $RT/cases/u1/home/IWE/FMT-exocortex-template/.claude.md.base, $RT/cases/u1/home/IWE/FMT-exocortex-template/update-manifest.json
+  • $RT/cases/u1/home/IWE/.claude.md.base и $RT/cases/u1/home/IWE/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/cases/u1/home/IWE/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/cases/u1/home/IWE/.iwe-paths и $RT/cases/u1/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/cases/u1/home/IWE, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/cases/u1/home/IWE/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/cases/u1/home/IWE/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/cases/u1/home/IWE/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/cases/u1/home/IWE/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/cases/u1/home/IWE/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/cases/u1/home/IWE/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/cases/u1/home/IWE/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 911 файлов
+
+🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+Применить ОТКАТ? (введите ROLLBACK для подтверждения / anything else для отмены) 
+<<< tester sends: 'ROLLBACK\n' >>>
+ROLLBACK
+
+
+Применяю обновления...
+  ~ update.sh — пропущен: доставляется только самообновлением Шага 0 (issue #505)
+  ~ .claude/hooks/destructive-guard.sh
+  ~ .claude/hooks/rule-engine.sh
+  ~ .claude/skills/consent/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-close/day-close-details.md
+  ~ .claude/skills/day-open/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-open/day-open-details.md
+  ~ .claude/skills/week-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .github/workflows/notify-security.yml
+  ~ .github/workflows/notify-update.yml
+  ~ .github/workflows/validate-template.yml
+  ~ CHANGELOG.md
+  ~ docs/DESTRUCTIVE-GUARD.md
+  ~ docs/KIMI-SETUP.md
+  ~ generate-manifest.sh
+  ~ memory/protocol-close.md
+  ~ scripts/changelog-diff-lines.sh
+  ~ scripts/check-changelog-entry.sh
+  ~ scripts/create-wp.sh
+  ~ scripts/day-close-prepare.sh
+  ~ scripts/day-open-budget-patch.py
+  ~ scripts/iwe-consent.sh
+  ~ scripts/peer-session-finalize.sh
+  ~ scripts/postman-address-book.py
+  ~ scripts/security-notice-build.py
+  ~ seed/strategy/scripts/day-open-budget-patch.py
+  ~ setup.sh
+  ~ setup/install-kimi-guards.py
+  ~ setup/validate-template.sh
+
+Изменения в CHANGELOG.md:
+
+⚠ Чистый --check/--dry-run не гарантирует отсутствие регрессий после этого обновления — он проверяет совпадение файлов, не поведение. Для структурной проверки плана доставки используйте --dry-run-strict.
+  - .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh (устарел, перенесён в резервную копию: $RT/cases/u1/home/IWE/.backups/deprecated/20261207T055630Z-85524)
+    - $RT/cases/u1/home/IWE/.claude/hooks/tests/test-destructive-guard-guard-file-writes.sh (устарел, перенесён в резервную копию: $RT/cases/u1/home/IWE/.backups/deprecated/20261207T055630Z-85524)
+
+Подстановка переменных...
+
+Обновление platform-space...
+  ⟲ memory/protocol-close.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: $RT/cases/u1/home/IWE/.backups/memory-pre-update/20261207T055630Z-85524/protocol-close.md
+  ✓ 1 memory-файлов обновлено в $RT/cases/u1/home/.claude/projects/<RT-SLUG>-cases-u1-home-IWE/memory
+  ✓ memory/MEMORY.md — не тронут
+  ✓ .claude/hooks/destructive-guard.sh → workspace
+  ✓ .claude/hooks/rule-engine.sh → workspace
+  ✓ .claude/skills/consent/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-close/day-close-details.md → workspace
+  ✓ .claude/skills/day-open/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-open/day-open-details.md → workspace
+  ✓ .claude/skills/week-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ℹ Заменено файлов памяти: 1 (memory/protocol-close.md); ваших правок в них не было (заменяются только неизменённые копии), прежние версии сохранены в $RT/cases/u1/home/IWE/.backups/memory-pre-update/20261207T055630Z-85524
+
+Generated runtime (.iwe-runtime/)...
+  generate-hot-files-list: wrote 5 file(s) to $RT/cases/u1/home/IWE/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+  • update-manifest.json: заменён remote manifest (v0.43.0)
+
+Проверка применённых изменений...
+  install-path guard: .claude/hooks/destructive-guard.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/rule-engine.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/consent/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-close/day-close-details.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-open/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-open/day-open-details.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/week-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/notify-security.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/notify-update.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/validate-template.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: CHANGELOG.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/DESTRUCTIVE-GUARD.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/KIMI-SETUP.md exempt (byte-identical to target manifest sha256)
+  install-path guard: generate-manifest.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: memory/protocol-close.md exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/changelog-diff-lines.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/check-changelog-entry.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/create-wp.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-close-prepare.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-open-budget-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/iwe-consent.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/peer-session-finalize.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/postman-address-book.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/security-notice-build.py exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/day-open-budget-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: setup.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/install-kimi-guards.py exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/validate-template.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: update-manifest.json -- no manifest hash match, falling back to verified target-line provenance
+  ✓ Установочные пути не попали в применённые строки.
+  ℹ Изменения оставлены незакоммиченными: проверьте их и синхронизируйте форк через git.
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+✅ Hooks wired: $RT/cases/u1/home/IWE/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $RT/cases/u1/home/IWE/DS-strategy/scripts/executor-catalog.yaml (unchanged)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  [setup-extractor] 1/4 Проверка зависимостей
+    ✅ extractor.sh найден
+    ✅ claude CLI: $RT/tools/bin/claude
+  [setup-extractor] Платформа: macOS (используем launchd)
+  [setup-extractor] 2/4 Git-templates — пропущено (режим только расписания)
+  [setup-extractor] 3/4 Cron для git-diff-feed
+    ⚠️  launchctl unload: задача не была загружена (норма при первой установке)
+    ⚠️  launchctl load failed (повторите вручную)
+    ✅ launchd plist установлен в $RT/cases/u1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+  [setup-extractor] 4/4 Fleeting-notes inbox
+  
+  [setup-extractor] Готово.
+  [setup-extractor] Что включено (по результатам):
+  [setup-extractor]  - post-commit hook на изменения captures/fleeting-notes (для нового clone — git init)
+  [setup-extractor]  - cron 09:00 + 21:00 для git-diff-feed (на этой машине)
+  [setup-extractor]  - fleeting-notes.md inbox создан
+  [setup-extractor] 
+  [setup-extractor] Что НЕ требует настройки (работает автоматически после update.sh):
+  [setup-extractor]  - regex fix в pending counter (WP-7 Ф-EXTRACTOR-FP)
+  [setup-extractor]  - inbox-check читает fleeting-notes как 2-й inbox (Ф-MULTI-SOURCE.3)
+  [setup-extractor]  - session-close-feed вызывается из Quick Close шаг 2.6 (Ф-MULTI-SOURCE.1)
+  [setup-extractor] 
+  [setup-extractor] Проверка: $RT/cases/u1/home/IWE/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --check
+  [setup-extractor] Удалить:  $RT/cases/u1/home/IWE/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --uninstall
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена ($RT/cases/u1/home/IWE/FPF), обновление пропущено.
+  • update.sh: заменён версией выпуска v0.43.0 (откат)
+
+==========================================
+  Обновление завершено (29 файлов, 1 устаревших перенесено в резервную копию)
+==========================================
+
+Перезапустите Claude Code для применения обновлений в memory/.
+
+Если DS-strategy нужно закоммитить (канонический чекаут может быть заморожен, WP-520):
+  bash "$RT/cases/u1/home/IWE/FMT-exocortex-template/scripts/session-guard.sh" open --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  (cd "$RT/cases/u1/home/IWE/DS-strategy" && git add -- scripts .githooks && git diff --cached --name-only && git commit -m "chore: sync template update" -- scripts .githooks)
+  bash "$RT/cases/u1/home/IWE/FMT-exocortex-template/scripts/session-guard.sh" close --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  Стейджатся только пути доставки (scripts .githooks); остальные незакоммиченные правки в DS-strategy останутся как были.
+  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не будет (issue #1280).
+  ✓ Маркер незавершённого обновления снят.
+
+### exit=0 replies_sent=1

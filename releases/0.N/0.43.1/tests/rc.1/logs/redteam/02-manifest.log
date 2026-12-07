@@ -1,0 +1,4 @@
+version 0.43.1 files 942 deprecated 47 excluded 487
+hash key: sha256
+hash mismatches 0 missing 0 duplicates 0 delivered-and-deprecated 0
+deprecated under setup/: ['setup/test-strategist-notereview-migration.py', 'setup/test-scheduler-interval-slack.sh', 'setup/test-extractor-subscription-env.sh']

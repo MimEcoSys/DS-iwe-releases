@@ -1,0 +1,7 @@
+commit b5f607298d1b1d5b7f997f79a0737aa3b364091f tree 5894a2378da5bc87b84c0225f9fa5bf3fff95fc7 parents ['c904e7c7']
+message: chore(release): v0.43.1 from snapshot c904e7c762e0f0f2a52b13b0c25a1dcb704a2380
+run Validate Template | pull_request | completed success | release/v0.43.1 | 2026-12-06T19:23:13Z | id 47691123254
+run Attestation — compute digest (diagnostic) | pull_request | completed success | release/v0.43.1 | 2026-12-06T19:23:13Z | id 47691123396
+run Author Source Gate | pull_request | completed success | release/v0.43.1 | 2026-12-06T19:23:13Z | id 47691123240
+run Changelog Gate | pull_request | completed success | release/v0.43.1 | 2026-12-06T19:23:13Z | id 47691123317
+check runs: 18 {'success': 18}

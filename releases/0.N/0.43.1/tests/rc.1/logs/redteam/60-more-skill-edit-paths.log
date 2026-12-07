@@ -1,0 +1,86 @@
+24dc1dfd9ce9af058a44780402f4a79886e43d75
+setup v0.43.0 rc=0
+5
+24dc1dfd9ce9af058a44780402f4a79886e43d75
+setup v0.43.0 rc=0
+5
+b5f607298d1b1d5b7f997f79a0737aa3b364091f
+setup v0.43.1-rc.1 rc=0
+5
+##### step0
+update exit=0
+7:[0] Проверка update.sh...
+8:  ⚠ не удалось проверить update.sh: curl код 56; curl: (56) staged failure
+17:  (1/31) .claude/hooks/destructive-guard.sh  (2/31) .claude/hooks/rule-engine.sh  (3/31) .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh  (4/31) .claude/skills/consent/SKILL.md 
+58:  ~ update.sh                                     — 130 строк изменено
+77:  • $RT/fx/step0/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию
+97:  ~ update.sh — пропущен: доставляется только самообновлением Шага 0 (issue #505)
+17:  (1/31) .claude/hooks/destructive-guard.sh  (2/31) .claude/hooks/rule-engine.sh  (3/31) .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh  (4/31) .claude/skills/consent/SKILL.md  (5/31) .claude/skil
+35:  ~ .claude/skills/day-open/day-open-details.md   — 2 строк изменено
+105:  ~ .claude/skills/day-open/day-open-details.md
+147:  ✓ .claude/skills/day-open/day-open-details.md → workspace
+149:  ⟲ .claude/skills/day-open/templates.md → workspace (stale repair)
+165:  install-path guard: .claude/skills/day-open/day-open-details.md exempt (byte-identical to target manifest sha256)
+version: 0.43.1
+edit marks left in workspace skill files: 0
+edit marks in backups: 
+skill files named as edited in the last run: 0
+installed updater equals the candidate's: no
+##### pulled
+clone moved to: b5f6072
+update exit=0
+61:  ↳ backup: $RT/fx/pulled/.claude/skills/day-open/day-open-details.md → $RT/fx/pulled/.backups/skills
+62:  ⚠ .claude/skills/day-open/day-open-details.md — рабочая копия отличается от шаблона (файл скилла правили); заменена версией шаблона, прежняя версия: $RT/fx/p
+63:  ⟲ .claude/skills/day-open/day-open-details.md → workspace (stale repair)
+64:  ↳ backup: $RT/fx/pulled/.claude/skills/day-open/templates.md → $RT/fx/pulled/.backups/skills-pre-up
+65:  ⚠ .claude/skills/day-open/templates.md — рабочая копия отличается от шаблона (файл скилла правили); заменена версией шаблона, прежняя версия: $RT/fx/pulled/.
+66:  ⟲ .claude/skills/day-open/templates.md → workspace (stale repair)
+133:    .claude/skills/day-open/day-open-details.md
+134:    .claude/skills/day-open/templates.md
+128:  ⚠ Файлы скиллов с вашими правками заменены версией шаблона (7); прежние версии — в $RT/fx/pulled/.backups/skills-pre-update/20261207T060
+version: 0.43.1
+edit marks left in workspace skill files: 0
+edit marks in backups: .backups/skills-pre-update/20261207T060209Z-49873/day-open/templates.md .backups/skills-pre-update/20261207T060209Z-49873/day-open/day-open-details.md 
+skill files named as edited in the last run: 7
+##### back
+Kimi guards connected exit=0
+--yes exit=1
+1
+rollback exit=0
+17:  (1/30) .claude/hooks/destructive-guard.sh  (2/30) .claude/hooks/rule-engine.sh  (3/30) .claude/skills/consent/SKILL.md  (4/30) .claude/skills/day-close/SKILL.md  (5/30) .claude/skills/day-close/day-close-details
+36:  ~ .claude/skills/day-open/day-open-details.md   — 2 строк изменено
+106:  ~ .claude/skills/day-open/day-open-details.md
+148:  ↳ backup: $RT/fx/back/.claude/skills/day-open/day-open-details.md → $RT/fx/back/.backups/skills-pr
+149:  ⚠ .claude/skills/day-open/day-open-details.md — рабочая копия отличается от шаблона (файл скилла правили); заменена версией шаблона, прежняя версия: $RT/fx/
+150:  ✓ .claude/skills/day-open/day-open-details.md → workspace
+152:  ↳ backup: $RT/fx/back/.claude/skills/day-open/templates.md → $RT/fx/back/.backups/skills-pre-updat
+153:  ⚠ .claude/skills/day-open/templates.md — рабочая копия отличается от шаблона (файл скилла правили); заменена версией шаблона, прежняя версия: $RT/fx/back/.b
+154:  ⟲ .claude/skills/day-open/templates.md → workspace (stale repair)
+175:  install-path guard: .claude/skills/day-open/day-open-details.md exempt (byte-identical to target manifest sha256)
+250:  Обновление завершено (29 файлов)
+253:    .claude/skills/day-open/day-open-details.md
+254:    .claude/skills/day-open/templates.md
+version: 0.43.0
+edit marks left in workspace skill files: 0
+edit marks in backups: .backups/skills-pre-update/20261207T060348Z-46264/day-open/templates.md .backups/skills-pre-update/20261207T060348Z-46264/day-open/day-open-details.md 
+skill files named as edited in the last run: 2
+template version: 0.43.0; gate program delivered: yes; marker of unfinished update: absent
+pre-commit: ad0d8f6d6c92 = seed of v0.43.0; calls the inbox gate: 2
+pre-push: 27c421428475 = seed of v0.43.0; calls the inbox gate: 4
+✓ $RT/fx/back/.kimi/config.toml: подключено
+Kimi guards --check after rollback exit=0
+adapter present after rollback: yes
+sentinels: same
+--- forward again by the candidate channel
+update exit=0
+238:  Обновление завершено (29 файлов)
+second run exit=0
+93:✓ Всё актуально. Обновлений нет. (942 файлов проверено)
+version: 0.43.1
+edit marks left in workspace skill files: 0
+edit marks in backups: .backups/skills-pre-update/20261207T060348Z-46264/day-open/templates.md .backups/skills-pre-update/20261207T060348Z-46264/day-open/day-open-details.md 
+skill files named as edited in the last run: 0
+template version: 0.43.1; gate program delivered: yes; marker of unfinished update: absent
+pre-commit: ad0d8f6d6c92 = seed of v0.43.0; calls the inbox gate: 2
+pre-push: 27c421428475 = seed of v0.43.0; calls the inbox gate: 4
+sentinels: same

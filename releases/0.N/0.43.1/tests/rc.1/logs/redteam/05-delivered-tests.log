@@ -1,0 +1,38 @@
+exit=0   bash scripts/tests/test_issue_1787_cp1251.sh
+      last: PASS
+exit=0   bash scripts/tests/test_issue_rollback_kimi.sh
+      last: PASS
+exit=0   bash scripts/tests/test-wp529-043-rollback-restores-governance-hooks.sh
+      last: PASS
+exit=0   bash scripts/tests/test_codex_hooks_update_merge.sh
+      last: codex-hooks-update-merge: 77 passed, 0 failed
+exit=0   bash scripts/tests/test-wp529-043-setup-rerun-keeps-own-files.sh
+      last: setup-rerun-keeps-own-files: 25 passed, 0 failed
+exit=0   python3 scripts/tests/test-postman.py
+      last: postman: все проверки прошли (9 групп)
+exit=0   python3 -m pytest -q scripts/tests/test_day_open_week_sync_patch.py -k zero_padded
+      last: 1 passed, 51 deselected in 0.32s
+exit=0   bash scripts/tests/test_issue_watchdog_repo.sh
+      last: ALL PASS
+exit=0   bash .github/scripts/test-release-body.sh
+      last: ALL PASS
+exit=0   bash scripts/tests/test_issue_leftover_scan.sh
+      last:   ✅ PASS: the same text in a file that is not deprecated is still reported
+exit=0   bash scripts/tests/test_issue_1010_update_idem.sh
+      last: PASS: issue #1010 update idempotence
+exit=0   bash scripts/tests/iwe-consent-smoke.sh
+      last: OK: iwe-consent smoke (7 cases)
+exit=0   bash scripts/tests/test_issue_1773_sessions_root.sh
+      last: ALL PASS
+exit=0   python3 -m pytest -q scripts/tests/test_day_close_prepare.py
+      last: 15 passed in 5.52s
+exit=0   bash scripts/tests/test-update-modified-skill-file.sh
+      last:   Итог: 22 PASS, 0 FAIL
+exit=0   bash scripts/tests/test-update-modified-skill.sh
+      last:   Итог: 23 PASS, 0 FAIL
+exit=0   bash scripts/tests/test-check-changelog-entry.sh
+      last: ok   [ordinary line keeps advisory check green]
+exit=0   bash .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh
+      last: guard-file-writes: 59 passed, 0 failed
+exit=0   python3 -m pytest -q scripts/tests/test_release_notice_build.py scripts/tests/test_security_notice_build.py
+      last: 50 passed in 0.32s

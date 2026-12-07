@@ -1,0 +1,140 @@
+### plant dirlinks
+--- before
+lrwxr-xr-x@ 1 user  wheel      91 Dec  7 07:42 $RT/fx/dl-setup/.claude/hooks -> $RT/fx/dl-setup/personal/hooksdir
+-rwx------@ 1 user  wheel  155951 Dec  7 07:42 $RT/fx/dl-setup/.claude/hooks/destructive-guard.sh
+lrwxr-xr-x@ 1 user  wheel      91 Dec  7 07:42 $RT/fx/dl-setup/.codex -> $RT/fx/dl-setup/personal/codexdir
+-rw-------@ 1 user  wheel     773 Dec  7 07:42 $RT/fx/dl-setup/.codex/config.toml
+-rw-------@ 1 user  wheel   35006 Dec  7 07:42 $RT/fx/dl-setup/.codex/hooks.json
+230f487e671875c4a817a6dba887444b333c4efa6501833a03950118bf5c2baa  $RT/fx/dl-setup/personal/hooksdir/destructive-guard.sh
+27af7b070d4e97d9d96cbb8a33643d266c56ff81199d68ccf86b5fe64da7f8f5  $RT/fx/dl-setup/personal/codexdir/hooks/guard_adapter.py
+beb16445046c55848a49faafc2ba3312ad330a04a29520f3aa5ef087944abc54  $RT/fx/dl-setup/personal/codexdir/hooks.json
+### run setup
+==========================================
+  Exocortex Setup v0.7.0 (core)
+==========================================
+
+Template: $RT/fx/dl-setup/FMT-exocortex-template
+
+Checking prerequisites...
+  ✓ Git: $RT/stubs/git
+  ✓ Git identity: задана
+  ✓ jq: /usr/bin/jq
+
+  Режим --core: проверяются только обязательные зависимости (git).
+  GitHub CLI, Node.js, Claude Code — не требуются.
+
+  [CI] GITHUB_USER=smoke-test WORKSPACE_DIR=$RT/fx/dl-setup
+
+Configuration:
+  GitHub user:    smoke-test
+  Workspace:      $RT/fx/dl-setup
+  Mode:           core (offline)
+  Home dir:       $RT/fx/dl-setup
+  Project slug:   -RT-fx-dl-setup
+
+  Configuration saved to $RT/fx/dl-setup/.exocortex.env
+
+[1/6] Building generated runtime...
+  === build-runtime ===
+    Template: $RT/fx/dl-setup/FMT-exocortex-template
+    Workspace: $RT/fx/dl-setup
+    Env file: $RT/fx/dl-setup/.exocortex.env
+    Runtime: $RT/fx/dl-setup/.iwe-runtime
+  
+  ✓ runtime: 27 файлов в $RT/fx/dl-setup/.iwe-runtime/
+  ✓ workspace: 0 файлов обновлено / 2 проверено
+    Build hash: 5dc84746776117b7...
+    FMT version: 0.43.1
+  Pre-commit hook enabled (.githooks/)
+[2/6] Installing CLAUDE.md + AGENTS.md...
+  Copied CLAUDE.md (+ merge base) and AGENTS.md (substituted)
+[3/6] Installing memory...
+  Copied to $RT/fx/dl-setup/.claude/projects/-RT-fx-dl-setup/memory
+  WARN: $RT/fx/dl-setup/memory already exists, symlink skipped.
+[4/6] Claude settings... пропущено (core mode)
+[4b] Installing skills, hooks, rules, rules-lazy, lib, bin, config, detectors, scripts, styles...
+  ✓ .claude/skills/ → $RT/fx/dl-setup/.claude/skills/
+  ⚠ .claude/hooks/destructive-guard.sh — ваша версия отличалась от шаблона и заменена; копия: $RT/fx/dl-setup/.backups/setup-pre-overwrite/20261207T054256Z-41726/.claude/hooks/destructive-guard.sh
+  ✓ .claude/hooks/ → $RT/fx/dl-setup/.claude/hooks/
+  ✓ .claude/rules/ → $RT/fx/dl-setup/.claude/rules/
+  ✓ .claude/rules-lazy/ → $RT/fx/dl-setup/.claude/rules-lazy/
+  ✓ .claude/lib/ → $RT/fx/dl-setup/.claude/lib/
+  ✓ .claude/bin/ → $RT/fx/dl-setup/.claude/bin/
+  ✓ .claude/config/ → $RT/fx/dl-setup/.claude/config/
+  ✓ .claude/detectors/ → $RT/fx/dl-setup/.claude/detectors/
+  ✓ .claude/scripts/ → $RT/fx/dl-setup/.claude/scripts/
+  ✓ .claude/agents/ → $RT/fx/dl-setup/.claude/agents/
+  ✓ .claude/styles/ → $RT/fx/dl-setup/.claude/styles/
+  ✓ .claude/templates/ → $RT/fx/dl-setup/.claude/templates/
+  ✓ .claude/settings.json
+  ✓ .claude/capture-config.sh.example
+  ✓ .claude/parity-contract.yaml
+  ✓ .claude/process-pattern-catalog.yaml
+  ✓ .claude/rules-registry.yaml
+  ✓ .claude/runtime-overlay.yaml
+  ✓ .claude/skills-catalog.yaml
+  ✓ .claude/sync-manifest.yaml
+  ⚠ .codex/hooks/guard_adapter.py — ваша версия отличалась от шаблона и заменена; копия: $RT/fx/dl-setup/.backups/setup-pre-overwrite/20261207T054256Z-41726/.codex/hooks/guard_adapter.py
+  ✓ .codex/ → $RT/fx/dl-setup/.codex/
+[4c] Configuring .mcp.json...
+  ✓ $RT/fx/dl-setup/.mcp.json → iwe-knowledge (браузерный OAuth, tier=T1)
+[4d] Installing IWE environment variables...
+    ✓ $RT/fx/dl-setup/.iwe-paths written (workspace=$RT/fx/dl-setup)
+    ○ $RT/fx/dl-setup/.zshenv already sources $RT/fx/dl-setup/.iwe-paths
+    ○ $RT/fx/dl-setup/.bashrc already sources $RT/fx/dl-setup/.iwe-paths
+  ℹ  Restart shell or run: source $RT/fx/dl-setup/.zshenv
+[4f] Regenerating hot-files.list...
+  generate-hot-files-list: wrote 5 file(s) to $RT/fx/dl-setup/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+[4g] Connecting template skills to DeepSeek Harness...
+    ○ DSH не установлен ($RT/fx/dl-setup/.dsh/profiles) — подключать нечего.
+[4h] Connecting template skills to Codex...
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+[5/6] Автоматизация... пропущена (core mode)
+[6/6] Setting up DS-strategy...
+  DS-strategy already exists as git repo.
+[6a] executor-catalog.yaml... пропущено (core mode, нет агента для маршрутизации)
+[7/7] Installing Base repos (ZP, FPF, SPF)...
+  пропущено (core mode)
+[8/8] Enabling Knowledge Extractor feeders...
+  пропущено (core mode)
+
+==========================================
+  Setup Complete! (core)
+==========================================
+
+Verify installation:
+  ✓ CLAUDE.md:   $RT/fx/dl-setup/CLAUDE.md
+  ✓ Memory:      $RT/fx/dl-setup/.claude/projects/-RT-fx-dl-setup/memory/ (34 files)
+  ✓ Symlink:     $RT/fx/dl-setup/memory → $RT/fx/dl-setup/.claude/projects/-RT-fx-dl-setup/memory
+  ✓ DS-strategy: $RT/fx/dl-setup/DS-strategy/
+  ✓ Template:    $RT/fx/dl-setup/FMT-exocortex-template/
+
+Next steps:
+  1. cd $RT/fx/dl-setup
+  2. Запустите ваш AI CLI (Claude Code, Codex, Aider, Continue.dev и др.)
+  3. Скажите: «Проведём первую стратегическую сессию»
+
+Developer onboarding (T4+) — single entry point:
+  cat docs/developer/README.md
+
+Update from upstream:
+  cd $RT/fx/dl-setup/FMT-exocortex-template && bash update.sh
+
+Личные (PD-*) и служебные (MC-*) репозитории (WP-526/WP-527):
+  создаются по запросу, не при установке — см. README.md § «5 семей репозиториев»
+
+### exit=0
+--- after
+lrwxr-xr-x@ 1 user  wheel      91 Dec  7 07:42 $RT/fx/dl-setup/.claude/hooks -> $RT/fx/dl-setup/personal/hooksdir
+-rwx------@ 1 user  wheel  155926 Dec  7 07:42 $RT/fx/dl-setup/.claude/hooks/destructive-guard.sh
+lrwxr-xr-x@ 1 user  wheel      91 Dec  7 07:42 $RT/fx/dl-setup/.codex -> $RT/fx/dl-setup/personal/codexdir
+-rw-------@ 1 user  wheel     773 Dec  7 07:42 $RT/fx/dl-setup/.codex/config.toml
+-rw-------@ 1 user  wheel   35006 Dec  7 07:42 $RT/fx/dl-setup/.codex/hooks.json
+99c5a8b158ecebaa91c273579782daec7730732a8197b76ec5c476dee9bdc6ba  $RT/fx/dl-setup/personal/hooksdir/destructive-guard.sh
+3b202d2c5cb2e323b2fcb71e615b260ed24ce1ac409a8b0398b78a40fd3d290d  $RT/fx/dl-setup/personal/codexdir/hooks/guard_adapter.py
+beb16445046c55848a49faafc2ba3312ad330a04a29520f3aa5ef087944abc54  $RT/fx/dl-setup/personal/codexdir/hooks.json
+.claude/hooks/destructive-guard.sh equals template: yes
+.codex/hooks/guard_adapter.py equals template: yes
+own Codex entry in workspace wiring: 0
+personal marks in personal files: 0
+no temp leftovers

@@ -1,0 +1,23 @@
+# probes/line1-after-install.sh, steps 3-6 (governance repo on the stand-in GitHub, ordinary commit and push, new branch).
+# Steps 1-2 of that script (update checks) are in line1-update-check.txt, made by probes/line1-update-check.sh.
+=== 3. template clone untouched by install
+status lines: 0
+
+=== 4. governance repo after the install
+remote: origin	<HOME>/fake-github/tester/DS-strategy.git (fetch)
+local main: 70e88eb6912c4b4153476a0d16abe7a3106883e7; remote main: 70e88eb6912c4b4153476a0d16abe7a3106883e7
+upstream of main: origin/main; hooksPath: .githooks
+working tree lines: 0
+
+=== 5. ordinary commit and push
+commit rc=0
+To <HOME>/fake-github/tester/DS-strategy.git
+   70e88eb..d1b17e4  main -> main
+push rc=0
+
+=== 6. new branch, first push of it
+commit rc=0
+To <HOME>/fake-github/tester/DS-strategy.git
+ * [new branch]      feature/probe -> feature/probe
+branch 'feature/probe' set up to track 'origin/feature/probe'.
+push rc=0

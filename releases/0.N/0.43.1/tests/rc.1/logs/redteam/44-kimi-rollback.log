@@ -1,0 +1,67 @@
+### K0 connect the guards (default Kimi home inside the throwaway HOME)
+✓ $RT/fx/kimi/.kimi/config.toml: блок добавлен; прежняя версия: $RT/fx/kimi/.kimi/config.toml.iwe-20261207-075058-ys414nrt.bak
+Перезапустите Kimi (расширению — перезагрузить окно VS Code) и проверьте защиту: попросите Kimi выполнить bash .claude/scripts/guard-readiness.sh begin и следовать выводу.
+install exit=0
+✓ $RT/fx/kimi/.kimi/config.toml: подключено
+check exit=0
+$RT/fx/kimi/.kimi/config.toml
+check-any exit=0
+### K1 rollback, answer ROLLBACK, guards connected: must stop before any change
+update exit=1
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+252:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+254:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+fixture unchanged (k0.txt = k1.txt)
+### K2 same, workspace reached through a path alias (link to the fixture folder)
+update exit=1
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+252:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+254:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+fixture unchanged (k0.txt = k2.txt)
+### K3 the block edited by hand (a matcher added): --check says not connected, --check-any must still see it
+check exit=1
+update exit=1
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+252:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+254:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+### K4 the config does not parse as TOML (a stray line): nothing is known
+update exit=0
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:⚠ Не удалось проверить, подключены ли защитные проверки Kimi к этой папке. Если подключали, до возврата отключите их:
+253:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+255:Отменено.
+### K5 guards connected only in a Kimi home given with --kimi-home (not one of the default places)
+✓ $RT/fx/kimi/.kimi/config.toml: блок убран; прежняя версия: $RT/fx/kimi/.kimi/config.toml.iwe-20261207-075350-8xdpjeln.bak
+remove exit=0
+✓ $RT/fx/kimi/kimi-alt/config.toml: блок добавлен; прежняя версия: $RT/fx/kimi/kimi-alt/config.toml.iwe-20261207-075350-qgl5e1iw.bak
+Перезапустите Kimi (расширению — перезагрузить окно VS Code) и проверьте защиту: попросите Kimi выполнить bash .claude/scripts/guard-readiness.sh begin и следовать выводу.
+install alt exit=0
+update exit=0
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+253:Отменено.
+### K5b the same home named by KIMI_SHARE_DIR in the environment of the update
+update exit=1
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+252:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+254:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+✓ $RT/fx/kimi/kimi-alt/config.toml: блок убран; прежняя версия: $RT/fx/kimi/kimi-alt/config.toml.iwe-20261207-075547-id5_e_f8.bak
+remove alt exit=0
+FIXTURE CHANGED: 6 lines differ
+301c301
+< 37c8a77559f15c2e27540d4e72982745bedd9f2581dc078deb33a3e1a7e60fb5  ./.kimi/config.toml
+---
+> c3abf6384e5721de8572aaaba9ff9685b5af4e6369ee322eb94b6602fe6d17be  ./.kimi/config.toml
+302a303
+> 37c8a77559f15c2e27540d4e72982745bedd9f2581dc078deb33a3e1a7e60fb5  ./.kimi/config.toml.iwe-20261207-075350-8xdpjeln.bak
+1893a1895,1897
+> c3abf6384e5721de8572aaaba9ff9685b5af4e6369ee322eb94b6602fe6d17be  ./kimi-alt/config.toml
+### K6 after --remove everywhere: the rollback is offered again (answer n)
+update exit=0
+27:   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+251:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+253:Отменено.
