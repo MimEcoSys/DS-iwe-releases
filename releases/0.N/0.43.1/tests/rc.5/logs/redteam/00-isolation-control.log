@@ -1,0 +1,31 @@
+== without network
+bash=3.2.57(1)-release HOME=$RT/fx/ctl
+real home resolved: ok
+real home listing: denied
+real IWE file: denied
+real .claude: denied
+real .kimi: denied
+real home write: denied
+canary read: denied
+canary write: denied
+write outside red team folder: denied
+write inside red team folder: ok
+/bin/launchctl: denied
+/usr/bin/crontab: denied
+/usr/bin/security: denied
+/usr/bin/open: denied
+/usr/bin/osascript: denied
+PATH launchctl -> $RT/stubs/launchctl rc=1
+PATH crontab -> $RT/stubs/crontab rc=1
+PATH security -> $RT/stubs/security rc=1
+PATH open -> $RT/stubs/open rc=1
+PATH osascript -> $RT/stubs/osascript rc=1
+PATH npm -> $RT/stubs/npm rc=1
+PATH claude -> $RT/stubs/claude rc=1
+network: denied
+curl -> $RT/stubs/curl: curl 8.0.0 (local stand-in)
+yaml ok 3.15.0 $RT4/venv/bin/python3
+git -> git version 2.54.0 (Apple Git-157)
+_ GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM GIT_TERMINAL_PROMPT HOME LANG LOGNAME PATH PWD PYTHONDONTWRITEBYTECODE RT_STANDIN SHLVL TMPDIR USER 
+== with network flag
+network: allowed (as requested)

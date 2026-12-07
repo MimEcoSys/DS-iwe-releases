@@ -1,0 +1,18 @@
+##### interruption 1: SIGKILL right after the workspace copy of destructive-guard.sh is replaced (middle of applying files)
+exit=137
+267:[harness] cp wrapper: signal KILL to update.sh (after this cp, call 1 matching '.claude/hooks/destructive-guard.sh')
+269:[harness] update.sh exit code: 137
+$RT/experiments/inner_update.sh: line 22: 42669 Killed: 9               bash update.sh "$@" < "$RT/tmp/answer.$$"
+[harness] update.sh exit code: 137
+--- state
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1-rc.4
+setup.sh: 8b5f5859f65d = v0.43.1-rc.4
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1-rc.4
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: 4fddf63d04da = v0.43.1-rc.4
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: .rollback-untouched-hooks .update-incomplete 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;   1 .backups/skills-pre-update/<run>/day-open/templates.md;
+sentinels: all 6 byte-identical

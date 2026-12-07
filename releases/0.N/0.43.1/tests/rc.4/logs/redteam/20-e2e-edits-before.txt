@@ -1,0 +1,2 @@
+86eb4ce4e00cd7de60f3f8dd7d5cc92bf7e1ff169417eae576cb50711cffd2bb  $RT/fx/e2e/.claude/skills/day-open/day-open-details.md
+3a4c89975942d429d2413b6209b147fb34e42963dfb85c687f5f2087b7aea196  $RT/fx/e2e/.claude/skills/day-open/templates.md

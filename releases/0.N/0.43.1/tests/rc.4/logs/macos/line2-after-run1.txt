@@ -1,0 +1,14 @@
+template: HEAD v0.43.0 (24dc1dfd9ce9); git status lines: 35
+version in update-manifest.json: "version":"0.43.1"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт; own setting lines: 1
+.codex/hooks.json: обычный файл, 35180 байт, valid JSON: yes, own hook inside: 1
+file the link pointed to ($HOME/own-dotfiles/codex-hooks.json): байт в байт; sha256 e535979cbb338653
+skill file day-open-details.md: равен версии v0.43.1-rc.4; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+skill file templates.md: равен версии v0.43.1-rc.4; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+copies under .backups/skills-pre-update:
+  .backups/skills-pre-update/20261207T150032Z-93068/day-open/day-open-details.md  (against the person's edited copy: байт в байт)
+  .backups/skills-pre-update/20261207T150032Z-93068/day-open/templates.md  (against the person's edited copy: байт в байт)
+.backups folders: hooks-pre-update memory-pre-update skills-pre-update 
+governance repo: status lines 0

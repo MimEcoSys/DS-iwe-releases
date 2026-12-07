@@ -1,0 +1,13 @@
+== copies of the edited skill files vs the hashes recorded before the upgrade
+86eb4ce4e00cd7de60f3f8dd7d5cc92bf7e1ff169417eae576cb50711cffd2bb  $RT/fx/e2e/.claude/skills/day-open/day-open-details.md
+3a4c89975942d429d2413b6209b147fb34e42963dfb85c687f5f2087b7aea196  $RT/fx/e2e/.claude/skills/day-open/templates.md
+3a4c89975942d429d2413b6209b147fb34e42963dfb85c687f5f2087b7aea196  .backups/skills-pre-update/20261207T155356Z-56341/day-open/templates.md
+86eb4ce4e00cd7de60f3f8dd7d5cc92bf7e1ff169417eae576cb50711cffd2bb  .backups/skills-pre-update/20261207T155356Z-56341/day-open/day-open-details.md
+== own lines in the copies: 2 files; own lines left in the live skill files: $RT/fx/e2e/.claude/skills/day-open/templates.md:0 $RT/fx/e2e/.claude/skills/day-open/day-open-details.md:0 
+== personal file behind the linked git check
+e19abb012b5077cde34fbf305b0ffa78a4d75fb75051d11d9b360301236ae645  $RT/fx/e2e-personal/own-git-check.sh
+e19abb012b5077cde34fbf305b0ffa78a4d75fb75051d11d9b360301236ae645  $RT/fx/e2e-personal/own-git-check.sh
+-rwx------@  1 user  wheel  5178 Dec  7 17:50 pre-commit
+lrwxr-xr-x@  1 user  wheel    94 Dec  7 17:53 pre-commit-deny-legacy-sessions.sh -> $RT/fx/e2e-personal/own-git-check.sh
+-rwx------@  1 user  wheel  3353 Dec  7 17:50 pre-push
+== files of the personal folder: own-git-check.sh 

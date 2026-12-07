@@ -1,0 +1,20 @@
+audit start: 2026-12-07T15:39:07Z
+c904e7c762e0f0f2a52b13b0c25a1dcb704a2380	refs/heads/main
+910833f6f1f7d95eac466ecc595167363d704892	refs/heads/release/v0.43.1
+58b4dee1ebdf4feb174cb31a14b7cbe82c533ef4	refs/tags/v0.43.0
+24dc1dfd9ce9af058a44780402f4a79886e43d75	refs/tags/v0.43.0^{}
+b85614381acbaf5f7d3c0e0bf832f69834d182a2	refs/tags/v0.43.1-rc.4
+910833f6f1f7d95eac466ecc595167363d704892	refs/tags/v0.43.1-rc.4^{}
+local: rc.4 commit 910833f6f1f7d95eac466ecc595167363d704892 tree 35d6818ca4a237c86198d27047f8fd2e755a0a5a
+tag object: b85614381acbaf5f7d3c0e0bf832f69834d182a2
+object 910833f6f1f7d95eac466ecc595167363d704892
+type commit
+tag v0.43.1-rc.4
+tagger github-actions[bot] <redacted> 1796654309 +0000
+
+Release candidate v0.43.1-rc.4
+commit 910833f6f1f7d95eac466ecc595167363d704892
+parents 2b9f18caba3f5ba7daac4c3761256b6217d4909f
+subject fix(release): v0.43.1 - code audit findings on rc.3
+date 2026-12-07T16:37:46+02:00
+HEAD of clone: 910833f6f1f7d95eac466ecc595167363d704892

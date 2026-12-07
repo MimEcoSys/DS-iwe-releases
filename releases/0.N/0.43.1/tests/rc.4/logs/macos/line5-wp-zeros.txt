@@ -1,0 +1,33 @@
+cards: WP-044 WP-7 
+
+=== 1. Postman of the candidate
+  deliver --to WP-44: rc=0 outcome=доставлено reason=- address=<WS>/DS-strategy/inbox/WP-044/INBOX.md entry=И-1
+  deliver --to WP-044: rc=0 outcome=доставлено reason=- address=<WS>/DS-strategy/inbox/WP-044/INBOX.md entry=И-2
+  deliver --to WP-007: rc=0 outcome=доставлено reason=- address=<WS>/DS-strategy/inbox/WP-7/INBOX.md entry=И-1
+  deliver --to WP-7: rc=0 outcome=доставлено reason=- address=<WS>/DS-strategy/inbox/WP-7/INBOX.md entry=И-2
+  deliver --to WP-45: rc=1 outcome=отвергнуто reason=адресат закрыт: строку записать в список отложенного по протоколу работы address=<WS>/DS-strategy/inbox/backlog-with-triggers.md entry=-
+  mailbox inbox/WP-044/INBOX.md: 2 entries; inbox/WP-7/INBOX.md: 2 entries
+  stray folders made by delivery: (none expected)
+  wp-inbox.sh count, both spellings: WP-044=2 WP-44=0 WP-7=2 WP-007=0
+
+=== 1c. control: Postman of release 0.43.0 on the same cards
+  deliver --to WP-44: rc=1 outcome=отвергнуто reason=адресат закрыт: строку записать в список отложенного по протоколу работы address=<WS>/DS-strategy/inbox/backlog-with-triggers.md entry=-
+  deliver --to WP-007: rc=1 outcome=отвергнуто reason=адресат закрыт: строку записать в список отложенного по протоколу работы address=<WS>/DS-strategy/inbox/backlog-with-triggers.md entry=-
+
+=== 2. day plan: priorities name WP-044, the week plan and the plan table carry the bare number 44
+  [candidate] week-sync said: hours-scope=week; stderr: week-sync-patch: в таблице дела вне приоритетов дня и вчерашнего переноса — оставлены с пометкой: WP-7 week-sync-patch: aligned with WeekPlan W50 2026-12-07.md budget-patch: ~5h РП / ~56h физ в неделю / ~0.1x / сегодня ~3h 
+  [candidate] 16:| 🔴 | Т | 44 | **Каталог домашней библиотеки** | 3 | in_progress |
+  [candidate] 17:| 🟡 | Т | 7 | **Письмо арендодателю** · не в приоритетах дня | 2 | in_progress |
+  [candidate] 19:**Портфель в работе:** ~5h РП / ~56h физ в неделю / Плановый мультипликатор ~0.1x / сумма оценок РП на сегодня: ~3h (оценки целиком, не план дня)
+  [candidate] 26:- ⚠️ Сверка плана дня с неделей: в таблице дела вне приоритетов дня и вчерашнего переноса — оставлены с пометкой: WP-7
+  -- control: programs of release 0.43.0 on the same plan
+  [0.43.0] week-sync said: hours-scope=week; stderr: week-sync-patch: в таблице дела вне приоритетов дня и вчерашнего переноса — оставлены с пометкой: WP-7 week-sync-patch: aligned with WeekPlan W50 2026-12-07.md budget-patch: ~5h РП / ~56h физ в неделю / ~0.1x / сегодня ~0h 
+  [0.43.0] 16:| 🔴 | Т | 44 | **Каталог домашней библиотеки** | 3 | in_progress |
+  [0.43.0] 17:| 🟡 | Т | 7 | **Письмо арендодателю** · не в приоритетах дня | 2 | in_progress |
+  [0.43.0] 19:**Портфель в работе:** ~5h РП / ~56h физ в неделю / Плановый мультипликатор ~0.1x / сумма оценок РП на сегодня: ~0h (оценки целиком, не план дня)
+  [0.43.0] 26:- ⚠️ Сверка плана дня с неделей: в таблице дела вне приоритетов дня и вчерашнего переноса — оставлены с пометкой: WP-7
+  -- the other way round: priorities name WP-44, the plan table carries «WP-044» in the title cell
+budget-patch: ~5h РП / ~8h физ / ~0.6x / сегодня ~3h
+  [candidate] 19:**Портфель в работе:** ~5h РП / ~8h физ / Плановый мультипликатор ~0.6x / РП на сегодня: ~3h
+budget-patch: ~5h РП / ~8h физ / ~0.6x / сегодня ~0h
+  [0.43.0]    19:**Портфель в работе:** ~5h РП / ~8h физ / Плановый мультипликатор ~0.6x / РП на сегодня: ~0h

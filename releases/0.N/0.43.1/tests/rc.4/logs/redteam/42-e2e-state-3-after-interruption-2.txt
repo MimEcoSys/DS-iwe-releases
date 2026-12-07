@@ -1,0 +1,25 @@
+##### interruption 2 (rerun of the rollback): SIGKILL at the first cp that names DS-strategy/.githooks/pre-push (git checks being returned, before the manifest is written)
+exit=0
+6:⚠ Найден маркер незавершённого обновления: $RT/fx/e2e/FMT-exocortex-template/.update-incomplete
+245:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+563:  ✓ pre-commit репозитория управления возвращён к версии этого релиза.
+564:  ✓ pre-push репозитория управления возвращён к версии этого релиза.
+565:  • update-manifest.json: заменён remote manifest (v0.42.2)
+863:  Обновление завершено (176 файлов, 2 устаревших перенесено в резервную копию)
+873:  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не будет (issue #1280).
+874:  ✓ Маркер незавершённого обновления снят.
+875:[harness] update.sh exit code: 0
+--- state
+manifest version: 0.42.2
+update.sh: 210e0af8381d = v0.42.2
+setup.sh: b8aa43f2648e = v0.42.2
+DS-strategy/.githooks/pre-commit: 6c54749ea157 = v0.42.2
+DS-strategy/.githooks/pre-push: d2fc41659551 = v0.42.2
+workspace .claude/hooks/destructive-guard.sh: f944b60b53f1 = v0.42.2
+inbox gate program delivered: yes
+Kimi adapter in the workspace: no
+markers: 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;   1 .backups/skills-pre-update/<run>/day-open/templates.md;
+sentinels: all 6 byte-identical
+remembered list: 
+pre-commit pre-commit-deny-legacy-sessions.sh pre-push NOTE: the kill wrapper did not fire in this run (the hook copy does not go through a cp call with that path): the rerun went to the end. The next interruptions are in 48-e2e-state-5-second-cycle.txt.

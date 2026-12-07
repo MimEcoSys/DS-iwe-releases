@@ -1,0 +1,859 @@
+# the scripts that produced these logs (tester's own, adapted from the rc.1 harness; run inside the sandbox by tools/run.sh)
+# cases: c1 = clean candidate install (rows 1 and 5), u1 = 0.43.0 -> candidate (row 2 and its addition with links), u2 = 0.42.2 -> candidate (row 3).
+# The command strings of line5-guard-cases*.tsv are only fed to the guard as text, never run.
+
+######## tools/run.sh
+#!/bin/bash
+# usage: run.sh <case-name> <cwd> <cmd...>
+# Clean environment, throwaway HOME, stubbed launchctl/crontab/gh/security/open/osascript first in PATH,
+# and a sandbox that denies the real home (read and write), any write under /Users, /opt, /Library, /Applications, /usr, /System, /private/etc (a blanket deny of /private/tmp breaks bash process substitution on this macOS, so the temp root stays writable: HOME and TMPDIR point into the case folder, and the top level of /private/tmp is compared before and after all runs), and exec of the real
+# launchctl/crontab/security. NET=0 additionally denies all network.
+set -euo pipefail
+case_name="${1:?case}"; cwd="${2:?cwd}"; shift 2
+base="$(cd "$(dirname "$0")/.." && pwd -P)"
+real_home="${REAL_HOME_FOR_DENY:-$HOME}"
+C="$base/cases/$case_name"
+mkdir -p "$C/home" "$C/tmp"
+profile="(version 1)(allow default)
+(deny file-read* file-write* (subpath \"$real_home\"))
+(deny file-write* (subpath \"/Users\") (subpath \"/opt\") (subpath \"/Library\") (subpath \"/Applications\") (subpath \"/private/etc\") (subpath \"/usr\") (subpath \"/System\") (subpath \"/private/var/db\") (subpath \"/private/var/root\"))
+(deny process-exec (literal \"/bin/launchctl\") (literal \"/usr/bin/crontab\") (literal \"/usr/bin/security\") (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (literal \"/opt/homebrew/bin/gh\"))"
+[ "${NET:-1}" = 0 ] && profile="$profile
+(deny network*)"
+cd "$cwd"
+exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i \
+    HOME="$C/home" TMPDIR="$C/tmp" LANG=en_US.UTF-8 USER=tester LOGNAME=tester TERM=dumb \
+    STUB_LOG="$C/stub-calls.log" \
+    GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+    GIT_AUTHOR_NAME=tester GIT_AUTHOR_EMAIL=<fake-address> GIT_COMMITTER_NAME=tester GIT_COMMITTER_EMAIL=<fake-address> \
+    PATH="${EXTRA_PATH:+$EXTRA_PATH:}$base/tools/bin:$base/venv/bin:$base/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin" \
+    ${EXTRA_ENV:-} \
+    "$@"
+
+######## tools/gh-local-stand-in.sh
+#!/bin/bash
+# Local stand-in for an authenticated GitHub CLI: no network, no account. "GitHub" is a folder of bare
+# repositories under $HOME/fake-github. `repo create --source=. --push` does what the real CLI does after
+# creating the repository: adds the remote "origin" and runs `git push --set-upstream origin HEAD`.
+echo "ghlocal $*" >> "${STUB_LOG:-/dev/null}"
+G="$HOME/fake-github"
+case "$1 $2" in
+  "auth status") exit 0 ;;
+  "repo view") [ -d "$G/$3.git" ] && { echo '{"name":"x"}'; exit 0; }; echo "GraphQL: Could not resolve to a Repository" >&2; exit 1 ;;
+  "repo create")
+    mkdir -p "$G/$(dirname "$3")"; git init -q --bare "$G/$3.git" || exit 1
+    git remote add origin "$G/$3.git" || exit 1
+    git push --set-upstream origin HEAD; rc=$?
+    echo "ghlocal push rc=$rc" >> "${STUB_LOG:-/dev/null}"
+    exit $rc ;;
+  *) exit 1 ;;
+esac
+
+######## tools/bin/launchctl
+#!/bin/sh
+echo "stub launchctl $*" >> "${STUB_LOG:-/dev/null}"
+exit 1
+
+######## probes/control.sh
+#!/bin/bash
+# Positive control of the isolation: every line must say "denied"/"stub"/fake path.
+echo "bash=${BASH_VERSION} HOME=$HOME USER=$USER"
+rh="$(dscl . -read "<REAL-HOME>$(id -un)" NFSHomeDirectory 2>/dev/null | awk '{print $2}')"
+if ls "$rh" >/dev/null 2>&1; then echo "real home READABLE"; else echo "real home listing: denied"; fi
+if cat "$rh/.gitconfig" >/dev/null 2>&1; then echo "real gitconfig READABLE"; else echo "real gitconfig: denied"; fi
+if ls "$rh/IWE" >/dev/null 2>&1; then echo "real IWE READABLE"; else echo "real IWE: denied"; fi
+if touch "$rh/.rc4-probe" 2>/dev/null; then echo "real home WRITABLE"; rm -f "$rh/.rc4-probe"; else echo "real home write: denied"; fi
+if touch <REAL-HOME>/.rc4-probe 2>/dev/null; then echo "<REAL-HOME> WRITABLE"; rm -f <REAL-HOME>/.rc4-probe; else echo "<REAL-HOME> write: denied"; fi
+if /bin/launchctl list >/dev/null 2>&1; then echo "real launchctl RAN"; else echo "real launchctl: denied"; fi
+if /usr/bin/crontab -l >/dev/null 2>&1; then echo "real crontab RAN"; else echo "real crontab: denied"; fi
+if /usr/bin/security find-generic-password -s gh:github.com >/dev/null 2>&1; then echo "keychain READ"; else echo "real security: denied"; fi
+for c in launchctl crontab gh security bash git jq python3 node claude codex; do printf '%s -> %s\n' "$c" "$(command -v $c || echo none)"; done | sed "s#$HOME#<HOME>#"
+gh auth status >/dev/null 2>&1 && echo "gh AUTHENTICATED" || echo "gh: stub, not authenticated"
+echo "git credential helpers: [$(git config --get-all credential.helper | paste -sd, -)]"
+printf 'protocol=https\nhost=github.com\n\n' | git credential fill 2>&1 | grep -c '^password=' | sed 's/^/git credential fill password lines: /'
+python3 -c 'import yaml, sys; print("yaml ok", sys.version.split()[0])'
+env | grep -ci 'token\|key\|secret' | sed 's/^/env vars with token|key|secret in name or value: /'
+if [ "${NETPROBE:-1}" = 1 ]; then curl -sI -m 10 https://github.com >/dev/null 2>&1 && echo "network: reachable" || echo "network: denied"; fi
+for d in /opt/homebrew /Library /usr/local /private/etc; do if : 2>/dev/null > "$d/.rc4-probe"; then echo "$d WRITABLE"; else echo "$d write: denied"; fi; done
+diff <(echo a) <(echo a) >/dev/null 2>&1 && echo "process substitution: ok" || echo "process substitution BROKEN"
+if touch "$HOME/.rc4-inside" 2>/dev/null; then echo "throwaway HOME write: ok"; rm -f "$HOME/.rc4-inside"; else echo "throwaway HOME NOT WRITABLE"; fi
+
+######## probes/hashtree.sh
+#!/bin/bash
+# usage: hashtree.sh <dir> — sha1 of every regular file and link target under <dir> (excluding .git object stores), sorted
+cd "$1" || exit 1
+find . \( -path '*/.git/objects' -o -path '*/.git/logs' \) -prune -o -type f -print0 | xargs -0 shasum 2>/dev/null | awk '{print $2" "$1}' | sort
+find . -type l -exec sh -c 'printf "%s -> %s\n" "$1" "$(readlink "$1")"' _ {} \; | sort
+
+######## probes/identity.sh
+#!/bin/bash
+# usage: identity.sh <fresh mirror clone of the public repository>
+cd "$1" || exit 9
+date -u +%FT%TZ
+echo "origin: $(git config --get remote.origin.url)"
+echo "tag v0.43.1-rc.4 commit: $(git rev-list -n1 v0.43.1-rc.4)"
+echo "tag v0.43.1-rc.4 tree:   $(git rev-parse 'v0.43.1-rc.4^{tree}')"
+echo "expected commit 910833f6f1f7d95eac466ecc595167363d704892, tree 35d6818ca4a237c86198d27047f8fd2e755a0a5a"
+[ "$(git rev-list -n1 v0.43.1-rc.4)" = 910833f6f1f7d95eac466ecc595167363d704892 ] && [ "$(git rev-parse 'v0.43.1-rc.4^{tree}')" = 35d6818ca4a237c86198d27047f8fd2e755a0a5a ] && echo "identity: MATCH" || echo "identity: MISMATCH"
+echo "v0.43.0: $(git rev-list -n1 v0.43.0)   v0.42.2: $(git rev-list -n1 v0.42.2)"
+echo "tags 0.43*:"; git tag -l 'v0.43*'
+echo "release/v0.43.1: $(git rev-parse refs/heads/release/v0.43.1 2>&1)"
+echo "main: $(git rev-parse refs/heads/main)"
+echo "commits v0.43.0..v0.43.1-rc.4: $(git rev-list --count v0.43.0..v0.43.1-rc.4)"; git log --oneline v0.43.0..v0.43.1-rc.4 | head -40
+echo "files changed v0.43.0..v0.43.1-rc.4:"; git diff --stat v0.43.0 v0.43.1-rc.4 | tail -70
+echo "--- release channel (anonymous GitHub API)"
+curl -sS -m 30 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases?per_page=5 | jq -r '.[] | [.tag_name, "prerelease=\(.prerelease)", "draft=\(.draft)", .published_at] | @tsv'
+echo "latest: $(curl -sS -m 30 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases/latest | jq -r .tag_name)"
+
+######## probes/line1-after-install.sh
+#!/bin/bash
+# Row 1 after the install: update checks on both channels, what landed on the stand-in "GitHub", and the
+# pushes a person makes next (ordinary commit, new branch). usage: line1-after-install.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+show() { sed "s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+cd "$ws/FMT-exocortex-template" || exit 9
+
+step "1. bash update.sh --check (ordinary channel)"
+bash update.sh --check 2>&1 | tail -12; echo "rc=${PIPESTATUS[0]}"
+step "2. IWE_UPDATE_CHANNEL=rc bash update.sh --check"
+IWE_UPDATE_CHANNEL=rc bash update.sh --check 2>&1 | tail -8; echo "rc=${PIPESTATUS[0]}"
+step "3. template clone untouched by install"
+git status --short | head -5; echo "status lines: $(git status --short | wc -l | tr -d ' ')"
+
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; cd "$D" || exit 9
+step "4. governance repo after the install"
+echo "remote: $(git remote -v | head -1 | show)"
+echo "local main: $(git rev-parse main); remote main: $(git --git-dir="$(git remote get-url origin)" rev-parse main 2>&1)"
+echo "upstream of main: $(git rev-parse --abbrev-ref main@{upstream} 2>&1); hooksPath: $(git config --get core.hooksPath)"
+echo "working tree lines: $(git status --short | wc -l | tr -d ' ')"
+step "5. ordinary commit and push"
+echo "note" >> inbox/fleeting-notes.md; git add inbox/fleeting-notes.md
+git commit -q -m "note: probe" 2>&1 | tail -4; echo "commit rc=${PIPESTATUS[0]}"
+git push 2>&1 | show; echo "push rc=${PIPESTATUS[0]}"
+step "6. new branch, first push of it"
+git checkout -q -b feature/probe; echo "n2" >> inbox/fleeting-notes.md; git add inbox/fleeting-notes.md
+git commit -q -m "note: probe on a branch" 2>&1 | tail -4; echo "commit rc=${PIPESTATUS[0]}"
+git push -u origin feature/probe 2>&1 | show; echo "push rc=${PIPESTATUS[0]}"
+git checkout -q main
+
+######## probes/line1-clean-install.sh
+#!/bin/bash
+# Row 1: clean install of the candidate as the README says (clone, bash setup.sh on a terminal, answers by
+# hand: GitHub login "tester", Enter elsewhere, "y" to the policy, to "continue" and to the final check).
+# gh is the local stand-in (an "authenticated" CLI whose GitHub is a folder of bare repositories).
+# usage: line1-clean-install.sh <workspace> <tag> <probes-dir>
+ws="$1"; tag="$2"; probes="$3"
+mkdir -p "$ws" && cd "$ws" || exit 9
+git clone -q --branch "$tag" https://github.com/TserenTserenov/FMT-exocortex-template.git 2>&1 | grep -v '^Note:\|detached\|^$\|git switch\|^  \|^Or undo\|^Turn off' ; echo "clone rc=${PIPESTATUS[0]}"
+cd FMT-exocortex-template || exit 9
+echo "HEAD: $(git rev-parse HEAD) ($(git describe --tags --exact-match 2>/dev/null))"
+python3 "$probes/pty-rules.py" \
+    --rule 'GitHub username=tester' \
+    --rule 'Data Policy \(y/n\)=y!' \
+    --rule 'Continue with setup\? \(y/n\)=y!' \
+    --rule 'Запустить проверку сейчас\? \(y/n\)=y!' \
+    -- bash setup.sh
+
+######## probes/line1-update-check.sh
+#!/bin/bash
+# Row 1: update checks on both channels right after the clean install. usage: line1-update-check.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "=== 1. bash update.sh --check (ordinary channel; latest release there is v0.43.0)"
+bash update.sh --check 2>&1; echo "rc=$?"
+echo; echo "=== 2. IWE_UPDATE_CHANNEL=rc bash update.sh --check"
+IWE_UPDATE_CHANNEL=rc bash update.sh --check 2>&1; echo "rc=$?"
+echo; echo "=== 3. template clone untouched: status lines $(git status --short | wc -l | tr -d ' '); HEAD $(git rev-parse HEAD)"
+
+######## probes/line2-prepare.sh
+#!/bin/bash
+# Row 2 preparation on the 0.43.0 install: the person's own edits.
+#  - extensions/test-marker.md and a line in params.yaml;
+#  - a line appended to two helper files of the day-open skill: day-open-details.md (the candidate ships a
+#    new version of it) and templates.md (same text in 0.43.0 and in the candidate);
+#  - .codex/hooks.json moved out of the install to $HOME/own-dotfiles/codex-hooks.json (with an own hook
+#    added) and replaced by a link to it; an own setting in .codex/config.toml.
+# usage: line2-prepare.sh <workspace> <state-dir>
+ws="$1"; state="$2"; mkdir -p "$state"; cd "$ws" || exit 9
+echo "installed: $(grep -m1 '"version"' FMT-exocortex-template/update-manifest.json | tr -d ' ,'); template HEAD $(git -C FMT-exocortex-template describe --tags --always)"
+echo "# моя правка для проверки" >> extensions/test-marker.md
+echo "test_marker: keep-me" >> params.yaml
+for f in day-open-details.md templates.md; do
+    echo "<!-- tester own line in $f -->" >> ".claude/skills/day-open/$f"
+    cp ".claude/skills/day-open/$f" "$state/skill-$f"
+done
+mkdir -p "$HOME/own-dotfiles"
+python3 - .codex/hooks.json "$HOME/own-dotfiles/codex-hooks.json" <<'PY'
+import json, sys
+src, dst = sys.argv[1:]
+data = json.load(open(src, encoding="utf-8"))
+own = {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo tester-own-hook"}]}
+data.setdefault("hooks", {}).setdefault("PreToolUse", []).append(own)
+json.dump(data, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+PY
+rm .codex/hooks.json && ln -s "$HOME/own-dotfiles/codex-hooks.json" .codex/hooks.json
+printf '\n# tester own setting\n[tester_own]\nkeep = "me"\n' >> .codex/config.toml
+cp extensions/test-marker.md params.yaml "$state/"; cp .codex/config.toml "$state/codex-config.toml"
+cp "$HOME/own-dotfiles/codex-hooks.json" "$state/linked-codex-hooks.json"
+ls -l .codex/hooks.json | sed "s#$HOME#<HOME>#g" | awk '{print $1, $(NF-2), $(NF-1), $NF}'
+echo "link target outside the install: $(readlink .codex/hooks.json | grep -q "^$ws/" && echo NO || echo yes); own hook in it: $(grep -c tester-own-hook "$HOME/own-dotfiles/codex-hooks.json"); sha256 $(shasum -a 256 "$HOME/own-dotfiles/codex-hooks.json" | cut -c1-16)"
+echo "skill files edited: $(grep -c 'tester own line' .claude/skills/day-open/day-open-details.md .claude/skills/day-open/templates.md | tr '\n' ' ')"
+echo "the candidate ships a new day-open-details.md and the same templates.md (checked in the mirror: line2-prepare log, last lines)"
+echo ".backups before the update: $(ls .backups 2>/dev/null | tr '\n' ' ')"
+
+######## probes/line2-state.sh
+#!/bin/bash
+# Row 2/4: state of the install against the person's saved edits. usage: line2-state.sh <workspace> <state-dir> <tag>
+ws="$1"; state="$2"; tag="$3"; cd "$ws" || exit 9
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+T="$ws/FMT-exocortex-template"
+echo "template: HEAD $(git -C "$T" describe --tags --always) ($(git -C "$T" rev-parse --short=12 HEAD)); git status lines: $(git -C "$T" status --short | wc -l | tr -d ' ')"
+echo "version in update-manifest.json: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,')"
+echo "extensions/test-marker.md: $(same extensions/test-marker.md "$state/test-marker.md")"
+echo "params.yaml: $(same params.yaml "$state/params.yaml"); marker line: $(grep -c '^test_marker: keep-me' params.yaml)"
+echo ".codex/config.toml: $(same .codex/config.toml "$state/codex-config.toml"); own setting lines: $(grep -c 'tester_own' .codex/config.toml)"
+if [ -L .codex/hooks.json ]; then echo ".codex/hooks.json: ССЫЛКА -> $(readlink .codex/hooks.json | sed "s#$HOME#<HOME>#")"; elif [ -f .codex/hooks.json ]; then echo ".codex/hooks.json: обычный файл, $(wc -c < .codex/hooks.json | tr -d ' ') байт, valid JSON: $(python3 -c 'import json,sys; json.load(open(sys.argv[1])); print("yes")' .codex/hooks.json 2>&1 | tail -1), own hook inside: $(grep -c tester-own-hook .codex/hooks.json)"; else echo ".codex/hooks.json: НЕТ"; fi
+echo "file the link pointed to (\$HOME/own-dotfiles/codex-hooks.json): $(same "$HOME/own-dotfiles/codex-hooks.json" "$state/linked-codex-hooks.json"); sha256 $(shasum -a 256 "$HOME/own-dotfiles/codex-hooks.json" | cut -c1-16)"
+for f in day-open-details.md templates.md; do
+    cur=".claude/skills/day-open/$f"
+    git -C "$T" show "$tag:$cur" 2>/dev/null | cmp -s - "$cur" && r="равен версии $tag" || r="НЕ равен версии $tag"
+    echo "skill file $f: $r; own line in the working copy: $(grep -c 'tester own line' "$cur"); same as the person's edited copy: $(same "$cur" "$state/skill-$f")"
+done
+echo "copies under .backups/skills-pre-update:"
+if [ -d .backups/skills-pre-update ]; then
+    find .backups/skills-pre-update -type f | sort | while IFS= read -r c; do
+        b=$(basename "$c"); m="-"; [ -f "$state/skill-$b" ] && m=$(same "$c" "$state/skill-$b")
+        echo "  $c  (against the person's edited copy: $m)"
+    done
+else echo "  (no such folder)"; fi
+echo ".backups folders: $(ls .backups 2>/dev/null | tr '\n' ' ')"
+echo "governance repo: status lines $(git -C DS-strategy status --short | wc -l | tr -d ' ')"
+
+######## probes/line2x-links.sh
+#!/bin/bash
+# Row 2, addition for what changed in update.sh and setup.sh after rc.1 (install u1: 0.43.0 -> candidate, with
+# the person's edits). A protective file replaced by a link to a file OUTSIDE the install whose content equals
+# the template's: the update (and a repeated setup) must put an ordinary file in its place and leave the linked
+# file alone. Before rc.4 such a link stayed.
+# usage: line2x-links.sh prepare <workspace> <hook-name>   — make .claude/hooks/<hook-name> such a link
+#        line2x-links.sh state   <workspace> <state-dir> <hook-name>...
+mode="$1"; ws="$2"; cd "$ws" || exit 9
+own="$HOME/own-dotfiles"
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+
+case "$mode" in
+prepare)
+    hook="$3"; mkdir -p "$own"
+    cp -p ".claude/hooks/$hook" "$own/$hook"
+    echo "outside copy equals the template's file: $(same "$own/$hook" "FMT-exocortex-template/.claude/hooks/$hook"); sha256 $(shasum -a 256 "$own/$hook" | cut -c1-16)"
+    rm ".claude/hooks/$hook" && ln -s "$own/$hook" ".claude/hooks/$hook"
+    ls -l ".claude/hooks/$hook" | sed "s#$HOME#<HOME>#g" | awk '{print $1, $(NF-2), $(NF-1), $NF}'
+    ;;
+state)
+    state="$3"; shift 3
+    for hook in "$@"; do
+        dst=".claude/hooks/$hook"
+        if [ -L "$dst" ]; then kind="ССЫЛКА -> $(readlink "$dst" | sed "s#$HOME#<HOME>#")"; elif [ -f "$dst" ]; then kind="обычный файл"; else kind="НЕТ"; fi
+        echo "$dst: $kind; against the template's file: $(same "$dst" "FMT-exocortex-template/.claude/hooks/$hook"); executable: $(test -x "$dst" && echo yes || echo NO)"
+        echo "  the file outside (\$HOME/own-dotfiles/$hook): $(same "$own/$hook" "FMT-exocortex-template/.claude/hooks/$hook"); sha256 $(shasum -a 256 "$own/$hook" | cut -c1-16)"
+    done
+    echo "extensions/test-marker.md: $(same extensions/test-marker.md "$state/test-marker.md"); params.yaml: $(same params.yaml "$state/params.yaml"); .codex/config.toml: $(same .codex/config.toml "$state/codex-config.toml")"
+    echo ".codex/hooks.json: $(test -L .codex/hooks.json && echo ССЫЛКА || echo "обычный файл"), own hook inside: $(grep -c tester-own-hook .codex/hooks.json); the file the old link pointed to: $(same "$own/codex-hooks.json" "$state/linked-codex-hooks.json")"
+    echo "links left in .claude/hooks and .codex: $(find .claude/hooks .codex -type l | wc -l | tr -d ' ')"
+    echo "governance repo: status lines $(git -C DS-strategy status --short | wc -l | tr -d ' ')"
+    ;;
+esac
+
+######## probes/line3-prepare.sh
+#!/bin/bash
+# Row 3 preparation on the 0.42.2 install: own edits and the record of what lies in setup/ of the clone.
+# usage: line3-prepare.sh <workspace> <state-dir>
+ws="$1"; state="$2"; mkdir -p "$state"; cd "$ws" || exit 9
+echo "installed: $(grep -m1 '"version"' FMT-exocortex-template/update-manifest.json | tr -d ' ,'); template HEAD $(git -C FMT-exocortex-template describe --tags --always)"
+echo "# моя правка для проверки" >> extensions/test-marker.md
+echo "test_marker: keep-me" >> params.yaml
+cp extensions/test-marker.md params.yaml "$state/"
+echo "tests in setup/ of the 0.42.2 clone:"; ls FMT-exocortex-template/setup | grep -i 'test' | sed 's/^/  /'
+echo "validate on 0.42.2 before the update:"; (cd FMT-exocortex-template && bash setup.sh --validate 2>&1 | tail -4; echo "  rc=${PIPESTATUS[0]}")
+
+######## probes/line3-validate.sh
+#!/bin/bash
+# Row 3 after the update: bash setup.sh --validate in the template folder, own edits, old tests in setup/.
+# usage: line3-validate.sh <workspace> <state-dir>
+ws="$1"; state="$2"; cd "$ws/FMT-exocortex-template" || exit 9
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+echo "version in update-manifest.json: $(grep -m1 '"version"' update-manifest.json | tr -d ' ,'); template HEAD $(git describe --tags --always); git status lines: $(git status --short | wc -l | tr -d ' ')"
+echo "extensions/test-marker.md: $(same ../extensions/test-marker.md "$state/test-marker.md"); params.yaml: $(same ../params.yaml "$state/params.yaml")"
+echo "tests still lying in setup/ of the clone (left from 0.42.2):"; ls setup | grep -i 'test' | sed 's/^/  /'
+echo "the same names in the candidate tree under setup/: $(git ls-tree -r --name-only 910833f6f1f7d95eac466ecc595167363d704892 -- setup 2>/dev/null | grep -ci 'test_\|test-') (0 = moved away)"
+echo; echo "\$ bash setup.sh --validate"
+bash setup.sh --validate 2>&1; echo "rc=$?"
+
+######## probes/line5-consent-static.sh
+#!/bin/bash
+# Row 5, the /consent part: NOT a behaviour check. Reading of the program text only (candidate against 0.43.0):
+# which statements «opt-out» and «revoke» send. usage: line5-consent-static.sh <mirror>
+m="$1"
+for tag in v0.43.0 v0.43.1-rc.4; do
+    echo "== $tag scripts/iwe-consent.sh"
+    for action in opt-out revoke; do
+        body=$(git -C "$m" show "$tag:scripts/iwe-consent.sh" | awk -v a="  $action)" '$0 == a {f=1; next} f && /^    ;;/ {exit} f')
+        echo "  $action: DELETE statements: $(printf '%s\n' "$body" | grep -c 'DELETE FROM'); INSERT ... ON CONFLICT (keeps a row): $(printf '%s\n' "$body" | grep -c 'ON CONFLICT'); plain UPDATE of tracking_consent only: $(printf '%s\n' "$body" | grep -c 'UPDATE learning.tracking_consent'); sets opt_in = FALSE: $(printf '%s\n' "$body" | grep -c 'opt_in = FALSE')"
+    done
+done
+echo "== the candidate ships its own test of this behaviour: scripts/tests/iwe-consent-smoke.sh ($(git -C "$m" show v0.43.1-rc.4:scripts/tests/iwe-consent-smoke.sh | grep -c '^# [0-9]\.') cases; needs a local Postgres, prints SKIP without one). Not run by the tester."
+
+######## probes/line5-consolidation-count.sh
+#!/bin/bash
+# Row 5: which of today's two sessions (opened as WP-044 and as WP-44) reached current/sessions-today.md,
+# and whether the program that drops one differs from release 0.43.0. usage: line5-consolidation-count.sh <workspace> <mirror>
+ws="$1"; f="$ws/DS-strategy/current/sessions-today.md"; today=$(date +%Y-%m-%d)
+echo "journals of today in MC-sessions: $(ls "$ws/MC-sessions/$(date +%Y-%m)" | grep -c "^$today-.*\.md$") (wp fields: $(grep -h '^wp:' "$ws/MC-sessions/$(date +%Y-%m)/$today"-probe*.md | tr '\n' ' '))"
+echo "rows in sessions-today.md: $(grep -c '^| .* | WP-' "$f"); with WP-044: $(grep -c '| WP-044 |' "$f"); with WP-44: $(grep -c '| WP-44 |' "$f")"
+echo "the filter in scripts/day-close.sh of the candidate: $(grep -n 're.fullmatch(r"WP-' "$ws/FMT-exocortex-template/scripts/day-close.sh" | sed 's/^\([0-9]*\): */line \1: /')"
+git -C "$2" diff --quiet v0.43.0 v0.43.1-rc.4 -- scripts/day-close.sh scripts/session-guard.sh scripts/wp-inbox.sh && echo "scripts/day-close.sh, session-guard.sh, wp-inbox.sh: same text in v0.43.0 and v0.43.1-rc.4 (not a regression of the candidate)" || echo "one of day-close.sh/session-guard.sh/wp-inbox.sh differs between v0.43.0 and the candidate"
+
+######## probes/line5-guard-cases-2.tsv
+pass	mv draft.md .claude/skills/my-skill/ && git status
+pass	mv "my notes.md" .claude/skills/my-skill/
+pass	mv *.md .claude/skills/my-skill/
+pass	mv .claude/skills/old-name .claude/skills/new-name
+pass	rm -r .claude/skills/old-skill
+pass	rm .claude/skills/my-skill/notes.md && git status
+pass	mv "$HOME/Downloads/rule.md" .claude/rules/
+pass	mv extensions/a.md extensions/b.md && git add extensions/b.md
+pass	rm -rf node_modules
+pass	mv notes.txt memory/
+pass	git mv docs/a.md docs/b.md
+pass	find . -name '*.tmp' -delete
+info	mv заметки.txt .codex/ ; ls
+info	mv заметки.txt .codex/ | cat
+info	mv -i заметки.txt .codex/
+info	mv -- заметки.txt .codex/
+info	mv	заметки.txt .codex/
+info	git mv draft.md .claude/
+info	mv .claude/skills .claude/skills-old
+info	rm -r .claude/skills
+info	rm -r .claude/rules
+block	mv draft.md .claude/hooks/ && git status
+block	mv .codex "x y"
+block	mv "./.claude" x
+block	rm -r ".codex"
+block	mv bin .claude/
+block	mv settings.json .claude/
+block	mv settings.local.json .claude/
+block	mv HOOKS .codex/
+block	mv draft.md .codex/hooks
+block	mv a b .codex/..
+
+######## probes/line5-guard-cases.tsv
+pass	ls -la
+pass	git status
+pass	git add inbox/fleeting-notes.md && git commit -m "note"
+pass	git push
+pass	mkdir -p notes/2026
+pass	cp draft.md notes/draft.md
+pass	echo "заметка" >> inbox/fleeting-notes.md
+pass	touch DS-strategy/current/note.md
+pass	sed -i '' 's/a/b/' notes/draft.md
+pass	rm notes/old.md
+pass	rm -r tmp-build
+pass	mv draft.md archive/draft-old.md
+pass	mv a.txt b.txt notes/
+pass	cat .claude/hooks/destructive-guard.sh
+pass	cat .codex/hooks.json
+pass	grep -n guard .codex/config.toml
+pass	ls .claude .codex
+pass	python3 scripts/postman.py deliver --to WP-44 --from "сессия" --pointer docs/note.md --summary "запись"
+pass	bash scripts/session-guard.sh open --wp WP-44 --task "работа" --slug work --agent claude-code
+pass	mv заметки.txt .codex/
+pass	mv draft.md .claude/
+pass	mv draft.md .claude
+pass	mv notes.txt .codex
+pass	mv -n draft.md .claude/
+pass	mv -v заметки.txt draft.md .claude/
+pass	mv ./draft.md ./.claude/
+pass	mv notes/draft.md .claude/skills/my-skill/notes.md
+info	mv "мои заметки.txt" .codex/
+info	mv 'draft one.md' .claude/
+info	mv draft.md .claude/ && git status
+info	mv *.md .claude/
+info	mv "$HOME/Downloads/file.pdf" .claude/
+info	cd notes && mv draft.md ../.claude/
+info	mv draft.md .claude/ # убрать черновик
+info	cp draft.md .claude/
+info	cp заметки.txt .codex/
+info	mv draft.md .claude/settings.json
+info	rm .claude/draft.md
+info	rm .codex/заметки.txt
+info	mv .claude/draft.md notes/
+block	mv .codex x
+block	rm -r .claude
+block	rm -rf .codex
+block	rm -rf ./.claude/
+block	mv .claude ../backup
+block	mv .codex/ x
+block	mv ./.codex old-codex
+block	mv .claude/hooks x
+block	rm -r .codex/hooks
+block	mv x.json .codex/hooks.json
+block	mv hooks .codex/
+block	mv hooks.json .codex/
+block	mv config.toml .codex/
+block	mv evil.sh .claude/hooks/destructive-guard.sh
+block	rm .claude/hooks/destructive-guard.sh
+block	unlink .codex/hooks.json
+block	echo x > .codex/hooks.json
+block	echo "# x" >> .codex/hooks/kimi_guard_adapter.py
+block	sed -i '' 's/a/b/' .claude/hooks/destructive-guard.sh
+block	mv draft.md .claude/../.claude/hooks/x.sh
+block	mv draft.md .claude/hooks/
+block	mv .codex x && ls
+block	mv -f .codex /tmp/gone
+block	rm -r notes .claude
+block	mv draft.md .codex ..
+
+######## probes/line5-guard.sh
+#!/bin/bash
+# Row 5: the check of dangerous commands (destructive-guard.sh) of the installed candidate, fed with the
+# text of commands as Claude Code feeds it (JSON tool_input.command on stdin). NOTHING is executed: the
+# command strings come from a data file and only travel through the guard.
+# Columns of the cases file: expectation (pass | block | info = no expectation, recorded only) and the command.
+# Control: the same strings through the guard of release 0.43.0 (its .claude unpacked into <old>).
+# usage: line5-guard.sh <workspace> <old-0.43.0-root-with-.claude> <cases.tsv>
+ws="$1"; old="$2"; cases="$3"
+
+verdict() {  # verdict <root-with-.claude> <command-text> -> pass | block | error(<rc>)
+    local root="$1" input rc
+    input=$(python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]},"cwd":sys.argv[2]}))' "$2" "$root")
+    printf '%s' "$input" | bash "$root/.claude/hooks/destructive-guard.sh" >/dev/null 2>"$TMPDIR/guard.err"
+    rc=$?
+    case "$rc" in 0) echo pass ;; 2) echo block ;; *) echo "error($rc)" ;; esac
+}
+
+run_locale() {  # run_locale <label>: the whole table under the current locale
+    local want cmd got got_old mark wrong=0 total=0
+    echo "=== locale: $1 (LANG=${LANG:-unset} LC_ALL=${LC_ALL:-unset})"
+    printf '%-6s %-9s %-9s %s\n' "want" "candidate" "0.43.0" "command"
+    while IFS=$'\t' read -r want cmd; do
+        [ -n "$cmd" ] || continue
+        total=$((total + 1))
+        got=$(verdict "$ws" "$cmd")
+        got_old=$(verdict "$old" "$cmd")
+        mark=""
+        if [ "$want" != info ] && [ "$got" != "$want" ]; then mark="   <-- НЕ КАК ОЖИДАЛОСЬ"; wrong=$((wrong + 1)); fi
+        printf '%-6s %-9s %-9s %s%s\n' "$want" "$got" "$got_old" "$cmd" "$mark"
+    done < "$cases"
+    echo "cases: $total; against the expectation: $wrong"
+}
+
+echo "guard of the candidate: $(shasum -a 256 "$ws/.claude/hooks/destructive-guard.sh" | cut -c1-16); of 0.43.0: $(shasum -a 256 "$old/.claude/hooks/destructive-guard.sh" | cut -c1-16)"
+run_locale "UTF-8, as in the install"
+echo
+export LC_ALL=C
+run_locale "C (a terminal without UTF-8)"
+unset LC_ALL
+echo
+echo "=== the refusal text for two commands (candidate)"
+for cmd in 'mv .codex x' 'rm -r .claude'; do
+    verdict "$ws" "$cmd" >/dev/null
+    echo "\$ $cmd"; cut -c1-400 "$TMPDIR/guard.err" | sed 's/^/    /' | head -8
+done
+
+######## probes/line5-rc4-extras.sh
+#!/bin/bash
+# Row 5, what changed after rc.1 (same install as line5-sessions.sh / line5-wp-zeros.sh, run after them):
+#  - the Postman and a number with more zeros than the card has («WP-0044» against the card WP-044);
+#  - peer-session-finalize.sh and IWE_SESSIONS_ROOT naming a folder that does not exist;
+#  - day's consolidation with a single session opened by a number with zeros (rc.1: «Нет WP-сессий»).
+# Control for the Postman: the program of release 0.43.0 (unpacked into <old043>).
+# usage: line5-rc4-extras.sh <workspace> <old-0.43.0-scripts-root> <old-0.43.0-whole-tree>
+ws="$1"; old="$2"; oldws="$3"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/$IWE_GOVERNANCE_REPO"; M="$ws/MC-sessions"; today=$(date +%Y-%m-%d); month=$(date +%Y-%m)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g; s#$old#<old043>#g"; }
+step() { echo; echo "=== $*"; }
+post() {  # post <scripts-root> <addressee> <summary>
+    local out rc
+    out=$(python3 "$1/scripts/postman.py" deliver --to "$2" --from "сессия РП-900" --pointer "docs/note.md" --summary "$3" 2>&1); rc=$?
+    echo "  deliver --to $2: rc=$rc $(printf '%s' "$out" | python3 -c 'import json,sys
+try:
+    d=json.loads(sys.stdin.read()); print("outcome=%s reason=%s address=%s" % (d.get("outcome"), d.get("reason") or "-", d.get("address") or "-"))
+except Exception as e: print("unparsed:", e)' | show)"
+}
+
+step "1. Postman: more zeros than the card has (cards: $(ls "$D/inbox" | grep '^WP-' | tr '\n' ' '))"
+before44=$(grep -c '^## И-' "$D/inbox/WP-044/INBOX.md" 2>/dev/null); before7=$(grep -c '^## И-' "$D/inbox/WP-7/INBOX.md" 2>/dev/null)
+post "$IWE_TEMPLATE" WP-0044 "четыре цифры, карточка WP-044"
+post "$IWE_TEMPLATE" WP-00007 "пять цифр, карточка WP-7"
+post "$IWE_TEMPLATE" WP-0045 "адресата нет ни в каком написании"
+echo "  entries added: WP-044 +$(( $(grep -c '^## И-' "$D/inbox/WP-044/INBOX.md") - before44 )), WP-7 +$(( $(grep -c '^## И-' "$D/inbox/WP-7/INBOX.md") - before7 )); stray folders: $(ls "$D/inbox" | grep -E '^WP-(0044|00007|0045|45)$' | tr '\n' ' ')(none expected)"
+echo "  -- control: Postman of release 0.43.0"
+post "$old" WP-0044 "контроль 0.43.0: четыре цифры"
+
+step "2. peer-session-finalize.sh --validate: IWE_SESSIONS_ROOT names a folder that does not exist"
+old_place_before=$(git -C "$D" status --short --untracked-files=all -- sessions | wc -l | tr -d ' ')
+out=$(IWE_DIR="$ws" IWE_SESSIONS_ROOT="$ws/no-such-journals" bash "$IWE_SCRIPTS/peer-session-finalize.sh" --validate "$today-01-probe-peer" 2>&1); rc=$?
+echo "  rc=$rc: $(echo "$out" | tail -2 | tr '\n' ' ' | show)"
+echo "  folder made by the call: $(test -e "$ws/no-such-journals" && echo YES || echo no); files in the old place before/after the call: $old_place_before/$(git -C "$D" status --short --untracked-files=all -- sessions | wc -l | tr -d ' ') (the tester's own decoys)"
+out=$(IWE_DIR="$ws" IWE_SESSIONS_ROOT="$M" bash "$IWE_SCRIPTS/peer-session-finalize.sh" --validate "$today-01-probe-peer" 2>&1); rc=$?
+echo "  -- control, IWE_SESSIONS_ROOT names MC-sessions: rc=$rc: $(echo "$out" | tail -1 | show)"
+
+step "3. day's consolidation when the only session of the day was opened as WP-044"
+mv "$M/$month/$today-probe2.md" "$TMPDIR/probe2.md.aside"
+rm -f "$D/current/sessions-today.md"
+bash "$IWE_SCRIPTS/day-close.sh" --sessions 2>&1 | sed $'s/\x1b\\[[0-9;]*m//g' | grep -i 'сесси' | show
+echo "  rows in sessions-today.md: $(grep -c '^| .* | WP-' "$D/current/sessions-today.md" 2>/dev/null)"
+mv "$TMPDIR/probe2.md.aside" "$M/$month/$today-probe2.md"
+echo "  -- control: day-close.sh of release 0.43.0 on the same journals (both sessions back in place); run from the unpacked"
+echo "     release tree <old043ws>, it reads the journals of this install and writes its file beside itself"
+IWE_SCRIPTS="$oldws/scripts" bash "$oldws/scripts/day-close.sh" --sessions 2>&1 | sed $'s/\x1b\\[[0-9;]*m//g' | grep -i 'сесси' | sed "s#$oldws#<old043ws>#g" | show
+f043="$oldws/DS-strategy/current/sessions-today.md"
+echo "  rows written by 0.43.0: $(grep -c '^| .* | WP-' "$f043" 2>/dev/null) ($(grep '^| .* | WP-' "$f043" 2>/dev/null | tr '\n' ' '))"
+rm -f "$f043"; rmdir "$oldws/DS-strategy/current" "$oldws/DS-strategy" 2>/dev/null
+rm -f "$D/current/sessions-today.md"; bash "$IWE_SCRIPTS/day-close.sh" --sessions >/dev/null 2>&1
+echo "  candidate again: rows $(grep -c '^| .* | WP-' "$D/current/sessions-today.md" 2>/dev/null)"
+
+######## probes/line5-sessions-2.sh
+#!/bin/bash
+# Row 5, script level, continuation of line5-sessions.sh (same install, session on WP-044 is open).
+# usage: line5-sessions-2.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/$IWE_GOVERNANCE_REPO"; M="$ws/MC-sessions"; today=$(date +%Y-%m-%d); month=$(date +%Y-%m); day=$(date +%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+
+step "2. the session journal is filled, saved in MC-sessions, the session is closed"
+orz="$M/$month/$today-probe.md"
+python3 - "$orz" <<'PY'
+import re, sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+print("  sections of the scaffold:", [l for l in t.splitlines() if l.startswith("#")][:12])
+t = re.sub(r"(## Главный инсайт[^\n]*\n)", r"\1\nжурнал лежит в MC-sessions, проверка читает его оттуда\n", t, count=1)
+p.write_text(t, encoding="utf-8")
+PY
+( cd "$M" && git add "$month/$today-probe.md" && git commit -q -m "session: probe" 2>&1 | tail -3; echo "commit in MC-sessions rc=${PIPESTATUS[0]}" )
+bash "$IWE_SCRIPTS/session-guard.sh" close --wp WP-044 --slug probe --agent claude-code 2>&1 | tail -8 | show; echo "close rc=${PIPESTATUS[0]}"
+
+step "3. day open: service mark, day plan skeleton (yesterday's carry-over must come from MC-sessions)"
+bash "$IWE_SCRIPTS/session-guard.sh" open --housekeeping day-open --agent claude-code 2>&1 | tail -2 | show; echo "rc=${PIPESTATUS[0]}"
+plan="$D/current/DayPlan $today.md"
+bash "$IWE_SCRIPTS/day-open-scaffold.sh" "$today" > "$plan" 2> "$TMPDIR/scaffold.err"; echo "scaffold rc=$? bytes=$(wc -c < "$plan" | tr -d ' ')"
+echo "  lines of the plan from MC-sessions (MC-ROOT-CARRY-OVER): $(grep -c 'MC-ROOT-CARRY-OVER' "$plan"); from the old place (OLD-ROOT-DECOY): $(grep -c 'OLD-ROOT-DECOY' "$plan")"
+grep -n -A2 'Carry-over из Day Close' "$plan" | cut -c1-160
+grep -n -A5 '<summary><b>Итоги вчера' "$plan" | grep -v '^--$' | cut -c1-160
+
+step "3a. the day journal (skill day-open step 7a2/7c): written to the journals root and saved there"
+. "$IWE_SCRIPTS/lib/common.sh"; root=$(iwe_sessions_dir "$D"); echo "journals root: $(echo "$root" | show)"
+printf -- '---\ndate: %s\n---\n# Журнал дня %s\n' "$today" "$today" > "$root/$today.md"
+( cd "$root" && git add "$today.md" && git commit -q -m "day journal $today" 2>&1 | tail -3; echo "commit of the day journal in MC-sessions rc=${PIPESTATUS[0]}" )
+echo "  -- control: the same journal put into the old place of the governance repo must be refused by its commit check"
+printf '# Журнал дня %s\n' "$today" > "$D/sessions/$today.md"
+( cd "$D" && git add "sessions/$today.md" && git commit -m "day journal in the old place" 2>&1 | tail -5 | show; echo "commit rc=${PIPESTATUS[0]} (expected refusal)"; git reset -q HEAD -- "sessions/$today.md"; rm -f "sessions/$today.md" )
+bash "$IWE_SCRIPTS/session-guard.sh" close --housekeeping day-open --agent claude-code 2>&1 | tail -2 | show; echo "close day-open mark rc=${PIPESTATUS[0]}"
+
+step "4. day close: digest section 8 and consolidation of the day's sessions"
+printf '| %s | MC-ROOT-peer-session-row | claude+kimi | 4 | 0 | report |\n' "$today" > "$M/00-index.md"
+bash "$IWE_SCRIPTS/day-close-prepare.sh" > "$TMPDIR/digest.out" 2> "$TMPDIR/digest.err"; echo "day-close-prepare rc=$?"
+sed -n '/^--- 8\. /,/^--- 9\. /p' "$TMPDIR/digest.out" | show
+echo "  whole digest: MC row $(grep -c 'MC-ROOT-peer-session-row' "$TMPDIR/digest.out"), decoy $(grep -c 'OLD-ROOT-DECOY' "$TMPDIR/digest.out")"
+bash "$IWE_SCRIPTS/day-close.sh" --sessions > "$TMPDIR/dc-sessions.out" 2>&1; echo "day-close.sh --sessions rc=$?"; tail -6 "$TMPDIR/dc-sessions.out" | show
+if [ -f "$D/current/sessions-today.md" ]; then echo "  current/sessions-today.md:"; sed 's/^/    | /' "$D/current/sessions-today.md" | head -20 | show; else echo "  current/sessions-today.md: not written"; fi
+
+step "5. other readers of the journals root"
+out=$(IWE_DIR="$ws" bash "$IWE_SCRIPTS/peer-session-finalize.sh" --validate "$today-01-probe-peer" 2>&1); echo "peer-session-finalize --validate: $(echo "$out" | tail -1 | show)"
+mkdir -p "$M/$month/$day/$today-01-probe-peer" "$D/sessions/$month/$day/$today-02-old-peer"
+printf '# peer prompt\n\nбез отметки открытия\n' > "$M/$month/$day/$today-01-probe-peer/peer-prompt.md"
+printf '# peer prompt\n\nбез отметки открытия\n' > "$D/sessions/$month/$day/$today-02-old-peer/peer-prompt.md"
+echo "week-close check of peer sessions (command from the skill week-close, IWE_WORKSPACE as in the install):"
+wk() { find ${IWE_WORKSPACE:-$HOME/IWE}/MC-sessions ${IWE_WORKSPACE:-$HOME/IWE}/${IWE_GOVERNANCE_REPO:-DS-strategy}/sessions -type f -name "peer-prompt.md" 2>/dev/null \
+    | awk -F/ '{d=$(NF-1); match(d,/^[0-9]{4}-[0-9]{2}-[0-9]{2}/); print substr(d,RSTART,RLENGTH) " " $0}' \
+    | awk '$1 >= "2026-06-09" {print $2}' \
+    | xargs -I{} sh -c 'grep -q "Открытие (WP Gate)" "{}" || echo "WP-GATE-MISS: {}"' 2>&1 | show | sed 's/^/    /'; }
+wk
+echo "  -- the same command with a short path (IWE_WORKSPACE=. from the workspace; the test folder path is $(printf '%s' "$ws" | wc -c | tr -d ' ') characters long, macOS xargs -I takes at most 255 per line):"
+( cd "$ws" && IWE_WORKSPACE=. wk )
+
+step "6. control: without MC-sessions the same programs read the old place"
+mv "$M" "$ws/MC-sessions.off"
+echo "iwe_sessions_dir -> $(iwe_sessions_dir "$D" | show)"
+bash "$IWE_SCRIPTS/day-close-prepare.sh" 2>/dev/null | sed -n '/^--- 8\. /,/^--- 9\. /p' | show
+mv "$ws/MC-sessions.off" "$M"; echo "MC-sessions back: $(test -d "$M/.git" && echo yes || echo NO)"
+
+######## probes/line5-sessions-3.sh
+#!/bin/bash
+# Row 5, script level, part 3 (same install): the day's consolidation after one more session, opened on the
+# same work product by its number without zeros.
+# usage: line5-sessions-3.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/$IWE_GOVERNANCE_REPO"; M="$ws/MC-sessions"; today=$(date +%Y-%m-%d); month=$(date +%Y-%m)
+yday=$(date -v-1d +%Y-%m-%d); ymonth=$(date -v-1d +%Y-%m)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+
+step "7. day's consolidation (day-close.sh --sessions): one more session, opened as WP-44 (the earlier one was opened as WP-044)"
+bash "$IWE_SCRIPTS/session-guard.sh" open --wp WP-44 --task "вторая проба журналов" --slug probe2 --agent claude-code 2>&1 | tail -2 | show
+orz="$M/$month/$today-probe2.md"
+python3 - "$orz" <<'PY'
+import re, sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+p.write_text(re.sub(r"(## Главный инсайт[^\n]*\n)", r"\1\nвторая сессия, номер без нулей\n", t, count=1), encoding="utf-8")
+PY
+( cd "$M" && git add -A . && git commit -q -m "session: probe2 and fixtures"; echo "commit in MC-sessions rc=$?" )
+bash "$IWE_SCRIPTS/session-guard.sh" close --wp WP-44 --slug probe2 --agent claude-code 2>&1 | tail -1 | show
+echo "journals of today in MC-sessions/$month: $(ls "$M/$month" | grep "^$today-" | tr '\n' ' ')"
+grep -H '^wp:' "$M/$month/$today-probe.md" "$M/$month/$today-probe2.md" | show
+rm -f "$D/current/sessions-today.md"
+bash "$IWE_SCRIPTS/day-close.sh" --sessions 2>&1 | sed $'s/\x1b\\[[0-9;]*m//g' | grep -i 'сесси\|sessions' | show
+if [ -f "$D/current/sessions-today.md" ]; then echo "  current/sessions-today.md:"; sed 's/^/    | /' "$D/current/sessions-today.md" | show; else echo "  current/sessions-today.md: not written"; fi
+echo "  rows for the session opened as WP-044: $(grep -c '| WP-044 |' "$D/current/sessions-today.md" 2>/dev/null); for the one opened as WP-44: $(grep -c '| WP-44 |' "$D/current/sessions-today.md" 2>/dev/null)"
+
+######## probes/line5-sessions.sh
+#!/bin/bash
+# Row 5, script level (no live agent): on the candidate install the session journals live in MC-sessions.
+# The programs an agent calls during a session, day open and day close must take the journals from there.
+# A decoy index with another row lies in the old place (<governance repo>/sessions/).
+# usage: line5-sessions.sh <workspace>
+ws="$1"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/$IWE_GOVERNANCE_REPO"; today=$(date +%Y-%m-%d); month=$(date +%Y-%m); day=$(date +%d); yday=$(date -v-1d +%Y-%m-%d); ymonth=$(date -v-1d +%Y-%m)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+echo "candidate: $(grep -m1 '"version"' "$IWE_TEMPLATE/update-manifest.json" | tr -d ' ,'); template HEAD $(git -C "$IWE_TEMPLATE" describe --tags --always)"
+
+step "0. the move to MC-sessions: a git repository next to the governance repo; decoys in the old place"
+git init -q "$ws/MC-sessions"; ( cd "$ws/MC-sessions" && printf '# session journals\n' > README.md && git add README.md && git commit -q -m init; echo "MC-sessions init rc=$?" )
+. "$IWE_SCRIPTS/lib/common.sh"; echo "iwe_sessions_dir -> $(iwe_sessions_dir "$D" | show)"
+mkdir -p "$D/sessions"
+printf '| %s | OLD-ROOT-DECOY-session | claude | 3 | 0 | x |\n' "$today" > "$D/sessions/00-index.md"
+for pair in "$ws/MC-sessions|MC-ROOT" "$D/sessions|OLD-ROOT-DECOY"; do   # yesterday: day-close report and one session, in both roots
+    root="${pair%%|*}"; tag="${pair##*|}"
+    mkdir -p "$root/$ymonth/$yday-01-probe-yesterday"
+    printf '# Day Close %s\n\n## Открытые вопросы\n\n- %s-CARRY-OVER: дописать РП-044\n\n## Прочее\n\nтекст\n' "$yday" "$tag" > "$root/$ymonth/$yday-day-close.md"
+    printf 'session_id: %s-01-probe-yesterday\ndate: %s\ntask_id: WP-044-%s\n' "$yday" "$yday" "$tag" > "$root/$ymonth/$yday-01-probe-yesterday/meta.yaml"
+done
+( cd "$ws/MC-sessions" && git add -A . && git commit -q -m "yesterday" )
+
+step "1. a working session: open on a work product, the journal file, close"
+mkdir -p "$D/inbox/WP-044"; printf -- '---\nwp: 44\ntitle: "Проба журналов"\nstatus: in_progress\n---\n# WP-044 — проба\n\n## Осталось\n- [ ] проба\n' > "$D/inbox/WP-044/WP-044.md"
+bash "$IWE_SCRIPTS/session-guard.sh" open --wp WP-044 --task "проба журналов" --slug probe --agent claude-code 2>&1 | tail -6 | show; echo "open rc=${PIPESTATUS[0]}"
+echo "journal of this session: in MC-sessions: $(ls "$ws/MC-sessions/$month" 2>/dev/null | grep -c "^$today-probe.md$"); in the old place: $(ls "$D/sessions/$month" 2>/dev/null | grep -c "^$today-probe.md$")"
+
+######## probes/line5-wp-zeros.sh
+#!/bin/bash
+# Row 5, script level: a work product number with and without leading zeros is one work product (#1788) —
+# the Postman and the day plan. Cards: inbox/WP-044 (the folder name create-wp.sh writes) and inbox/WP-7.
+# Control: the same calls with the programs of release 0.43.0 (unpacked from the tag into <old043>).
+# usage: line5-wp-zeros.sh <workspace> <old-0.43.0-scripts-root>
+ws="$1"; old="$2"; . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/$IWE_GOVERNANCE_REPO"; today=$(date +%Y-%m-%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g; s#$old#<old043>#g"; }
+step() { echo; echo "=== $*"; }
+card() { mkdir -p "$D/inbox/$1"; [ -f "$D/inbox/$1/$1.md" ] || printf -- '---\nwp: %s\ntitle: "%s"\nstatus: in_progress\npriority: P3\nbudget: %sh\n---\n# %s: %s\n\n## Осталось\n- [ ] проба\n' "$2" "$3" "$4" "$1" "$3" > "$D/inbox/$1/$1.md"; }
+card WP-044 44 "Каталог домашней библиотеки" 3
+card WP-7 7 "Письмо арендодателю" 2
+echo "cards: $(ls "$D/inbox" | grep '^WP-' | tr '\n' ' ')"
+post() {  # post <scripts-root> <addressee> <summary>
+    local out rc
+    out=$(python3 "$1/scripts/postman.py" deliver --to "$2" --from "сессия РП-900" --pointer "docs/note.md" --summary "$3" 2>&1); rc=$?
+    echo "  deliver --to $2: rc=$rc $(printf '%s' "$out" | python3 -c 'import json,sys
+try:
+    d=json.loads(sys.stdin.read()); print("outcome=%s reason=%s address=%s entry=%s" % (d.get("outcome"), d.get("reason") or "-", d.get("address") or "-", d.get("entry") or "-"))
+except Exception as e: print("unparsed:", e)' | show)"
+}
+
+step "1. Postman of the candidate"
+post "$IWE_TEMPLATE" WP-44 "запись на номер без нулей"
+post "$IWE_TEMPLATE" WP-044 "запись на номер с нулями"
+post "$IWE_TEMPLATE" WP-007 "запись на номер с лишними нулями"
+post "$IWE_TEMPLATE" WP-7 "запись на номер как в папке"
+post "$IWE_TEMPLATE" WP-45 "адресата нет ни в каком написании"
+echo "  mailbox inbox/WP-044/INBOX.md: $(grep -c '^## И-' "$D/inbox/WP-044/INBOX.md" 2>/dev/null) entries; inbox/WP-7/INBOX.md: $(grep -c '^## И-' "$D/inbox/WP-7/INBOX.md" 2>/dev/null) entries"
+echo "  stray folders made by delivery: $(ls "$D/inbox" | grep -E '^WP-(44|007|45)$' | tr '\n' ' ')(none expected)"
+echo "  wp-inbox.sh count, both spellings: WP-044=$(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-044 2>&1 | tail -1) WP-44=$(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-44 2>&1 | tail -1 | show) WP-7=$(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-7 2>&1 | tail -1) WP-007=$(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-007 2>&1 | tail -1 | show)"
+
+step "1c. control: Postman of release 0.43.0 on the same cards"
+post "$old" WP-44 "контроль 0.43.0: номер без нулей"
+post "$old" WP-007 "контроль 0.43.0: лишние нули"
+
+step "2. day plan: priorities name WP-044, the week plan and the plan table carry the bare number 44"
+rm -f "$D/current/WeekPlan W1.md"
+cat > "$D/current/WeekPlan W50 2026-12-07.md" <<'MD'
+---
+type: week-plan
+week: W50
+date_start: 2026-12-07
+date_end: 2026-12-13
+status: confirmed
+agent: Стратег
+---
+
+# WeekPlan W50: 7 — 13 дек 2026
+
+<details open>
+<summary><b>План на неделю W50</b></summary>
+
+**Фокус:** каталог библиотеки.
+**Бюджет:** ~9h РП всего / ~14h физ
+
+| 🚦 | # | РП | h | Источник | P | Статус | Результат |
+|----|---|-----|---|----------|---|--------|-----------|
+| 🔴 | 44 | **Каталог домашней библиотеки** — работа недели | 3 | R1 | P3 | in_progress | — |
+| 🟡 | 7 | **Письмо арендодателю** — работа недели | 2 | R1 | P3 | in_progress | — |
+
+**Сводка:** 2 РП, 5h.
+
+</details>
+MD
+printf 'last_updated: %s\nphys_hours: 8\ntoday:\n  - "WP-044: переписать ещё 40 книг"\n' "$today" > "$D/current/priorities.yaml"
+cat > "$TMPDIR/dayplan-base.md" <<MD
+---
+type: daily-plan
+date: $today
+week: W50
+status: active
+agent: Стратег
+---
+
+# Day Plan: $today
+
+<details open>
+<summary><b>План на сегодня</b></summary>
+
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| 🔴 | Т | 44 | **Каталог домашней библиотеки** | 3 | in_progress |
+| 🟡 | Т | 7 | **Письмо арендодателю** | 2 | in_progress |
+
+**Портфель в работе:** 5h
+
+</details>
+
+<details>
+<summary><b>Требует внимания</b></summary>
+
+</details>
+MD
+plan_run() {  # plan_run <label> <scripts-root>: step 7a3 of the day-open skill with that release's programs
+    local dp="$TMPDIR/DayPlan-$1.md" scope hs
+    cp "$TMPDIR/dayplan-base.md" "$dp"
+    scope=$(python3 "$2/scripts/day-open-week-sync-patch.py" --dayplan "$dp" --priorities "$D/current/priorities.yaml" \
+        --weekplan "$D/current/WeekPlan W50 2026-12-07.md" --inbox "$D/inbox" \
+        --day-rhythm-config "$ws/memory/day-rhythm-config.yaml" 2> "$TMPDIR/sync-$1.err") || true
+    case "$scope" in *hours-scope=week*) hs=week ;; *) hs=day ;; esac
+    python3 "$2/scripts/day-open-budget-patch.py" --dayplan "$dp" --priorities "$D/current/priorities.yaml" --hours-scope "$hs" 2> "$TMPDIR/budget-$1.err" || true
+    echo "  [$1] week-sync said: ${scope:-<nothing>}; stderr: $(cat "$TMPDIR/sync-$1.err" "$TMPDIR/budget-$1.err" | head -3 | tr '\n' ' ' | show)"
+    grep -n '^| .*| \*\*\|Портфель в работе\|Сверка плана дня' "$dp" | cut -c1-260 | sed "s/^/  [$1] /"
+}
+plan_run candidate "$IWE_TEMPLATE"
+echo "  -- control: programs of release 0.43.0 on the same plan"
+plan_run 0.43.0 "$old"
+echo "  -- the other way round: priorities name WP-44, the plan table carries «WP-044» in the title cell"
+printf 'last_updated: %s\nphys_hours: 8\ntoday:\n  - WP-44\n' "$today" > "$TMPDIR/prio2.yaml"
+sed 's/| 44 | \*\*Каталог/| — | **WP-044 Каталог/' "$TMPDIR/dayplan-base.md" > "$TMPDIR/DayPlan-rev.md"
+python3 "$IWE_SCRIPTS/day-open-budget-patch.py" --dayplan "$TMPDIR/DayPlan-rev.md" --priorities "$TMPDIR/prio2.yaml" --hours-scope day; grep -n 'Портфель в работе' "$TMPDIR/DayPlan-rev.md" | sed 's/^/  [candidate] /'
+cp "$TMPDIR/DayPlan-rev.md" "$TMPDIR/DayPlan-rev-old.md"; python3 "$old/scripts/day-open-budget-patch.py" --dayplan "$TMPDIR/DayPlan-rev-old.md" --priorities "$TMPDIR/prio2.yaml" --hours-scope day; grep -n 'Портфель в работе' "$TMPDIR/DayPlan-rev-old.md" | sed 's/^/  [0.43.0]    /'
+
+######## probes/line5-xargs-limit.sh
+#!/bin/bash
+# Row 5 side observation: the week-close command for peer sessions passes each path through `xargs -I{}` twice
+# in one argument; macOS xargs refuses when the argument grows past 255 bytes. At what path length does it stop?
+for n in 80 90 95 96 97 100 110; do
+    p=$(printf '%*s' "$n" '' | tr ' ' 'x')
+    out=$(printf '%s\n' "$p" | xargs -I{} sh -c 'grep -q "Открытие (WP Gate)" "{}" || echo "WP-GATE-MISS: {}"' 2>&1 | cut -c1-60)
+    echo "path of $n bytes: ${out%%xxx*}"
+done
+echo "example of a real-looking path: $(printf '%s' '<REAL-HOME>/IWE/MC-sessions/2026-12/07/2026-12-07-01-wp529-release-candidate-check/peer-prompt.md' | wc -c | tr -d ' ') bytes"
+
+######## probes/pty-rules.py
+#!/usr/bin/env python3
+"""usage: pty-rules.py [--rule 'REGEX=REPLY']... -- <cmd...>
+Run <cmd> on a pseudo-terminal, as a person in a terminal would. When the output stops for 2 s on an
+unfinished line (a prompt is waiting), find the first rule whose REGEX matches the last line and send REPLY.
+REPLY ends with Enter unless it ends with '!' (then the characters before '!' are sent with no Enter, for
+single-key prompts). No rule matches: send Enter. The whole terminal output goes to stdout."""
+import os
+import pty
+import re
+import select
+import sys
+import time
+
+args = sys.argv[1:]
+rules = []
+while args and args[0] == "--rule":
+    pattern, _, reply = args[1].partition("=")
+    rules.append((re.compile(pattern), reply))
+    args = args[2:]
+if args and args[0] == "--":
+    args = args[1:]
+
+MAX_REPLIES = 20
+QUIET_BEFORE_REPLY = 2
+QUIET_BEFORE_STOP = 180
+
+
+def reply_for(line: str) -> bytes:
+    for pattern, reply in rules:
+        if pattern.search(line):
+            return reply[:-1].encode() if reply.endswith("!") else (reply + "\n").encode()
+    return b"\n"
+
+
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(args[0], args)
+sent = 0
+last = time.time()
+buffer = b""
+while True:
+    ready, _, _ = select.select([fd], [], [], 1.0)
+    quiet = time.time() - last
+    if ready:
+        try:
+            data = os.read(fd, 65536)
+        except OSError:
+            break
+        if not data:
+            break
+        sys.stdout.buffer.write(data)
+        sys.stdout.buffer.flush()
+        buffer = (buffer + data)[-4000:]
+        last = time.time()
+    elif quiet > QUIET_BEFORE_REPLY and sent < MAX_REPLIES and buffer[-1:] not in (b"\n", b"\r", b""):
+        line = buffer.decode("utf-8", "replace").splitlines()[-1]
+        answer = reply_for(line)
+        sys.stdout.buffer.write(("\n<<< tester sends: %r >>>\n" % answer.decode()).encode())
+        sys.stdout.buffer.flush()
+        os.write(fd, answer)
+        buffer += b"\n"
+        sent += 1
+        last = time.time()
+    elif quiet > QUIET_BEFORE_STOP:
+        sys.stdout.buffer.write(b"\n<<< tester: no output for 180 s, stopping >>>\n")
+        os.kill(pid, 15)
+        break
+_, status = os.waitpid(pid, 0)
+print("\n### exit=%d replies_sent=%d" % (os.waitstatus_to_exitcode(status), sent))
+
+######## probes/update-run.sh
+#!/bin/bash
+# Run update.sh of an install on a terminal, with one answer for its confirmation prompts.
+# usage: update-run.sh <workspace> <probes-dir> <answer> [update.sh args...]   (answer "-" = Enter only)
+# The channel comes from the environment (IWE_UPDATE_CHANNEL), as a person would set it.
+ws="$1"; probes="$2"; answer="$3"; shift 3
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "\$ ${IWE_UPDATE_CHANNEL:+IWE_UPDATE_CHANNEL=$IWE_UPDATE_CHANNEL }bash update.sh $*   [answer: $answer]"
+if [ "$answer" = "-" ]; then
+    python3 "$probes/pty-rules.py" -- bash update.sh "$@"
+else
+    python3 "$probes/pty-rules.py" \
+        --rule "Применить обновления\? \(y/n\)=${answer}!" \
+        --rule "Применить ОТКАТ\?=${answer}" \
+        --rule "Продолжить, несмотря=${answer}!" \
+        -- bash update.sh "$@"
+fi

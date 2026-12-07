@@ -1,0 +1,6 @@
+PASS: finalize looks in MC-sessions when it exists
+PASS: finalize falls back to the governance repo's sessions/
+PASS: finalize stops when the folder named by IWE_SESSIONS_ROOT is missing (0.43.1 red team)
+PASS: orz_filled finds today's file in MC-sessions
+PASS: orz_filled falls back to the governance repo's sessions/
+ALL PASS

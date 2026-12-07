@@ -1,0 +1,40 @@
+===== 1. IWE_SESSIONS_ROOT names a folder that is not there =====
+[finalize --validate, root missing] exit=1
+    peer-session-finalize: папки журналов из IWE_SESSIONS_ROOT нет ($RT/fx/e2e/MC-sessions-gone); создайте её или уберите переменную
+[finalize --finalize, root missing] exit=1
+    peer-session-finalize: папки журналов из IWE_SESSIONS_ROOT нет ($RT/fx/e2e/MC-sessions-gone); создайте её или уберите переменную
+[finalize --validate, root is a file] exit=1
+    peer-session-finalize: папки журналов из IWE_SESSIONS_ROOT нет ($RT/fx/e2e/sessions-root-is-a-file); создайте её или уберите переменную
+[finalize --validate, root is a dangling link] exit=1
+    peer-session-finalize: папки журналов из IWE_SESSIONS_ROOT нет ($RT/fx/e2e/sessions-root-dangling); создайте её или уберите переменную
+[finalize --validate, root empty string] exit=1
+    ❌ Сессия не найдена: $RT/fx/e2e/DS-strategy/sessions/2026-12/07/2026-12-07-01-rt-probe
+[finalize --validate, root is a relative name] exit=1
+    peer-session-finalize: папки журналов из IWE_SESSIONS_ROOT нет (MC-sessions-gone); создайте её или уберите переменную
+legacy sessions folder entries before/after: 0/0; created at the missing path: no
+[session-guard open, root missing] exit=1
+    session-guard: IWE_SESSIONS_ROOT=$RT/fx/e2e/MC-sessions-gone задан явно, но недоступен или не git-репозиторий
+--- day-close-prepare.sh, section 8, root missing
+    --- 8. PEER SESSIONS TODAY ---
+    (no sessions index: $RT/fx/e2e/DS-strategy/sessions/00-index.md)
+    --- 9. DAYPLANS IN current/ (to archive) ---
+    (none — already archived)
+--- day-close.sh --sessions, root missing
+    [1;33m[day-close][0m   IWE_SESSIONS_ROOT=$RT/fx/e2e/MC-sessions-gone недоступен — консолидация читает legacy-путь
+    exit=0
+===== 2. WP numbers with zeros: where the Postman sends =====
+    WP-44 -> exit=0 inbox/WP-044/INBOX.md open
+    WP-044 -> exit=0 inbox/WP-044/INBOX.md open
+    WP-0044 -> exit=0 inbox/WP-044/INBOX.md open
+    WP-00044 -> exit=0 inbox/WP-044/INBOX.md open
+    WP-7 -> exit=0 inbox/WP-7/INBOX.md open
+    WP-007 -> exit=0 inbox/WP-7/INBOX.md open
+    WP-07 -> exit=0 inbox/WP-07/INBOX.md open
+    WP-9 -> exit=0 inbox/WP-9/INBOX.md open
+    WP-009 -> exit=0 inbox/WP-009/INBOX.md open
+    WP-0009 -> exit=0 inbox/WP-009/INBOX.md open
+    WP-0 -> exit=0 inbox/backlog-with-triggers.md closed
+    WP-000 -> exit=0 inbox/backlog-with-triggers.md closed
+    WP-70 -> exit=0 inbox/backlog-with-triggers.md closed
+    WP-0700 -> exit=0 inbox/backlog-with-triggers.md closed
+cards present: fleeting-notes.md WP-009 WP-044 WP-07 WP-7 WP-9 

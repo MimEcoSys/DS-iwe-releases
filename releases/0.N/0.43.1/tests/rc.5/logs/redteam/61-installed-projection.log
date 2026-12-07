@@ -1,0 +1,3 @@
+fresh5: 118 probes; verdicts that differ from the tree of the rc.5 tag: 0 []; rc.4 finding 1 group (A02 A03 A07 N01 N02 N03 N06 N18): block block block block block block block block
+up45: 118 probes; verdicts that differ from the tree of the rc.5 tag: 0 []; rc.4 finding 1 group (A02 A03 A07 N01 N02 N03 N06 N18): block block block block block block block block
+through the Kimi adapter of the installed workspace up45: A01=pass A02=block A03=block A07=block C08=block D01=pass D02=pass D03=pass D04=pass D05=block D06=pass N01=block N06=block N19=pass 

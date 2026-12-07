@@ -1,0 +1,25 @@
+##### rerun after interruption 4 (same channel, latest release 0.42.2)
+exit=0
+6:⚠ Найден маркер незавершённого обновления: $RT/fx/e2e/FMT-exocortex-template/.update-incomplete
+7:  Предыдущий запуск мог применить только часть файлов; успешный повторный запуск снимет маркер.
+11:  Найдена новая версия update.sh — обновляю...
+12:  Перезапуск...
+18:⚠ Найден маркер незавершённого обновления: $RT/fx/e2e/FMT-exocortex-template/.update-incomplete
+19:  Предыдущий запуск мог применить только часть файлов; успешный повторный запуск снимет маркер.
+113:  ✓ Маркер незавершённого обновления снят.
+114:✓ Всё актуально. Обновлений нет. (895 файлов проверено)
+115:[harness] update.sh exit code: 0
+--- state
+manifest version: 0.42.2
+update.sh: 210e0af8381d = v0.42.2
+setup.sh: b8aa43f2648e = v0.42.2
+DS-strategy/.githooks/pre-commit: 6c54749ea157 = v0.42.2
+DS-strategy/.githooks/pre-push: d2fc41659551 = v0.42.2
+workspace .claude/hooks/destructive-guard.sh: f944b60b53f1 = v0.42.2
+inbox gate program delivered: yes
+Kimi adapter in the workspace: no
+markers: 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;   1 .backups/skills-pre-update/<run>/day-open/templates.md;
+sentinels: all 6 byte-identical
+files in DS-strategy/.githooks: .iwe-update-copy.HtnE7V pre-commit pre-commit-deny-legacy-sessions.sh pre-push 
+personal file: e19abb012b5077cde34fbf305b0ffa78a4d75fb75051d11d9b360301236ae645

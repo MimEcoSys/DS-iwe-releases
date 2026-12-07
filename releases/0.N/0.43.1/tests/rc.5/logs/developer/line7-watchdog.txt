@@ -1,0 +1,7 @@
+PASS: steps run with shell: bash (pipefail)
+PASS: GH_REPO is the workflow's repository
+PASS: step 0: passes and gh gets the repository
+PASS: step 0: a failing gh call fails the step
+PASS: step 1: passes and gh gets the repository
+PASS: step 1: a failing gh call fails the step
+ALL PASS

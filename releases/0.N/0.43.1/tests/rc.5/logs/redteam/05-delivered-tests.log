@@ -1,0 +1,12 @@
+=== .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh rc=0
+guard-file-writes: 106 passed, 0 failed
+=== scripts/tests/test-check-changelog-entry.sh rc=0
+ok   [prefix grep failure reports unchecked warning]
+ok   [ordinary line keeps advisory check green]
+=== .github/scripts/test-release-body.sh rc=0
+PASS: missing section gives a pointer
+ALL PASS
+=== scripts/tests/test_release_notice_build.py rc=0
+43 passed in 0.07s
+=== scripts/check-changelog-fields.py --ref v0.43.1-rc.5 --section 0.43.1 rc=0
+OK: у всех 15 записей раздела [0.43.1] есть четыре поля

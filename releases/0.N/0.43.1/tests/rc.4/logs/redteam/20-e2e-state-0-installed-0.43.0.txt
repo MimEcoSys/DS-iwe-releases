@@ -1,0 +1,11 @@
+manifest version: 0.43.0
+update.sh: 570e6aaebbbb = v0.43.0
+setup.sh: 63ff0a3f5ae0 = v0.43.0
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1-rc.4
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: cb50d21b8b60 = v0.43.0
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: 
+skill copies: 
+sentinels: all 6 byte-identical

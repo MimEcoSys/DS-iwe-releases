@@ -1,0 +1,11 @@
+##### mutation control: tests of rc.4 against older programs (a new test must fail there)
+== update.sh of rc.3, test-wp529-043-rollback-restores-governance-hooks.sh of rc.4
+  FAIL: the linked file was overwritten: pre-commit ceceed7701ed885dc0f3a67d735d30395202fa04cfd4b7d0fd6a7e1f7d84c627
+FAILED: 1 check(s)
+rc=1
+== update.sh and setup.sh of 0.43.0, test-update-modified-skill-file.sh of rc.4: rc=6 ; failing lines: 7
+== update.sh and setup.sh of 0.43.0, test_issue_rollback_kimi.sh of rc.4: rc=2 ; failing lines: 0
+== update.sh and setup.sh of 0.43.0, test-wp529-043-rollback-restores-governance-hooks.sh of rc.4: rc=2 ; failing lines: 0
+== update.sh and setup.sh of 0.43.0, test_codex_hooks_update_merge.sh of rc.4: rc=1 ; failing lines: 14
+== update.sh and setup.sh of 0.43.0, test-wp529-043-setup-rerun-keeps-own-files.sh of rc.4: rc=1 ; failing lines: 11
+clone restored: 0 changed files

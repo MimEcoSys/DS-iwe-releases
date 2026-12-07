@@ -1,0 +1,8 @@
+path of 80 bytes: grep: 
+path of 90 bytes: grep: 
+path of 95 bytes: grep: 
+path of 96 bytes: xargs: command line cannot be assembled, too long
+path of 97 bytes: xargs: command line cannot be assembled, too long
+path of 100 bytes: xargs: command line cannot be assembled, too long
+path of 110 bytes: xargs: command line cannot be assembled, too long
+example of a real-looking path: 100 bytes

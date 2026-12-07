@@ -1,0 +1,50 @@
+# Отметки Разработчика (ИИ-агент) по своим строкам, кандидат v0.43.1-rc.5
+# Метка: коммит f189c1858fe5fa3d31aa52d495fc13118a539a82, дерево 94b31e21c213481700b6a215fdcfa7293d58fc0b
+# (logs/developer/line0-identity.txt). От rc.4 отличается одной правкой проверки опасных команд, тестом к ней, двумя
+# фразами описания выпуска и журнала изменений и суммами списка файлов обновления.
+# Отметки тестировщика (строки 1, 2, 3, 5) перенесены с rc.4 решением Выпускающего 07.12.2026 (../../decisions.md).
+# Программы запущены 07.12.2026 на копии шаблона в коммите метки, macOS, с очищенным окружением и одноразовой
+# домашней папкой. Журналы — logs/developer/, пути локальной машины заменены на $TEMPLATE, $HOME, $TMP.
+build: 0.43.1-rc.5
+marks:
+  - line: 2
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test_codex_hooks_update_merge.sh — 90 прошло; test-wp529-043-setup-rerun-keeps-own-files.sh — 29 прошло.
+  - line: 4
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-wp529-043-rollback-restores-governance-hooks.sh, test_issue_rollback_kimi.sh, test-update-write-sites.sh —
+      все проверки.
+  - line: 5
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-postman.py, test_issue_1367_sessions.sh, test_issue_1773_sessions_root.sh — все проверки;
+      iwe-consent-smoke.sh — 7 случаев на одноразовом кластере Postgres (только локальный сокет, остановлен после
+      прогона).
+  - line: 6
+    result: пройдено
+    tester: developer-agent
+    note: test_issue_1787_cp1251.sh — прошло.
+  - line: 7
+    result: пройдено
+    tester: developer-agent
+    note: test-release-body.sh, test_issue_watchdog_repo.sh — все проверки; test_release_notice_build.py — 43 прошло.
+  - line: 8
+    result: пройдено
+    tester: developer-agent
+    note: Журнал аудитов с rc.1 не менялся.
+  - line: 9
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test-destructive-guard-guard-file-writes.sh — 106 прошло. Из 15 программ проверки опасных команд 14 прошли; в
+      test-destructive-guard-reader-overwrite.sh один случай (команда 200 КБ) не уложился в 30 секунд — так же на этом
+      компьютере ведёт себя вышедшая 0.43.0.
+  - line: 12
+    result: не проверялось
+    tester: developer-agent
+    note: Windows не обещается, строка выпуск не блокирует (решение Выпускающего 06.12.2026).

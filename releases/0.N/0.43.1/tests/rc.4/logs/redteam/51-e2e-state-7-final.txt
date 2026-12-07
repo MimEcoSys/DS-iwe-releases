@@ -1,0 +1,30 @@
+##### git check run by hand under 0.42.2 (file staged in the disposable DS-strategy, hook called directly, nothing committed)
+git: error: couldn't create cache file '<per-user-temp>/xcrun_db-aTK0IbXZ' (errno=Operation not permitted)
+pre-commit exit=0
+##### final upgrade to rc.4
+exit=0
+9:  Перезапуск...
+587:  [orphan] .claude/hooks/.apply-op.Z1Bgj0
+827:  Обновление завершено (178 файлов, 9 устаревших перенесено в резервную копию)
+837:  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не 
+839:[harness] update.sh exit code: 0
+93:✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+94:[harness] update.sh exit code: 0
+--- state
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1-rc.4
+setup.sh: 8b5f5859f65d = v0.43.1-rc.4
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1-rc.4
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: 4fddf63d04da = v0.43.1-rc.4
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;   1 .backups/skills-pre-update/<run>/day-open/templates.md;
+sentinels: all 6 byte-identical
+files in DS-strategy/.githooks: .iwe-update-copy.HtnE7V pre-commit pre-commit-deny-legacy-sessions.sh pre-push 
+personal file: e19abb012b5077cde34fbf305b0ffa78a4d75fb75051d11d9b360301236ae645; link: $RT/fx/e2e-personal/own-git-check.sh
+##### git check run by hand under rc.4
+git: error: couldn't create cache file '<per-user-temp>/xcrun_db-y30KFj58' (errno=Operation not permitted)
+pre-commit exit=0
+  === ALL CHECKS PASSED ===

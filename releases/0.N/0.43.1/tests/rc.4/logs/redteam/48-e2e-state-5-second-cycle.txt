@@ -1,0 +1,39 @@
+##### second cycle, interruption 3: SIGKILL after the temporary copy of pre-push is written (pre-commit already returned, pre-push not yet; manifest not written)
+exit=137
+580:  ✓ pre-commit репозитория управления возвращён к версии этого релиза.
+581:[harness] cp wrapper: signal KILL to update.sh (after this cp, call 2 matching 'DS-strategy/.githooks/.iwe-update-copy')
+583:[harness] update.sh exit code: 137
+--- state
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1-rc.4
+setup.sh: b8aa43f2648e = v0.42.2
+DS-strategy/.githooks/pre-commit: 6c54749ea157 = v0.42.2
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: f944b60b53f1 = v0.42.2
+inbox gate program delivered: yes
+Kimi adapter in the workspace: no
+markers: .rollback-untouched-hooks .update-incomplete 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;   1 .backups/skills-pre-update/<run>/day-open/templates.md;
+sentinels: all 6 byte-identical
+files in DS-strategy/.githooks: .iwe-update-copy.HtnE7V pre-commit pre-commit-deny-legacy-sessions.sh pre-push 
+remembered list: pre-commit ad0d8f6d6c92d;pre-push 27c4214284756f4;
+
+##### interruption 4 (rerun): SIGKILL right after the older manifest is written
+exit=137
+69:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+82:  ✓ pre-push репозитория управления возвращён к версии этого релиза.
+83:[harness] cp wrapper: signal KILL to update.sh (after this cp, call 1 matching 'FMT-exocortex-template/update-manifest.json')
+85:[harness] update.sh exit code: 137
+--- state
+manifest version: 0.42.2
+update.sh: 16bafc40474e = v0.43.1-rc.4
+setup.sh: b8aa43f2648e = v0.42.2
+DS-strategy/.githooks/pre-commit: 6c54749ea157 = v0.42.2
+DS-strategy/.githooks/pre-push: d2fc41659551 = v0.42.2
+workspace .claude/hooks/destructive-guard.sh: f944b60b53f1 = v0.42.2
+inbox gate program delivered: yes
+Kimi adapter in the workspace: no
+markers: .update-incomplete 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;   1 .backups/skills-pre-update/<run>/day-open/templates.md;
+sentinels: all 6 byte-identical
+files in DS-strategy/.githooks: .iwe-update-copy.HtnE7V pre-commit pre-commit-deny-legacy-sessions.sh pre-push 

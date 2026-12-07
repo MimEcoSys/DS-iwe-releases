@@ -1,0 +1,24 @@
+
+=== 1. Postman: more zeros than the card has (cards: WP-044 WP-7 )
+  deliver --to WP-0044: rc=0 outcome=доставлено reason=- address=<WS>/DS-strategy/inbox/WP-044/INBOX.md
+  deliver --to WP-00007: rc=0 outcome=доставлено reason=- address=<WS>/DS-strategy/inbox/WP-7/INBOX.md
+  deliver --to WP-0045: rc=1 outcome=отвергнуто reason=адресат закрыт: строку записать в список отложенного по протоколу работы address=<WS>/DS-strategy/inbox/backlog-with-triggers.md
+  entries added: WP-044 +0, WP-7 +0; stray folders: (none expected)
+  -- control: Postman of release 0.43.0
+  deliver --to WP-0044: rc=1 outcome=отвергнуто reason=адресат закрыт: строку записать в список отложенного по протоколу работы address=<WS>/DS-strategy/inbox/backlog-with-triggers.md
+
+=== 2. peer-session-finalize.sh --validate: IWE_SESSIONS_ROOT names a folder that does not exist
+  rc=1: peer-session-finalize: папки журналов из IWE_SESSIONS_ROOT нет (<WS>/no-such-journals); создайте её или уберите переменную 
+  folder made by the call: no; files in the old place before/after the call: 4/4 (the tester's own decoys)
+  -- control, IWE_SESSIONS_ROOT names MC-sessions: rc=1: ❌ meta.yaml не найден: <WS>/MC-sessions/2026-12/07/2026-12-07-01-probe-peer/meta.yaml
+
+=== 3. day's consolidation when the only session of the day was opened as WP-044
+[day-close] Шаг 4/4: Консолидация сессий дня
+[day-close]   Записано 1 сессий → sessions-today.md
+  rows in sessions-today.md: 1
+  -- control: day-close.sh of release 0.43.0 on the same journals (both sessions back in place); run from the unpacked
+     release tree <old043ws>, it reads the journals of this install and writes its file beside itself
+[day-close] Шаг 4/4: Консолидация сессий дня
+[day-close]   Записано 1 сессий → sessions-today.md
+  rows written by 0.43.0: 1 (| — | WP-44 | вторая проба журналов | )
+  candidate again: rows 2

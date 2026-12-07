@@ -1,0 +1,93 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/fx/up05/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.1-rc.5 (снимок f189c1858fe5)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/fx/up05/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/fx/up05/.codex/ — подключение защитных проверок для Codex
+  • $RT/fx/up05/.claude/projects/-RT-fx-up05/memory — рабочие копии memory-файлов
+  • $RT/fx/up05/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/fx/up05/.exocortex.env, $RT/fx/up05/FMT-exocortex-template/.claude.md.base, $RT/fx/up05/FMT-exocortex-template/update-manifest.json
+  • $RT/fx/up05/.claude.md.base и $RT/fx/up05/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/fx/up05/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/fx/up05/.iwe-paths и $RT/fx/up05/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/fx/up05, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/fx/up05/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/fx/up05/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/fx/up05/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/fx/up05/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/fx/up05/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/fx/up05/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/fx/up05/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+
+Generated runtime (.iwe-runtime/)...
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+✅ Hooks wired: $RT/fx/up05/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $RT/fx/up05/DS-strategy/scripts/executor-catalog.yaml (unchanged)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  ○ Экстрактор: установка в урезанном режиме (--core) — расписание не заводим.
+    Включить: bash $RT/fx/up05/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена ($RT/fx/up05/FPF), обновление пропущено.
+  ✓ Маркер незавершённого обновления снят.
+✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+[harness] update.sh exit code: 0

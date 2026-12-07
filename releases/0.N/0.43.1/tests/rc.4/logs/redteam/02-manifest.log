@@ -1,0 +1,1 @@
+manifest of 910833f6: version 0.43.1, 943 files, 47 deprecated, 0 hash mismatches or missing files, 0 duplicate paths, 0 paths both shipped and deprecated; one deprecated path is still tracked in the repository (scripts/tests/test_session_guard_unknown_flag.sh, repo-only test named in #1781). Checked by recomputing sha256 of every listed file in the clone of the tag.
