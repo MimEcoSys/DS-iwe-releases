@@ -1,0 +1,24 @@
+##### recovery of the known-bad state: fixture int0 (0.43.0 interrupted after the manifest, newer git checks left) upgraded to rc.4; batch download path of update.sh (the stand-in now advertises --parallel)
+exit=0
+9:  Канал поставки: кандидат v0.43.1-rc.4 (снимок 910833f6f1f7)
+21:  Канал поставки: кандидат v0.43.1-rc.4 (снимок 910833f6f1f7)
+30:  Скачиваю 180 файлов (до 8 параллельно)...
+827:  Обновление завершено (180 файлов, 9 устаревших перенесено в резервную копию)
+837:  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не 
+841:  ✓ Маркер незавершённого обновления снят.
+842:[harness] update.sh exit code: 0
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1-rc.4
+setup.sh: 8b5f5859f65d = v0.43.1-rc.4
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1-rc.4
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: 4fddf63d04da = v0.43.1-rc.4
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: 
+skill copies: 
+sentinels: all 6 byte-identical
+92:✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+93:[harness] update.sh exit code: 0
+  === ALL CHECKS PASSED ===
+0

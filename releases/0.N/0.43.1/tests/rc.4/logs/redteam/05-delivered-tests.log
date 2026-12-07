@@ -1,0 +1,90 @@
+=== .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh rc=0
+guard-file-writes: 105 passed, 0 failed
+=== .github/scripts/test-release-body.sh rc=0
+PASS: X.Y.1 takes its own CHANGELOG section, not the X.Y description
+PASS: a body over the limit is cut at a line boundary (1966 chars) and links the full section
+PASS: missing section gives a pointer
+ALL PASS
+=== scripts/tests/test-check-changelog-entry.sh rc=0
+ok   [healthy CVE line gets missing-label warning]
+ok   [keyword grep failure reports unchecked warning]
+ok   [prefix grep failure reports unchecked warning]
+ok   [ordinary line keeps advisory check green]
+=== scripts/tests/test-postman.py rc=5
+
+no tests ran in 6.43s
+=== scripts/tests/test-update-modified-skill-file.sh rc=0
+  ✅ PASS: C: second run exits 0
+  ✅ PASS: C: second run changes no file and keeps no new copy
+
+  Итог: 22 PASS, 0 FAIL
+=== scripts/tests/test-update-modified-skill.sh rc=0
+  ✅ PASS: C: second run exits 0
+  ✅ PASS: C: second run changes no file and keeps no new copy
+
+  Итог: 23 PASS, 0 FAIL
+=== scripts/tests/test-wp529-043-rollback-restores-governance-hooks.sh rc=0
+  ok: hooks still return
+  ok: hooks are returned before Step 6e writes the manifest
+
+PASS
+=== scripts/tests/test-wp529-043-setup-rerun-keeps-own-files.sh rc=0
+  ok: the linked hooks folder is named
+  ok: named once, not per file
+
+setup-rerun-keeps-own-files: 29 passed, 0 failed
+=== scripts/tests/test_codex_hooks_update_merge.sh rc=0
+--- L4: the .codex folder is a link to a folder outside the workspace (0.43.1 code audit, P1) ---
+  ✅ PASS: L4: the file in the outside folder is not changed
+  ✅ PASS: L4: the output names the folder and why
+codex-hooks-update-merge: 90 passed, 0 failed
+=== scripts/tests/test_day_close_prepare.py rc=0
+...............                                                          [100%]
+15 passed in 3.32s
+=== scripts/tests/test_day_open_week_sync_patch.py rc=0
+....................................................                 [100%]
+52 passed, 4 subtests passed in 3.91s
+=== scripts/tests/test_issue_1010_update_idem.sh rc=0
+  ✅ PASS: '..' in the manifest path: refused
+
+passed: 27, failed: 0
+PASS: issue #1010 update idempotence
+=== scripts/tests/test_issue_1367_sessions.sh rc=0
+OK: #1367 session consolidation
+=== scripts/tests/test_issue_1773_sessions_root.sh rc=0
+PASS: finalize stops when the folder named by IWE_SESSIONS_ROOT is missing (0.43.1 red team)
+PASS: orz_filled finds today's file in MC-sessions
+PASS: orz_filled falls back to the governance repo's sessions/
+ALL PASS
+=== scripts/tests/test_issue_1787_cp1251.sh rc=0
+  ✅ PASS: one card created
+  ✅ PASS: one new row in WP-REGISTRY.md
+
+PASS
+=== scripts/tests/test_issue_leftover_scan.sh rc=0
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: author name inside a deprecated leftover is not reported
+  ✅ PASS: the same text in a file that is not deprecated is still reported
+=== scripts/tests/test_issue_rollback_kimi.sh rc=0
+  ok: no block in the text: goes on
+  ok: called right before the ROLLBACK prompt
+
+PASS
+=== scripts/tests/test_issue_watchdog_repo.sh rc=0
+PASS: step 0: a failing gh call fails the step
+PASS: step 1: passes and gh gets the repository
+PASS: step 1: a failing gh call fails the step
+ALL PASS
+=== scripts/tests/test_release_notice_build.py rc=0
+...........................................                              [100%]
+43 passed in 0.10s
+=== scripts/tests/test_security_notice_build.py rc=0
+..........                                                               [100%]
+10 passed in 0.09s
+=== scripts/tests/iwe-consent-smoke.sh NOT RUN: it connects to a local database, forbidden by the rules of this run
+=== scripts/tests/test-postman.py run as a script (pytest collects nothing from it: rc=5 above)
+postman: все проверки прошли (9 групп)
+rc=
+=== test_issue_leftover_scan.sh result lines
+3

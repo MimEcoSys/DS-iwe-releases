@@ -1,0 +1,24 @@
+commit f189c1858fe5fa3d31aa52d495fc13118a539a82, public API without sign-in, read at 2026-12-07T17:12:36Z
+check runs: 17 {"('completed', 'success')": 15, "('completed', 'failure')": 1, "('in_progress', None)": 1}
+  author-source-gate | completed failure | head f189c185 | 2026-12-07T16:51:23Z
+  changelog-entry | completed success | head f189c185 | 2026-12-07T16:51:10Z
+  compute-digest | completed success | head f189c185 | 2026-12-07T16:51:08Z
+  guarded-rm-windows | completed success | head f189c185 | 2026-12-07T16:51:39Z
+  guide-kit-drift | completed success | head f189c185 | 2026-12-07T16:51:06Z
+  integration-contract-macos (DS-pilot-strategy) | completed success | head f189c185 | 2026-12-07T16:53:37Z
+  integration-contract-macos (DS-strategy) | completed success | head f189c185 | 2026-12-07T16:52:36Z
+  integration-contract-ubuntu (DS-pilot-strategy) | completed success | head f189c185 | 2026-12-07T16:52:18Z
+  integration-contract-ubuntu (DS-strategy) | completed success | head f189c185 | 2026-12-07T16:52:27Z
+  issue-1030-windows | completed success | head f189c185 | 2026-12-07T16:51:51Z
+  platform-compat | completed success | head f189c185 | 2026-12-07T16:51:21Z
+  release-run | completed success | head f189c185 | 2026-12-07T16:51:06Z
+  release-sync | completed success | head f189c185 | 2026-12-07T16:51:04Z
+  shellcheck | completed success | head f189c185 | 2026-12-07T16:53:13Z
+  upgrade-test | completed success | head f189c185 | 2026-12-07T16:52:15Z
+  validate | in_progress None | head f189c185 | None
+  windows-session-guard | completed success | head f189c185 | 2026-12-07T16:51:19Z
+PR #1794: state open head f189c185 ; Author-Source line in the description: no
+re-read at 2026-12-07T17:18:37Z check runs: 18 {"('completed', 'success')": 17, "('completed', 'failure')": 1}
+  release-receipt | completed success | 2026-12-07T17:17:55Z
+  author-source-gate | completed failure | 2026-12-07T16:51:23Z
+  validate | completed success | 2026-12-07T17:17:43Z

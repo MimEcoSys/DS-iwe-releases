@@ -1,0 +1,14 @@
+== after the completed rollback to 0.42.2
+personal file: e19abb012b5077cde34fbf305b0ffa78a4d75fb75051d11d9b360301236ae645 (before: e19abb012b5077cde34fbf305b0ffa78a4d75fb75051d11d9b360301236ae645)
+-rwx------@  1 user  wheel  4010 Dec  7 17:59 pre-commit
+lrwxr-xr-x@  1 user  wheel    94 Dec  7 17:53 pre-commit-deny-legacy-sessions.sh -> $RT/fx/e2e-personal/own-git-check.sh
+-rwx------@  1 user  wheel   879 Dec  7 17:59 pre-push
+core.hooksPath of DS-strategy: .githooks
+skill copies still hold the own lines: 2 files
+files of the template folder that the 0.42.2 tree does not have:
+.claude/hooks/.apply-op.Z1Bgj0
+docs/BRANCH-PROTECTION-EMERGENCY.md
+docs/RELEASE-PROCESS.md
+docs/SCRIPT-PROMOTION.md
+docs/maintaining-skills.md
+     175

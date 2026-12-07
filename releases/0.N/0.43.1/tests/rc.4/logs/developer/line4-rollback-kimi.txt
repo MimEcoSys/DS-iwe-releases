@@ -1,0 +1,17 @@
+== I: --check-any ==
+  ok: a connected block: 0 and the config path
+  ok: no block: 1, nothing printed
+  ok: an unreadable config: 3
+== R: update.sh before the ROLLBACK prompt ==
+  ok: a block and a target without the adapter: stops
+  ok: the message names the config and the --remove command
+  ok: the Kimi config stays byte for byte
+  ok: a target that ships the adapter: goes on
+  ok: no block: goes on quietly
+== R2: the installer cannot answer (a Python without tomllib), the configs are read as text ==
+  ok: a block found as text: stops and names the config
+  ok: an unreadable config: stops
+  ok: no block in the text: goes on
+  ok: called right before the ROLLBACK prompt
+
+PASS

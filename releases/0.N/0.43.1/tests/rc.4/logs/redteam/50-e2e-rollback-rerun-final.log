@@ -1,0 +1,115 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/fx/e2e/FMT-exocortex-template
+
+⚠ Найден маркер незавершённого обновления: $RT/fx/e2e/FMT-exocortex-template/.update-incomplete
+  Предыдущий запуск мог применить только часть файлов; успешный повторный запуск снимет маркер.
+
+  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+[0] Проверка update.sh...
+  Найдена новая версия update.sh — обновляю...
+  Перезапуск...
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/fx/e2e/FMT-exocortex-template
+
+⚠ Найден маркер незавершённого обновления: $RT/fx/e2e/FMT-exocortex-template/.update-incomplete
+  Предыдущий запуск мог применить только часть файлов; успешный повторный запуск снимет маркер.
+
+  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.42.2
+  Версия upstream: 0.42.2
+
+[2] Сравнение файлов...
+⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: scripts/tests/test_session_guard_unknown_flag.sh
+    Удалить из своей копии: git -C "$RT/fx/e2e/FMT-exocortex-template" rm -- scripts/tests/test_session_guard_unknown_flag.sh
+
+==========================================
+  Обновления экзокортекса (v0.42.2)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/fx/e2e/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/fx/e2e/.claude/projects/-RT-fx-e2e/memory — рабочие копии memory-файлов
+  • $RT/fx/e2e/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/fx/e2e/.exocortex.env, $RT/fx/e2e/FMT-exocortex-template/.claude.md.base, $RT/fx/e2e/FMT-exocortex-template/update-manifest.json
+  • $RT/fx/e2e/.claude.md.base и $RT/fx/e2e/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/fx/e2e/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/fx/e2e/.iwe-paths и $RT/fx/e2e/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/fx/e2e
+  • $RT/fx/e2e/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/fx/e2e/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/fx/e2e/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/fx/e2e/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/fx/e2e/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/fx/e2e/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/fx/e2e/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+
+Generated runtime (.iwe-runtime/)...
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+  📝 Existing install-hooks.sh backed up to: $RT/fx/e2e/DS-strategy/.git/hook-backups/install-hooks.sh.backup.1796659428
+✅ Hooks wired: $RT/fx/e2e/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+  ⟲ scripts/update-derived-snapshot.py → DS-strategy — обновлён (не менялся: равен версии, установленной в прошлый раз; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: $RT/fx/e2e/.backups/governance-script-pre-update/20261207T160348Z-67643/update-derived-snapshot.py
+  ⚠ Заменено скриптов governance-репо: 1 (scripts/update-derived-snapshot.py); прежние версии сохранены в $RT/fx/e2e/.backups/governance-script-pre-update/20261207T160348Z-67643
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 52
+      skipped       : 5 (not auto-routable)
+        - _template: template
+        - pack-subscribe: no-SKILL.md
+        - peer-fanout: no-SKILL.md
+        - project-analysis: no-SKILL.md
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 2
+        sonnet      : 33
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $RT/fx/e2e/DS-strategy/scripts/executor-catalog.yaml (updated)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  ○ Экстрактор: установка в урезанном режиме (--core) — расписание не заводим.
+    Включить: bash $RT/fx/e2e/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена ($RT/fx/e2e/FPF), обновление пропущено.
+  ✓ Маркер незавершённого обновления снят.
+✓ Всё актуально. Обновлений нет. (895 файлов проверено)
+[harness] update.sh exit code: 0

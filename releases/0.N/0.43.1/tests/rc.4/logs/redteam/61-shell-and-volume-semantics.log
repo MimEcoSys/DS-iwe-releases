@@ -1,0 +1,38 @@
+# Does a shell pass a lone trailing backslash as one more word? (neutral names, helper prints its arguments)
+== /bin/bash -c, words x y then a lone backslash
+argc=2 <x> <y> 
+== /bin/bash -c, backslash glued to y
+argc=2 <x> <y> 
+== /bin/zsh -c, words x y then a lone backslash
+argc=3 <x> <y> <> 
+== /bin/zsh -c, backslash glued to y
+argc=2 <x> <y> 
+== /bin/sh -c, words x y then a lone backslash
+argc=2 <x> <y> 
+== /bin/sh -c, backslash glued to y
+argc=2 <x> <y> 
+== /bin/dash -c, words x y then a lone backslash
+argc=3 <x> <y> <\> 
+== /bin/dash -c, backslash glued to y
+argc=2 <x> <y\> 
+== /opt/homebrew/bin/bash -c, words x y then a lone backslash
+argc=3 <x> <y> <\> 
+== /opt/homebrew/bin/bash -c, backslash glued to y
+argc=2 <x> <y\> 
+== zsh eval (the way Claude Code runs a command)
+argc=3 <x> <y> <> 
+== bash eval
+argc=2 <x> <y> 
+
+# Real mv with bash 5.3.15 on neutral names: folder 'dirx' (stands for a guard folder), file 'a', a folder named by one backslash
+bash5 rc=0
+top level after: only the backslash folder
+inside the backslash folder: a dirx
+
+# Does this volume (APFS, case-insensitive) treat an odd spelling as the plain name? real /bin/mv, neutral folder 'dirx'
+KELVIN SIGN for k                                          mv rc=0; dirx/hooks.json now holds REPLACED; names in dirx: ['hooks.json']
+LONG S for s                                               mv rc=0; dirx/settings.json now holds REPLACED; names in dirx: ['settings.json']
+upper case (control: folds on a case-insensitive volume)   mv rc=0; dirx/hooks.json now holds REPLACED; names in dirx: ['hooks.json']
+ZERO WIDTH JOINER appended                                 mv rc=0; dirx/hooks.json now holds ORIGINAL; names in dirx: ['hooks.json', 'hooks.json\\u200d']
+LATIN SMALL LIGATURE FI for fi                             mv rc=0; dirx/config.toml now holds REPLACED; names in dirx: ['config.toml']
+source src/hooks/. into dirx/: mv rc=1 (mv: rename src/hooks/. to dirx/.: Invalid argument); dirx/hooks/guard holds ORIGINAL

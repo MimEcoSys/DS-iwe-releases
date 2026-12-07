@@ -1,0 +1,6 @@
+installed: "version":"0.43.0"; template HEAD v0.43.0
+lrwxr-xr-x@ .codex/hooks.json -> <HOME>/own-dotfiles/codex-hooks.json
+link target outside the install: yes; own hook in it: 1; sha256 e535979cbb338653
+skill files edited: .claude/skills/day-open/day-open-details.md:1 .claude/skills/day-open/templates.md:1 
+the candidate ships a new day-open-details.md and the same templates.md (checked in the mirror: line2-prepare log, last lines)
+.backups before the update: 

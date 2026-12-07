@@ -1,0 +1,4 @@
+requests served by the local curl stand-in (no network): 67
+  67 200
+unsupported or refused calls: 0
+download path: batch (--parallel -K) in every run

@@ -1,0 +1,6 @@
+  ✅ PASS: create-wp.sh exits 0 under a cp1251 console
+  ✅ PASS: no Unicode error in the output
+  ✅ PASS: one card created
+  ✅ PASS: one new row in WP-REGISTRY.md
+
+PASS

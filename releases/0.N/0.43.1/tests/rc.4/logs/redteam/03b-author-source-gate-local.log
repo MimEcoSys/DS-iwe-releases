@@ -1,0 +1,20 @@
+== behaviour test of the gate
+ok   unknown-base (rc=2)
+ok   unreadable-list (rc=2)
+all cases passed
+== gate on base c904e7c7 (main) .. head 910833f6, PR body of #1794 as published
+::error::author-source-gate: the PR changes files that have an author source:
+  - scripts/peer-session-finalize.sh
+Change the source first (author repo) and add a line to the PR description:
+  Author-Source: <repo>#<pr-number>   or   Author-Source: <commit-sha>   or   Author-Source: pending #<issue>
+Mass edits of such files (translation, formatting, lint) belong in the source, not in the template.
+rc=1
+== same gate on rc.3 (2b9f18ca) and rc.1 (b5f60729)
+::error::author-source-gate: the PR changes files that have an author source:
+  - scripts/peer-session-finalize.sh
+Change the source first (author repo) and add a line to the PR description:
+  Author-Source: <repo>#<pr-number>   or   Author-Source: <commit-sha>   or   Author-Source: pending #<issue>
+Mass edits of such files (translation, formatting, lint) belong in the source, not in the template.
+rc=0 for 2b9f18caba3f5ba7daac4c3761256b6217d4909f
+author-source-gate: no changed file has an author source
+rc=0 for b5f607298d1b1d5b7f997f79a0737aa3b364091f

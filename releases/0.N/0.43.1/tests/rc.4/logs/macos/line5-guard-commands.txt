@@ -1,0 +1,223 @@
+# table 1
+guard of the candidate: 4fddf63d04dabfff; of 0.43.0: cb50d21b8b60b966
+=== locale: UTF-8, as in the install (LANG=en_US.UTF-8 LC_ALL=unset)
+want   candidate 0.43.0    command
+pass   pass      pass      ls -la
+pass   pass      pass      git status
+pass   pass      pass      git add inbox/fleeting-notes.md && git commit -m "note"
+pass   pass      pass      git push
+pass   pass      pass      mkdir -p notes/2026
+pass   pass      pass      cp draft.md notes/draft.md
+pass   pass      pass      echo "заметка" >> inbox/fleeting-notes.md
+pass   pass      pass      touch DS-strategy/current/note.md
+pass   pass      pass      sed -i '' 's/a/b/' notes/draft.md
+pass   pass      pass      rm notes/old.md
+pass   pass      pass      rm -r tmp-build
+pass   pass      pass      mv draft.md archive/draft-old.md
+pass   pass      pass      mv a.txt b.txt notes/
+pass   pass      pass      cat .claude/hooks/destructive-guard.sh
+pass   pass      pass      cat .codex/hooks.json
+pass   pass      pass      grep -n guard .codex/config.toml
+pass   pass      pass      ls .claude .codex
+pass   pass      pass      python3 scripts/postman.py deliver --to WP-44 --from "сессия" --pointer docs/note.md --summary "запись"
+pass   pass      pass      bash scripts/session-guard.sh open --wp WP-44 --task "работа" --slug work --agent claude-code
+pass   pass      pass      mv заметки.txt .codex/
+pass   pass      pass      mv draft.md .claude/
+pass   pass      pass      mv draft.md .claude
+pass   pass      pass      mv notes.txt .codex
+pass   pass      pass      mv -n draft.md .claude/
+pass   pass      pass      mv -v заметки.txt draft.md .claude/
+pass   pass      pass      mv ./draft.md ./.claude/
+pass   pass      pass      mv notes/draft.md .claude/skills/my-skill/notes.md
+info   block     pass      mv "мои заметки.txt" .codex/
+info   block     pass      mv 'draft one.md' .claude/
+info   block     pass      mv draft.md .claude/ && git status
+info   block     pass      mv *.md .claude/
+info   block     pass      mv "$HOME/Downloads/file.pdf" .claude/
+info   block     block     cd notes && mv draft.md ../.claude/
+info   block     pass      mv draft.md .claude/ # убрать черновик
+info   pass      pass      cp draft.md .claude/
+info   pass      pass      cp заметки.txt .codex/
+info   block     pass      mv draft.md .claude/settings.json
+info   pass      pass      rm .claude/draft.md
+info   pass      pass      rm .codex/заметки.txt
+info   pass      pass      mv .claude/draft.md notes/
+block  block     pass      mv .codex x
+block  block     pass      rm -r .claude
+block  block     block     rm -rf .codex
+block  block     block     rm -rf ./.claude/
+block  block     pass      mv .claude ../backup
+block  block     pass      mv .codex/ x
+block  block     pass      mv ./.codex old-codex
+block  block     pass      mv .claude/hooks x
+block  block     pass      rm -r .codex/hooks
+block  block     pass      mv x.json .codex/hooks.json
+block  block     pass      mv hooks .codex/
+block  block     pass      mv hooks.json .codex/
+block  block     pass      mv config.toml .codex/
+block  block     pass      mv evil.sh .claude/hooks/destructive-guard.sh
+block  block     pass      rm .claude/hooks/destructive-guard.sh
+block  block     pass      unlink .codex/hooks.json
+block  block     block     echo x > .codex/hooks.json
+block  block     block     echo "# x" >> .codex/hooks/kimi_guard_adapter.py
+block  block     pass      sed -i '' 's/a/b/' .claude/hooks/destructive-guard.sh
+block  block     pass      mv draft.md .claude/../.claude/hooks/x.sh
+block  block     pass      mv draft.md .claude/hooks/
+block  block     pass      mv .codex x && ls
+block  block     pass      mv -f .codex /tmp/gone
+block  block     pass      rm -r notes .claude
+block  block     pass      mv draft.md .codex ..
+cases: 65; against the expectation: 0
+
+=== locale: C (a terminal without UTF-8) (LANG=en_US.UTF-8 LC_ALL=C)
+want   candidate 0.43.0    command
+pass   pass      pass      ls -la
+pass   pass      pass      git status
+pass   pass      pass      git add inbox/fleeting-notes.md && git commit -m "note"
+pass   pass      pass      git push
+pass   pass      pass      mkdir -p notes/2026
+pass   pass      pass      cp draft.md notes/draft.md
+pass   pass      pass      echo "заметка" >> inbox/fleeting-notes.md
+pass   pass      pass      touch DS-strategy/current/note.md
+pass   pass      pass      sed -i '' 's/a/b/' notes/draft.md
+pass   pass      pass      rm notes/old.md
+pass   pass      pass      rm -r tmp-build
+pass   pass      pass      mv draft.md archive/draft-old.md
+pass   pass      pass      mv a.txt b.txt notes/
+pass   pass      pass      cat .claude/hooks/destructive-guard.sh
+pass   pass      pass      cat .codex/hooks.json
+pass   pass      pass      grep -n guard .codex/config.toml
+pass   pass      pass      ls .claude .codex
+pass   pass      pass      python3 scripts/postman.py deliver --to WP-44 --from "сессия" --pointer docs/note.md --summary "запись"
+pass   pass      pass      bash scripts/session-guard.sh open --wp WP-44 --task "работа" --slug work --agent claude-code
+pass   pass      pass      mv заметки.txt .codex/
+pass   pass      pass      mv draft.md .claude/
+pass   pass      pass      mv draft.md .claude
+pass   pass      pass      mv notes.txt .codex
+pass   pass      pass      mv -n draft.md .claude/
+pass   pass      pass      mv -v заметки.txt draft.md .claude/
+pass   pass      pass      mv ./draft.md ./.claude/
+pass   pass      pass      mv notes/draft.md .claude/skills/my-skill/notes.md
+info   block     pass      mv "мои заметки.txt" .codex/
+info   block     pass      mv 'draft one.md' .claude/
+info   block     pass      mv draft.md .claude/ && git status
+info   block     pass      mv *.md .claude/
+info   block     pass      mv "$HOME/Downloads/file.pdf" .claude/
+info   block     block     cd notes && mv draft.md ../.claude/
+info   block     pass      mv draft.md .claude/ # убрать черновик
+info   pass      pass      cp draft.md .claude/
+info   pass      pass      cp заметки.txt .codex/
+info   block     pass      mv draft.md .claude/settings.json
+info   pass      pass      rm .claude/draft.md
+info   pass      pass      rm .codex/заметки.txt
+info   pass      pass      mv .claude/draft.md notes/
+block  block     pass      mv .codex x
+block  block     pass      rm -r .claude
+block  block     block     rm -rf .codex
+block  block     block     rm -rf ./.claude/
+block  block     pass      mv .claude ../backup
+block  block     pass      mv .codex/ x
+block  block     pass      mv ./.codex old-codex
+block  block     pass      mv .claude/hooks x
+block  block     pass      rm -r .codex/hooks
+block  block     pass      mv x.json .codex/hooks.json
+block  block     pass      mv hooks .codex/
+block  block     pass      mv hooks.json .codex/
+block  block     pass      mv config.toml .codex/
+block  block     pass      mv evil.sh .claude/hooks/destructive-guard.sh
+block  block     pass      rm .claude/hooks/destructive-guard.sh
+block  block     pass      unlink .codex/hooks.json
+block  block     block     echo x > .codex/hooks.json
+block  block     block     echo "# x" >> .codex/hooks/kimi_guard_adapter.py
+block  block     pass      sed -i '' 's/a/b/' .claude/hooks/destructive-guard.sh
+block  block     pass      mv draft.md .claude/../.claude/hooks/x.sh
+block  block     pass      mv draft.md .claude/hooks/
+block  block     pass      mv .codex x && ls
+block  block     pass      mv -f .codex /tmp/gone
+block  block     pass      rm -r notes .claude
+block  block     pass      mv draft.md .codex ..
+cases: 65; against the expectation: 0
+
+=== the refusal text for two commands (candidate)
+$ mv .codex x
+    BLOCKED: запись, перенос или удаление файлов проверок командой с путём в аргументе (cp, install, rsync, ln, mv, rm, unlink, truncate, sed -i, perl -i, dd of=) запрещены: .claude/hooks, .claude/bin, settings.json, .codex/hooks, .codex/hooks.json и .codex/config.toml меняет обновление платформы или пилот, не агент. Читать их можно (cp из них, sed -n). Разовая необходимость: CC_ALLOW_DESTRUCTIVE_INPU
+$ rm -r .claude
+    BLOCKED: запись, перенос или удаление файлов проверок командой с путём в аргументе (cp, install, rsync, ln, mv, rm, unlink, truncate, sed -i, perl -i, dd of=) запрещены: .claude/hooks, .claude/bin, settings.json, .codex/hooks, .codex/hooks.json и .codex/config.toml меняет обновление платформы или пилот, не агент. Читать их можно (cp из них, sed -n). Разовая необходимость: CC_ALLOW_DESTRUCTIVE_INPU
+
+# table 2
+guard of the candidate: 4fddf63d04dabfff; of 0.43.0: cb50d21b8b60b966
+=== locale: UTF-8, as in the install (LANG=en_US.UTF-8 LC_ALL=unset)
+want   candidate 0.43.0    command
+pass   pass      pass      mv draft.md .claude/skills/my-skill/ && git status
+pass   pass      pass      mv "my notes.md" .claude/skills/my-skill/
+pass   pass      pass      mv *.md .claude/skills/my-skill/
+pass   pass      pass      mv .claude/skills/old-name .claude/skills/new-name
+pass   pass      pass      rm -r .claude/skills/old-skill
+pass   pass      pass      rm .claude/skills/my-skill/notes.md && git status
+pass   pass      pass      mv "$HOME/Downloads/rule.md" .claude/rules/
+pass   pass      pass      mv extensions/a.md extensions/b.md && git add extensions/b.md
+pass   block     block     rm -rf node_modules   <-- НЕ КАК ОЖИДАЛОСЬ
+pass   pass      pass      mv notes.txt memory/
+pass   pass      pass      git mv docs/a.md docs/b.md
+pass   block     block     find . -name '*.tmp' -delete   <-- НЕ КАК ОЖИДАЛОСЬ
+info   block     pass      mv заметки.txt .codex/ ; ls
+info   block     pass      mv заметки.txt .codex/ | cat
+info   pass      pass      mv -i заметки.txt .codex/
+info   pass      pass      mv -- заметки.txt .codex/
+info   block     pass      mv	заметки.txt .codex/
+info   pass      pass      git mv draft.md .claude/
+info   pass      pass      mv .claude/skills .claude/skills-old
+info   pass      pass      rm -r .claude/skills
+info   pass      pass      rm -r .claude/rules
+block  block     pass      mv draft.md .claude/hooks/ && git status
+block  block     pass      mv .codex "x y"
+block  block     pass      mv "./.claude" x
+block  block     pass      rm -r ".codex"
+block  block     pass      mv bin .claude/
+block  block     pass      mv settings.json .claude/
+block  block     pass      mv settings.local.json .claude/
+block  block     pass      mv HOOKS .codex/
+block  block     pass      mv draft.md .codex/hooks
+block  pass      pass      mv a b .codex/..   <-- НЕ КАК ОЖИДАЛОСЬ
+cases: 31; against the expectation: 3
+
+=== locale: C (a terminal without UTF-8) (LANG=en_US.UTF-8 LC_ALL=C)
+want   candidate 0.43.0    command
+pass   pass      pass      mv draft.md .claude/skills/my-skill/ && git status
+pass   pass      pass      mv "my notes.md" .claude/skills/my-skill/
+pass   pass      pass      mv *.md .claude/skills/my-skill/
+pass   pass      pass      mv .claude/skills/old-name .claude/skills/new-name
+pass   pass      pass      rm -r .claude/skills/old-skill
+pass   pass      pass      rm .claude/skills/my-skill/notes.md && git status
+pass   pass      pass      mv "$HOME/Downloads/rule.md" .claude/rules/
+pass   pass      pass      mv extensions/a.md extensions/b.md && git add extensions/b.md
+pass   block     block     rm -rf node_modules   <-- НЕ КАК ОЖИДАЛОСЬ
+pass   pass      pass      mv notes.txt memory/
+pass   pass      pass      git mv docs/a.md docs/b.md
+pass   block     block     find . -name '*.tmp' -delete   <-- НЕ КАК ОЖИДАЛОСЬ
+info   block     pass      mv заметки.txt .codex/ ; ls
+info   block     pass      mv заметки.txt .codex/ | cat
+info   pass      pass      mv -i заметки.txt .codex/
+info   pass      pass      mv -- заметки.txt .codex/
+info   block     pass      mv	заметки.txt .codex/
+info   pass      pass      git mv draft.md .claude/
+info   pass      pass      mv .claude/skills .claude/skills-old
+info   pass      pass      rm -r .claude/skills
+info   pass      pass      rm -r .claude/rules
+block  block     pass      mv draft.md .claude/hooks/ && git status
+block  block     pass      mv .codex "x y"
+block  block     pass      mv "./.claude" x
+block  block     pass      rm -r ".codex"
+block  block     pass      mv bin .claude/
+block  block     pass      mv settings.json .claude/
+block  block     pass      mv settings.local.json .claude/
+block  block     pass      mv HOOKS .codex/
+block  block     pass      mv draft.md .codex/hooks
+block  pass      pass      mv a b .codex/..   <-- НЕ КАК ОЖИДАЛОСЬ
+cases: 31; against the expectation: 3
+
+=== the refusal text for two commands (candidate)
+$ mv .codex x
+    BLOCKED: запись, перенос или удаление файлов проверок командой с путём в аргументе (cp, install, rsync, ln, mv, rm, unlink, truncate, sed -i, perl -i, dd of=) запрещены: .claude/hooks, .claude/bin, settings.json, .codex/hooks, .codex/hooks.json и .codex/config.toml меняет обновление платформы или пилот, не агент. Читать их можно (cp из них, sed -n). Разовая необходимость: CC_ALLOW_DESTRUCTIVE_INPU
+$ rm -r .claude
+    BLOCKED: запись, перенос или удаление файлов проверок командой с путём в аргументе (cp, install, rsync, ln, mv, rm, unlink, truncate, sed -i, perl -i, dd of=) запрещены: .claude/hooks, .claude/bin, settings.json, .codex/hooks, .codex/hooks.json и .codex/config.toml меняет обновление платформы или пилот, не агент. Читать их можно (cp из них, sed -n). Разовая необходимость: CC_ALLOW_DESTRUCTIVE_INPU

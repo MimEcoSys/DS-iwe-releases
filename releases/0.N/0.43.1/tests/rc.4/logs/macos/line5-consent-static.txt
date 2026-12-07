@@ -1,0 +1,7 @@
+== v0.43.0 scripts/iwe-consent.sh
+  opt-out: DELETE statements: 0; INSERT ... ON CONFLICT (keeps a row): 0; plain UPDATE of tracking_consent only: 1; sets opt_in = FALSE: 1
+  revoke: DELETE statements: 1; INSERT ... ON CONFLICT (keeps a row): 0; plain UPDATE of tracking_consent only: 0; sets opt_in = FALSE: 0
+== v0.43.1-rc.4 scripts/iwe-consent.sh
+  opt-out: DELETE statements: 0; INSERT ... ON CONFLICT (keeps a row): 1; plain UPDATE of tracking_consent only: 0; sets opt_in = FALSE: 1
+  revoke: DELETE statements: 0; INSERT ... ON CONFLICT (keeps a row): 1; plain UPDATE of tracking_consent only: 0; sets opt_in = FALSE: 1
+== the candidate ships its own test of this behaviour: scripts/tests/iwe-consent-smoke.sh (7 cases; needs a local Postgres, prints SKIP without one). Not run by the tester.

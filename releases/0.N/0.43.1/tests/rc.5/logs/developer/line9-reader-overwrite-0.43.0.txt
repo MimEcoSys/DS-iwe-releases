@@ -1,0 +1,3 @@
+# v0.43.0, the same computer
+FAIL: 200 KB of ;> |> after a quoted comment (timeout after 30.0 s)
+reader-overwrite: 166 passed, 1 failed

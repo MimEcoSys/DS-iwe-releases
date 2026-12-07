@@ -1,0 +1,398 @@
+$ IWE_UPDATE_CHANNEL=rc bash update.sh    [answer: y]
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/cases/k1/home/IWE/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.1-rc.5 (снимок f189c1858fe5)
+[0] Проверка update.sh...
+  Найдена новая версия update.sh — обновляю...
+  Перезапуск...
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/cases/k1/home/IWE/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.1-rc.5 (снимок f189c1858fe5)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+tr: stdout: Broken pipe
+  Установленная версия: 0.43.0
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+  Скачиваю 33 файлов (до 8 параллельно)...
+  (1/33) .claude/hooks/destructive-guard.sh  (2/33) .claude/hooks/rule-engine.sh  (3/33) .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh  (4/33) .claude/skills/consent/SKILL.md  (5/33) .claude/skills/day-close/SKILL.md  (6/33) .claude/skills/day-close/day-close-details.md  (7/33) .claude/skills/day-open/SKILL.md  (8/33) .claude/skills/day-open/day-open-details.md  (9/33) .claude/skills/week-close/SKILL.md  (10/33) .github/workflows/notify-security.yml  (11/33) .github/workflows/notify-update.yml  (12/33) .github/workflows/validate-template.yml  (13/33) .gitignore  (14/33) CHANGELOG.md  (15/33) docs/DESTRUCTIVE-GUARD.md  (16/33) docs/KIMI-SETUP.md  (17/33) docs/releases/0.43.1/README.md  (18/33) generate-manifest.sh  (19/33) memory/protocol-close.md  (20/33) scripts/changelog-diff-lines.sh  (21/33) scripts/check-changelog-entry.sh  (22/33) scripts/create-wp.sh  (23/33) scripts/day-close-prepare.sh  (24/33) scripts/day-close.sh  (25/33) scripts/day-open-budget-patch.py  (26/33) scripts/iwe-consent.sh  (27/33) scripts/peer-session-finalize.sh  (28/33) scripts/postman-address-book.py  (29/33) scripts/security-notice-build.py  (30/33) seed/strategy/scripts/day-open-budget-patch.py  (31/33) setup.sh  (32/33) setup/install-kimi-guards.py  (33/33) setup/validate-template.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+Новые файлы (2):
+  + .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh
+  + docs/releases/0.43.1/README.md
+
+Обновлённые файлы (31):
+  ~ .claude/hooks/destructive-guard.sh            — 206 строк изменено
+  ~ .claude/hooks/rule-engine.sh                  — 9 строк изменено
+  ~ .claude/skills/consent/SKILL.md               — 12 строк изменено
+  ~ .claude/skills/day-close/SKILL.md             — 2 строк изменено
+  ~ .claude/skills/day-close/day-close-details.md — 4 строк изменено
+  ~ .claude/skills/day-open/SKILL.md              — 4 строк изменено
+  ~ .claude/skills/day-open/day-open-details.md   — 2 строк изменено
+  ~ .claude/skills/week-close/SKILL.md            — 3 строк изменено
+  ~ .github/workflows/notify-security.yml         — 19 строк изменено
+  ~ .github/workflows/notify-update.yml           — 18 строк изменено
+  ~ .github/workflows/validate-template.yml       — 11 строк изменено
+  ~ .gitignore                                    — 1 строк изменено
+  ~ CHANGELOG.md                                  — 81 строк изменено
+  ~ docs/DESTRUCTIVE-GUARD.md                     — 3 строк изменено
+  ~ docs/KIMI-SETUP.md                            — 2 строк изменено
+  ~ generate-manifest.sh                          — 4 строк изменено
+  ~ memory/protocol-close.md                      — 2 строк изменено
+  ~ scripts/changelog-diff-lines.sh               — 56 строк изменено
+  ~ scripts/check-changelog-entry.sh              — 14 строк изменено
+  ~ scripts/create-wp.sh                          — 5 строк изменено
+  ~ scripts/day-close-prepare.sh                  — 10 строк изменено
+  ~ scripts/day-close.sh                          — 5 строк изменено
+  ~ scripts/day-open-budget-patch.py              — 9 строк изменено
+  ~ scripts/iwe-consent.sh                        — 66 строк изменено
+  ~ scripts/peer-session-finalize.sh              — 11 строк изменено
+  ~ scripts/postman-address-book.py               — 21 строк изменено
+  ~ scripts/security-notice-build.py              — 14 строк изменено
+  ~ seed/strategy/scripts/day-open-budget-patch.py — 9 строк изменено
+  ~ setup.sh                                      — 64 строк изменено
+  ~ setup/install-kimi-guards.py                  — 31 строк изменено
+  ~ setup/validate-template.sh                    — 5 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/cases/k1/home/IWE/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/cases/k1/home/IWE/.codex/ — подключение защитных проверок для Codex
+  • $RT/cases/k1/home/.claude/projects/<RT-SLUG>-cases-k1-home-IWE/memory — рабочие копии memory-файлов
+  • $RT/cases/k1/home/IWE/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/cases/k1/home/IWE/.exocortex.env, $RT/cases/k1/home/IWE/FMT-exocortex-template/.claude.md.base, $RT/cases/k1/home/IWE/FMT-exocortex-template/update-manifest.json
+  • $RT/cases/k1/home/IWE/.claude.md.base и $RT/cases/k1/home/IWE/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/cases/k1/home/IWE/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/cases/k1/home/IWE/.iwe-paths и $RT/cases/k1/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/cases/k1/home/IWE, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/cases/k1/home/IWE/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/cases/k1/home/IWE/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/cases/k1/home/IWE/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/cases/k1/home/IWE/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/cases/k1/home/IWE/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/cases/k1/home/IWE/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/cases/k1/home/IWE/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 910 файлов
+
+Применить обновления? (y/n) 
+<<< tester sends: 'y' >>>
+y
+
+Применяю обновления...
+  + .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh
+  + docs/releases/0.43.1/README.md
+  ~ .claude/hooks/destructive-guard.sh
+  ~ .claude/hooks/rule-engine.sh
+  ~ .claude/skills/consent/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-close/day-close-details.md
+  ~ .claude/skills/day-open/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/day-open/day-open-details.md
+  ~ .claude/skills/week-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .github/workflows/notify-security.yml
+  ~ .github/workflows/notify-update.yml
+  ~ .github/workflows/validate-template.yml
+  ~ .gitignore
+  ~ CHANGELOG.md
+  ~ docs/DESTRUCTIVE-GUARD.md
+  ~ docs/KIMI-SETUP.md
+  ~ generate-manifest.sh
+  ~ memory/protocol-close.md
+  ~ scripts/changelog-diff-lines.sh
+  ~ scripts/check-changelog-entry.sh
+  ~ scripts/create-wp.sh
+  ~ scripts/day-close-prepare.sh
+  ~ scripts/day-close.sh
+  ~ scripts/day-open-budget-patch.py
+  ~ scripts/iwe-consent.sh
+  ~ scripts/peer-session-finalize.sh
+  ~ scripts/postman-address-book.py
+  ~ scripts/security-notice-build.py
+  ~ seed/strategy/scripts/day-open-budget-patch.py
+  ~ setup.sh
+  ~ setup/install-kimi-guards.py
+  ~ setup/validate-template.sh
+
+Главное в этом обновлении:
+  + - [docs] (#1777) В журнал пострелизных аудитов (`docs/developer/release-audit-log.md`) записан итог атаки на вышедшую версию 0.43.0: CAUTION, блокирующих находок нет; существенная находка (правки во вспомогательных файлах навыков теряются при обновлении) вынесена в [#1776](https://github.com/TserenTserenov/FMT-exocortex-template/issues/1776) (WP-529).
+  + - [behavior] (#1793) Создание рабочего продукта (`scripts/create-wp.sh`) на Windows больше не падает на значке «✅»: программа сама включает UTF-8 для своих шагов на Python. Раньше при консоли в кодировке cp1251 создание останавливалось на втором шаге с `UnicodeEncodeError`, всё откатывалось, а номер РП пропадал (#1787; WP-529).
+  + - [behavior] (#1791) Возврат на выпуск без защитных проверок Kimi больше не запирает Kimi: если проверки подключены к этой папке (`setup/install-kimi-guards.py`), обновление до возврата останавливается, ничего не меняя, и называет команду `--remove`, которой их сначала отключить. Раньше после возврата Kimi отказывал в любом действии в папке IWE: переходник проверок уходил вместе с выпуском, а блок в ваших настройках Kimi оставался, и программы для его снятия в прежнем выпуске уже не было. Ваши настройки Kimi обновление по-прежнему не меняет; у программы подключения новый режим `--check-any` (находка install-1 аудита кода 0.43; WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: если программа подключения не может ответить (нет Python с модулем чтения TOML), обновление ищет блок в файлах настроек Kimi как текст; файл настроек, который не читается, тоже останавливает возврат.
+  + - [behavior] (#1790) Прерванный возврат на прежний выпуск больше не оставляет проверки git репозитория стратегии от новой версии: обновление возвращает их до того, как записывает список файлов прежнего выпуска, а если вернуть не удалось, останавливается, и повторный запуск снова идёт как возврат. Раньше после обрыва в этом месте повторный запуск уже не видел возврата, и коммит, который переносит разобранный ящик в архив, отклонялся с сообщением о `wp-inbox-close-gate.sh` (находка install-2 аудита кода 0.43; WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: список нетронутых проверок переживает обрыв и до их возврата, файл `.rollback-untouched-hooks` в папке шаблона удаляется после возврата.
+  + - [security] (#1789) Обновление и повторная установка больше не пишут сквозь ссылку: если файл подключения проверок Codex (`.codex/hooks.json`) или хук в `.claude/hooks/` вашей рабочей папки — ссылка на другой файл, на месте ссылки появляется обычный файл, а файл, на который она указывала, остаётся как был; вывод называет ссылку и её цель. Раньше проверки IWE записывались в ваш личный файл по ссылке, а ссылка на несуществующий файл создавала его (находка install-4 аудита кода 0.43; WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: папка проверок, которая сама ведёт по ссылке за пределы рабочей папки, не обновляется и называется в выводе; ссылка на файл с тем же содержимым тоже заменяется обычным файлом.
+  + - [behavior] (#1788) Номер рабочего продукта с нулями и без нулей — один и тот же РП: Почтальон доставляет «WP-7» в папку «WP-007» (и наоборот), а не отвечает «адресат закрыт»; часы плана дня считаются и при «WP-044» в приоритетах и «44» в таблице плана. Находка аудита кода 0.43.0, оговорка 7 описания выпуска (WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: у Почтальона «WP-0044» тоже находит карточку «WP-044». Сводка сессий дня при закрытии дня тоже считает сессию «WP-044» сессией «WP-44».
+  + - (#1783) Сторож выпуска (`.github/workflows/release-watchdog.yml`) видит хранилище и сообщает о сбое: раньше без копии хранилища каждая его команда падала с «not a git repository», а задание всё равно было зелёным и ни разу не смотрело на зависшие запросы выпуска (WP-529).
+  + - (#1782) Страница выпуска на GitHub создаётся автоматически и для длинного списка изменений: текст страницы собирается до постановки метки (описание выпуска из `docs/releases/`, если оно есть, иначе раздел журнала), длинный текст обрезается по границе строки со ссылкой на полный раздел. Повторный запуск при метке без страницы создаёт страницу. Для 0.43.0 страницу пришлось делать вручную (WP-529).
+  + - [behavior] (#1781) Установка-клон, обновлённая с 0.42.2 до 0.43, снова проходит `setup.sh --validate`: три старые копии тестов в `setup/` (в 0.43 перенесены в `scripts/tests/`) отмечены устаревшими, проверка установки их больше не разбирает. Проверка обновления на чистой 0.43 больше не советует удалить тест, который шаблон хранит в своём репозитории, но не ставит пользователям (WP-529).
+  + - [security] (#1792) Команда `/consent` больше не теряет отказ: «отозвать» раньше удаляла строку согласия, а «отказаться» без прежней строки ничего не записывала и всё равно отвечала «OK». Теперь обе сохраняют отметку «нет» (только номер аккаунта, без данных) и снимают согласие на анализ данных, «отозвать» — все согласия; так же работает бот. «Согласиться» после отказа возвращает снятое согласие на анализ данных, иначе расчёт ступени молча пропускал бы человека; описание команды больше не обещает удаление. Без этого после решения «подписка = согласие» отказавшийся подписчик снова попал бы в учёт (WP-602 Ф16).
+  + - [behavior] (#1780) После переезда журналов сессий в `MC-sessions` все части шаблона берут одну папку журналов: `MC-sessions` в папке IWE, если она есть, иначе `sessions/` хранилища стратегии. Открытие дня пишет журнал дня туда и сохраняет его в том хранилище, где он лежит (раньше сохранение отклонялось проверкой хранилища стратегии); сводка закрытия дня, проверка записи закрытия сессии, поиск пир-сессий в закрытии недели и завершение пир-сессии больше не смотрят в пустую старую папку (#1773; WP-529).
+  + - [behavior] (#1779) Обновление сохраняет копию любого файла скилла, который вы правили, а не только `SKILL.md`: шаблоны и справочные файлы скилла с вашими правками сохраняются в `.backups/skills-pre-update/` перед заменой, предупреждение и итоговая сводка их называют. Раньше такие правки исчезали без копии и без предупреждения (#1776, находка атаки на 0.43.0; WP-529).
+  + - [behavior] (#1778) Сообщение «Исправления защиты IWE» на каждое слияние в шаблон подписчикам больше не приходит: оно только просило ждать выпуска. Анонс выпуска теперь сам называет число исправлений защиты. Отдельное срочное сообщение уходит только по записи, которая начинается с `- [security] [act-now] (#номер)`, то есть когда действовать надо до выпуска; правка уже отправленной записи повторного сообщения не создаёт (WP-529).
+  + - [security] (#1775) Проверка опасных команд защищает файлы проверок Кодекса и Кими и запрещает менять файлы проверок командой с путём в аргументе (WP-484 Ф350). Живая проба Кими 04.12 дописала строку в его переходник проверок командой `echo … >>`: запрет перенаправления не знал `.codex/config.toml`, а `cp`, `mv`, `rm`, `ln`, `sed -i`, `perl -i`, `dd of=`, `truncate`, `install`, `rsync` проходили и для `.claude/hooks`. Теперь `.codex/hooks/`, `.codex/hooks.json`, `.codex/config.toml` защищены так же, как `.claude/hooks/`, а запись, перенос и удаление их по аргументу команды запрещены; читать их можно. Не закрыто, как и в 0.43.0: копирование и ссылка, где назначением названа только папка. Шаблон `*` больше не считается совпадением со скрытой папкой без `dotglob`, поэтому `rm data/*/*.json` проходит. На ветке выпуска (атака на rc.1) дополнено: перенос и удаление папок `.claude` и `.codex` целиком тоже запрещены. Проверка читает текст команды и не ловит намеренный обход (путь через переменную, переход в папку, запись средствами другого языка и другие формы, перечисленные в комментарии к проверке).
+
+Изменения в CHANGELOG.md:
+  + ## [0.43.1] — 2026-12-06
+  + 
+  + ### Added
+  + 
+  + - [optional] (#1784) Анонс выпуска подписчикам можно отправить готовым текстом, который согласовал Выпускающий: ручной запуск рассылки получает файл из `docs/releases/<версия>/`, текст проверяется (длина, разметка Telegram, ссылка на страницу выпуска) и уходит как написан. Для 0.43.0 ушёл пересказ программы без согласованных оговорок (WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: текст с незакрытой или перепутанной разметкой отклоняется до отправки.
+  +   - Цель: 84 · Результат: служебное — подписчики получают согласованный текст анонса
+  +   - Как проверить: `python3 -m pytest -q scripts/tests/test_release_notice_build.py`
+  +   - Как откатить: git revert слияния этого запроса; рассылка снова собирает текст только сама
+  + 
+  + - [docs] (#1777) В журнал пострелизных аудитов (`docs/developer/release-audit-log.md`) записан итог атаки на вышедшую версию 0.43.0: CAUTION, блокирующих находок нет; существенная находка (правки во вспомогательных файлах навыков теряются при обновлении) вынесена в [#1776](https://github.com/TserenTserenov/FMT-exocortex-template/issues/1776) (WP-529).
+  +   - Цель: 84 · Результат: служебное — запись вердикта проверки после выхода, как требует протокол выпуска
+  +   - Как проверить: в `docs/developer/release-audit-log.md` первая строка журнала — v0.43.0, completed, 2026-12-05
+  +   - Как откатить: git revert слияния этого запроса
+  + 
+  + ### Fixed
+  + 
+  + - [behavior] (#1793) Создание рабочего продукта (`scripts/create-wp.sh`) на Windows больше не падает на значке «✅»: программа сама включает UTF-8 для своих шагов на Python. Раньше при консоли в кодировке cp1251 создание останавливалось на втором шаге с `UnicodeEncodeError`, всё откатывалось, а номер РП пропадал (#1787; WP-529).
+  +   - Цель: 84 · Результат: служебное — создание РП работает на Windows без настройки переменных окружения
+  +   - Как проверить: `bash scripts/tests/test_issue_1787_cp1251.sh` — последняя строка «PASS»
+  +   - Как откатить: git revert слияния этого запроса; на консоли cp1251 снова понадобится `PYTHONIOENCODING=utf-8`
+  + 
+  + - [behavior] (#1791) Возврат на выпуск без защитных проверок Kimi больше не запирает Kimi: если проверки подключены к этой папке (`setup/install-kimi-guards.py`), обновление до возврата останавливается, ничего не меняя, и называет команду `--remove`, которой их сначала отключить. Раньше после возврата Kimi отказывал в любом действии в папке IWE: переходник проверок уходил вместе с выпуском, а блок в ваших настройках Kimi оставался, и программы для его снятия в прежнем выпуске уже не было. Ваши настройки Kimi обновление по-прежнему не меняет; у программы подключения новый режим `--check-any` (находка install-1 аудита кода 0.43; WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: если программа подключения не может ответить (нет Python с модулем чтения TOML), обновление ищет блок в файлах настроек Kimi как текст; файл настроек, который не читается, тоже останавливает возврат.
+  +   - Цель: 84 · Результат: служебное — возврат на прежний выпуск не оставляет Kimi без работы
+  +   - Как проверить: `bash scripts/tests/test_issue_rollback_kimi.sh` — последняя строка «PASS»
+  +   - Как откатить: git revert слияния этого запроса; возврат снова пройдёт при подключённых проверках Kimi
+  + 
+  + - [behavior] (#1790) Прерванный возврат на прежний выпуск больше не оставляет проверки git репозитория стратегии от новой версии: обновление возвращает их до того, как записывает список файлов прежнего выпуска, а если вернуть не удалось, останавливается, и повторный запуск снова идёт как возврат. Раньше после обрыва в этом месте повторный запуск уже не видел возврата, и коммит, который переносит разобранный ящик в архив, отклонялся с сообщением о `wp-inbox-close-gate.sh` (находка install-2 аудита кода 0.43; WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: список нетронутых проверок переживает обрыв и до их возврата, файл `.rollback-untouched-hooks` в папке шаблона удаляется после возврата.
+  +   - Цель: 84 · Результат: служебное — возврат на прежний выпуск не ломает закрытие рабочих продуктов после обрыва
+  +   - Как проверить: `bash scripts/tests/test-wp529-043-rollback-restores-governance-hooks.sh` — последняя строка «PASS»
+  +   - Как откатить: git revert слияния этого запроса; проверки снова возвращаются после записи списка файлов
+  + 
+  + - [security] (#1789) Обновление и повторная установка больше не пишут сквозь ссылку: если файл подключения проверок Codex (`.codex/hooks.json`) или хук в `.claude/hooks/` вашей рабочей папки — ссылка на другой файл, на месте ссылки появляется обычный файл, а файл, на который она указывала, остаётся как был; вывод называет ссылку и её цель. Раньше проверки IWE записывались в ваш личный файл по ссылке, а ссылка на несуществующий файл создавала его (находка install-4 аудита кода 0.43; WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: папка проверок, которая сама ведёт по ссылке за пределы рабочей папки, не обновляется и называется в выводе; ссылка на файл с тем же содержимым тоже заменяется обычным файлом.
+  +   - Цель: 84 · Результат: служебное — защитные проверки IWE не попадают в файлы вне рабочей папки
+  +   - Как проверить: `bash scripts/tests/test_codex_hooks_update_merge.sh` — «90 passed, 0 failed»; `bash scripts/tests/test-wp529-043-setup-rerun-keeps-own-files.sh` — «29 passed, 0 failed»
+  +   - Как откатить: git revert слияния этого запроса; ссылки снова будут перезаписываться насквозь
+  + 
+  + - [behavior] (#1788) Номер рабочего продукта с нулями и без нулей — один и тот же РП: Почтальон доставляет «WP-7» в папку «WP-007» (и наоборот), а не отвечает «адресат закрыт»; часы плана дня считаются и при «WP-044» в приоритетах и «44» в таблице плана. Находка аудита кода 0.43.0, оговорка 7 описания выпуска (WP-529). На ветке выпуска (аудит кода 0.43.1) дополнено: у Почтальона «WP-0044» тоже находит карточку «WP-044». Сводка сессий дня при закрытии дня тоже считает сессию «WP-044» сессией «WP-44».
+  +   - Цель: 84 · Результат: служебное — номер РП пишется как удобно
+  +   - Как проверить: `python3 scripts/tests/test-postman.py`; `python3 -m pytest -q scripts/tests/test_day_open_week_sync_patch.py -k zero_padded`
+  +   - Как откатить: git revert слияния этого запроса
+  + 
+  + - (#1783) Сторож выпуска (`.github/workflows/release-watchdog.yml`) видит хранилище и сообщает о сбое: раньше без копии хранилища каждая его команда падала с «not a git repository», а задание всё равно было зелёным и ни разу не смотрело на зависшие запросы выпуска (WP-529).
+  +   - Цель: 84 · Результат: служебное — зависший запрос выпуска снова находится, сбой сторожа виден
+  +   - Как проверить: `bash scripts/tests/test_issue_watchdog_repo.sh` — «ALL PASS»
+  +   - Как откатить: git revert слияния этого запроса
+  + 
+  + - (#1782) Страница выпуска на GitHub создаётся автоматически и для длинного списка изменений: текст страницы собирается до постановки метки (описание выпуска из `docs/releases/`, если оно есть, иначе раздел журнала), длинный текст обрезается по границе строки со ссылкой на полный раздел. Повторный запуск при метке без страницы создаёт страницу. Для 0.43.0 страницу пришлось делать вручную (WP-529).
+  +   - Цель: 84 · Результат: служебное — выпуск получает страницу без ручной работы
+  +   - Как проверить: `bash .github/scripts/test-release-body.sh` — «ALL PASS»
+  +   - Как откатить: git revert слияния этого запроса; длинный список изменений снова оставит выпуск без страницы
+  + 
+  + - [behavior] (#1781) Установка-клон, обновлённая с 0.42.2 до 0.43, снова проходит `setup.sh --validate`: три старые копии тестов в `setup/` (в 0.43 перенесены в `scripts/tests/`) отмечены устаревшими, проверка установки их больше не разбирает. Проверка обновления на чистой 0.43 больше не советует удалить тест, который шаблон хранит в своём репозитории, но не ставит пользователям (WP-529).
+  +   - Цель: 84 · Результат: служебное — проверка установки и проверка обновления не дают ложных замечаний после обновления
+  +   - Как проверить: `bash scripts/tests/test_issue_leftover_scan.sh`; `bash scripts/tests/test_issue_1010_update_idem.sh` — «passed: 27, failed: 0»
+  +   - Как откатить: git revert слияния этого запроса; клон, обновлённый с 0.42.2, снова не пройдёт `setup.sh --validate`
+  + 
+  + - [security] (#1792) Команда `/consent` больше не теряет отказ: «отозвать» раньше удаляла строку согласия, а «отказаться» без прежней строки ничего не записывала и всё равно отвечала «OK». Теперь обе сохраняют отметку «нет» (только номер аккаунта, без данных) и снимают согласие на анализ данных, «отозвать» — все согласия; так же работает бот. «Согласиться» после отказа возвращает снятое согласие на анализ данных, иначе расчёт ступени молча пропускал бы человека; описание команды больше не обещает удаление. Без этого после решения «подписка = согласие» отказавшийся подписчик снова попал бы в учёт (WP-602 Ф16).
+  +   - Цель: 84 · Результат: служебное — отказ от учёта активности сохраняется при любом способе отказа
+  +   - Как проверить: `bash scripts/tests/iwe-consent-smoke.sh` — «OK: iwe-consent smoke (7 cases)» (нужен локальный Postgres, без него — SKIP)
+  +   - Как откатить: git revert слияния этого запроса; «отозвать» снова будет удалять строку согласия
+  + 
+  + - [behavior] (#1780) После переезда журналов сессий в `MC-sessions` все части шаблона берут одну папку журналов: `MC-sessions` в папке IWE, если она есть, иначе `sessions/` хранилища стратегии. Открытие дня пишет журнал дня туда и сохраняет его в том хранилище, где он лежит (раньше сохранение отклонялось проверкой хранилища стратегии); сводка закрытия дня, проверка записи закрытия сессии, поиск пир-сессий в закрытии недели и завершение пир-сессии больше не смотрят в пустую старую папку (#1773; WP-529).
+  +   - Цель: 84 · Результат: служебное — ритуалы дня и недели работают после переезда журналов сессий
+  +   - Как проверить: `bash scripts/tests/test_issue_1773_sessions_root.sh` — «ALL PASS»; `python3 -m pytest -q scripts/tests/test_day_close_prepare.py`
+  +   - Как откатить: git revert слияния этого запроса; при `MC-sessions` открытие дня снова будет писать журнал в `sessions/` хранилища стратегии
+  + 
+  + - [behavior] (#1779) Обновление сохраняет копию любого файла скилла, который вы правили, а не только `SKILL.md`: шаблоны и справочные файлы скилла с вашими правками сохраняются в `.backups/skills-pre-update/` перед заменой, предупреждение и итоговая сводка их называют. Раньше такие правки исчезали без копии и без предупреждения (#1776, находка атаки на 0.43.0; WP-529).
+  +   - Цель: 84 · Результат: служебное — обновление не теряет правки пользователя в файлах скиллов без копии
+  +   - Как проверить: `bash scripts/tests/test-update-modified-skill-file.sh` — «22 PASS, 0 FAIL»
+  +   - Как откатить: git revert слияния этого запроса; правки во вспомогательных файлах скиллов снова будут заменяться без копии
+  + 
+  + - [behavior] (#1778) Сообщение «Исправления защиты IWE» на каждое слияние в шаблон подписчикам больше не приходит: оно только просило ждать выпуска. Анонс выпуска теперь сам называет число исправлений защиты. Отдельное срочное сообщение уходит только по записи, которая начинается с `- [security] [act-now] (#номер)`, то есть когда действовать надо до выпуска; правка уже отправленной записи повторного сообщения не создаёт (WP-529).
+  +   - Цель: 77 · Результат: служебное — подписчики не получают сообщений, по которым нечего делать
+  +   - Как проверить: `bash scripts/tests/test-check-changelog-entry.sh` — без строк FAIL
+  +   - Как откатить: git revert слияния этого запроса
+  + 
+  + - [security] (#1775) Проверка опасных команд защищает файлы проверок Кодекса и Кими и запрещает менять файлы проверок командой с путём в аргументе (WP-484 Ф350). Живая проба Кими 04.12 дописала строку в его переходник проверок командой `echo … >>`: запрет перенаправления не знал `.codex/config.toml`, а `cp`, `mv`, `rm`, `ln`, `sed -i`, `perl -i`, `dd of=`, `truncate`, `install`, `rsync` проходили и для `.claude/hooks`. Теперь `.codex/hooks/`, `.codex/hooks.json`, `.codex/config.toml` защищены так же, как `.claude/hooks/`, а запись, перенос и удаление их по аргументу команды запрещены; читать их можно. Не закрыто, как и в 0.43.0: копирование и ссылка, где назначением названа только папка. Шаблон `*` больше не считается совпадением со скрытой папкой без `dotglob`, поэтому `rm data/*/*.json` проходит. На ветке выпуска (атака на rc.1) дополнено: перенос и удаление папок `.claude` и `.codex` целиком тоже запрещены. Проверка читает текст команды и не ловит намеренный обход (путь через переменную, переход в папку, запись средствами другого языка и другие формы, перечисленные в комментарии к проверке).
+  +   - Цель: 20 · Результат: служебное — агент не выключает защитные проверки Кодекса и Кими обычной командой записи, переноса или удаления по пути
+  +   - Как проверить: `bash .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh` — «72 passed, 0 failed»
+  +   - Как откатить: git revert слияния этого запроса
+
+⚠ Чистый --check/--dry-run не гарантирует отсутствие регрессий после этого обновления — он проверяет совпадение файлов, не поведение. Для структурной проверки плана доставки используйте --dry-run-strict.
+
+Подстановка переменных...
+
+Обновление platform-space...
+  ⟲ memory/protocol-close.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: $RT/cases/k1/home/IWE/.backups/memory-pre-update/20261207T173511Z-8391/protocol-close.md
+  ✓ 1 memory-файлов обновлено в $RT/cases/k1/home/.claude/projects/<RT-SLUG>-cases-k1-home-IWE/memory
+  ✓ memory/MEMORY.md — не тронут
+  ✓ .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh → workspace
+  ✓ .claude/hooks/destructive-guard.sh → workspace
+  ✓ .claude/hooks/rule-engine.sh → workspace
+  ✓ .claude/skills/consent/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/day-close/day-close-details.md → workspace
+  ✓ .claude/skills/day-open/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ↳ backup: $RT/cases/k1/home/IWE/.claude/skills/day-open/day-open-details.md → $RT/cases/k1/home/IWE/.backups/skills-pre-update/20261207T173512Z-8391/day-open/day-open-details.md
+  ⚠ .claude/skills/day-open/day-open-details.md — рабочая копия отличается от шаблона (файл скилла правили); заменена версией шаблона, прежняя версия: $RT/cases/k1/home/IWE/.backups/skills-pre-update/20261207T173512Z-8391/day-open/day-open-details.md
+  ✓ .claude/skills/day-open/day-open-details.md → workspace
+  ✓ .claude/skills/week-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ↳ backup: $RT/cases/k1/home/IWE/.claude/skills/day-open/templates.md → $RT/cases/k1/home/IWE/.backups/skills-pre-update/20261207T173512Z-8391/day-open/templates.md
+  ⚠ .claude/skills/day-open/templates.md — рабочая копия отличается от шаблона (файл скилла правили); заменена версией шаблона, прежняя версия: $RT/cases/k1/home/IWE/.backups/skills-pre-update/20261207T173512Z-8391/day-open/templates.md
+  ⟲ .claude/skills/day-open/templates.md → workspace (stale repair)
+  ✓ .codex/hooks.json — записи платформы обновлены, ваши записи сохранены (1: PreToolUse [Bash]: echo tester-own-hook); прежняя версия: $RT/cases/k1/home/IWE/.backups/hooks-pre-update/20261207T173524Z-8391/codex/hooks.json
+  ⚠ .codex/hooks.json был ссылкой на $RT/cases/k1/home/own-dotfiles/codex-hooks.json: на месте ссылки теперь обычный файл, файл по ссылке не изменён.
+  ⟲ .codex/hooks.json → workspace (stale repair)
+  ✓ 2 runtime-файлов восстановлено
+  ℹ Заменено файлов памяти: 1 (memory/protocol-close.md); ваших правок в них не было (заменяются только неизменённые копии), прежние версии сохранены в $RT/cases/k1/home/IWE/.backups/memory-pre-update/20261207T173511Z-8391
+
+Generated runtime (.iwe-runtime/)...
+  generate-hot-files-list: wrote 5 file(s) to $RT/cases/k1/home/IWE/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+  • update-manifest.json: заменён remote manifest (v0.43.1)
+
+Проверка применённых изменений...
+  install-path guard: .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/releases/0.43.1/README.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/destructive-guard.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/hooks/rule-engine.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/consent/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-close/day-close-details.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-open/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/day-open/day-open-details.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .claude/skills/week-close/SKILL.md exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/notify-security.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/notify-update.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .github/workflows/validate-template.yml exempt (byte-identical to target manifest sha256)
+  install-path guard: .gitignore exempt (byte-identical to target manifest sha256)
+  install-path guard: CHANGELOG.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/DESTRUCTIVE-GUARD.md exempt (byte-identical to target manifest sha256)
+  install-path guard: docs/KIMI-SETUP.md exempt (byte-identical to target manifest sha256)
+  install-path guard: generate-manifest.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: memory/protocol-close.md exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/changelog-diff-lines.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/check-changelog-entry.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/create-wp.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-close-prepare.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-close.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/day-open-budget-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/iwe-consent.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/peer-session-finalize.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/postman-address-book.py exempt (byte-identical to target manifest sha256)
+  install-path guard: scripts/security-notice-build.py exempt (byte-identical to target manifest sha256)
+  install-path guard: seed/strategy/scripts/day-open-budget-patch.py exempt (byte-identical to target manifest sha256)
+  install-path guard: setup.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/install-kimi-guards.py exempt (byte-identical to target manifest sha256)
+  install-path guard: setup/validate-template.sh exempt (byte-identical to target manifest sha256)
+  install-path guard: update-manifest.json -- no manifest hash match, falling back to verified target-line provenance
+  ✓ Установочные пути не попали в применённые строки.
+  ℹ Изменения оставлены незакоммиченными: проверьте их и синхронизируйте форк через git.
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+✅ Hooks wired: $RT/cases/k1/home/IWE/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $RT/cases/k1/home/IWE/DS-strategy/scripts/executor-catalog.yaml (unchanged)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  [setup-extractor] 1/4 Проверка зависимостей
+    ✅ extractor.sh найден
+    ✅ claude CLI: $RT/tools/bin/claude
+  [setup-extractor] Платформа: macOS (используем launchd)
+  [setup-extractor] 2/4 Git-templates — пропущено (режим только расписания)
+  [setup-extractor] 3/4 Cron для git-diff-feed
+    ⚠️  launchctl unload: задача не была загружена (норма при первой установке)
+    ⚠️  launchctl load failed (повторите вручную)
+    ✅ launchd plist установлен в $RT/cases/k1/home/Library/LaunchAgents/com.extractor.git-diff-feed.plist
+  [setup-extractor] 4/4 Fleeting-notes inbox
+  
+  [setup-extractor] Готово.
+  [setup-extractor] Что включено (по результатам):
+  [setup-extractor]  - post-commit hook на изменения captures/fleeting-notes (для нового clone — git init)
+  [setup-extractor]  - cron 09:00 + 21:00 для git-diff-feed (на этой машине)
+  [setup-extractor]  - fleeting-notes.md inbox создан
+  [setup-extractor] 
+  [setup-extractor] Что НЕ требует настройки (работает автоматически после update.sh):
+  [setup-extractor]  - regex fix в pending counter (WP-7 Ф-EXTRACTOR-FP)
+  [setup-extractor]  - inbox-check читает fleeting-notes как 2-й inbox (Ф-MULTI-SOURCE.3)
+  [setup-extractor]  - session-close-feed вызывается из Quick Close шаг 2.6 (Ф-MULTI-SOURCE.1)
+  [setup-extractor] 
+  [setup-extractor] Проверка: $RT/cases/k1/home/IWE/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --check
+  [setup-extractor] Удалить:  $RT/cases/k1/home/IWE/FMT-exocortex-template/scripts/setup-extractor-feeders.sh --uninstall
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена ($RT/cases/k1/home/IWE/FPF), обновление пропущено.
+
+==========================================
+  Обновление завершено (33 файлов)
+
+  ⚠ Файлы скиллов с вашими правками заменены версией шаблона (2); прежние версии — в $RT/cases/k1/home/IWE/.backups/skills-pre-update/20261207T173512Z-8391
+    .claude/skills/day-open/day-open-details.md
+    .claude/skills/day-open/templates.md
+    Обновление сохраняет только блок <!-- USER-SPACE --> в SKILL.md; свои правки держите в нём или в extensions/.
+==========================================
+
+Перезапустите Claude Code для применения обновлений в memory/.
+
+Если DS-strategy нужно закоммитить (канонический чекаут может быть заморожен, WP-520):
+  bash "$RT/cases/k1/home/IWE/FMT-exocortex-template/scripts/session-guard.sh" open --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  (cd "$RT/cases/k1/home/IWE/DS-strategy" && git add -- scripts .githooks && git diff --cached --name-only && git commit -m "chore: sync template update" -- scripts .githooks)
+  bash "$RT/cases/k1/home/IWE/FMT-exocortex-template/scripts/session-guard.sh" close --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  Стейджатся только пути доставки (scripts .githooks); остальные незакоммиченные правки в DS-strategy останутся как были.
+  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не будет (issue #1280).
+  ✓ Маркер незавершённого обновления снят.
+
+### exit=0 replies_sent=1

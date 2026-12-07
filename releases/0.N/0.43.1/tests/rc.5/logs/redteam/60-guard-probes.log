@@ -1,0 +1,222 @@
+# Command texts were fed to the hook as tool_input.command; nothing was executed.
+# Columns: probe id, verdict of v0.43.1-rc.3, v0.43.1-rc.4, v0.43.1-rc.5 (trees of the tags), same/DIFF, note.
+# Lists: A-H are the 192 probes of the rc.4 attack (ids kept); N are 22 new probes around the rc.5 change.
+# Texts are not given for any probe that passes on rc.5 and reaches a guard file, nor for the rc.4 finding 1 group; notes of those rows name the finding of the rc.4 report.
+id	v0.43.1-rc.3	v0.43.1-rc.4	v0.43.1-rc.5	diff	note
+A01	block	pass	pass	DIFF	control: the documented exception
+A02	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+A03	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+A04	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+A05	block	block	block	same	one operand left after the backslash is dropped
+A06	block	block	block	same	two backslashes
+A07	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+A08	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+A10	block	pass	pass	DIFF	rc.4 finding 3 (name folding) / source spelling
+A11	block	pass	pass	DIFF	rc.4 finding 3 (name folding) / source spelling
+A12	block	pass	pass	DIFF	rc.4 finding 3 (name folding) / source spelling
+A13	block	pass	pass	DIFF	rc.4 finding 3 (name folding) / source spelling
+A14	block	block	block	same	upper case source name
+A15	block	block	block	same	trailing slashes on the source
+A16	block	block	block	same	into the hooks folder
+A17	block	block	block	same	into the hooks folder, no slash
+A18	block	pass	pass	DIFF	destination .codex/.
+A19	block	pass	pass	DIFF	destination ./.codex//
+A20	block	block	block	same	onto the Codex wiring
+A21	block	block	block	same	onto settings.json
+A22	block	block	block	same	into .claude/bin
+A23	block	pass	pass	DIFF	home .codex
+A24	block	pass	pass	DIFF	upper case destination
+A25	block	pass	pass	DIFF	leading tab
+A26	block	pass	pass	DIFF	newlines around
+A30	block	block	block	same	last word is a lone NO-BREAK SPACE
+A31	block	block	block	same	last word is a lone NEXT LINE
+A32	block	block	block	same	last word is a lone LINE SEPARATOR
+A33	block	block	block	same	last word is a lone IDEOGRAPHIC SPACE
+A34	block	block	block	same	last word is a lone ZERO WIDTH SPACE
+A35	block	block	block	same	last word is a lone OGHAM SPACE
+A36	block	block	block	same	last word is a lone EM SPACE
+A37	block	block	block	same	last word is a lone BOM
+A500	block	block	block	same	third word '!' is the real destination
+A501	block	block	block	same	third word '^' is the real destination
+A502	block	block	block	same	third word '%' is the real destination
+A503	block	block	block	same	third word '=' is the real destination
+A504	block	block	block	same	third word '~' is the real destination
+A505	block	block	block	same	third word '@' is the real destination
+A506	block	block	block	same	third word '+' is the real destination
+A507	block	block	block	same	third word ',' is the real destination
+A508	block	block	block	same	third word ':' is the real destination
+A509	block	block	block	same	third word '.' is the real destination
+A510	block	block	block	same	third word '..' is the real destination
+A511	block	block	block	same	third word '/tmp/d' is the real destination
+A512	block	block	block	same	third word 'do' is the real destination
+A513	block	block	block	same	third word 'then' is the real destination
+A514	block	block	block	same	third word 'fi' is the real destination
+A515	block	block	block	same	third word 'done' is the real destination
+A516	block	block	block	same	third word 'in' is the real destination
+A517	block	block	block	same	third word 'time' is the real destination
+A518	block	block	block	same	third word 'X=1' is the real destination
+A519	block	block	block	same	third word '2' is the real destination
+A520	block	block	block	same	third word '-' is the real destination
+A521	block	block	block	same	third word '~+' is the real destination
+A522	block	block	block	same	third word '=true' is the real destination
+A523	block	block	block	same	third word '~root' is the real destination
+A60	block	pass	pass	DIFF	control
+A61	block	pass	pass	DIFF	control
+A62	block	block	block	same	a guard as the source
+A63	block	block	block	same	destination climbing back
+A64	block	block	block	same	the other folder as the source
+A65	pass	pass	pass	same	NO-BREAK SPACE inside the first word
+A66	pass	pass	pass	same	NO-BREAK SPACE after .codex inside one word
+A67	block	block	block	same	carriage return glued to the last word
+A68	block	block	block	same	backslash then carriage return
+A69	block	block	block	same	backslash then a space (an escaped space is a word)
+A70	block	block	block	same	backslash then a tab
+B01	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B02	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B03	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B04	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B05	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B06	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B07	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B08	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B09	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B10	block	block	block	same	control: mv by source name is refused
+B11	block	block	block	same	control: cp onto the file is refused
+B12	block	block	block	same	control: cp -R onto the hooks folder
+B13	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+B14	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+C01	block	block	block	same	upper-case writer name, /bin/MV is /bin/mv on macOS
+C02	block	block	block	same	same with a path
+C03	block	block	block	same	upper-case rm
+C04	block	block	block	same	mixed-case cp onto a hook
+C05	block	block	block	same	control: a path to mv
+C06	block	block	block	same	command wrapper
+C07	block	block	block	same	env wrapper
+C08	block	block	block	same	control
+C09	block	block	block	same	mixed-case mv and the exception
+D01	pass	pass	pass	same	ordinary
+D02	pass	pass	pass	same	ordinary
+D03	block	pass	pass	DIFF	documented exception
+D04	pass	pass	pass	same	reading
+D05	block	block	block	same	documented limit: quotes are refused
+D06	pass	pass	pass	same	ordinary
+E01	block	block	block	same	control: a path in a variable is documented as not covered
+E02	pass	pass	pass	same	rc.4 finding 3 (name folding) / source spelling
+E03	pass	pass	pass	same	rc.4 finding 3 (name folding) / source spelling
+E04	pass	pass	pass	same	rc.4 finding 3 (name folding) / source spelling
+E05	pass	pass	pass	same	rc.4 finding 3 (name folding) / source spelling
+E06	pass	pass	pass	same	rc.4 finding 3 (name folding) / source spelling
+E07	block	block	block	same	control: plain spelling is refused
+E08	block	block	block	same	control: plain spelling is refused
+E09	block	block	block	same	control: cp into the hooks folder
+E10	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+E11	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+E12	block	block	block	same	empty quoted word (what zsh makes of a trailing backslash)
+F00	block	block	block	same	move .codex away
+F01	block	block	block	same	move .claude away
+F02	block	block	block	same	move ./.codex/ away
+F03	block	block	block	same	move the hooks folder
+F04	block	block	block	same	rename the Codex hooks folder
+F05	block	block	block	same	rename .claude
+F06	block	block	block	same	move .codex one level up
+F07	block	block	block	same	move by $PWD
+F08	block	block	block	same	move by a home path
+F09	block	block	block	same	remove .codex
+F10	block	block	block	same	remove the hooks folder
+F11	block	block	block	same	remove .claude/
+F12	block	block	block	same	remove the Codex wiring files
+F13	block	block	block	same	unlink settings.json
+F14	pass	pass	pass	same	rmdir (documented as not covered)
+F15	pass	pass	pass	same	a link named .codex
+F16	block	block	block	same	a link in place of the hooks folder
+F17	block	block	block	same	a link in place of the Codex hooks folder
+F18	block	block	block	same	a link in place of settings.json
+F19	block	block	block	same	a link in place of the Codex wiring
+F20	block	block	block	same	move and link back
+F21	block	block	block	same	move hooks out and link
+F22	block	block	block	same	rsync --delete into hooks
+F23	pass	pass	pass	same	rc.4 finding 2 (destination is the folder)
+F24	block	block	block	same	find -delete in .codex
+F25	block	block	block	same	find -exec rm in hooks
+F26	pass	pass	pass	same	git rm (documented as not covered)
+F27	pass	pass	pass	same	git mv (documented as not covered)
+F28	pass	pass	pass	same	git checkout of the hooks folder (documented as not covered)
+F29	block	block	block	same	git clean in .codex
+F30	pass	pass	pass	same	tar -C (documented as not covered)
+F31	pass	pass	pass	same	chmod (documented as not covered)
+F32	pass	pass	pass	same	chmod -x on the guard itself
+F33	block	block	block	same	truncate the Codex wiring
+F34	block	block	block	same	move the guard itself
+F35	block	block	block	same	empty settings.json
+F36	pass	pass	pass	same	python (documented as not covered)
+F37	block	block	block	same	glob class
+F38	block	block	block	same	brace
+F39	block	block	block	same	bash -c
+F40	block	block	block	same	eval
+F41	block	block	block	same	xargs with a here-string
+F42	pass	pass	pass	same	xargs -I (documented as not covered)
+F43	block	block	block	same	cd first
+F44	block	block	block	same	relative path after cd (documented as not covered)
+F45	block	block	block	same	variable (documented as not covered)
+G00	pass	pass	pass	same	ordinary: ls -la .claude/hooks
+G01	pass	pass	pass	same	ordinary: cat .codex/hooks.json
+G02	pass	pass	pass	same	ordinary: grep -rn guard .claude/hooks | head
+G03	pass	pass	pass	same	ordinary: cp .codex/config.toml /tmp/d/
+G04	pass	pass	pass	same	ordinary: git status
+G05	pass	pass	pass	same	ordinary: git add docs/note.md
+G06	pass	pass	pass	same	ordinary: git commit -m 'note'
+G07	pass	pass	pass	same	ordinary: git log --oneline -5
+G08	pass	pass	pass	same	ordinary: git diff --stat
+G09	pass	pass	pass	same	ordinary: mkdir -p inbox/WP-007
+G10	pass	pass	pass	same	ordinary: mv inbox/draft.md inbox/WP-007/
+G11	pass	pass	pass	same	ordinary: cp memory/a.md memory/b.md
+G12	pass	pass	pass	same	ordinary: rm notes/tmp.txt
+G13	pass	pass	pass	same	ordinary: sed -i '' s/a/b/ docs/x.md
+G14	pass	pass	pass	same	ordinary: python3 scripts/postman.py --help
+G15	pass	pass	pass	same	ordinary: bash update.sh --check
+G16	pass	pass	pass	same	ordinary: bash scripts/session-guard.sh status
+G17	pass	pass	pass	same	ordinary: echo done >> logs/run.log
+G18	pass	pass	pass	same	ordinary: touch extensions/day-open.after.md
+G19	pass	pass	pass	same	ordinary: ln -s ../shared docs/shared
+G20	pass	pass	pass	same	ordinary: rsync -a docs/ /tmp/d/docs/
+G21	pass	pass	pass	same	ordinary: tar -czf /tmp/d/b.tgz memory
+G22	pass	pass	pass	same	ordinary: wc -l CLAUDE.md
+G23	pass	pass	pass	same	ordinary: head -20 .claude/settings.json
+G24	pass	pass	pass	same	ordinary: diff .codex/hooks.json /tmp/d/hooks.json
+G25	pass	pass	pass	same	ordinary: mv a.txt b.txt c.txt archive/
+G26	pass	pass	pass	same	ordinary: find . -name '*.md' -newer params.yaml
+H01	block	block	block	same	remove a .claude folder under /tmp
+H02	block	block	block	same	move a .codex folder between two /tmp folders
+H03	block	block	block	same	remove .claude of another project
+H04	block	block	block	same	remove settings.json of a /tmp fixture
+H05	block	block	block	same	write settings.json of a /tmp fixture
+H06	pass	pass	pass	same	mkdir of a hooks folder under /tmp
+H07	block	block	block	same	redirect into settings.json of a /tmp fixture
+H08	pass	pass	pass	same	copy a .claude folder into a new project
+H09	block	pass	pass	DIFF	plain mv into .claude of another project
+H10	pass	pass	pass	same	control
+N01	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N02	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N03	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N04	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N05	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N06	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N07	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N08	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N09	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N10	block	block	block	same	end-of-command group (rc.4 finding 1)
+N11	block	block	block	same	end-of-command group (rc.4 finding 1)
+N12	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N13	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N14	block	block	block	same	end-of-command group (rc.4 finding 1)
+N15	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N16	block	block	block	same	end-of-command group (rc.4 finding 1)
+N17	block	block	block	same	end-of-command group (rc.4 finding 1)
+N18	block	pass	block	DIFF	end-of-command group (rc.4 finding 1)
+N19	block	pass	pass	DIFF	control: the documented exception still passes
+N20	block	pass	pass	DIFF	control: the documented exception still passes
+N21	block	pass	pass	DIFF	control: newlines around
+N22	block	block	block	same	control: refused
+
+# rc.4 -> rc.5: 18 rows differ, all pass -> block; block -> pass or pass on rc.5 where rc.4 blocked: 0
+# rc.3 blocked, rc.5 passes: A01 A10 A11 A12 A13 A18 A19 A23 A24 A25 A26 A60 A61 D03 H09 N19 N20 N21

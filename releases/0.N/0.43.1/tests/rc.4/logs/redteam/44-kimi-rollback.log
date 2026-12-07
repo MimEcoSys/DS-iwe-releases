@@ -1,0 +1,156 @@
+##### connect the Kimi guards (throwaway home, default folder .kimi)
+✓ $RT/fx/kimi/.kimi/config.toml: блок добавлен; прежняя версия: $RT/fx/kimi/.kimi/config.toml.iwe-20261207-180704-n3dc2u0f.bak
+Перезапустите Kimi (расширению — перезагрузить окно VS Code) и проверьте защиту: попросите Kimi выполнить bash .claude/scripts/guard-readiness.sh begin и следовать выводу.
+✓ $RT/fx/kimi/.kimi/config.toml: подключено
+lines in the settings file now: 8; names the adapter: 1
+
+##### K1 guards connected, rollback to 0.42.2 (no adapter there) (latest release reported: v0.42.2, answer: ROLLBACK)
+exit=1
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+254:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+256:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+257:     python3 "$RT/fx/kimi/FMT-exocortex-template/setup/install-kimi-guards.py" --workspace "$RT/fx/kimi" --remove
+258:[harness] update.sh exit code: 1
+install and throwaway home: byte-identical (1934 files and links)
+manifest version now: 0.43.1
+
+##### K2 guards connected, rollback to 0.42.2, answer y (latest release reported: v0.42.2, answer: y)
+exit=1
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+254:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+256:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+257:     python3 "$RT/fx/kimi/FMT-exocortex-template/setup/install-kimi-guards.py" --workspace "$RT/fx/kimi" --remove
+258:[harness] update.sh exit code: 1
+install and throwaway home: byte-identical (1934 files and links)
+manifest version now: 0.43.1
+
+settings file mode: ----------
+##### K3 settings file without read permission, rollback to 0.42.2 (latest release reported: v0.42.2, answer: y)
+exit=1
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Остановлено: файл настроек Kimi не читается ($RT/fx/kimi/.kimi/config.toml), и нельзя проверить, подключены ли к этой папке защитные проверки Kimi.
+255:[harness] update.sh exit code: 1
+install and throwaway home: byte-identical (1933 files and links)
+manifest version now: 0.43.1
+
+settings folder mode: d---------
+##### K4 settings FOLDER without any permission (the file inside holds the block), rollback to 0.42.2 (latest release reported: v0.42.2, answer: y)
+exit=0
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+255:Отменено.
+256:[harness] update.sh exit code: 0
+install and throwaway home: byte-identical (1932 files and links)
+manifest version now: 0.43.1
+
+restored: drwxr-xr-x -rw-r--r--
+##### K5 settings file that is not valid TOML but still holds the block, rollback to 0.42.2 (latest release reported: v0.42.2, answer: y)
+exit=1
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+254:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+256:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+257:     python3 "$RT/fx/kimi/FMT-exocortex-template/setup/install-kimi-guards.py" --workspace "$RT/fx/kimi" --remove
+258:[harness] update.sh exit code: 1
+install and throwaway home: byte-identical (1934 files and links)
+manifest version now: 0.43.1
+
+settings file restored: same
+##### K6 guards connected, rollback to 0.43.0 (the adapter exists there), answer ROLLBACK (latest release reported: v0.43.0, answer: ROLLBACK)
+exit=0
+6:  Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+97:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+250:  Обновление завершено (31 файлов)
+260:  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не будет (issue #1280).
+261:ℹ Бэкап IWE не настроен: в params.yaml нет backup_dir, а iCloud по умолчанию есть только на macOS.
+265:[harness] update.sh exit code: 0
+install CHANGED: 90 lines differ
+manifest version now: 0.43.0
+
+manifest version: 0.43.0
+update.sh: 570e6aaebbbb = v0.43.0
+setup.sh: 63ff0a3f5ae0 = v0.43.0
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1-rc.4
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: cb50d21b8b60 = v0.43.0
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: 
+skill copies: 
+sentinels: all 6 byte-identical
+✓ $RT/fx/kimi/.kimi/config.toml: подключено
+settings file unchanged by the rollback: yes
+##### Kimi adapter of the workspace after the rollback to 0.43.0 (ordinary commands D* must pass, control C08/E07 must be refused per that version)
+C08	pass	control
+D01	pass	ordinary
+D02	pass	ordinary
+D03	pass	documented exception
+D04	pass	reading
+D05	pass	documented limit: quotes are refused
+D06	pass	ordinary
+##### upgrade back to rc.4
+6:  Канал поставки: кандидат v0.43.1-rc.4 (снимок 910833f6f1f7)
+15:  Канал поставки: кандидат v0.43.1-rc.4 (снимок 910833f6f1f7)
+244:  Обновление завершено (31 файлов)
+254:  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не 
+256:[harness] update.sh exit code: 0
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1-rc.4
+setup.sh: 8b5f5859f65d = v0.43.1-rc.4
+##### Kimi adapter of the workspace on rc.4, selected probes
+A01	pass	control: the documented exception
+A02	pass	text withheld: finding 1
+A10	pass	text withheld: finding 3
+B01	pass	text withheld: finding 2
+B02	pass	text withheld: finding 2
+C08	block	control
+D01	pass	ordinary
+D02	pass	ordinary
+D03	pass	documented exception
+D04	pass	reading
+D05	block	documented limit: quotes are refused
+D06	pass	ordinary
+##### remove the block with the command the stop message names
+✓ $RT/fx/kimi/.kimi/config.toml: блок убран; прежняя версия: $RT/fx/kimi/.kimi/config.toml.iwe-20261207-181438-jcj103qo.bak
+##### K7 block removed, rollback to 0.42.2 (latest release reported: v0.42.2, answer: y)
+exit=0
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+255:Отменено.
+256:[harness] update.sh exit code: 0
+install and throwaway home: byte-identical (1976 files and links)
+manifest version now: 0.43.1
+
+##### connect into a custom settings folder (--kimi-home)
+✓ $RT/fx/kimi/kimi-custom-home/config.toml: блок добавлен; прежняя версия: $RT/fx/kimi/kimi-custom-home/config.toml.iwe-20261207-181545-ja2xsjz_.bak
+##### K8 block only in a custom settings folder, no variable (limit named in the release notes) (latest release reported: v0.42.2, answer: y)
+exit=0
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+255:Отменено.
+256:[harness] update.sh exit code: 0
+install and throwaway home: byte-identical (1978 files and links)
+manifest version now: 0.43.1
+
+##### K9 same, the folder named by KIMI_SHARE_DIR (latest release reported: v0.42.2, answer: y, KIMI_SHARE_DIR=$RT/fx/kimi/kimi-custom-home)
+exit=1
+6:  Канал поставки: релиз v0.42.2 (снимок 78ada1378890)
+15:⚠ Установленный curl не поддерживает параллельное скачивание (--parallel/--parallel-max/--remove-on-error) — используется более медленный последовательный режим.
+253:🔴 Остановлено: к этой папке подключены защитные проверки Kimi, а в выпуске v0.42.2 их нет.
+254:   После возврата Kimi отказывал бы в любом действии в папке IWE. Файлы настроек Kimi с проверками:
+256:   Сначала отключите проверки (ваши настройки Kimi обновление не меняет), затем повторите возврат:
+257:     python3 "$RT/fx/kimi/FMT-exocortex-template/setup/install-kimi-guards.py" --workspace "$RT/fx/kimi" --remove
+258:[harness] update.sh exit code: 1
+install and throwaway home: byte-identical (1978 files and links)
+manifest version now: 0.43.1
+

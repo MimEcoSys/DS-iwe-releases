@@ -1,0 +1,17 @@
+ok   test-destructive-guard-executed-command-scope.sh
+ok   test-destructive-guard-file-writers.sh
+ok   test-destructive-guard-find-chain.sh
+ok   test-destructive-guard-find-delete.sh
+ok   test-destructive-guard-git-branch-remote.sh
+ok   test-destructive-guard-guard-file-writes.sh
+ok   test-destructive-guard-indirect-input.sh
+ok   test-destructive-guard-isolated-commit-and-deploy-key.sh
+ok   test-destructive-guard-legacy-floor.sh
+ok   test-destructive-guard-malformed-json.sh
+ok   test-destructive-guard-monotone.sh
+ok   test-destructive-guard-path-spellings.sh
+FAIL test-destructive-guard-reader-overwrite.sh
+FAIL: 200 KB of ;> |> after a quoted comment (timeout after 30.0 s)
+ok   test-destructive-guard-windows-smoke.sh
+ok   test-destructive-mcp-guard-malformed-json.sh
+guard test files: 15, failed: 1

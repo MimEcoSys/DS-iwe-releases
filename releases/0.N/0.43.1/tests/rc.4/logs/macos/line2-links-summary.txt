@@ -1,0 +1,37 @@
+=== A. a hook replaced by a link to an outside file with the template's content, then the update on the candidate channel
+outside copy equals the template's file: байт в байт; sha256 4fddf63d04dabfff
+lrwxr-xr-x@ .claude/hooks/destructive-guard.sh -> <HOME>/own-dotfiles/destructive-guard.sh
+  Канал поставки: кандидат v0.43.1-rc.4 (снимок 910833f6f1f7)
+  ⚠ .claude/hooks/destructive-guard.sh был ссылкой на $RT/cases/u1/home/own-dotfiles/destructive-guard.sh: на месте ссылки теперь обычный файл, файл по ссылке не изменён.
+### exit=0 replies_sent=0
+✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+.claude/hooks/destructive-guard.sh: обычный файл; against the template's file: байт в байт; executable: yes
+  the file outside ($HOME/own-dotfiles/destructive-guard.sh): байт в байт; sha256 4fddf63d04dabfff
+extensions/test-marker.md: байт в байт; params.yaml: байт в байт; .codex/config.toml: байт в байт
+.codex/hooks.json: обычный файл, own hook inside: 1; the file the old link pointed to: байт в байт
+links left in .claude/hooks and .codex: 0
+governance repo: status lines 0
+
+=== B. another hook replaced the same way, then setup.sh run again (answers as in the first install)
+outside copy equals the template's file: байт в байт; sha256 d5667ae5a4d1cf5f
+lrwxr-xr-x@ .claude/hooks/rule-engine.sh -> <HOME>/own-dotfiles/rule-engine.sh
+<<< tester sends: 'tester\n' >>>
+<<< tester sends: '\n' >>>
+<<< tester sends: '\n' >>>
+<<< tester sends: '\n' >>>
+<<< tester sends: '\n' >>>
+<<< tester sends: 'y' >>>
+<<< tester sends: 'y' >>>
+  ⚠ .claude/hooks/rule-engine.sh был ссылкой на $RT/cases/u1/home/own-dotfiles/rule-engine.sh: на месте ссылки теперь обычный файл, файл по ссылке не изменён.
+  Setup Complete!
+<<< tester sends: 'y' >>>
+✓ Валидация пройдена
+### exit=0 replies_sent=8
+.claude/hooks/destructive-guard.sh: обычный файл; against the template's file: байт в байт; executable: yes
+  the file outside ($HOME/own-dotfiles/destructive-guard.sh): байт в байт; sha256 4fddf63d04dabfff
+.claude/hooks/rule-engine.sh: обычный файл; against the template's file: байт в байт; executable: yes
+  the file outside ($HOME/own-dotfiles/rule-engine.sh): байт в байт; sha256 d5667ae5a4d1cf5f
+extensions/test-marker.md: байт в байт; params.yaml: байт в байт; .codex/config.toml: байт в байт
+.codex/hooks.json: обычный файл, own hook inside: 1; the file the old link pointed to: байт в байт
+links left in .claude/hooks and .codex: 0
+governance repo: status lines 0

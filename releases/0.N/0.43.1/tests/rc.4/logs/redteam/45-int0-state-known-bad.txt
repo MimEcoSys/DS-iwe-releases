@@ -1,0 +1,17 @@
+##### known-bad control: the same interruption on an install of 0.43.0 (updater of 0.43.0), rollback to 0.42.2, SIGKILL right after the older manifest is written
+exit=137
+240:🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+544:[harness] cp wrapper: signal KILL to update.sh (after this cp, call 1 matching 'FMT-exocortex-template/update-manifest.json')
+546:[harness] update.sh exit code: 137
+--- state (0.43.0 leaves the newer git checks under the older manifest; rc.4 does not, see 48-e2e-state-5-second-cycle.txt, interruption 4)
+manifest version: 0.42.2
+update.sh: 570e6aaebbbb = v0.43.0
+setup.sh: b8aa43f2648e = v0.42.2
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1-rc.4
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1-rc.4
+workspace .claude/hooks/destructive-guard.sh: f944b60b53f1 = v0.42.2
+inbox gate program delivered: yes
+Kimi adapter in the workspace: no
+markers: .update-incomplete 
+skill copies: 
+sentinels: all 6 byte-identical

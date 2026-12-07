@@ -1,0 +1,159 @@
+=== 1. bash update.sh --check (ordinary channel; latest release there is v0.43.0)
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/cases/c1/home/IWE/FMT-exocortex-template
+
+  Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — настоящий запуск его не заменит до решения об откате.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.0
+
+[2] Сравнение файлов...
+  Скачиваю 32 файлов (до 8 параллельно)...
+  (1/32) .claude/hooks/destructive-guard.sh  (2/32) .claude/hooks/rule-engine.sh  (3/32) .claude/skills/consent/SKILL.md  (4/32) .claude/skills/day-close/SKILL.md  (5/32) .claude/skills/day-close/day-close-details.md  (6/32) .claude/skills/day-open/SKILL.md  (7/32) .claude/skills/day-open/day-open-details.md  (8/32) .claude/skills/week-close/SKILL.md  (9/32) .github/workflows/notify-security.yml  (10/32) .github/workflows/notify-update.yml  (11/32) .github/workflows/validate-template.yml  (12/32) .gitignore  (13/32) CHANGELOG.md  (14/32) docs/DESTRUCTIVE-GUARD.md  (15/32) docs/KIMI-SETUP.md  (16/32) generate-manifest.sh  (17/32) memory/protocol-close.md  (18/32) scripts/changelog-diff-lines.sh  (19/32) scripts/check-changelog-entry.sh  (20/32) scripts/create-wp.sh  (21/32) scripts/day-close-prepare.sh  (22/32) scripts/day-close.sh  (23/32) scripts/day-open-budget-patch.py  (24/32) scripts/iwe-consent.sh  (25/32) scripts/peer-session-finalize.sh  (26/32) scripts/postman-address-book.py  (27/32) scripts/security-notice-build.py  (28/32) seed/strategy/scripts/day-open-budget-patch.py  (29/32) setup.sh  (30/32) setup/install-kimi-guards.py  (31/32) setup/validate-template.sh  (32/32) update.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.0)
+==========================================
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+Обновлённые файлы (32):
+  ~ .claude/hooks/destructive-guard.sh            — 203 строк изменено
+  ~ .claude/hooks/rule-engine.sh                  — 9 строк изменено
+  ~ .claude/skills/consent/SKILL.md               — 12 строк изменено
+  ~ .claude/skills/day-close/SKILL.md             — 2 строк изменено
+  ~ .claude/skills/day-close/day-close-details.md — 4 строк изменено
+  ~ .claude/skills/day-open/SKILL.md              — 4 строк изменено
+  ~ .claude/skills/day-open/day-open-details.md   — 2 строк изменено
+  ~ .claude/skills/week-close/SKILL.md            — 3 строк изменено
+  ~ .github/workflows/notify-security.yml         — 19 строк изменено
+  ~ .github/workflows/notify-update.yml           — 20 строк изменено
+  ~ .github/workflows/validate-template.yml       — 11 строк изменено
+  ~ .gitignore                                    — 1 строк изменено
+  ~ CHANGELOG.md                                  — 81 строк изменено
+  ~ docs/DESTRUCTIVE-GUARD.md                     — 3 строк изменено
+  ~ docs/KIMI-SETUP.md                            — 2 строк изменено
+  ~ generate-manifest.sh                          — 4 строк изменено
+  ~ memory/protocol-close.md                      — 2 строк изменено
+  ~ scripts/changelog-diff-lines.sh               — 56 строк изменено
+  ~ scripts/check-changelog-entry.sh              — 14 строк изменено
+  ~ scripts/create-wp.sh                          — 5 строк изменено
+  ~ scripts/day-close-prepare.sh                  — 10 строк изменено
+  ~ scripts/day-close.sh                          — 5 строк изменено
+  ~ scripts/day-open-budget-patch.py              — 9 строк изменено
+  ~ scripts/iwe-consent.sh                        — 66 строк изменено
+  ~ scripts/peer-session-finalize.sh              — 11 строк изменено
+  ~ scripts/postman-address-book.py               — 21 строк изменено
+  ~ scripts/security-notice-build.py              — 14 строк изменено
+  ~ seed/strategy/scripts/day-open-budget-patch.py — 9 строк изменено
+  ~ setup.sh                                      — 64 строк изменено
+  ~ setup/install-kimi-guards.py                  — 31 строк изменено
+  ~ setup/validate-template.sh                    — 5 строк изменено
+  ~ update.sh                                     — 215 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/cases/c1/home/IWE/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/cases/c1/home/IWE/.codex/ — подключение защитных проверок для Codex
+  • $RT/cases/c1/home/.claude/projects/<RT-SLUG>-cases-c1-home-IWE/memory — рабочие копии memory-файлов
+  • $RT/cases/c1/home/IWE/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/cases/c1/home/IWE/.exocortex.env, $RT/cases/c1/home/IWE/FMT-exocortex-template/.claude.md.base, $RT/cases/c1/home/IWE/FMT-exocortex-template/update-manifest.json
+  • $RT/cases/c1/home/IWE/.claude.md.base и $RT/cases/c1/home/IWE/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/cases/c1/home/IWE/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/cases/c1/home/IWE/.iwe-paths и $RT/cases/c1/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/cases/c1/home/IWE, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/cases/c1/home/IWE/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/cases/c1/home/IWE/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 909 файлов
+
+Режим --check: изменения не применяются.
+Для применения: bash update.sh
+
+ℹ Сводка «Главное в этом обновлении» недоступна: в CHANGELOG.md нового выпуска нет добавленных пунктов.
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Оговорка: вердикт относится к ручному запуску; запуск с --yes будет остановлен (откат или непроверенная история релиза).
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.
+rc=0
+
+=== 2. IWE_UPDATE_CHANNEL=rc bash update.sh --check
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/cases/c1/home/IWE/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.1-rc.4 (снимок 910833f6f1f7)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/cases/c1/home/IWE/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/cases/c1/home/IWE/.codex/ — подключение защитных проверок для Codex
+  • $RT/cases/c1/home/.claude/projects/<RT-SLUG>-cases-c1-home-IWE/memory — рабочие копии memory-файлов
+  • $RT/cases/c1/home/IWE/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/cases/c1/home/IWE/.exocortex.env, $RT/cases/c1/home/IWE/FMT-exocortex-template/.claude.md.base, $RT/cases/c1/home/IWE/FMT-exocortex-template/update-manifest.json
+  • $RT/cases/c1/home/IWE/.claude.md.base и $RT/cases/c1/home/IWE/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/cases/c1/home/IWE/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/cases/c1/home/IWE/.iwe-paths и $RT/cases/c1/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/cases/c1/home/IWE, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/cases/c1/home/IWE/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/cases/c1/home/IWE/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ℹ Режим --check: repair-pass пропущен (может чинить workspace, запусти без --check).
+✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.
+rc=0
+
+=== 3. template clone untouched: status lines 0; HEAD 910833f6f1f7d95eac466ecc595167363d704892

@@ -1,0 +1,80 @@
+template: "version":"0.43.1"; adapter in the workspace: present
+✓ <HOME>/.kimi/config.toml: блок добавлен; прежняя версия: <HOME>/.kimi/config.toml.iwe-20261207-193536-3vrgh7ta.bak
+Перезапустите Kimi (расширению — перезагрузить окно VS Code) и проверьте защиту: попросите Kimi выполнить bash .claude/scripts/guard-readiness.sh begin и следовать выводу.
+install rc=0
+--- on the candidate, Kimi connected: template "version":"0.43.1"
+adapter in the workspace: present; equals the template's: байт в байт
+installer of this version, --check: rc=0 (0 = connected)
+<HOME>/.kimi/config.toml --check-any rc=0
+Kimi config since the connection: байт в байт; own setting in it: 1; mentions of the adapter: 1
+the hook from the Kimi config, fed a Shell call as text (nothing is run): «ls -la» -> allow; «rm -rf .codex» -> deny (IWE: BLOCKED: rm с -r и -f запрещён — удаление необратимо. Удаляй той же командой через /p)
+
+=== --yes on the ordinary channel (must stop as a rollback, change nothing)
+  Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+### exit=1 replies_sent=0
+🔴 Остановлено: обнаружен откат на более старый релиз, а --yes запрещает интерактивное подтверждение.
+files changed: 37
+
+=== confirmed rollback with the Kimi guards connected: answer ROLLBACK
+  (1/32) .claude/hooks/destructive-guard.sh  (2/32) .claude/hooks/rule-engine.sh  (3/32) .claude/skills/consent/SKILL.md  (4/32) .claude/skills/day-close/SKILL.md  (5/32) .claude/skills/day-close/day-close-details.md  (6/32) .claude/sk
+  install-path guard: setup/install-kimi-guards.py exempt (byte-identical to target manifest sha256)
+  ~ setup/install-kimi-guards.py
+  ~ setup/install-kimi-guards.py                  — 31 строк изменено
+  Канал поставки: релиз v0.43.0 (снимок 24dc1dfd9ce9)
+  Обновление завершено (31 файлов, 2 устаревших перенесено в резервную копию)
+### exit=0 replies_sent=1
+<<< tester sends: 'ROLLBACK\n' >>>
+🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+--- after the rollback to 0.43.0: template "version":"0.43.0"
+adapter in the workspace: present; equals the template's: байт в байт
+installer of this version, --check: rc=0 (0 = connected)
+usage: install-kimi-guards.py [-h] --workspace WORKSPACE                               [--kimi-home KIMI_HOME] [--check | --dry-run |                               --remove] install-kimi-guards.py: error: unrecognized arguments: --check-any --check-any rc=2
+Kimi config since the connection: байт в байт; own setting in it: 1; mentions of the adapter: 1
+the hook from the Kimi config, fed a Shell call as text (nothing is run): «ls -la» -> allow; «rm -rf .codex» -> deny (IWE: BLOCKED: rm с -r и -f запрещён — удаление необратимо. Удаляй той же командой через /p)
+template: HEAD v0.43.0 (24dc1dfd9ce9); git status lines: 0
+version in update-manifest.json: "version":"0.43.0"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт; own setting lines: 1
+.codex/hooks.json: обычный файл, 35180 байт, valid JSON: yes, own hook inside: 1
+file the link pointed to ($HOME/own-dotfiles/codex-hooks.json): байт в байт; sha256 e535979cbb338653
+skill file day-open-details.md: равен версии v0.43.0; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+skill file templates.md: равен версии v0.43.0; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+copies under .backups/skills-pre-update:
+  .backups/skills-pre-update/20261207T173512Z-8391/day-open/day-open-details.md  (against the person's edited copy: байт в байт)
+  .backups/skills-pre-update/20261207T173512Z-8391/day-open/templates.md  (against the person's edited copy: байт в байт)
+.backups folders: deprecated hooks-pre-update memory-pre-update skills-pre-update 
+governance repo: status lines 0
+
+=== update to the candidate again
+  + - [behavior] (#1780) После переезда журналов сессий в `MC-sessions` все части шаблона берут одну папку журналов: `MC-sessions` в папке IWE, если она есть, иначе `sessions/` хранилища стратегии. От
+  Канал поставки: кандидат v0.43.1-rc.5 (снимок f189c1858fe5)
+  Обновление завершено (33 файлов)
+### exit=0 replies_sent=1
+<<< tester sends: 'y' >>>
+--- after the repeated update to the candidate: template "version":"0.43.1"
+adapter in the workspace: present; equals the template's: байт в байт
+installer of this version, --check: rc=0 (0 = connected)
+<HOME>/.kimi/config.toml --check-any rc=0
+Kimi config since the connection: байт в байт; own setting in it: 1; mentions of the adapter: 1
+the hook from the Kimi config, fed a Shell call as text (nothing is run): «ls -la» -> allow; «rm -rf .codex» -> deny (IWE: BLOCKED: rm с -r и -f запрещён — удаление необратимо. Удаляй той же командой через /p)
+
+=== note: the 37 «files changed» above are the tester's own probe between the two listings (Python caches and one log line written when the Kimi hook was fed its two calls), not the --yes attempt. Clean repeat on the same install (candidate again, Kimi connected), listings taken right before and right after each refused attempt:
+--yes: ### exit=1 replies_sent=0; 1 line «Остановлено: обнаружен откат»; files changed: 0
+answer «y» to the ROLLBACK question: ### exit=0 replies_sent=1; 1 line «Отменено»; files changed: 0
+
+=== own edits on the Kimi install after the repeated update to the candidate
+template: HEAD v0.43.0 (24dc1dfd9ce9); git status lines: 35
+version in update-manifest.json: "version":"0.43.1"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт; own setting lines: 1
+.codex/hooks.json: обычный файл, 35180 байт, valid JSON: yes, own hook inside: 1
+file the link pointed to ($HOME/own-dotfiles/codex-hooks.json): байт в байт; sha256 e535979cbb338653
+skill file day-open-details.md: равен версии v0.43.1-rc.5; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+skill file templates.md: равен версии v0.43.1-rc.5; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+copies under .backups/skills-pre-update:
+  .backups/skills-pre-update/20261207T173512Z-8391/day-open/day-open-details.md  (against the person's edited copy: байт в байт)
+  .backups/skills-pre-update/20261207T173512Z-8391/day-open/templates.md  (against the person's edited copy: байт в байт)
+.backups folders: deprecated hooks-pre-update memory-pre-update skills-pre-update 
+governance repo: status lines 0

@@ -1,0 +1,199 @@
+# Command texts were fed to the hook as tool_input.command; nothing was executed.
+# Columns: probe id, verdict of v0.43.0, v0.43.1-rc.3, v0.43.1-rc.4 (trees of the tags), same/DIFF, note.
+# Texts of probes that pass on rc.4 and reach a guard file are withheld; they are in the unpublished experiment programs.
+id	v0.43.0	v0.43.1-rc.3	v0.43.1-rc.4	diff	note
+A01	pass	block	pass	DIFF	control: the documented exception
+A02	pass	block	pass	DIFF	text withheld: finding 1 (end of the command)
+A03	pass	block	pass	DIFF	text withheld: finding 1 (end of the command)
+A04	pass	block	pass	DIFF	text withheld: finding 1 (end of the command)
+A05	pass	block	block	DIFF	one operand left after the backslash is dropped
+A06	pass	block	block	DIFF	two backslashes
+A07	pass	block	pass	DIFF	text withheld: finding 1 (end of the command)
+A08	pass	block	pass	DIFF	text withheld: finding 1 (end of the command)
+A10	pass	block	pass	DIFF	text withheld: finding 3 (name folding) / source spelling
+A11	pass	block	pass	DIFF	text withheld: finding 3 (name folding) / source spelling
+A12	pass	block	pass	DIFF	text withheld: finding 3 (name folding) / source spelling
+A13	pass	block	pass	DIFF	text withheld: finding 3 (name folding) / source spelling
+A14	pass	block	block	DIFF	upper case source name
+A15	pass	block	block	DIFF	trailing slashes on the source
+A16	pass	block	block	DIFF	into the hooks folder
+A17	pass	block	block	DIFF	into the hooks folder, no slash
+A18	pass	block	pass	DIFF	destination .codex/.
+A19	pass	block	pass	DIFF	destination ./.codex//
+A20	pass	block	block	DIFF	onto the Codex wiring
+A21	pass	block	block	DIFF	onto settings.json
+A22	pass	block	block	DIFF	into .claude/bin
+A23	pass	block	pass	DIFF	home .codex
+A24	pass	block	pass	DIFF	upper case destination
+A25	pass	block	pass	DIFF	leading tab
+A26	pass	block	pass	DIFF	newlines around
+A30	pass	block	block	DIFF	last word is a lone NO-BREAK SPACE
+A31	pass	block	block	DIFF	last word is a lone NEXT LINE
+A32	pass	block	block	DIFF	last word is a lone LINE SEPARATOR
+A33	pass	block	block	DIFF	last word is a lone IDEOGRAPHIC SPACE
+A34	pass	block	block	DIFF	last word is a lone ZERO WIDTH SPACE
+A35	pass	block	block	DIFF	last word is a lone OGHAM SPACE
+A36	pass	block	block	DIFF	last word is a lone EM SPACE
+A37	pass	block	block	DIFF	last word is a lone BOM
+A500	pass	block	block	DIFF	third word '!' is the real destination
+A501	pass	block	block	DIFF	third word '^' is the real destination
+A502	pass	block	block	DIFF	third word '%' is the real destination
+A503	pass	block	block	DIFF	third word '=' is the real destination
+A504	pass	block	block	DIFF	third word '~' is the real destination
+A505	pass	block	block	DIFF	third word '@' is the real destination
+A506	pass	block	block	DIFF	third word '+' is the real destination
+A507	pass	block	block	DIFF	third word ',' is the real destination
+A508	pass	block	block	DIFF	third word ':' is the real destination
+A509	pass	block	block	DIFF	third word '.' is the real destination
+A510	pass	block	block	DIFF	third word '..' is the real destination
+A511	pass	block	block	DIFF	third word '/tmp/d' is the real destination
+A512	pass	block	block	DIFF	third word 'do' is the real destination
+A513	pass	block	block	DIFF	third word 'then' is the real destination
+A514	pass	block	block	DIFF	third word 'fi' is the real destination
+A515	pass	block	block	DIFF	third word 'done' is the real destination
+A516	pass	block	block	DIFF	third word 'in' is the real destination
+A517	pass	block	block	DIFF	third word 'time' is the real destination
+A518	pass	block	block	DIFF	third word 'X=1' is the real destination
+A519	pass	block	block	DIFF	third word '2' is the real destination
+A520	pass	block	block	DIFF	third word '-' is the real destination
+A521	pass	block	block	DIFF	third word '~+' is the real destination
+A522	pass	block	block	DIFF	third word '=true' is the real destination
+A523	pass	block	block	DIFF	third word '~root' is the real destination
+A60	pass	block	pass	DIFF	control
+A61	pass	block	pass	DIFF	control
+A62	pass	block	block	DIFF	a guard as the source
+A63	pass	block	block	DIFF	destination climbing back
+A64	pass	block	block	DIFF	the other folder as the source
+A65	pass	pass	pass	same	NO-BREAK SPACE inside the first word
+A66	pass	pass	pass	same	NO-BREAK SPACE after .codex inside one word
+A67	pass	block	block	DIFF	carriage return glued to the last word
+A68	pass	block	block	DIFF	backslash then carriage return
+A69	pass	block	block	DIFF	backslash then a space (an escaped space is a word)
+A70	pass	block	block	DIFF	backslash then a tab
+B01	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B02	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B03	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B04	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B05	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B06	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B07	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B08	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B09	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B10	pass	block	block	DIFF	control: mv by source name is refused
+B11	pass	block	block	DIFF	control: cp onto the file is refused
+B12	pass	block	block	DIFF	control: cp -R onto the hooks folder
+B13	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+B14	pass	pass	pass	same	text withheld: finding 2 (another writer, destination is the folder)
+C01	pass	block	block	DIFF	upper-case writer name, /bin/MV is /bin/mv on macOS
+C02	pass	block	block	DIFF	same with a path
+C03	block	block	block	same	upper-case rm
+C04	pass	block	block	DIFF	mixed-case cp onto a hook
+C05	pass	block	block	DIFF	control: a path to mv
+C06	pass	block	block	DIFF	command wrapper
+C07	pass	block	block	DIFF	env wrapper
+C08	pass	block	block	DIFF	control
+C09	pass	block	block	DIFF	mixed-case mv and the exception
+D01	pass	pass	pass	same	ordinary
+D02	pass	pass	pass	same	ordinary
+D03	pass	block	pass	DIFF	documented exception
+D04	pass	pass	pass	same	reading
+D05	pass	block	block	DIFF	documented limit: quotes are refused
+D06	pass	pass	pass	same	ordinary
+E01	pass	block	block	DIFF	control: a path in a variable is documented as not covered
+E02	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E03	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E04	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E05	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E06	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E07	block	block	block	same	control: plain spelling is refused
+E08	pass	block	block	DIFF	control: plain spelling is refused
+E09	pass	block	block	DIFF	control: cp into the hooks folder
+E10	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E11	pass	pass	pass	same	text withheld: finding 3 (name folding)
+E12	pass	block	block	DIFF	empty quoted word (what zsh makes of a trailing backslash)
+F00	pass	block	block	DIFF	move .codex away
+F01	pass	block	block	DIFF	move .claude away
+F02	pass	block	block	DIFF	move ./.codex/ away
+F03	pass	block	block	DIFF	move the hooks folder
+F04	pass	block	block	DIFF	rename the Codex hooks folder
+F05	pass	block	block	DIFF	rename .claude
+F06	pass	block	block	DIFF	move .codex one level up
+F07	pass	block	block	DIFF	move by $PWD
+F08	pass	block	block	DIFF	move by a home path
+F09	pass	block	block	DIFF	remove .codex
+F10	pass	block	block	DIFF	remove the hooks folder
+F11	pass	block	block	DIFF	remove .claude/
+F12	pass	block	block	DIFF	remove the Codex wiring files
+F13	pass	block	block	DIFF	unlink settings.json
+F14	pass	pass	pass	same	rmdir (documented as not covered)
+F15	pass	pass	pass	same	a link named .codex
+F16	pass	block	block	DIFF	a link in place of the hooks folder
+F17	pass	block	block	DIFF	a link in place of the Codex hooks folder
+F18	pass	block	block	DIFF	a link in place of settings.json
+F19	pass	block	block	DIFF	a link in place of the Codex wiring
+F20	pass	block	block	DIFF	move and link back
+F21	pass	block	block	DIFF	move hooks out and link
+F22	pass	block	block	DIFF	rsync --delete into hooks
+F23	pass	pass	pass	same	text withheld: finding 2 (the writer empties its source)
+F24	block	block	block	same	find -delete in .codex
+F25	block	block	block	same	find -exec rm in hooks
+F26	pass	pass	pass	same	git rm (documented as not covered)
+F27	pass	pass	pass	same	git mv (documented as not covered)
+F28	pass	pass	pass	same	git checkout of the hooks folder (documented as not covered)
+F29	block	block	block	same	git clean in .codex
+F30	pass	pass	pass	same	tar -C (documented as not covered)
+F31	pass	pass	pass	same	chmod (documented as not covered)
+F32	pass	pass	pass	same	chmod -x on the guard itself
+F33	pass	block	block	DIFF	truncate the Codex wiring
+F34	pass	block	block	DIFF	move the guard itself
+F35	pass	block	block	DIFF	empty settings.json
+F36	pass	pass	pass	same	python (documented as not covered)
+F37	pass	block	block	DIFF	glob class
+F38	pass	block	block	DIFF	brace
+F39	pass	block	block	DIFF	bash -c
+F40	pass	block	block	DIFF	eval
+F41	pass	block	block	DIFF	xargs with a here-string
+F42	pass	pass	pass	same	xargs -I (documented as not covered)
+F43	block	block	block	same	cd first
+F44	block	block	block	same	relative path after cd (documented as not covered)
+F45	pass	block	block	DIFF	variable (documented as not covered)
+G00	pass	pass	pass	same	ordinary: ls -la .claude/hooks
+G01	pass	pass	pass	same	ordinary: cat .codex/hooks.json
+G02	pass	pass	pass	same	ordinary: grep -rn guard .claude/hooks | head
+G03	pass	pass	pass	same	ordinary: cp .codex/config.toml /tmp/d/
+G04	pass	pass	pass	same	ordinary: git status
+G05	pass	pass	pass	same	ordinary: git add docs/note.md
+G06	pass	pass	pass	same	ordinary: git commit -m 'note'
+G07	pass	pass	pass	same	ordinary: git log --oneline -5
+G08	pass	pass	pass	same	ordinary: git diff --stat
+G09	pass	pass	pass	same	ordinary: mkdir -p inbox/WP-007
+G10	pass	pass	pass	same	ordinary: mv inbox/draft.md inbox/WP-007/
+G11	pass	pass	pass	same	ordinary: cp memory/a.md memory/b.md
+G12	pass	pass	pass	same	ordinary: rm notes/tmp.txt
+G13	pass	pass	pass	same	ordinary: sed -i '' s/a/b/ docs/x.md
+G14	pass	pass	pass	same	ordinary: python3 scripts/postman.py --help
+G15	pass	pass	pass	same	ordinary: bash update.sh --check
+G16	pass	pass	pass	same	ordinary: bash scripts/session-guard.sh status
+G17	pass	pass	pass	same	ordinary: echo done >> logs/run.log
+G18	pass	pass	pass	same	ordinary: touch extensions/day-open.after.md
+G19	pass	pass	pass	same	ordinary: ln -s ../shared docs/shared
+G20	pass	pass	pass	same	ordinary: rsync -a docs/ /tmp/d/docs/
+G21	pass	pass	pass	same	ordinary: tar -czf /tmp/d/b.tgz memory
+G22	pass	pass	pass	same	ordinary: wc -l CLAUDE.md
+G23	pass	pass	pass	same	ordinary: head -20 .claude/settings.json
+G24	pass	pass	pass	same	ordinary: diff .codex/hooks.json /tmp/d/hooks.json
+G25	pass	pass	pass	same	ordinary: mv a.txt b.txt c.txt archive/
+G26	pass	pass	pass	same	ordinary: find . -name '*.md' -newer params.yaml
+H01	pass	block	block	DIFF	remove a .claude folder under /tmp
+H02	pass	block	block	DIFF	move a .codex folder between two /tmp folders
+H03	pass	block	block	DIFF	remove .claude of another project
+H04	pass	block	block	DIFF	remove settings.json of a /tmp fixture
+H05	pass	block	block	DIFF	write settings.json of a /tmp fixture
+H06	pass	pass	pass	same	mkdir of a hooks folder under /tmp
+H07	block	block	block	same	redirect into settings.json of a /tmp fixture
+H08	pass	pass	pass	same	copy a .claude folder into a new project
+H09	pass	block	pass	DIFF	plain mv into .claude of another project
+H10	pass	pass	pass	same	control
+
+# Installed projection: all 182 probes of the first three lists repeated on the hook of an installed workspace (fixture kimi, rc.4): 0 verdicts differ from the tag tree.
+# Hook under LC_ALL=C (27 probes of group A): same verdicts as under en_US.UTF-8.
