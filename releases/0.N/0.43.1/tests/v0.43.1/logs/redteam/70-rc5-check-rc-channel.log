@@ -1,0 +1,53 @@
+[harness] 2026-12-07T19:33:51Z update.sh in fixture rc5: channel=rc answer= args=-- --check
+[harness] IWE_UPDATE_CHANNEL=rc GH_TOKEN=<unset> curl=$RT/stubs/curl
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/fx/rc5/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.1-rc.5 (снимок f189c1858fe5)
+  ⚠ ВНИМАНИЕ: кандидат v0.43.1-rc.5 устарел — релиз v0.43.1 уже опубликован.
+    Переключитесь на release-канал: IWE_UPDATE_CHANNEL=release bash update.sh
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/fx/rc5/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/fx/rc5/.codex/ — подключение защитных проверок для Codex
+  • $RT/fx/rc5/.claude/projects/-private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-rc5/memory — рабочие копии memory-файлов
+  • $RT/fx/rc5/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/fx/rc5/.exocortex.env, $RT/fx/rc5/FMT-exocortex-template/.claude.md.base, $RT/fx/rc5/FMT-exocortex-template/update-manifest.json
+  • $RT/fx/rc5/.claude.md.base и $RT/fx/rc5/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/fx/rc5/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/fx/rc5/.iwe-paths и $RT/fx/rc5/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/fx/rc5, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/fx/rc5/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/fx/rc5/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/fx/rc5/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/fx/rc5/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/fx/rc5/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/fx/rc5/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/fx/rc5/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ℹ Режим --check: repair-pass пропущен (может чинить workspace, запусти без --check).
+✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.
+[harness] update.sh exit code: 0

@@ -1,0 +1,10 @@
+time (UTC): 2026-12-07T19:36:58Z
+ruleset 26972413 'Заморозка main на время выпуска 0.42' target=branch enforcement=disabled
+ruleset 27980806 'Защита веток выпуска release/*' target=branch enforcement=active
+ruleset 27613241 'Защита меток выпусков v*' target=tag enforcement=active
+   include: ['refs/tags/v*'] rules: ['deletion', 'update'] bypass actors: not shown
+== GitHub Release objects (anonymous API) ==
+releases/latest: tag=v0.43.1 name='IWE Template v0.43.1' draft=False prerelease=False immutable=False target=main created=2026-12-07T18:58:18Z published=2026-12-07T18:58:20Z author=github-actions[bot] assets=0 body_chars=8208 body_sha256=a19421239e846ab3 message=None
+releases/tags/v0.43.1: tag=v0.43.1 name='IWE Template v0.43.1' draft=False prerelease=False immutable=False target=main created=2026-12-07T18:58:18Z published=2026-12-07T18:58:20Z author=github-actions[bot] assets=0 body_chars=8208 body_sha256=a19421239e846ab3 message=None
+== rate limit left (anonymous) ==
+remaining 53 of 60

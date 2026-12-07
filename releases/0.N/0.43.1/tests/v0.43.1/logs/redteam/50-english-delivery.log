@@ -1,0 +1,75 @@
+time (UTC): 2026-12-07T19:27:00Z
+iwesys/IWE main: 24c25bd09483fb6ac0b10c4ab90228cddfb07a0b
+24c25bd 2026-12-07T18:13:26Z chore(release): distribution update
+98951b3 2026-12-06T16:54:03Z chore(release): distribution update
+2228305 2026-12-05T18:27:27Z chore(release): distribution update
+922c00e 2026-12-05T17:38:24Z chore(release): distribution update
+482f7a1 2026-12-05T16:51:21Z chore(release): distribution update
+7bf96e1 2026-12-05T13:35:23Z chore(release): distribution update
+d9b4f5c 2026-12-03T14:31:20Z chore(release): distribution update
+0707185 2026-12-03T10:47:58Z chore(release): distribution update
+tags on remote: 0
+== manifest ==
+version 0.43.1 schema 2 files 747 deprecated 0
+manifest sha256 6c89a5a844d0b5e34b0c2d8878ebc9533d2ed4a32463af53a7f9b21319082010
+duplicates 0
+missing 0 hash mismatches 0
+delivered AND deprecated []
+tree files 748 not in manifest 1
+README badge: version-0.43.1
+39:REPO="iwesys/IWE" # English distribution upstream
+4:## [0.43.1]
+5:## [0.43.0]
+6:## [0.42.2]
+docs/releases: 0.42 0.43.1 
+Cyrillic lines in update.sh: 0
+0
+English manifest: version 0.43.1, files 747, deprecated 0
+Russian manifest (v0.43.1): version 0.43.1, files 943, deprecated 47
+delivered in Russian only: 284; in English only: 88
+
+files the release changed (v0.43.0..v0.43.1) and delivers: 34
+
+equal-new: 0
+
+equal-old: 0
+
+other: 27
+   .claude/hooks/destructive-guard.sh  [source has Cyrillic; en lines 1094, ru lines 2885]
+   .claude/hooks/rule-engine.sh  [source has Cyrillic; en lines 1790, ru lines 1802]
+   .claude/skills/consent/SKILL.md  [source has Cyrillic; en lines 90, ru lines 89]
+   .claude/skills/day-close/SKILL.md  [source has Cyrillic; en lines 191, ru lines 218]
+   .claude/skills/day-close/day-close-details.md  [source has Cyrillic; en lines 243, ru lines 242]
+   .claude/skills/day-open/SKILL.md  [source has Cyrillic; en lines 116, ru lines 171]
+   .claude/skills/day-open/day-open-details.md  [source has Cyrillic; en lines 228, ru lines 228]
+   .claude/skills/week-close/SKILL.md  [source has Cyrillic; en lines 320, ru lines 396]
+   .gitignore  [source has Cyrillic; en lines 54, ru lines 55]
+   CHANGELOG.md  [source has Cyrillic; en lines 175, ru lines 4769]
+   docs/DESTRUCTIVE-GUARD.md  [source has Cyrillic; en lines 62, ru lines 61]
+   docs/KIMI-SETUP.md  [source has Cyrillic; en lines 193, ru lines 192]
+   docs/releases/0.43.1/README.md  [source has Cyrillic; en lines 56, ru lines 56]
+   generate-manifest.sh  [source has Cyrillic; en lines 474, ru lines 531]
+   memory/protocol-close.md  [source has Cyrillic; en lines 260, ru lines 414]
+   scripts/changelog-diff-lines.sh  [SOURCE HAS NO CYRILLIC; en lines 59, ru lines 93]
+   scripts/check-changelog-entry.sh  [source has Cyrillic; en lines 56, ru lines 70]
+   scripts/create-wp.sh  [source has Cyrillic; en lines 1299, ru lines 1433]
+   scripts/day-close-prepare.sh  [source has Cyrillic; en lines 221, ru lines 269]
+   scripts/day-close.sh  [source has Cyrillic; en lines 2134, ru lines 2264]
+   scripts/day-open-budget-patch.py  [source has Cyrillic; en lines 255, ru lines 280]
+   scripts/iwe-consent.sh  [source has Cyrillic; en lines 61, ru lines 107]
+   scripts/peer-session-finalize.sh  [source has Cyrillic; en lines 475, ru lines 484]
+   seed/strategy/scripts/day-open-budget-patch.py  [source has Cyrillic; en lines 256, ru lines 281]
+   setup.sh  [source has Cyrillic; en lines 1601, ru lines 1817]
+   setup/validate-template.sh  [source has Cyrillic; en lines 703, ru lines 714]
+   update.sh  [source has Cyrillic; en lines 6537, ru lines 8543]
+
+not-in-english: 7
+   .claude/hooks/tests/test-destructive-guard-guard-file-writes.sh
+   .github/workflows/notify-security.yml
+   .github/workflows/notify-update.yml
+   .github/workflows/validate-template.yml
+   scripts/postman-address-book.py
+   scripts/security-notice-build.py
+   setup/install-kimi-guards.py
+
+all files delivered in both: byte-equal to v0.43.1: 68, different (translated or stale): 591

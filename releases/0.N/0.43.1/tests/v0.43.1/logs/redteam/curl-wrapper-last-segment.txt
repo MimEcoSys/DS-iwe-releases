@@ -1,0 +1,9 @@
+requests of the whole run through the curl wrapper (last log segment only; earlier segments were reset per experiment):
+   1 batch FAIL-INJECTED
+   1 batch urls=233 ref=e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b 
+   2 batch urls=33 ref=e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b 
+   2 other --help
+   4 single https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/commits/v0.43.1
+   4 single https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases/latest
+   4 single https://raw.githubusercontent.com/TserenTserenov/FMT-exocortex-template/e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b/update-manifest.json
+   4 single https://raw.githubusercontent.com/TserenTserenov/FMT-exocortex-template/e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b/update.sh

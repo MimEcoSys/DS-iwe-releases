@@ -1,0 +1,22 @@
+time (UTC): 2026-12-07T19:35:55Z
+== '"VALIDATION FAILED"': 13 hit(s) ==
+  #1741 issue closed 2026-12-01 [bug] protocol-artifact-validate проверяет основную копию, а не изолированную - сессия стратегирования не сохр
+  #1237 issue closed 2026-10-15 [bug] Проверка при сохранении не принимает запятую в бюджете дня (остаток #870)
+  #1183 issue closed 2026-10-11 [bug] precompact-checkpoint.sh: вывод с hookEventName "PreCompact" отклоняется клиентом целиком (регрессия от 
+  #547 issue closed 2026-08-25 [bug] Проверки на форке краснеют бессрочно: файл в excluded_paths читается валидатором, notify-security шлёт н
+  #308 issue closed 2026-07-25 [bug] Поставляемые docs/ содержат DS-ai-systems → собственный pre-commit отклоняет коммит применённого обновле
+  #423 issue closed 2026-08-12 [bug] 0.38.3: 5 присланных файлов отклоняет собственный validate-fmt-scripts
+  #328 issue closed 2026-07-29 [bug] Валидатор DayPlan требует три поля, которых нет на пользовательской установке (WP-7, мультипликатор, лат
+  #318 issue closed 2026-07-27 [bug] WeekPlan-валидатор (WP_REQUIRED) требует секции старого шаблона — рассинхрон со скиллом strategy-session
+  #332 issue closed 2026-07-29 [bug] ONTOLOGY.md одновременно deprecated в манифесте и обязателен в validate-template.sh — после обновления л
+  #210 issue closed 2026-06-24 [BUG] WeekPlan validator section-check is Russian-only
+== 'setup.sh --validate pipefail': 3 hit(s) ==
+  #1718 issue open 2026-11-29 [enhancement] Навык и L3-адаптер IWE для Antigravity CLI (agy / Gemini)
+  #993 pr closed 2026-10-01 fix(update): файлы памяти обновляются, только если пользователь их не менял (#965 #967)
+  #986 pr closed 2026-10-01 fix(wp): набор create-wp в CI, dry-run setup без сети, строка РП в таблицу плана, единая форма номера РП, стро
+== '"Валидация пройдена"': 1 hit(s) ==
+  #772 issue closed 2026-09-10 [BUG] validate-staged-artifacts.sh падает на «$section» под bash 3.2 (macOS): блокирует любой коммит DayPlan
+== 'iwesys in:title,body is:issue is:open': 1 hit(s) ==
+  #1758 issue open 2026-12-03 [bug] audit-installation: правка подагента прошла во время репетиции — хук не вызвался (из iwesys/IWE#3)
+== 'Post-Release v0.43.1 in:title': 0 hit(s) ==
+== 'English distribution stale': 0 hit(s) ==

@@ -1,0 +1,28 @@
+time (UTC): 2026-12-07T19:14:16Z
+== clone of tag v0.43.1 (checkout e01b3ff0) ==
+version 0.43.1 schema 2 files 943 deprecated 47
+manifest sha256 54dc85099ca403158d009cc926ee248274de0ebc264c39c762593b477833ad62
+duplicates 0
+missing 0 hash mismatches 0
+delivered AND deprecated []
+tree files 1513 not in manifest 570
+{'.gitattributes': 1, '.githooks': 2, '.github': 22, 'CITATION.cff': 1, 'CODEOWNERS': 1, 'CODE_OF_CONDUCT.md': 1, 'CONTRIBUTING.md': 1, 'LICENSE': 1, 'PRIVACY.md': 1, 'README.en.md': 1, 'README.md': 1, 'SECURITY.md': 1, 'docs': 15, 'extensions': 7, 'guide-kit': 1, 'params.yaml.example': 1, 'promotion-status.yaml': 1, 'roles': 1, 'scripts': 388, 'seed': 34, 'setup': 69, 'templates': 14, 'translation': 4, 'update-manifest.json': 1}
+symlinks in tree []
+keys of a file entry ['path', 'sha256']
+== archive served by GitHub for refs/tags/v0.43.1 (codeload tar.gz) ==
+6c18ac5dd4b3a4ae9392837a866ad6c26f362790c3de82e7b9c8fcf21432af46  $RT/published/v0.43.1.tar.gz
+version 0.43.1 schema 2 files 943 deprecated 47
+manifest sha256 54dc85099ca403158d009cc926ee248274de0ebc264c39c762593b477833ad62
+duplicates 0
+missing 0 hash mismatches 0
+delivered AND deprecated []
+tree files 1513 not in manifest 570
+{'.gitattributes': 1, '.githooks': 2, '.github': 22, 'CITATION.cff': 1, 'CODEOWNERS': 1, 'CODE_OF_CONDUCT.md': 1, 'CONTRIBUTING.md': 1, 'LICENSE': 1, 'PRIVACY.md': 1, 'README.en.md': 1, 'README.md': 1, 'SECURITY.md': 1, 'docs': 15, 'extensions': 7, 'guide-kit': 1, 'params.yaml.example': 1, 'promotion-status.yaml': 1, 'roles': 1, 'scripts': 388, 'seed': 34, 'setup': 69, 'templates': 14, 'translation': 4, 'update-manifest.json': 1}
+symlinks in tree []
+keys of a file entry ['path', 'sha256']
+== update-manifest.json as served by raw.githubusercontent.com ==
+54dc85099ca403158d009cc926ee248274de0ebc264c39c762593b477833ad62  $RT/published/raw/manifest-by-main.json
+54dc85099ca403158d009cc926ee248274de0ebc264c39c762593b477833ad62  $RT/published/raw/manifest-by-sha.json
+54dc85099ca403158d009cc926ee248274de0ebc264c39c762593b477833ad62  $RT/published/raw/manifest-by-tag.json
+54dc85099ca403158d009cc926ee248274de0ebc264c39c762593b477833ad62  $RT/src/update-manifest.json
+git tree of the extracted archive vs tag: 0 differing paths

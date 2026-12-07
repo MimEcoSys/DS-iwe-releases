@@ -1,0 +1,26 @@
+v0.36.3: lines with the piped validator call in setup.sh: 1
+v0.38.7: lines with the piped validator call in setup.sh: 1
+v0.41.0: lines with the piped validator call in setup.sh: 1
+v0.42.2: lines with the piped validator call in setup.sh: 1
+v0.43.0: lines with the piped validator call in setup.sh: 1
+v0.43.1: lines with the piped validator call in setup.sh: 1
+-- first commit with that line --
+b0ead81f 2026-04-26 template-sync: propagate platform-space changes 2026-04-26
+-- pipefail in setup.sh of the release: 1 line(s); 'set' lines: 9:set -e 
+-- delivered places that tell the user or an agent to run setup.sh --validate --
+setup.sh:1803:            echo "Пропущено. Запустить позже: cd $TEMPLATE_DIR && bash setup.sh --validate"
+setup/validate-template.sh:8:#                         Used by setup.sh --validate as a delegate for structural checks.
+setup/validate-template.sh:68:    echo "  bash setup.sh --validate                              # env + структурные чеки (делегат)"
+docs/developer/release-audit-log.md:62:| v0.43.0 | **completed** | 2026-12-05 | 0 блокирующих; 1 существенная: обновление молча заменяет правки во вспомогательных файлах навыков без копии, страница вы
+docs/releases/0.43.1/README.md:13:- **Обновление с 0.42.2.** После него проверка установки `bash setup.sh --validate` снова проходит.
+docs/SETUP-GUIDE.md:352:bash FMT-exocortex-template/setup.sh --validate
+docs/SETUP-GUIDE.md:362:> **Подсказка:** `setup.sh --validate` проверяет ВСЕ категории сразу: env-конфиг, обязательные файлы, extensions, MCP-доступность.
+docs/SETUP-GUIDE.md:892:`/mcp` в Claude Code -- серверы должны быть Connected. Попроси: «Найди документы про принципы». Не работает? Запусти `bash FMT-exocortex-template/setup.sh --validate` -- покаже
+CONTRIBUTING.md:114:- **Test your changes** — run `bash setup.sh --validate` before submitting
+CONTRIBUTING.md:121:2. CI runs `setup.sh --validate` automatically
+CONTRIBUTING.md:152:bash setup.sh --validate
+scripts/tests/test_issue_leftover_scan.sh:4:# `setup.sh --validate` failed check [1/5] on the author names inside them. A deprecated path
+scripts/tests/smoke-test-fresh-install.sh:805:# === Test 8d: setup.sh --validate ищет .exocortex.env в WORKSPACE_DIR (баг 0.7.x) ===
+scripts/tests/smoke-test-fresh-install.sh:809:echo "[8d] setup.sh --validate проверяет WORKSPACE_DIR/.exocortex.env..."
+scripts/tests/smoke-test-fresh-install.sh:812:    pass "setup.sh --validate: .exocortex.env ищется в WORKSPACE_DIR (WP-273)"
+scripts/tests/smoke-test-fresh-install.sh:814:    fail "setup.sh --validate: .exocortex.env ищется только в SCRIPT_DIR (regression pre-WP-273)"

@@ -1,0 +1,78 @@
+English files that differ from v0.43.1: 613
+byte-equal to an OLDER Russian version (copied code, now stale): 13
+equal to no Russian version (translated or adapted by hand): 600
+stale since (month of the first missing Russian change): {'2026-10': 6, '2026-11': 6, '2026-12': 1}
+   .claude/hooks/secret-bypass-lib.sh: equals the Russian copy of 2026-10-05, replaced in Russian on 2026-12-01, 1 later change(s) missing
+   .claude/hooks/sql-pii-guard.sh: equals the Russian copy of 2026-09-10, replaced in Russian on 2026-11-04, 2 later change(s) missing
+   .claude/scripts/settings-merge-preview.py: equals the Russian copy of 2026-10-13, replaced in Russian on 2026-11-13, 2 later change(s) missing
+   .claude/settings.json: equals the Russian copy of 2026-10-16, replaced in Russian on 2026-11-09, 4 later change(s) missing
+   .claude/skills/skill-creator/assets/skill-scaffold-full.md: equals the Russian copy of 2026-06-16, replaced in Russian on 2026-10-26, 1 later change(s) missing
+   .claude/skills/skill-creator/assets/skill-scaffold-minimal.md: equals the Russian copy of 2026-06-16, replaced in Russian on 2026-10-26, 1 later change(s) missing
+   .claude/skills/skill-creator/scripts/scaffold-init.sh: equals the Russian copy of 2026-07-11, replaced in Russian on 2026-10-26, 1 later change(s) missing
+   .claude/skills/skill-creator/scripts/verify-skill.sh: equals the Russian copy of 2026-10-10, replaced in Russian on 2026-10-26, 2 later change(s) missing
+   .mcp.json: equals the Russian copy of 2026-07-29, replaced in Russian on 2026-11-01, 1 later change(s) missing
+   scripts/pre-commit-secret-scan.sh: equals the Russian copy of 2026-10-12, replaced in Russian on 2026-11-27, 1 later change(s) missing
+   seed/strategy/.githooks/pre-push: equals the Russian copy of 2026-11-25, replaced in Russian on 2026-11-25, 2 later change(s) missing
+   seed/strategy/scripts/ds-publish.sh: equals the Russian copy of 2026-10-15, replaced in Russian on 2026-10-26, 1 later change(s) missing
+== probes of 0.43.1 behaviour in the English programs (counts of lines) ==
+'kimi': ru update.sh=29 en update.sh=1 | ru guard=3 en guard=2
+'\.codex': ru update.sh=39 en update.sh=0 | ru guard=20 en guard=0
+'skills-pre-update': ru update.sh=0 en update.sh=0 | ru guard=0 en guard=0
+'IWE_SESSIONS_ROOT': ru update.sh=0 en update.sh=0 | ru guard=0 en guard=0
+'MC-sessions': ru update.sh=0 en update.sh=0 | ru guard=0 en guard=0
+ru scripts with IWE_SESSIONS_ROOT: 28 en: 5
+en has setup/install-kimi-guards.py: no; named in en release notes: 1
+== English README: install and update commands ==
+18:gh repo fork iwesys/IWE --clone
+20:bash setup.sh
+82:Your Modular Exocortex does not live in a single repository. It lives in a set of repositories with clear boundaries: code, domain knowledge, and personal data do not mix. `setup.sh` creates a mini
+138:| `setup.sh`, `update.sh`, `setup/`, `scripts/` | Installation, update, and platform service scripts | No |
+169:**Updates:** `bash update.sh` updates the platform and preserves your `extensions/`, `params.yaml`, and edits in `CLAUDE.md` (three-way merge).
+195:A: For a full installation with Claude Code, Claude Pro ($20/month) is recommended. For unconstrained work, you can upgrade to Claude Max (approximately $100/month). The minimal installation (`set
+222:A: No. The template is already configured. Installation runs via `setup.sh`. You interact with the agent in natural language.
+== English release notes, first lines ==
+# IWE 0.43.1: Fixes After 0.43
+
+**Summary.** This release contains fixes only. Update and rollback no longer lose your edits or leave agents without work: a copy is saved for any edited skill file, protective files are no longer written through a symlink into your personal files, an interrupted rollback now runs to completion, and a rollback to a release without Kimi checks stops in advance when Kimi checks are connected. Sessio
+
+**How to update.** Tell your Claude "update my exocortex", or run `bash update.sh` in the terminal from the template folder. Everything works immediately after the update.
+
+== English CHANGELOG head ==
+# Changelog
+
+## [Unreleased]
+## [0.43.1]
+## [0.43.0]
+## [0.42.2]
+## [0.42.1]
+## [0.42.0]
+## [0.41.11]
+## [0.41.10]
+## [0.41.9]
+## [0.41.8]
+commit   date                 manifest-version  files-changed  programs(*.sh,*.py)-changed
+24c25bd  2026-12-07T18:13:26Z  0.43.1  4  0
+98951b3  2026-12-06T16:54:03Z  0.43.0  2  0
+2228305  2026-12-05T18:27:27Z  0.43.0  2  0
+922c00e  2026-12-05T17:38:24Z  0.43.0  2  0
+482f7a1  2026-12-05T16:51:21Z  0.43.0  2  0
+7bf96e1  2026-12-05T13:35:23Z  0.43.0  7  0
+d9b4f5c  2026-12-03T14:31:20Z  0.42.2  24  0
+0707185  2026-12-03T10:47:58Z  0.42.2  2  0
+66a822b  2026-12-03T09:56:17Z  0.42.2  8  0
+d6bfaf4  2026-12-03T09:12:43Z  0.42.2  12  0
+d35b179  2026-12-03T06:29:51Z  0.42.2  3  0
+8a26743  2026-12-02T06:46:15Z  0.42.2  3  0
+c01c746  2026-12-01T16:28:37Z  0.42.2  3  0
+cfa3230  2026-12-01T13:29:48Z  0.42.2  3  0
+5d39721  2026-12-01T05:40:19Z  0.42.2  2  0
+54a8b71  2026-11-30T17:47:12Z  0.42.2  2  0
+4e55f24  2026-11-30T13:42:53Z  0.42.2  2  0
+07db0a2  2026-11-30T12:29:09Z  0.42.2  2  0
+96544e8  2026-11-28T14:20:22Z  0.42.2  2  0
+484568a  2026-11-28T07:05:24Z  0.42.2  2  0
+592f9f8  2026-11-28T06:37:25Z  0.42.2  2  0
+a576c35  2026-11-27T20:23:30Z  0.42.2  2  0
+-- last commit that changed any program file --
+51e45e5 2026-11-22T17:00:04Z
+-- program files delivered by the English manifest: 334
