@@ -1,0 +1,3 @@
+$ $VENV/bin/python scripts/tests/test-postman.py
+postman: все проверки прошли (9 групп)
+exit=0
