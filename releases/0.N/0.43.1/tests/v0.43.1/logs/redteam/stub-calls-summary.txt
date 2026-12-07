@@ -1,0 +1,4 @@
+stub calls after the isolation control (whole run):
+   1 stub claude
+  45 stub gh
+boundary-guard service-manager refusals recorded in fixtures: 0

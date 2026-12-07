@@ -1,0 +1,16 @@
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1
+setup.sh: 8b5f5859f65d = v0.43.1
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1
+workspace .claude/hooks/destructive-guard.sh: 18554787b299 = v0.43.1
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;
+sentinels: all 6 byte-identical
+installed manifest equals the tag's manifest: True
+manifest files: 943, missing: 0, different: 0
+deprecated files still present in the template folder: 1 of 47
+  LEFT scripts/tests/test_session_guard_unknown_flag.sh
+workspace .claude/hooks vs tag: same 42, different 0, absent 0

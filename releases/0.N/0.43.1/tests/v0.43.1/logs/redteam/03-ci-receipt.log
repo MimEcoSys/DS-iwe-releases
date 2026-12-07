@@ -1,0 +1,65 @@
+time (UTC): 2026-12-07T19:32:11Z
+== workflow runs with head_sha e01b3ff0: 6 ==
+  2026-12-07T18:10:11Z Notify Security Changelog                    event=push               branch=main                   sha=e01b3ff0 completed/success run=47887423923
+  2026-12-07T18:10:11Z Post-Release Adversarial Audit               event=push               branch=main                   sha=e01b3ff0 completed/success run=47887424334
+  2026-12-07T18:10:11Z Translate Sync (RU → EN)                     event=push               branch=main                   sha=e01b3ff0 completed/success run=47887423710
+  2026-12-07T18:10:11Z Validate Template                            event=push               branch=main                   sha=e01b3ff0 completed/success run=47887423855
+  2026-12-07T18:49:25Z Release                                      event=workflow_run       branch=main                   sha=e01b3ff0 completed/skipped run=47895154239
+  2026-12-07T18:58:10Z Release                                      event=workflow_run       branch=main                   sha=e01b3ff0 completed/success run=47896846239
+  totals: {'completed/success': 5, 'completed/skipped': 1}
+== newest 40 runs of the repository ==
+  2026-12-07T19:09:59Z Notify Template Update                       event=workflow_dispatch  branch=wp529-0431-notice      sha=80f54778 completed/cancelled run=47899158088
+  2026-12-07T19:09:15Z Notify Template Update                       event=workflow_dispatch  branch=wp529-0431-notice      sha=80f54778 completed/success run=47899011705
+  2026-12-07T18:58:10Z Release                                      event=workflow_run       branch=main                   sha=e01b3ff0 completed/success run=47896846239
+  2026-12-07T18:49:25Z Release                                      event=workflow_run       branch=main                   sha=e01b3ff0 completed/skipped run=47895154239
+  2026-12-07T18:10:11Z Post-Release Adversarial Audit               event=push               branch=main                   sha=e01b3ff0 completed/success run=47887424334
+  2026-12-07T18:10:11Z Notify Security Changelog                    event=push               branch=main                   sha=e01b3ff0 completed/success run=47887423923
+  2026-12-07T18:10:11Z Validate Template                            event=push               branch=main                   sha=e01b3ff0 completed/success run=47887423855
+  2026-12-07T18:10:11Z Translate Sync (RU → EN)                     event=push               branch=main                   sha=e01b3ff0 completed/success run=47887423710
+  2026-12-07T16:50:56Z Author Source Gate                           event=pull_request       branch=release/v0.43.1        sha=f189c185 completed/failure run=47871483787
+  2026-12-07T16:50:56Z Validate Template                            event=pull_request       branch=release/v0.43.1        sha=f189c185 completed/success run=47871483505
+  2026-12-07T16:50:56Z Changelog Gate                               event=pull_request       branch=release/v0.43.1        sha=f189c185 completed/success run=47871482698
+  2026-12-07T16:50:55Z Attestation — compute digest (diagnostic)    event=pull_request       branch=release/v0.43.1        sha=f189c185 completed/success run=47871481818
+  2026-12-07T16:50:51Z Release Candidate                            event=workflow_dispatch  branch=main                   sha=c904e7c7 completed/failure run=47871467067
+  2026-12-07T15:55:30Z Release Watchdog                             event=schedule           branch=main                   sha=c904e7c7 completed/success run=47860003592
+  2026-12-07T15:51:08Z Notify Template Update                       event=schedule           branch=main                   sha=c904e7c7 completed/success run=47859119176
+  2026-12-07T14:38:22Z Validate Template                            event=pull_request       branch=release/v0.43.1        sha=910833f6 completed/success run=47844293963
+  2026-12-07T14:38:22Z Attestation — compute digest (diagnostic)    event=pull_request       branch=release/v0.43.1        sha=910833f6 completed/success run=47844293668
+  2026-12-07T14:38:22Z Author Source Gate                           event=pull_request       branch=release/v0.43.1        sha=910833f6 completed/failure run=47844293652
+  2026-12-07T14:38:22Z Changelog Gate                               event=pull_request       branch=release/v0.43.1        sha=910833f6 completed/success run=47844293587
+  2026-12-07T14:38:18Z Release Candidate                            event=workflow_dispatch  branch=main                   sha=c904e7c7 completed/success run=47844280664
+  2026-12-07T12:52:33Z Release Candidate                            event=workflow_dispatch  branch=main                   sha=c904e7c7 completed/failure run=47824564060
+  2026-12-07T11:45:35Z Release                                      event=workflow_run       branch=main                   sha=c904e7c7 completed/skipped run=47813254281
+  2026-12-07T11:08:20Z Validate Template                            event=schedule           branch=main                   sha=c904e7c7 completed/success run=47807050475
+  2026-12-07T09:24:26Z IWE Cloud Scheduler (базовый)                event=schedule           branch=main                   sha=c904e7c7 completed/success run=47789617080
+  2026-12-07T07:44:28Z Changelog Gate                               event=pull_request       branch=release/v0.43.1        sha=2b9f18ca completed/success run=47774282965
+  2026-12-07T07:44:28Z Author Source Gate                           event=pull_request       branch=release/v0.43.1        sha=2b9f18ca completed/failure run=47774282940
+  2026-12-07T07:44:28Z Validate Template                            event=pull_request       branch=release/v0.43.1        sha=2b9f18ca completed/success run=47774282906
+  2026-12-07T07:44:28Z Attestation — compute digest (diagnostic)    event=pull_request       branch=release/v0.43.1        sha=2b9f18ca completed/success run=47774282868
+  2026-12-07T07:38:49Z Attestation — compute digest (diagnostic)    event=pull_request       branch=release/v0.43.1        sha=50868962 completed/success run=47773507340
+  2026-12-07T07:38:49Z Validate Template                            event=pull_request       branch=release/v0.43.1        sha=50868962 completed/success run=47773507257
+  2026-12-07T07:38:49Z Author Source Gate                           event=pull_request       branch=release/v0.43.1        sha=50868962 completed/failure run=47773507122
+  2026-12-07T07:38:49Z Changelog Gate                               event=pull_request       branch=release/v0.43.1        sha=50868962 completed/success run=47773507116
+  2026-12-07T07:10:18Z Release Candidate                            event=workflow_dispatch  branch=main                   sha=c904e7c7 completed/success run=47769654847
+  2026-12-07T07:10:13Z Validate Template                            event=pull_request       branch=release/v0.43.1        sha=68bc847a completed/success run=47769642561
+  2026-12-07T07:10:13Z Attestation — compute digest (diagnostic)    event=pull_request       branch=release/v0.43.1        sha=68bc847a completed/success run=47769642523
+  2026-12-07T07:10:13Z Author Source Gate                           event=pull_request       branch=release/v0.43.1        sha=68bc847a completed/failure run=47769642477
+  2026-12-07T07:10:13Z Changelog Gate                               event=pull_request       branch=release/v0.43.1        sha=68bc847a completed/success run=47769642459
+  2026-12-07T06:41:57Z Author Source Gate                           event=pull_request       branch=release/v0.43.1        sha=1202dcfd completed/failure run=47765835331
+  2026-12-07T06:41:57Z Changelog Gate                               event=pull_request       branch=release/v0.43.1        sha=1202dcfd completed/success run=47765835256
+  2026-12-07T06:41:57Z Validate Template                            event=pull_request       branch=release/v0.43.1        sha=1202dcfd completed/success run=47765834955
+47871467067 job next-rc success 2026-12-07T16:50:55Z 2026-12-07T16:51:14Z
+47871467067 job cut skipped 2026-12-07T16:50:52Z 2026-12-07T16:50:52Z
+47871467067 job upgrade-from-release (ubuntu-latest, latest) success 2026-12-07T16:51:18Z 2026-12-07T16:53:23Z
+    step 4 Install dependencies (macOS) skipped
+47871467067 job upgrade-from-release (macos-latest, v0.36.3) success 2026-12-07T16:51:18Z 2026-12-07T17:00:15Z
+    step 3 Install dependencies (Linux) skipped
+47871467067 job upgrade-from-release (macos-latest, latest) cancelled 2026-12-07T16:51:15Z 2026-12-07T17:06:18Z
+47871467067 job upgrade-from-release (ubuntu-latest, v0.36.3) success 2026-12-07T16:51:18Z 2026-12-07T16:55:34Z
+    step 4 Install dependencies (macOS) skipped
+47871467067 
+47896846239 job release success 2026-12-07T18:58:12Z 2026-12-07T18:58:23Z
+47896846239 
+47887424334 job create-audit-issue success 2026-12-07T18:10:14Z 2026-12-07T18:10:23Z
+    step 5 Create or update audit reminder issue skipped
+47887424334 

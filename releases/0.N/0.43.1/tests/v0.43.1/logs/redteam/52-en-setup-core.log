@@ -1,0 +1,152 @@
+[harness] 2026-12-07T19:29:55Z English distribution iwesys/IWE @ 24c25bd: bash setup.sh --core
+==========================================
+  Exocortex Setup v0.7.0 (core)
+==========================================
+
+Template: $RT/fx/en/IWE
+
+Checking prerequisites...
+  ✓ Git: $RT/stubs/git
+  ✓ Git identity: set
+  ✓ jq: /usr/bin/jq
+
+  --core mode: only required dependencies are checked (git).
+  GitHub CLI, Node.js, Claude Code — not required.
+
+  [CI] GITHUB_USER=smoke-test WORKSPACE_DIR=$RT/fx/en
+
+Configuration:
+  GitHub user:    smoke-test
+  Workspace:      $RT/fx/en
+  Mode:           core (offline)
+  Home dir:       $RT/fx/en
+  Project slug:   -private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-en
+
+  Configuration saved to $RT/fx/en/.exocortex.env
+
+[1/6] Building generated runtime...
+  === build-runtime ===
+    Template: $RT/fx/en/IWE
+    Workspace: $RT/fx/en
+    Env file: $RT/fx/en/.exocortex.env
+    Runtime: $RT/fx/en/.iwe-runtime
+  
+    ⚠ params.yaml was absent from $RT/fx/en — seeded with template values. Your previous settings in it have NOT been restored.
+  ✓ runtime: 25 files in $RT/fx/en/.iwe-runtime/
+  ✓ workspace: 2 files updated / 2 checked
+    Build hash: 24478a048344835b...
+    FMT version: 0.43.1
+  Pre-commit hook enabled (.githooks/)
+[2/6] Installing CLAUDE.md + AGENTS.md...
+  Copied CLAUDE.md (+ merge base) and AGENTS.md (substituted)
+[3/6] Installing memory...
+  Copied to $RT/fx/en/.claude/projects/-private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-en/memory
+  Symlink: $RT/fx/en/memory → $RT/fx/en/.claude/projects/-private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-en/memory
+[4/6] Claude settings... skipped (core mode)
+[4b] Installing skills, hooks, rules, rules-lazy, lib, bin, config, detectors, scripts, styles...
+  ✓ .claude/skills/ → $RT/fx/en/.claude/skills/
+  ✓ .claude/hooks/ → $RT/fx/en/.claude/hooks/
+  ✓ .claude/rules/ → $RT/fx/en/.claude/rules/
+  ✓ .claude/rules-lazy/ → $RT/fx/en/.claude/rules-lazy/
+  ✓ .claude/lib/ → $RT/fx/en/.claude/lib/
+  ✓ .claude/bin/ → $RT/fx/en/.claude/bin/
+  ✓ .claude/config/ → $RT/fx/en/.claude/config/
+  ✓ .claude/detectors/ → $RT/fx/en/.claude/detectors/
+  ✓ .claude/scripts/ → $RT/fx/en/.claude/scripts/
+  ✓ .claude/agents/ → $RT/fx/en/.claude/agents/
+  ✓ .claude/styles/ → $RT/fx/en/.claude/styles/
+  ✓ .claude/templates/ → $RT/fx/en/.claude/templates/
+  ✓ .claude/settings.json
+  ✓ .claude/capture-config.sh.example
+  ✓ .claude/parity-contract.yaml
+  ✓ .claude/process-pattern-catalog.yaml
+  ✓ .claude/rules-registry.yaml
+  ✓ .claude/runtime-overlay.yaml
+  ✓ .claude/skills-catalog.yaml
+  ✓ .claude/sync-manifest.yaml
+[4c] Configuring .mcp.json...
+  ✓ $RT/fx/en/.mcp.json → iwe-knowledge (browser OAuth, tier=T1)
+[4d] Installing IWE environment variables...
+    ✓ $RT/fx/en/.iwe-paths written (workspace=$RT/fx/en)
+    ✓ $RT/fx/en/.zshenv → sources $WORKSPACE_DIR/.iwe-paths
+    ✓ $RT/fx/en/.bashrc → sources $WORKSPACE_DIR/.iwe-paths
+  ℹ  Restart shell or run: source $RT/fx/en/.zshenv
+[4f] Regenerating hot-files.list...
+  generate-hot-files-list: wrote 5 file(s) to $RT/fx/en/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+[5/6] Automation... skipped (core mode)
+[6/6] Setting up DS-strategy...
+[6a] executor-catalog.yaml... skipped (core mode, no agent for routing)
+Initialized empty Git repository in $RT/fx/en/DS-strategy/.git/
+[main (root-commit) 6310fc5] Initial exocortex: DS-strategy governance hub
+ 37 files changed, 10180 insertions(+)
+ create mode 100755 .githooks/pre-commit
+ create mode 100755 .githooks/pre-push
+ create mode 100644 exocortex/agent-fault-profile/.gitignore
+ create mode 100755 scripts/agent_fault_remind.py
+ create mode 100755 scripts/agent_fault_remind.sh
+ create mode 100755 scripts/day-open-bottleneck-patch.sh
+ create mode 100755 scripts/day-open-budget-patch.py
+ create mode 100755 scripts/day-open-checks-runner.sh
+ create mode 100755 scripts/day-open-close-error-patch.py
+ create mode 100755 scripts/day-open-hooks-runner.sh
+ create mode 100755 scripts/day-open-ledger-render-patch.py
+ create mode 100755 scripts/day-open-llm-fill.py
+ create mode 100755 scripts/day-open-multiplier-backfill-patch.py
+ create mode 100755 scripts/day-open-pipeline.sh
+ create mode 100755 scripts/day-open-priorities-patch.py
+ create mode 100755 scripts/day-open-scaffold.sh
+ create mode 100755 scripts/day-open-version-check-patch.py
+ create mode 100755 scripts/ds-publish.sh
+ create mode 100755 scripts/generate-executor-catalog.py
+ create mode 100755 scripts/install-hooks.sh
+ create mode 100755 scripts/isolate-push.sh
+ create mode 100755 scripts/iwe_checklist_memory.py
+ create mode 100755 scripts/ledger-append.sh
+ create mode 100755 scripts/lib/common.sh
+ create mode 100755 scripts/lib/day-open-hooks.sh
+ create mode 100755 scripts/lib/find-python3.sh
+ create mode 100755 scripts/lib/ledger-path.sh
+ create mode 100755 scripts/lib/ledger-publish-kick.sh
+ create mode 100644 scripts/lib/ledger_path.py
+ create mode 100755 scripts/lib/network-wait.sh
+ create mode 100755 scripts/lib/notification-render.sh
+ create mode 100755 scripts/lib/publish-gate.sh
+ create mode 100755 scripts/lib/telegram.sh
+ create mode 100644 scripts/lib/wp_inbox.py
+ create mode 100755 scripts/llm-proxy-launcher.sh
+ create mode 100755 scripts/sync_feedback_to_memory.py
+ create mode 100755 scripts/update-derived-snapshot.py
+  Pre-commit hook enabled (.githooks/)
+  Local repository created. To publish to GitHub:
+    cd $RT/fx/en/DS-strategy && gh repo create smoke-test/DS-strategy --private --source=. --push
+[7/7] Installing Base repos (ZP, FPF, SPF)...
+  skipped (core mode)
+[8/8] Enabling Knowledge Extractor feeders...
+  skipped (core mode)
+
+==========================================
+  Setup Complete! (core)
+==========================================
+
+Verify installation:
+  ✓ CLAUDE.md:   $RT/fx/en/CLAUDE.md
+  ✓ Memory:      $RT/fx/en/.claude/projects/-private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-en/memory/ (32 files)
+  ✓ Symlink:     $RT/fx/en/memory → $RT/fx/en/.claude/projects/-private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-en/memory
+  ✓ DS-strategy: $RT/fx/en/DS-strategy/
+  ✓ Template:    $RT/fx/en/IWE/
+
+Next steps:
+  1. cd $RT/fx/en
+  2. Launch your AI CLI (Claude Code, Codex, Aider, Continue.dev, etc.)
+  3. Say: 'Let's run the first strategic session'
+
+Developer onboarding (T4+) — single entry point:
+  cat docs/developer/README.md
+
+Update from upstream:
+  cd $RT/fx/en/IWE && bash update.sh
+
+Personal (PD-*) and service (MC-*) repositories (WP-526/WP-527):
+  created on demand, not at install time — see README.md § '5 repository families'
+
+[harness] exit code: 0

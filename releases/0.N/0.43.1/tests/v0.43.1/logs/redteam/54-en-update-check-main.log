@@ -1,0 +1,45 @@
+[harness] 2026-12-07T19:30:08Z English install: IWE_UPDATE_CHANNEL=main bash update.sh --check (real GitHub)
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Repo: $RT/fx/en/IWE
+
+  Delivery snapshot: 24c25bd09483
+[0] Checking update.sh...
+  update.sh is up to date.
+
+[1] Fetching manifest...
+  Installed version: 0.43.1
+  Upstream version: 0.43.1
+
+[2] Comparing files...
+
+
+==========================================
+  Exocortex updates (v0.43.1)
+==========================================
+
+In addition to the files listed above, a normal run (without --check) also writes to the following locations. These are potential overwrite zones; the preview does not produce a per-file forecast for them (issue #350):
+  • $RT/fx/en/.claude/ — working copies of skills, hooks, rules
+  • $RT/fx/en/.claude/projects/-private-tmp-claude-501-s-439446954419-scratchpad-released-redteam-fx-en/memory — working copies of memory files
+  • $RT/fx/en/.iwe-runtime/ — rebuilt entirely from the template
+  • $RT/fx/en/.exocortex.env, $RT/fx/en/IWE/.claude.md.base, $RT/fx/en/IWE/update-manifest.json
+  • $RT/fx/en/.claude.md.base and $RT/fx/en/.claude.md.delivered — CLAUDE.md merge base and delivered-copy hash record
+  • $RT/fx/en/.memory-deployed.tsv — record of memory versions that are installed and unchanged (update.sh uses this to distinguish an untouched copy from a modified one)
+  • $RT/fx/en/.iwe-paths and $RT/fx/en/.zshenv — regeneratable path environment
+  • local core.hooksPath in git repositories with .githooks under $RT/fx/en
+  • $RT/fx/en/DS-strategy/scripts/install-hooks.sh — platform hooks installer
+  • $RT/fx/en/DS-strategy/.githooks/pre-commit and pre-push — platform hooks
+  • $RT/fx/en/DS-strategy/scripts/update-derived-snapshot.py — derived snapshot updater
+  • $RT/fx/en/DS-strategy/scripts/generate-executor-catalog.py — executor catalog generator
+  • $RT/fx/en/DS-strategy/scripts/executor-catalog.yaml — executor catalog
+  • $RT/fx/en/DS-strategy/scripts/ds-publish.sh — nightly role commit publisher (written only if the file does not exist; an existing file is not modified)
+  • $RT/fx/en/DS-strategy/exocortex/agent-fault-profile/ — migration and permissions for an existing private database only; a missing profile is not created
+    scripts/day-open-llm-fill.py is no longer delivered here (WP-485 Phase 17) — Day Open runs its copy of the template via $IWE_SCRIPTS.
+    Symlink paths block backfill. Differing installer/hooks are saved to .git/hook-backups/ and replaced.
+    Snapshot updater/executor-catalog generator: resolution is by content (like memory/*), not by git status — a local edit does not block the rest of the update, only these files; executor-catalog.yaml is a generated file and is replaced when content diverges.
+  Working copy divergence from the template is fixed independently of the lists above.
+
+  ℹ --check mode: repair-pass skipped (it may fix the workspace; run without --check).
+✓ Everything is up to date. No updates. (747 files checked)
+[harness] exit code: 0

@@ -1,0 +1,84 @@
+[harness] English install: bash setup.sh --validate
+==========================================
+  Exocortex Validate v0.7.0
+==========================================
+
+[1/4] Env config... ✓ .exocortex.env found ($RT/fx/en/.exocortex.env)
+[2/4] Files...
+  ✓ CLAUDE.md
+  ✓ memory/MEMORY.md
+  ✓ memory/protocol-open.md
+  ✓ memory/protocol-close.md
+  ✓ memory/protocol-work.md
+  ✓ memory/navigation.md
+  ✓ memory/roles.md
+[3/4] Extensions...
+  ✓ extensions/ (19 files)
+  ✓ params.yaml.example (parameter sample)
+[4/4] MCP accessibility...
+  MCP connects via claude.ai/settings/connectors
+  Verify with /mcp in Claude Code
+
+[5/5] Structural invariants (delegate → validate-template.sh --mode=installed)...
+  === Validating: $RT/fx/en/IWE (mode=installed) ===
+  [1/5] Author-specific content... FAIL
+    Found 'PACK-MIM' (global) in 2 locations:
+  $RT/fx/en/IWE/seed/ZP/hierarchy.md:52:| **Pack** | = second principles | PACK-digital-platform, PACK-MIM |
+  $RT/fx/en/IWE/seed/SPF/spec/SPF.SPEC.001-entity-coding.md:146:| `MIM` | Engineering Managers Workshop | Pack | PACK-MIM/ |
+    Found 'DS-Knowledge-Index' (global) in 8 locations:
+  $RT/fx/en/IWE/memory/protocol-work.md:212:| Prepared piece | `DS-Knowledge-Index` status: draft | 14 days | post (published) / archive |
+  $RT/fx/en/IWE/memory/protocol-work.md:214:> **Draft ≠ Prepared piece.** Draft is personal (DS-strategy). Prepared piece is public (DS-Knowledge-Index).
+  $RT/fx/en/IWE/roles/strategist/prompts/week-review.md:61:For this run, the wrapper script has already opened the service guard session (`week-review`, scope `current/`) and will close it automatically. Do not open your own session (`session-guard.sh open`): it is denied on a frozen directory, and the guard rejects a fabricated `--wp` value. In the governance repository, modify and commit only files under `current/`; the club post (Step 6) belongs to the Knowledge Index repository (`DS-Knowledge-Index`), not governance, and is not covered by this session. Do not bypass a guard rejection (`--force`, `--no-verify`, editing hooks): include the exact rejection text verbatim in the final response. The wrapper script verifies that the weekly report was pushed to the server and will alert the owner if it was not.
+    Found 'DS-ai-systems' (global) in 5 locations:
+  $RT/fx/en/IWE/docs/learning-path/04-repositories.md:14:| **DS** | instrument / governance / surface | Derived from Pack | No | DS-strategy, DS-ai-systems |
+  $RT/fx/en/IWE/docs/learning-path/04-repositories.md:29:| **instrument** | Code, bots, agents, MCP | DS-ai-systems, DS-aist-bot | When building a system based on a Pack |
+  $RT/fx/en/IWE/docs/learning-path/04-repositories.md:83:| `DS-` | DS | DS-ai-systems, DS-strategy |
+    Found 'DS-my-strategy' (global) in 1 locations:
+  $RT/fx/en/IWE/seed/SPF/process/03-distinctions-work.md:119:**Two modes, by pack scale** (see `SPF.SPEC.003` § Size limit for domain knowledge files — reconciled 2026-07-18, drift found in PACK-digital-platform: `DS-my-strategy/inbox/bugs/drift-2026-07-18-dpd-numbering-collisions.md`):
+    Found 'tsekh' (global) in 4 locations:
+  $RT/fx/en/IWE/setup.sh:1069:    echo "  ⚠ python3 >= 3.10 with PyYAML not found — calendar, World feed, WP review, and core scripts (artifactor.py, session-dispatcher-tsekh.py) will fail with an explicit dependency error."
+  $RT/fx/en/IWE/generate-manifest.sh:70:    "scripts/session-dispatcher-tsekh.py"       # no references from any delivered artifact
+  $RT/fx/en/IWE/scripts/kimi-peer-adapter.sh:118:# (live crash on the Linux host "Tsekh" -- fgetattrlist is a macOS-only
+    Found 'DS-ecosystem-development' (global) in 5 locations:
+  $RT/fx/en/IWE/docs/learning-path/02-architecture.md:24:- `DS-ecosystem-development/11-platform-contours.md` — full architectural model (ecosystem governance repository, created locally on deployment, not published to GitHub)
+  $RT/fx/en/IWE/docs/learning-path/09-platform.md:84:- `DS-ecosystem-development/PROCESSES.md` — all scenarios (ecosystem governance repository, created locally during deployment, not published to GitHub)
+  $RT/fx/en/IWE/docs/learning-path/04-repositories.md:28:| **governance** | Plans, strategy, coordination | DS-strategy, DS-ecosystem-development (local) | During setup (DS-strategy — automatically) |
+    Found 'tseren' (global) in 1 locations:
+  $RT/fx/en/IWE/docs/learning-path/05-daily-work.md:97:**4 user roles** (Tseren in his own IWE):
+  [2/5] Hardcoded /Users/ or C:\Users\ paths... SKIP (installed mode — path substituted setup'by)
+  [3/5] Hardcoded /opt/homebrew paths... SKIP (installed mode — CLAUDE_PATH can be /opt/homebrew/...)
+  [4/5] MEMORY.md is skeleton... SKIP (installed mode — MEMORY is populated by work)
+  [5/5] Required files... 
+    MISSING: ONTOLOGY.md
+  [6/6] Hardcoded script paths in protocols/skills... FAIL
+    Must be $IWE_SCRIPTS / $IWE_ROLES (or ${IWE_SCRIPTS:-$HOME/IWE/scripts} for inline-commands):
+  --- Pattern: IWE/scripts ---
+  $RT/fx/en/IWE/memory/protocol-open.md:46:python3 "${IWE_SCRIPTS:-$HOME/IWE/scripts}/artifactor.py" "$REQUEST"
+  $RT/fx/en/IWE/memory/dry-run-contract.md:114:${IWE_SCRIPTS:-$HOME/IWE/scripts}/day-close-prepare.sh # absolute (non-static — actual nested
+  $RT/fx/en/IWE/.claude/skills/local-llm/SKILL.md:100:PY3="$(bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/lib/find-python3.sh")" && "$PY3" "$BUNDLE/model-monitor.py"    # digest of trending models not yet in the catalog
+  $RT/fx/en/IWE/.claude/skills/peer-conversation/SKILL.md:247:IWE_AGENT=claude-code bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/session-guard.sh" open \
+  $RT/fx/en/IWE/.claude/skills/peer-conversation/SKILL.md:252:> **Do not hard-code `~/IWE/scripts/session-guard.sh`.** The peer session 2026-07-31-16-wp484-new-order-cutover initially introduced such a hard-code following the pattern from `day-close/SKILL.md`, but a cold Review found that for a typical Template user `setup.sh` does NOT copy the root `scripts/` directory — only the scripts directory inside the Template exists, and `${IWE_SCRIPTS:-...}` resolves there intentionally (issue #266, commit `835d5ea` — that same hard-code was already fixed once with this fallback). The hard-code in `day-close/SKILL.md` is undocumented debt waiting for the same breakage at Promotion, not a pattern to copy. For author-mode the divergence is real (the FMT copy of `session-guard.sh` is behind the root copy by the WP-484 Thread 1 fixes) — but it is fixed by syncing `template-sync.sh` (with a separate pilot approval, S-33) or a personal edit to `~/.iwe-paths`, not by hard-coding a file that is promoted to all Template users.
+  $RT/fx/en/IWE/.claude/skills/peer-conversation/SKILL.md:1176:IWE_AGENT=claude-code bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/session-guard.sh" close --agent claude-code 2>&1 || \
+  $RT/fx/en/IWE/.claude/skills/day-close/SKILL.md:57:**2f.** WeekReport — first run `bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/week-report-ensure.sh"` (issue #886: creates the paired skeleton `WeekReport W{N} YYYY-MM-DD.md` if the file does not yet exist, and leaves it untouched if it does), then: add `<details><summary><b>Results {Day} {Date}</b></summary>` **before** previous results (reverse chronology).
+  $RT/fx/en/IWE/.claude/skills/audit-installation/SKILL.md:242:   if [ -d "${IWE_SCRIPTS:-$HOME/IWE/scripts}" ]; then
+  $RT/fx/en/IWE/.claude/skills/audit-installation/SKILL.md:243:       AUDIT_LOG_DIR="${IWE_SCRIPTS:-$HOME/IWE/scripts}"
+  $RT/fx/en/IWE/.claude/skills/kimi-peer-writer/SKILL.md:69:The same check that `~/.kimi-code/skills/session-open/SKILL.md` already performs for standalone Kimi Sessions (Phase 33, 31.07) — before this fix, Kimi-writer peer sessions had NO check that the Session was opened legitimately (the same class of gap as Phase 28). The Script is provided by the Template; call it using the path convention (HD #566 — only the hardcoded `$HOME/IWE/scripts/...` was phantom; the Script itself exists and is in the Manifest):
+  $RT/fx/en/IWE/.claude/skills/kimi-peer-writer/SKILL.md:72:bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/kimi-standalone-preflight.sh"
+  $RT/fx/en/IWE/.claude/skills/kimi-peer-writer/SKILL.md:75:- Exit ≠ 0 (`ERROR: Kimi standalone session is NOT OPEN`) → **STOP.** Do not proceed to Step 0b, do not open WP Gate, do not create `meta.yaml`/`00-writer.md`, do not touch files. Show the pilot the open command from the Script's stderr (`bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/session-guard.sh" open --wp WP-N --task "..." --agent kimi`) and wait until the Session is opened explicitly.
+  $RT/fx/en/IWE/.claude/skills/artifactor/SKILL.md:95:S="${IWE_SCRIPTS:-$HOME/IWE/scripts}"
+  $RT/fx/en/IWE/.claude/skills/month-close/SKILL.md:72:**1d. Monthly drift.** `bash ${IWE_SCRIPTS:-$HOME/IWE/scripts}/iwe-drift.sh` → identify pairs where lag grew over the month.
+  $RT/fx/en/IWE/.claude/skills/month-close/SKILL.md:79:bash ${IWE_SCRIPTS:-$HOME/IWE/scripts}/memory-health.sh
+  $RT/fx/en/IWE/.claude/skills/month-close/SKILL.md:80:bash ${IWE_SCRIPTS:-$HOME/IWE/scripts}/memory-bleed.sh
+  $RT/fx/en/IWE/.claude/skills/month-close/SKILL.md:125:**Special status of M6 (decommission):** the answer is a list of T-actions for transitioning to dormant/archived. Before the question, the agent runs `bash ${IWE_SCRIPTS:-$HOME/IWE/scripts}/iwe-drift.sh` + reads `sync-manifest.yaml § activity_checks:` → presents candidates.
+  $RT/fx/en/IWE/.claude/skills/month-close/SKILL.md:143:2. Actual frequency over 3 windows: `bash ${IWE_SCRIPTS:-$HOME/IWE/scripts}/iwe-drift.sh --activity` → counter.
+  $RT/fx/en/IWE/.claude/skills/week-close/SKILL.md:133:S="${IWE_SCRIPTS:-$HOME/IWE/scripts}"
+  [7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+    WARN: hook agent-trace-recorder.sh is not mentioned in settings.json (may be dead code or a direct call)
+    WARN: hook secret-bypass-lib.sh is not mentioned in settings.json (may be dead code or a direct call)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — user memory may contain historical quotes)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  
+  === VALIDATION FAILED ===
+
+✓ Validation passed
+[harness] exit code: 0

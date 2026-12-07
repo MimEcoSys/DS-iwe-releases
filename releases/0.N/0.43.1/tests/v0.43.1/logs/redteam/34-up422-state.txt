@@ -1,0 +1,28 @@
+manifest version: 0.43.1
+update.sh: 16bafc40474e = v0.43.1
+setup.sh: 8b5f5859f65d = v0.43.1
+DS-strategy/.githooks/pre-commit: ad0d8f6d6c92 = v0.43.0, v0.43.1
+DS-strategy/.githooks/pre-push: 27c421428475 = v0.43.0, v0.43.1
+workspace .claude/hooks/destructive-guard.sh: 18554787b299 = v0.43.1
+inbox gate program delivered: yes
+Kimi adapter in the workspace: yes
+markers: 
+skill copies:    1 .backups/skills-pre-update/<run>/day-open/day-open-details.md;
+sentinels: all 6 byte-identical
+installed manifest equals the tag's manifest: True
+manifest files: 943, missing: 0, different: 0
+deprecated files still present in the template folder: 13 of 47
+  LEFT scripts/tests/test_session_guard_unknown_flag.sh
+  LEFT docs/RELEASE-PROCESS.md
+  LEFT docs/release-audit-log.md
+  LEFT docs/BRANCH-PROTECTION-EMERGENCY.md
+  LEFT docs/SCRIPT-PROMOTION.md
+  LEFT docs/maintaining-skills.md
+  LEFT scripts/test-session-guard-yaml-task-escaping.sh
+  LEFT scripts/test-route-task.sh
+  LEFT scripts/test_external_tracker.py
+  LEFT scripts/test_archive_cadence_sweep.py
+workspace .claude/hooks vs tag: same 42, different 0, absent 0
+backup of the edited skill file:
+dffbed3cce01a3ba3467bf10ecbe3bda16fb4ce0c492c29f2678641cd7c6a45e  $RT/fx/up422/.backups/skills-pre-update/20261207T192050Z-55181/day-open/day-open-details.md
+dffbed3cce01a3ba3467bf10ecbe3bda16fb4ce0c492c29f2678641cd7c6a45e  $RT/fx/up422/.claude/skills/day-open/day-open-details.md

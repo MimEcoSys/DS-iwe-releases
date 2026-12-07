@@ -1,0 +1,58 @@
+time (UTC): 2026-12-07T19:39:11Z
+== remote refs (git ls-remote, anonymous) ==
+e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b	refs/heads/main
+2e4fb06dd4389226f3edaa7744827082357d6297	refs/heads/release/v0.40.2
+2443fc095f3f8f75d81d5944f68e901891d5bc9c	refs/heads/release/v0.41.0
+faeb4fc87b403d0d643ce0dd16c1b74605e4a342	refs/heads/release/v0.41.1
+9fae98182e74505ce5a01dc517c047fd70979d33	refs/heads/release/v0.41.10
+c241fc3c9a220b09de28465af544b00f25362634	refs/heads/release/v0.41.11
+ad50fc584683385f16bd4870ed9815c65eed9450	refs/heads/release/v0.41.2
+c1d3d92f92c034e32975b0de96f9f07982aba393	refs/heads/release/v0.41.3
+b1cabbd7c7eadc725f24c74b1d2c0f73c4471b47	refs/heads/release/v0.41.4
+9c6ae1abcbf7f15c9da1c75d0923edc054c98c03	refs/heads/release/v0.41.8
+82dc62a712accb9ac74f45b9c37e87cb8c66254e	refs/heads/release/v0.41.9
+aaed1384ef772640288f08da3bd43332eeaecc18	refs/heads/release/v0.42.0
+b67766fc6b0019da366341e87f7afe719d8feaac	refs/heads/release/v0.42.1
+bdb255d3b6e28e1aa40b2f19032afd3d434f7f1c	refs/heads/release/v0.42.2
+c0bc2864793a597e242376ca03efa377427ac40b	refs/heads/release/v0.43.0
+f189c1858fe5fa3d31aa52d495fc13118a539a82	refs/heads/release/v0.43.1
+e9f619396b9fe9bf19e25f292a3dbdb47942ae55	refs/tags/v0.42.2
+58b4dee1ebdf4feb174cb31a14b7cbe82c533ef4	refs/tags/v0.43.0
+efc5b2ec2e5e61ae84f7d5aecf33679d0850a436	refs/tags/v0.43.1
+e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b	refs/tags/v0.43.1^{}
+01657822d3fd1466ab6f619d1aad25f4da9605d3	refs/tags/v0.43.1-rc.1
+b5f607298d1b1d5b7f997f79a0737aa3b364091f	refs/tags/v0.43.1-rc.1^{}
+4727b75eb24a9569f807349933c97e5a25cced7c	refs/tags/v0.43.1-rc.2
+68bc847a4903948c5eef2ff2a9abec3f1f920742	refs/tags/v0.43.1-rc.2^{}
+5f501c0a8c09682654a8396fad38df7d7e174b17	refs/tags/v0.43.1-rc.3
+2b9f18caba3f5ba7daac4c3761256b6217d4909f	refs/tags/v0.43.1-rc.3^{}
+b85614381acbaf5f7d3c0e0bf832f69834d182a2	refs/tags/v0.43.1-rc.4
+910833f6f1f7d95eac466ecc595167363d704892	refs/tags/v0.43.1-rc.4^{}
+0eb7d527e4cffd287c802403ad4973ce67b2341e	refs/tags/v0.43.1-rc.5
+f189c1858fe5fa3d31aa52d495fc13118a539a82	refs/tags/v0.43.1-rc.5^{}
+== local clone (fetched) ==
+v0.43.1 -> commit e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b tree 94b31e21c213481700b6a215fdcfa7293d58fc0b type tag
+v0.43.1-rc.5 -> commit f189c1858fe5fa3d31aa52d495fc13118a539a82 tree 94b31e21c213481700b6a215fdcfa7293d58fc0b type tag
+v0.43.0 -> commit 24dc1dfd9ce9af058a44780402f4a79886e43d75 tree 956e6793efdcddb97c7c414d1bf7c1476ec25b9b type tag
+origin/main -> commit e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b tree 94b31e21c213481700b6a215fdcfa7293d58fc0b type commit
+diff v0.43.1-rc.5..v0.43.1 (files): 0
+diff v0.43.1..origin/main (files): 0
+commits main ahead of the tag: 0
+-- release commit --
+commit e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
+parents c904e7c762e0f0f2a52b13b0c25a1dcb704a2380 f189c1858fe5fa3d31aa52d495fc13118a539a82
+committer GitHub 2026-12-07T20:10:08+02:00
+subject Merge pull request #1794 from TserenTserenov/release/v0.43.1
+signature E
+-- tag object --
+object e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
+type commit
+tag v0.43.1
+tagger github-actions[bot] <email> 1796669898 +0000
+
+Release v0.43.1
+== GitHub Release objects (anonymous API) ==
+releases/latest: tag=v0.43.1 name='IWE Template v0.43.1' draft=False prerelease=False immutable=False target=main created=2026-12-07T18:58:18Z published=2026-12-07T18:58:20Z author=github-actions[bot] assets=0 body_chars=8208 body_sha256=a19421239e846ab3 message=None
+releases/tags/v0.43.1: tag=v0.43.1 name='IWE Template v0.43.1' draft=False prerelease=False immutable=False target=main created=2026-12-07T18:58:18Z published=2026-12-07T18:58:20Z author=github-actions[bot] assets=0 body_chars=8208 body_sha256=a19421239e846ab3 message=None
+== rate limit left (anonymous) ==
+remaining 58 of 60
