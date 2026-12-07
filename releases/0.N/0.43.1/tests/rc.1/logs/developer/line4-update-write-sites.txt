@@ -1,0 +1,4 @@
+$ bash scripts/tests/test-update-write-sites.sh
+PASS: 67 blocks, 211 write commands, all classified (A=34, B=9, C=2, H=6, R=7, T=9)
+PASS: negative cases detected (missing row, stale row, new unclassified function, hidden write)
+exit=0

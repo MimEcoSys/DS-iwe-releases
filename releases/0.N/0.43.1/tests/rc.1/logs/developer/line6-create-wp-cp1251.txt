@@ -1,0 +1,8 @@
+$ env PYTHONPATH=$PYYAML_SITE bash scripts/tests/test_issue_1787_cp1251.sh
+  ✅ PASS: create-wp.sh exits 0 under a cp1251 console
+  ✅ PASS: no Unicode error in the output
+  ✅ PASS: one card created
+  ✅ PASS: one new row in WP-REGISTRY.md
+
+PASS
+exit=0

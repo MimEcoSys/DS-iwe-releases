@@ -1,0 +1,23 @@
+$ bash scripts/tests/test-wp529-043-rollback-restores-governance-hooks.sh
+== untouched hooks return to the older release ==
+  ok: backfill succeeds
+  ok: pre-commit is the older release's copy, executable
+  ok: pre-push is the older release's copy, executable
+  ok: older installer got no unknown flag
+== an edited hook stays and is named ==
+  ok: edited pre-commit untouched
+  ok: warning names pre-commit and the way out
+  ok: untouched pre-push still restored
+== an earlier shipped version counts as untouched ==
+  ok: listed version replaced
+== no rollback, nothing replaced ==
+  ok: ordinary run keeps the hook
+  ok: confirmed rollback remembers hooks before apply
+== interrupted after the older manifest is written (audit install-2) ==
+  ok: rerun backfill succeeds
+  ok: pre-commit is the older release's copy after the rerun
+  ok: pre-push is the older release's copy after the rerun
+  ok: hooks are returned before Step 6e writes the manifest
+
+PASS
+exit=0
