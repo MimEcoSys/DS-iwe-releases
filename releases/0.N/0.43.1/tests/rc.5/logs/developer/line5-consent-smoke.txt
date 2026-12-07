@@ -1,0 +1,2 @@
+OK: iwe-consent smoke (7 cases)
+exit=0

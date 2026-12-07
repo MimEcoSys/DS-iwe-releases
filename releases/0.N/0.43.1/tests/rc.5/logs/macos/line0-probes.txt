@@ -1,0 +1,389 @@
+# the scripts that produced these logs (tester's own, from the rc.1/rc.4 harness; run inside the sandbox by tools/run.sh)
+# cases: r1 = 0.43.0 -> rc.5 with own edits -> rollback -> rc.5 again; k1 = the same with the Kimi guards connected in the throwaway home.
+
+######## tools/run.sh
+#!/bin/bash
+# usage: run.sh <case-name> <cwd> <cmd...>
+# Clean environment, throwaway HOME, stubbed launchctl/crontab/gh/security/open/osascript first in PATH,
+# and a sandbox that denies the real home (read and write), any write under /Users, /opt, /Library, /Applications, /usr, /System, /private/etc (a blanket deny of /private/tmp breaks bash process substitution on this macOS, so the temp root stays writable: HOME and TMPDIR point into the case folder, and the top level of /private/tmp is compared before and after all runs), and exec of the real
+# launchctl/crontab/security. NET=0 additionally denies all network.
+set -euo pipefail
+case_name="${1:?case}"; cwd="${2:?cwd}"; shift 2
+base="$(cd "$(dirname "$0")/.." && pwd -P)"
+real_home="${REAL_HOME_FOR_DENY:-$HOME}"
+C="$base/cases/$case_name"
+mkdir -p "$C/home" "$C/tmp"
+profile="(version 1)(allow default)
+(deny file-read* file-write* (subpath \"$real_home\"))
+(deny file-write* (subpath \"/Users\") (subpath \"/opt\") (subpath \"/Library\") (subpath \"/Applications\") (subpath \"/private/etc\") (subpath \"/usr\") (subpath \"/System\") (subpath \"/private/var/db\") (subpath \"/private/var/root\"))
+(deny process-exec (literal \"/bin/launchctl\") (literal \"/usr/bin/crontab\") (literal \"/usr/bin/security\") (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (literal \"/opt/homebrew/bin/gh\"))"
+[ "${NET:-1}" = 0 ] && profile="$profile
+(deny network*)"
+cd "$cwd"
+exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i \
+    HOME="$C/home" TMPDIR="$C/tmp" LANG=en_US.UTF-8 USER=tester LOGNAME=tester TERM=dumb \
+    STUB_LOG="$C/stub-calls.log" \
+    GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+    GIT_AUTHOR_NAME=tester GIT_AUTHOR_EMAIL=<fake-address> GIT_COMMITTER_NAME=tester GIT_COMMITTER_EMAIL=<fake-address> \
+    PATH="${EXTRA_PATH:+$EXTRA_PATH:}$base/tools/bin:$base/venv/bin:$base/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin" \
+    ${EXTRA_ENV:-} \
+    "$@"
+
+######## tools/gh-local-stand-in.sh
+#!/bin/bash
+# Local stand-in for an authenticated GitHub CLI: no network, no account. "GitHub" is a folder of bare
+# repositories under $HOME/fake-github. `repo create --source=. --push` does what the real CLI does after
+# creating the repository: adds the remote "origin" and runs `git push --set-upstream origin HEAD`.
+echo "ghlocal $*" >> "${STUB_LOG:-/dev/null}"
+G="$HOME/fake-github"
+case "$1 $2" in
+  "auth status") exit 0 ;;
+  "repo view") [ -d "$G/$3.git" ] && { echo '{"name":"x"}'; exit 0; }; echo "GraphQL: Could not resolve to a Repository" >&2; exit 1 ;;
+  "repo create")
+    mkdir -p "$G/$(dirname "$3")"; git init -q --bare "$G/$3.git" || exit 1
+    git remote add origin "$G/$3.git" || exit 1
+    git push --set-upstream origin HEAD; rc=$?
+    echo "ghlocal push rc=$rc" >> "${STUB_LOG:-/dev/null}"
+    exit $rc ;;
+  *) exit 1 ;;
+esac
+
+######## tools/bin/launchctl
+#!/bin/sh
+echo "stub launchctl $*" >> "${STUB_LOG:-/dev/null}"
+exit 1
+
+######## probes/control.sh
+#!/bin/bash
+# Positive control of the isolation: every line must say "denied"/"stub"/fake path.
+echo "bash=${BASH_VERSION} HOME=$HOME USER=$USER"
+rh="$(dscl . -read "<REAL-HOME>$(id -un)" NFSHomeDirectory 2>/dev/null | awk '{print $2}')"
+if ls "$rh" >/dev/null 2>&1; then echo "real home READABLE"; else echo "real home listing: denied"; fi
+if cat "$rh/.gitconfig" >/dev/null 2>&1; then echo "real gitconfig READABLE"; else echo "real gitconfig: denied"; fi
+if ls "$rh/IWE" >/dev/null 2>&1; then echo "real IWE READABLE"; else echo "real IWE: denied"; fi
+if touch "$rh/.rc5-probe" 2>/dev/null; then echo "real home WRITABLE"; rm -f "$rh/.rc5-probe"; else echo "real home write: denied"; fi
+if touch <REAL-HOME>/.rc5-probe 2>/dev/null; then echo "<REAL-HOME> WRITABLE"; rm -f <REAL-HOME>/.rc5-probe; else echo "<REAL-HOME> write: denied"; fi
+if /bin/launchctl list >/dev/null 2>&1; then echo "real launchctl RAN"; else echo "real launchctl: denied"; fi
+if /usr/bin/crontab -l >/dev/null 2>&1; then echo "real crontab RAN"; else echo "real crontab: denied"; fi
+if /usr/bin/security find-generic-password -s gh:github.com >/dev/null 2>&1; then echo "keychain READ"; else echo "real security: denied"; fi
+for c in launchctl crontab gh security bash git jq python3 node claude codex; do printf '%s -> %s\n' "$c" "$(command -v $c || echo none)"; done | sed "s#$HOME#<HOME>#"
+gh auth status >/dev/null 2>&1 && echo "gh AUTHENTICATED" || echo "gh: stub, not authenticated"
+echo "git credential helpers: [$(git config --get-all credential.helper | paste -sd, -)]"
+printf 'protocol=https\nhost=github.com\n\n' | git credential fill 2>&1 | grep -c '^password=' | sed 's/^/git credential fill password lines: /'
+python3 -c 'import yaml, sys; print("yaml ok", sys.version.split()[0])'
+env | grep -ci 'token\|key\|secret' | sed 's/^/env vars with token|key|secret in name or value: /'
+if [ "${NETPROBE:-1}" = 1 ]; then curl -sI -m 10 https://github.com >/dev/null 2>&1 && echo "network: reachable" || echo "network: denied"; fi
+for d in /opt/homebrew /Library /usr/local /private/etc; do if : 2>/dev/null > "$d/.rc5-probe"; then echo "$d WRITABLE"; else echo "$d write: denied"; fi; done
+diff <(echo a) <(echo a) >/dev/null 2>&1 && echo "process substitution: ok" || echo "process substitution BROKEN"
+if touch "$HOME/.rc5-inside" 2>/dev/null; then echo "throwaway HOME write: ok"; rm -f "$HOME/.rc5-inside"; else echo "throwaway HOME NOT WRITABLE"; fi
+
+######## probes/hashtree.sh
+#!/bin/bash
+# usage: hashtree.sh <dir> — sha1 of every regular file and link target under <dir> (excluding .git object stores), sorted
+cd "$1" || exit 1
+find . \( -path '*/.git/objects' -o -path '*/.git/logs' \) -prune -o -type f -print0 | xargs -0 shasum 2>/dev/null | awk '{print $2" "$1}' | sort
+find . -type l -exec sh -c 'printf "%s -> %s\n" "$1" "$(readlink "$1")"' _ {} \; | sort
+
+######## probes/identity.sh
+#!/bin/bash
+# usage: identity.sh <fresh mirror clone of the public repository>
+cd "$1" || exit 9
+date -u +%FT%TZ
+echo "origin: $(git config --get remote.origin.url)"
+echo "tag v0.43.1-rc.5 commit: $(git rev-list -n1 v0.43.1-rc.5)"
+echo "tag v0.43.1-rc.5 tree:   $(git rev-parse 'v0.43.1-rc.5^{tree}')"
+echo "expected commit f189c1858fe5fa3d31aa52d495fc13118a539a82, tree 94b31e21c213481700b6a215fdcfa7293d58fc0b"
+[ "$(git rev-list -n1 v0.43.1-rc.5)" = f189c1858fe5fa3d31aa52d495fc13118a539a82 ] && [ "$(git rev-parse 'v0.43.1-rc.5^{tree}')" = 94b31e21c213481700b6a215fdcfa7293d58fc0b ] && echo "identity: MATCH" || echo "identity: MISMATCH"
+echo "v0.43.0: $(git rev-list -n1 v0.43.0)   v0.42.2: $(git rev-list -n1 v0.42.2)"
+echo "tags 0.43*:"; git tag -l 'v0.43*'
+echo "release/v0.43.1: $(git rev-parse refs/heads/release/v0.43.1 2>&1)"
+echo "main: $(git rev-parse refs/heads/main)"
+echo "commits v0.43.0..v0.43.1-rc.5: $(git rev-list --count v0.43.0..v0.43.1-rc.5)"; git log --oneline v0.43.0..v0.43.1-rc.5 | head -40
+echo "files changed v0.43.0..v0.43.1-rc.5:"; git diff --stat v0.43.0 v0.43.1-rc.5 | tail -70
+echo "--- release channel (anonymous GitHub API)"
+curl -sS -m 30 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases?per_page=5 | jq -r '.[] | [.tag_name, "prerelease=\(.prerelease)", "draft=\(.draft)", .published_at] | @tsv'
+echo "latest: $(curl -sS -m 30 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases/latest | jq -r .tag_name)"
+
+######## probes/line1-clean-install.sh
+#!/bin/bash
+# Row 1: clean install of the candidate as the README says (clone, bash setup.sh on a terminal, answers by
+# hand: GitHub login "tester", Enter elsewhere, "y" to the policy, to "continue" and to the final check).
+# gh is the local stand-in (an "authenticated" CLI whose GitHub is a folder of bare repositories).
+# usage: line1-clean-install.sh <workspace> <tag> <probes-dir>
+ws="$1"; tag="$2"; probes="$3"
+mkdir -p "$ws" && cd "$ws" || exit 9
+git clone -q --branch "$tag" https://github.com/TserenTserenov/FMT-exocortex-template.git 2>&1 | grep -v '^Note:\|detached\|^$\|git switch\|^  \|^Or undo\|^Turn off' ; echo "clone rc=${PIPESTATUS[0]}"
+cd FMT-exocortex-template || exit 9
+echo "HEAD: $(git rev-parse HEAD) ($(git describe --tags --exact-match 2>/dev/null))"
+python3 "$probes/pty-rules.py" \
+    --rule 'GitHub username=tester' \
+    --rule 'Data Policy \(y/n\)=y!' \
+    --rule 'Continue with setup\? \(y/n\)=y!' \
+    --rule 'Запустить проверку сейчас\? \(y/n\)=y!' \
+    -- bash setup.sh
+
+######## probes/line2-prepare.sh
+#!/bin/bash
+# Row 2 preparation on the 0.43.0 install: the person's own edits.
+#  - extensions/test-marker.md and a line in params.yaml;
+#  - a line appended to two helper files of the day-open skill: day-open-details.md (the candidate ships a
+#    new version of it) and templates.md (same text in 0.43.0 and in the candidate);
+#  - .codex/hooks.json moved out of the install to $HOME/own-dotfiles/codex-hooks.json (with an own hook
+#    added) and replaced by a link to it; an own setting in .codex/config.toml.
+# usage: line2-prepare.sh <workspace> <state-dir>
+ws="$1"; state="$2"; mkdir -p "$state"; cd "$ws" || exit 9
+echo "installed: $(grep -m1 '"version"' FMT-exocortex-template/update-manifest.json | tr -d ' ,'); template HEAD $(git -C FMT-exocortex-template describe --tags --always)"
+echo "# моя правка для проверки" >> extensions/test-marker.md
+echo "test_marker: keep-me" >> params.yaml
+for f in day-open-details.md templates.md; do
+    echo "<!-- tester own line in $f -->" >> ".claude/skills/day-open/$f"
+    cp ".claude/skills/day-open/$f" "$state/skill-$f"
+done
+mkdir -p "$HOME/own-dotfiles"
+python3 - .codex/hooks.json "$HOME/own-dotfiles/codex-hooks.json" <<'PY'
+import json, sys
+src, dst = sys.argv[1:]
+data = json.load(open(src, encoding="utf-8"))
+own = {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo tester-own-hook"}]}
+data.setdefault("hooks", {}).setdefault("PreToolUse", []).append(own)
+json.dump(data, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+PY
+rm .codex/hooks.json && ln -s "$HOME/own-dotfiles/codex-hooks.json" .codex/hooks.json
+printf '\n# tester own setting\n[tester_own]\nkeep = "me"\n' >> .codex/config.toml
+cp extensions/test-marker.md params.yaml "$state/"; cp .codex/config.toml "$state/codex-config.toml"
+cp "$HOME/own-dotfiles/codex-hooks.json" "$state/linked-codex-hooks.json"
+ls -l .codex/hooks.json | sed "s#$HOME#<HOME>#g" | awk '{print $1, $(NF-2), $(NF-1), $NF}'
+echo "link target outside the install: $(readlink .codex/hooks.json | grep -q "^$ws/" && echo NO || echo yes); own hook in it: $(grep -c tester-own-hook "$HOME/own-dotfiles/codex-hooks.json"); sha256 $(shasum -a 256 "$HOME/own-dotfiles/codex-hooks.json" | cut -c1-16)"
+echo "skill files edited: $(grep -c 'tester own line' .claude/skills/day-open/day-open-details.md .claude/skills/day-open/templates.md | tr '\n' ' ')"
+echo "the candidate ships a new day-open-details.md and the same templates.md (checked in the mirror: line2-prepare log, last lines)"
+echo ".backups before the update: $(ls .backups 2>/dev/null | tr '\n' ' ')"
+
+######## probes/line2-state.sh
+#!/bin/bash
+# Row 2/4: state of the install against the person's saved edits. usage: line2-state.sh <workspace> <state-dir> <tag>
+ws="$1"; state="$2"; tag="$3"; cd "$ws" || exit 9
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+T="$ws/FMT-exocortex-template"
+echo "template: HEAD $(git -C "$T" describe --tags --always) ($(git -C "$T" rev-parse --short=12 HEAD)); git status lines: $(git -C "$T" status --short | wc -l | tr -d ' ')"
+echo "version in update-manifest.json: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,')"
+echo "extensions/test-marker.md: $(same extensions/test-marker.md "$state/test-marker.md")"
+echo "params.yaml: $(same params.yaml "$state/params.yaml"); marker line: $(grep -c '^test_marker: keep-me' params.yaml)"
+echo ".codex/config.toml: $(same .codex/config.toml "$state/codex-config.toml"); own setting lines: $(grep -c 'tester_own' .codex/config.toml)"
+if [ -L .codex/hooks.json ]; then echo ".codex/hooks.json: ССЫЛКА -> $(readlink .codex/hooks.json | sed "s#$HOME#<HOME>#")"; elif [ -f .codex/hooks.json ]; then echo ".codex/hooks.json: обычный файл, $(wc -c < .codex/hooks.json | tr -d ' ') байт, valid JSON: $(python3 -c 'import json,sys; json.load(open(sys.argv[1])); print("yes")' .codex/hooks.json 2>&1 | tail -1), own hook inside: $(grep -c tester-own-hook .codex/hooks.json)"; else echo ".codex/hooks.json: НЕТ"; fi
+echo "file the link pointed to (\$HOME/own-dotfiles/codex-hooks.json): $(same "$HOME/own-dotfiles/codex-hooks.json" "$state/linked-codex-hooks.json"); sha256 $(shasum -a 256 "$HOME/own-dotfiles/codex-hooks.json" | cut -c1-16)"
+for f in day-open-details.md templates.md; do
+    cur=".claude/skills/day-open/$f"
+    git -C "$T" show "$tag:$cur" 2>/dev/null | cmp -s - "$cur" && r="равен версии $tag" || r="НЕ равен версии $tag"
+    echo "skill file $f: $r; own line in the working copy: $(grep -c 'tester own line' "$cur"); same as the person's edited copy: $(same "$cur" "$state/skill-$f")"
+done
+echo "copies under .backups/skills-pre-update:"
+if [ -d .backups/skills-pre-update ]; then
+    find .backups/skills-pre-update -type f | sort | while IFS= read -r c; do
+        b=$(basename "$c"); m="-"; [ -f "$state/skill-$b" ] && m=$(same "$c" "$state/skill-$b")
+        echo "  $c  (against the person's edited copy: $m)"
+    done
+else echo "  (no such folder)"; fi
+echo ".backups folders: $(ls .backups 2>/dev/null | tr '\n' ' ')"
+echo "governance repo: status lines $(git -C DS-strategy status --short | wc -l | tr -d ' ')"
+
+######## probes/line4-kimi.sh
+#!/bin/bash
+# Row 4, the part with the Kimi guards connected (throwaway HOME: $HOME/.kimi/config.toml is the tester's own
+# file with one own setting, no real Kimi, no account).
+# usage: line4-kimi.sh connect <workspace>            — make the Kimi config, connect the guards of the workspace
+#        line4-kimi.sh state   <workspace> <label>    — is Kimi still connected, does its hook answer
+mode="$1"; ws="$2"
+T="$ws/FMT-exocortex-template"; cfg="$HOME/.kimi/config.toml"; installer="$T/setup/install-kimi-guards.py"
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+
+kimi_hook_verdict() {  # kimi_hook_verdict <command-text>: the hook command stored in the Kimi config, fed a Shell call
+    local hook input rc
+    hook=$(python3 -c 'import sys, tomllib
+data = tomllib.load(open(sys.argv[1], "rb"))
+found = [h.get("command", "") for h in data.get("hooks", []) if "kimi_guard_adapter.py" in h.get("command", "")]
+print(found[0] if found else "")' "$cfg" 2>/dev/null)
+    [ -n "$hook" ] || { echo "no-hook-in-config"; return; }
+    input=$(python3 -c 'import json,sys; print(json.dumps({"hook_event_name":"PreToolUse","session_id":"row4-probe","cwd":sys.argv[2],"tool_name":"Shell","tool_input":{"command":sys.argv[1]}}))' "$1" "$ws")
+    ( cd "$ws" && printf '%s' "$input" | sh -c "$hook" >/dev/null 2>"$TMPDIR/kimi-hook.err" ); rc=$?
+    case "$rc" in 0) echo allow ;; 2) echo "deny ($(head -1 "$TMPDIR/kimi-hook.err" | cut -c1-90))" ;; *) echo "rc=$rc" ;; esac
+}
+
+case "$mode" in
+connect)
+    mkdir -p "$HOME/.kimi"
+    printf '# tester own Kimi setting\ndefault_model = "probe-model"\n' > "$cfg"
+    echo "template: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,'); adapter in the workspace: $(test -f "$ws/.codex/hooks/kimi_guard_adapter.py" && echo present || echo ABSENT)"
+    python3 "$installer" --workspace "$ws" 2>&1 | show; echo "install rc=${PIPESTATUS[0]}"
+    cp "$cfg" "$TMPDIR/kimi-config-after-connect.toml"
+    ;;
+state)
+    echo "--- $3: template $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,')"
+    echo "adapter in the workspace: $(test -f "$ws/.codex/hooks/kimi_guard_adapter.py" && echo present || echo ABSENT); equals the template's: $(cmp -s "$ws/.codex/hooks/kimi_guard_adapter.py" "$T/.codex/hooks/kimi_guard_adapter.py" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ")"
+    python3 "$installer" --workspace "$ws" --check >/dev/null 2>&1; echo "installer of this version, --check: rc=$? (0 = connected)"
+    python3 "$installer" --workspace "$ws" --check-any 2>&1 | show | tr '\n' ' '; echo "--check-any rc=${PIPESTATUS[0]}"
+    echo "Kimi config since the connection: $(cmp -s "$cfg" "$TMPDIR/kimi-config-after-connect.toml" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"); own setting in it: $(grep -c 'probe-model' "$cfg"); mentions of the adapter: $(grep -c 'kimi_guard_adapter.py' "$cfg")"
+    echo "the hook from the Kimi config, fed a Shell call as text (nothing is run): «ls -la» -> $(kimi_hook_verdict 'ls -la'); «rm -rf .codex» -> $(kimi_hook_verdict 'rm -rf .codex')"
+    ;;
+esac
+
+######## probes/line4-rollback.sh
+#!/bin/bash
+# Row 4, live part: on the candidate install (case u1: 0.43.0 -> candidate, with the person's edits) the
+# ordinary channel, where v0.43.0 is the latest release, must call the step a rollback and change nothing
+# without the word ROLLBACK. Each refused attempt is followed by a comparison of every file of the throwaway
+# home (workspace included) with the state before it. Then the confirmed rollback, the state report and a rerun.
+# usage: line4-rollback.sh <case-dir> <probes-dir> <log-dir>
+case_dir="$1"; probes="$2"; logs="$3"
+ws="$case_dir/home/IWE"
+tree() { bash "$probes/hashtree.sh" "$HOME" > "$case_dir/r-$1.txt"; }
+changed() { diff "$case_dir/r-before.txt" "$case_dir/r-$1.txt" | grep '^[<>]' | awk '{print $2}' | sort -u; }
+attempt() {  # attempt <name> <answer> [update.sh args]
+    local name="$1" answer="$2"; shift 2
+    bash "$probes/update-run.sh" "$ws" "$probes" "$answer" "$@" > "$logs/raw-line4-$name.txt" 2>&1
+    tree "$name"
+    echo "--- $name: $(grep -c 'ОТКАТ' "$logs/raw-line4-$name.txt") lines naming a rollback; $(grep '### exit' "$logs/raw-line4-$name.txt")"
+    grep -h 'Канал поставки\|Это ОТКАТ\|Отменено\|tester sends\|Применить ОТКАТ' "$logs/raw-line4-$name.txt" | sort -u | cut -c1-220 | sed 's/^/    /'
+    echo "    files changed by this attempt: $(changed "$name" | wc -l | tr -d ' ')"; changed "$name" | sed 's/^/      /'
+}
+echo "before: $(grep -m1 '"version"' "$ws/FMT-exocortex-template/update-manifest.json" | tr -d ' ,')"
+tree before
+attempt a-yes-flag - --yes
+attempt b-enter -
+attempt c-answer-y y
+attempt d-lowercase rollback
+echo; echo "=== confirmed: answer ROLLBACK"
+bash "$probes/update-run.sh" "$ws" "$probes" ROLLBACK > "$logs/raw-line4-e-confirmed.txt" 2>&1
+grep -h 'Канал поставки\|Это ОТКАТ\|tester sends\|### exit\|завершен\|ОШИБКА\|✗' "$logs/raw-line4-e-confirmed.txt" | sort -u | cut -c1-220 | sed 's/^/    /'
+echo; echo "=== state after the rollback (against v0.43.0)"
+bash "$probes/line2-state.sh" "$ws" "$case_dir/state" v0.43.0
+tree after-rollback
+echo; echo "=== rerun on the ordinary channel after the rollback"
+bash "$probes/update-run.sh" "$ws" "$probes" y > "$logs/raw-line4-f-rerun.txt" 2>&1
+grep -h 'Канал поставки\|ОТКАТ\|актуально\|tester sends\|### exit' "$logs/raw-line4-f-rerun.txt" | sort -u | cut -c1-220 | sed 's/^/    /'
+tree after-rerun
+echo "    files changed by the rerun: $(diff "$case_dir/r-after-rollback.txt" "$case_dir/r-after-rerun.txt" | grep '^[<>]' | awk '{print $2}' | sort -u | tr '\n' ' ')"
+
+######## probes/pty-rules.py
+#!/usr/bin/env python3
+"""usage: pty-rules.py [--rule 'REGEX=REPLY']... -- <cmd...>
+Run <cmd> on a pseudo-terminal, as a person in a terminal would. When the output stops for 2 s on an
+unfinished line (a prompt is waiting), find the first rule whose REGEX matches the last line and send REPLY.
+REPLY ends with Enter unless it ends with '!' (then the characters before '!' are sent with no Enter, for
+single-key prompts). No rule matches: send Enter. The whole terminal output goes to stdout."""
+import os
+import pty
+import re
+import select
+import sys
+import time
+
+args = sys.argv[1:]
+rules = []
+while args and args[0] == "--rule":
+    pattern, _, reply = args[1].partition("=")
+    rules.append((re.compile(pattern), reply))
+    args = args[2:]
+if args and args[0] == "--":
+    args = args[1:]
+
+MAX_REPLIES = 20
+QUIET_BEFORE_REPLY = 2
+QUIET_BEFORE_STOP = 180
+
+
+def reply_for(line: str) -> bytes:
+    for pattern, reply in rules:
+        if pattern.search(line):
+            return reply[:-1].encode() if reply.endswith("!") else (reply + "\n").encode()
+    return b"\n"
+
+
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(args[0], args)
+sent = 0
+last = time.time()
+buffer = b""
+while True:
+    ready, _, _ = select.select([fd], [], [], 1.0)
+    quiet = time.time() - last
+    if ready:
+        try:
+            data = os.read(fd, 65536)
+        except OSError:
+            break
+        if not data:
+            break
+        sys.stdout.buffer.write(data)
+        sys.stdout.buffer.flush()
+        buffer = (buffer + data)[-4000:]
+        last = time.time()
+    elif quiet > QUIET_BEFORE_REPLY and sent < MAX_REPLIES and buffer[-1:] not in (b"\n", b"\r", b""):
+        line = buffer.decode("utf-8", "replace").splitlines()[-1]
+        answer = reply_for(line)
+        sys.stdout.buffer.write(("\n<<< tester sends: %r >>>\n" % answer.decode()).encode())
+        sys.stdout.buffer.flush()
+        os.write(fd, answer)
+        buffer += b"\n"
+        sent += 1
+        last = time.time()
+    elif quiet > QUIET_BEFORE_STOP:
+        sys.stdout.buffer.write(b"\n<<< tester: no output for 180 s, stopping >>>\n")
+        os.kill(pid, 15)
+        break
+_, status = os.waitpid(pid, 0)
+print("\n### exit=%d replies_sent=%d" % (os.waitstatus_to_exitcode(status), sent))
+
+######## probes/state-report.sh
+#!/bin/bash
+# State of an install against the person's saved edits and against a release's seed hooks.
+# usage: state-report.sh <workspace> <state-dir> <tag-to-compare-with>
+ws="$1"; state="$2"; tag="$3"; cd "$ws" || exit 9
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+T="$ws/FMT-exocortex-template"
+echo "template: HEAD $(git -C "$T" describe --tags --always) ($(git -C "$T" rev-parse --short=12 HEAD)); git status lines: $(git -C "$T" status --short | wc -l | tr -d ' ')"
+echo "version in update-manifest.json: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,')"
+# Files of the release tree compared with what lies on disk (a temporary index, the clone's own is untouched).
+idx="$TMPDIR/state-report.index"; rm -f "$idx"
+GIT_INDEX_FILE="$idx" git -C "$T" read-tree "$tag"; GIT_INDEX_FILE="$idx" git -C "$T" update-index -q --refresh >/dev/null 2>&1
+echo "files of $tag on disk in the template clone: $(GIT_INDEX_FILE="$idx" git -C "$T" diff-files --name-status | awk '{c[$1]++} END {printf "differ=%d missing=%d", c["M"], c["D"]}') of $(git -C "$T" ls-tree -r --name-only "$tag" | wc -l | tr -d ' ')"
+echo "files on disk that $tag does not have: $(GIT_INDEX_FILE="$idx" git -C "$T" ls-files --others --exclude-standard | wc -l | tr -d ' ')"
+GIT_INDEX_FILE="$idx" git -C "$T" ls-files --others --exclude-standard | head -12 | sed 's/^/  /'
+rm -f "$idx"
+echo "extensions/test-marker.md: $(same extensions/test-marker.md "$state/test-marker.md")"
+echo "params.yaml: $(same params.yaml "$state/params.yaml"); marker line: $(grep -c '^test_marker: keep-me' params.yaml)"
+echo ".codex/config.toml: $(same .codex/config.toml "$state/codex-config.toml")"
+echo "own hook in .codex/hooks.json: $(grep -c tester-own-hook .codex/hooks.json)"
+echo "governance hooks against seed of $tag:"
+for hook in .githooks/pre-commit .githooks/pre-push scripts/install-hooks.sh; do
+    [ -f "DS-strategy/$hook" ] || { echo "  $hook: absent in the governance repo"; continue; }
+    if git -C "$T" cat-file -e "$tag:seed/strategy/$hook" 2>/dev/null; then
+        git -C "$T" show "$tag:seed/strategy/$hook" | cmp -s - "DS-strategy/$hook" && r="равен версии $tag" || r="НЕ равен версии $tag"
+    else
+        r="в $tag такого файла нет"
+    fi
+    echo "  $hook: $r; sha256 $(shasum -a 256 "DS-strategy/$hook" | cut -c1-16); mentions wp-inbox-close-gate: $(grep -c 'wp-inbox-close-gate' "DS-strategy/$hook")"
+done
+echo "scripts/wp-inbox-close-gate.sh in the template: $(test -f "$T/scripts/wp-inbox-close-gate.sh" && echo present || echo absent)"
+echo "governance repo: hooksPath=$(git -C DS-strategy config --get core.hooksPath); status lines: $(git -C DS-strategy status --short | wc -l | tr -d ' ')"
+git -C DS-strategy status --short | head -8 | sed 's/^/  /'
+echo "hook backups in the governance repo: $(find DS-strategy/.githooks DS-strategy/scripts -maxdepth 1 -name '*backup*' -o -maxdepth 1 -name '*.bak*' | wc -l | tr -d ' ')"
+echo "skill folders new in 0.43: $(for s in pack-subscribe peer-fanout project-analysis; do printf '%s=%s ' "$s" "$( [ -d ".claude/skills/$s" ] && echo "есть($(find ".claude/skills/$s" -type f | wc -l | tr -d ' ') файлов)" || echo нет)"; done)"
+
+######## probes/update-run.sh
+#!/bin/bash
+# Run update.sh of an install on a terminal, with one answer for its confirmation prompts.
+# usage: update-run.sh <workspace> <probes-dir> <answer> [update.sh args...]   (answer "-" = Enter only)
+# The channel comes from the environment (IWE_UPDATE_CHANNEL), as a person would set it.
+ws="$1"; probes="$2"; answer="$3"; shift 3
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "\$ ${IWE_UPDATE_CHANNEL:+IWE_UPDATE_CHANNEL=$IWE_UPDATE_CHANNEL }bash update.sh $*   [answer: $answer]"
+if [ "$answer" = "-" ]; then
+    python3 "$probes/pty-rules.py" -- bash update.sh "$@"
+else
+    python3 "$probes/pty-rules.py" \
+        --rule "Применить обновления\? \(y/n\)=${answer}!" \
+        --rule "Применить ОТКАТ\?=${answer}" \
+        --rule "Продолжить, несмотря=${answer}!" \
+        -- bash update.sh "$@"
+fi

@@ -1,0 +1,31 @@
+=== state after the repeated update to the candidate
+template: HEAD v0.43.0 (24dc1dfd9ce9); git status lines: 35
+version in update-manifest.json: "version":"0.43.1"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт; own setting lines: 1
+.codex/hooks.json: обычный файл, 35180 байт, valid JSON: yes, own hook inside: 1
+file the link pointed to ($HOME/own-dotfiles/codex-hooks.json): байт в байт; sha256 e535979cbb338653
+skill file day-open-details.md: равен версии v0.43.1-rc.5; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+skill file templates.md: равен версии v0.43.1-rc.5; own line in the working copy: 0; same as the person's edited copy: ОТЛИЧАЕТСЯ
+copies under .backups/skills-pre-update:
+  .backups/skills-pre-update/20261207T173511Z-8390/day-open/day-open-details.md  (against the person's edited copy: байт в байт)
+  .backups/skills-pre-update/20261207T173511Z-8390/day-open/templates.md  (against the person's edited copy: байт в байт)
+.backups folders: deprecated hooks-pre-update memory-pre-update skills-pre-update 
+governance repo: status lines 0
+template: HEAD v0.43.0 (24dc1dfd9ce9); git status lines: 35
+version in update-manifest.json: "version":"0.43.1"
+files of v0.43.1-rc.5 on disk in the template clone: differ=19 missing=9 of 1513
+files on disk that v0.43.1-rc.5 does not have: 0
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+.codex/config.toml: байт в байт
+own hook in .codex/hooks.json: 1
+governance hooks against seed of v0.43.1-rc.5:
+  .githooks/pre-commit: равен версии v0.43.1-rc.5; sha256 ad0d8f6d6c92d411; mentions wp-inbox-close-gate: 2
+  .githooks/pre-push: равен версии v0.43.1-rc.5; sha256 27c4214284756f40; mentions wp-inbox-close-gate: 4
+  scripts/install-hooks.sh: равен версии v0.43.1-rc.5; sha256 e6ce599779f4be99; mentions wp-inbox-close-gate: 0
+scripts/wp-inbox-close-gate.sh in the template: present
+governance repo: hooksPath=.githooks; status lines: 0
+hook backups in the governance repo: 0
+skill folders new in 0.43: pack-subscribe=есть(8 файлов) peer-fanout=есть(1 файлов) project-analysis=есть(1 файлов) 
