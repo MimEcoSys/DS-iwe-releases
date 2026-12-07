@@ -9,3 +9,4 @@ red_team:
   checker: ИИ-агент Fable в отдельной беседе, не автор кода
   report: redteam-macos.md
   tree: 94b31e21c213481700b6a215fdcfa7293d58fc0b
+  accepted_by: "TserenTserenov, 07.12.2026, в чате: «пусть все проверит субагенто Fable и если все ок, то выпускаем»; записал ИИ-агент после ответа Fable «ОК»"
