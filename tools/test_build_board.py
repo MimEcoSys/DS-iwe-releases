@@ -528,7 +528,7 @@ def test_stage_pages_cover_every_result_and_detect_equal_count_substitution(tmp_
         "ready.md": {"Ц1-05"}, "taken.md": {"Ц1-06"}, "done.md": {"Ц1-04", "Ц1-07", "Ц1-08", "Ц1-09"},
         "deferred.md": {"Ц1-10"}, "outside-template.md": {"Ц1-08"},
         "released-0.37-0.41.11.md": {"Ц1-04"}, "released-0.42.md": set(), "released-0.42.1.md": set(),
-        "released-0.42.2.md": set(), "released-0.43.md": set(),
+        "released-0.42.2.md": set(), "released-0.43.md": set(), "released-0.43.1.md": set(),
     }
     assert board.stage_page_codes(states) == expected
     (tmp_path / "board").mkdir()
@@ -578,9 +578,9 @@ def test_completeness_explains_separate_units_and_code_partition():
         {"proposed": {"goal": 2, "what": "B"}},
     ]
     released = {"0.36": {"0.36": [{}]}, "0.41.11": {"0.41.11": [{}, {}]}, "0.42": {"0.42.0": [{}, {}, {}]},
-                "0.42.1": {"0.42.1": [{}]}, "0.42.2": {"0.42.2": [{}, {}]}, "0.43": {}}
+                "0.42.1": {"0.42.1": [{}]}, "0.42.2": {"0.42.2": [{}, {}]}, "0.43": {}, "0.43.1": {}}
     record_text = "\n".join(board.record_inventory_lines(staging, unreleased, released, [{"status": "взято в 0.42"}], 2))
-    assert "11 = 1 + 2 + 3 + 1 + 2 + 0 + 2" in record_text
+    assert "11 = 1 + 2 + 3 + 1 + 2 + 0 + 0 + 2" in record_text
     assert "[0.42.1](../releases/0.N/0.42.1/shipped.md)" in record_text
     assert "[0.42.2](../releases/0.N/0.42.2/shipped.md)" in record_text
     assert "3 = 1 + 1 + 1" in record_text
@@ -724,9 +724,10 @@ def test_newer_release_than_the_last_range_stops_the_build():
     assert board.released_range("0.42.1") == "0.42.1"
     assert board.released_range("0.42.2") == "0.42.2"
     assert board.released_range("0.43.0") == "0.43"
+    assert board.released_range("0.43.1") == "0.43.1"
     assert board.released_range("0.41.11") == "0.41.11"
     # A linked release takes only its own version: a fix after a newer release, or one without a row, stops.
-    for missing in ("0.41.12", "0.42.3", "0.43.1", "0.44.0"):
+    for missing in ("0.41.12", "0.42.3", "0.43.2", "0.44.0"):
         with pytest.raises(SystemExit, match=f"{missing} has no board range; add a row to RELEASES"):
             board.released_range(missing)
 
@@ -785,6 +786,21 @@ def test_043_section(tmp_path):
         board.apply_links([], [], {"0.42.2": {"U-g1"}, "0.43": {"U-h1"}}, [], path)
 
 
+def test_record_in_0431_wins(tmp_path):
+    # Action 21 of the 0.43.1 checklist: 0.43.1 records share released_0_43 with 0.43.0; the latest release wins.
+    results = [
+        {"code": "Ц1-01", "status": "сделано, не сверено"},
+        {"code": "Ц1-02", "status": "сделано, не сверено"},
+    ]
+    path = links_file(
+        tmp_path,
+        released_043={"U-h1": {"result": ["Ц1-01", "Ц1-02"]}, "U-i1": {"result": ["Ц1-02"]}},
+    )
+    board.apply_links(results, [], {"0.43": {"U-h1"}, "0.43.1": {"U-i1"}}, [], path)
+    assert [r["status"] for r in results] == ["выпущено в 0.43", "выпущено в 0.43.1"]
+    assert board.public_release("Ц1-02", results[1], {}) == "0.43.1"
+
+
 def test_043_notes():
     released = {name: {} for name in board.RELEASED_RANGES}
     released["0.43"]["0.43.0"] = [{"key": "U-h1"}, {"key": "U-h2"}]
@@ -800,9 +816,9 @@ def test_043_notes():
     assert ("Вышло в 0.43", "released-0.43.md", ("выпущено в 0.43",)) in board.RELEASED_PAGES
     assert "выпущено в 0.43" in {name: statuses for name, _, statuses in board.STAGES}["**3. Сделано**"]
     text = "\n".join(board.record_inventory_lines([], [], released, [], 0))
-    assert "**2 = 0 + 0 + 0 + 0 + 0 + 2 + 0**" in text
-    assert ("[0.42.2](../releases/0.N/0.42.2/shipped.md), [0.43](../releases/0.N/0.43/shipped.md) "
-            "и [ещё не выпущенные](ready.md)") in text
+    assert "**2 = 0 + 0 + 0 + 0 + 0 + 2 + 0 + 0**" in text
+    assert ("[0.42.2](../releases/0.N/0.42.2/shipped.md), [0.43](../releases/0.N/0.43/shipped.md), "
+            "[0.43.1](../releases/0.N/0.43.1/shipped.md) и [ещё не выпущенные](ready.md)") in text
 
 
 def test_0421_page_caption():

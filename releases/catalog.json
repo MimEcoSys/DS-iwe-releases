@@ -13,12 +13,17 @@
     },
     {
       "version": "0.43.1",
-      "state": "planned",
-      "as_of": "2026-12-05",
-      "summary": "исправительный выпуск после 0.43, только исправления; новое ждёт 0.44 (решение Выпускающего 05.12.2026)",
+      "state": "released",
+      "as_of": "2026-12-08",
+      "summary": "исправительный выпуск после 0.43, только исправления (15 записей); выпущена проверенная сборка rc.5, новое ждёт 0.44",
+      "published_tag": "v0.43.1",
       "links": {
-        "release": "releases/0.N/0.43.1/README.md"
-      }
+        "release": "releases/0.N/0.43.1/README.md",
+        "decisions": "releases/0.N/0.43.1/decisions.md",
+        "shipped": "releases/0.N/0.43.1/shipped.md"
+      },
+      "composition_page": "board/released-0.43.1.md",
+      "result_codes": []
     },
     {
       "version": "0.43",
