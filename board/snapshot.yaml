@@ -1,8 +1,8 @@
 # Снимок источников: результаты и их заявленные статусы из карточек работ.
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
-  collected_at: '2026-12-05'
-  template_commit: 24dc1dfd9ce9af058a44780402f4a79886e43d75
+  collected_at: '2026-12-08'
+  template_commit: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
