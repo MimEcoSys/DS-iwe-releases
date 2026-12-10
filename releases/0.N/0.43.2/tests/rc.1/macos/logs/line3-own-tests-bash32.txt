@@ -1,0 +1,29 @@
+# 2026-12-10T17:04:13Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/own-tests.sh $RT/cases/c1/home/IWE test_issue_1705* test_issue_1707* test_issue_1820* test_issue_1821* test_issue_1823* test_issue_1677* test_day_open_week_sync_patch.py test_week_pool.py test_issues_919_920_929_day_open.sh test_issues_942_944_day_open.sh
+bash 3.2.57(1)-release; date: 2026-12-10
+BSD (-j works); python3 Python 3.15.0; template: "version":"0.43.2"
+rc=0  scripts/tests/test_issue_1705_pipeline_master_branch.sh  | issue #1705 pipeline master branch: all checks passed
+rc=1  scripts/tests/test_issue_1707_sched_light.sh  | ❌ test_issue_1707: 1 check(s) failed
+      == #1707 token check counts a Claude Code login
+        FAIL: logged-in Claude Code: no token WARN (unexpected «WARN:»)
+        ok: not logged in: token WARN stays
+      == #1707 scheduler row: disabled scenario is not red
+        ok: disabled day-plan alone is not red
+        ok: disabled day-plan shows the neutral state
+        ok: disabled day-plan says it is switched off
+        ok: real ERROR next to disabled scenario stays red
+        ok: FAILED scenario stays red
+        ok: other GAVE UP stays red
+        ok: clean run without disabled scenario stays green
+      ❌ test_issue_1707: 1 check(s) failed
+rc=0  scripts/tests/test_issue_1820_pipeline_week_closed.sh  | issue #1820 pipeline week-closed guard: all checks passed
+rc=0  scripts/tests/test_issue_1820_week_label.sh  | test_issue_1820_week_label: PASS
+rc=0  scripts/tests/test_issue_1821_update_check_timeout.sh  |   PASS: 1 s limit: the row names the exceeded limit and UPDATE_CHECK_TIMEOUT
+rc=0  scripts/tests/test_issue_1823_week_pool_budget.sh  | OK: issue #1823 week pool reader accepts «h» and «Бюджет»
+rc=0  scripts/tests/test_issue_1677_scaffold_install_paths.sh  | PASS
+rc=0  scripts/tests/test_day_open_week_sync_patch.py  | OK
+rc=0  scripts/tests/test_week_pool.py  | OK
+rc=0  scripts/tests/test_issues_919_920_929_day_open.sh  | PASS
+rc=0  scripts/tests/test_issues_942_944_day_open.sh  | PASS: issues #942/#944
+tests run: 11, failed: 1
+### sandbox exit=0

@@ -1,0 +1,10 @@
+# files of the throwaway home compared before and after the second update run: 2152 entries
+./IWE/.iwe-runtime/.build-hash
+./IWE/.iwe-runtime/state/capabilities/backup
+./IWE/.iwe-runtime/state/capabilities/claude_cli
+./IWE/.iwe-runtime/state/capabilities/gateway
+./IWE/.iwe-runtime/state/capabilities/os
+./IWE/.iwe-runtime/state/capabilities/restic
+./IWE/.iwe-runtime/state/capabilities/tar
+./IWE/.iwe-runtime/state/capabilities/telegram
+# end of the list of changed entries

@@ -1,0 +1,66 @@
+# 2026-12-10T17:01:21Z case=m1 cwd=$RT
+# $ /bin/bash $RT/probes/line3-day-open.sh $RT/cases/m1/home/IWE table
+bash 3.2.57(1)-release; today 2026-12-10, ISO week 50; installed "version":"0.43.2"
+strategy repo: branch master; origin/HEAD -> refs/remotes/origin/master; week plans: WeekPlan W11 2026-12-07.md;
+IWE_SCRIPTS=<WS>/FMT-exocortex-template/scripts; week-label.sh there: present; in the strategy repo: absent
+
+=== 1. step 7a of the skill: day-open-scaffold.sh 2026-12-10 -> current/DayPlan 2026-12-10.md
+scaffold rc=0, plan written: 234 lines
+stderr lines: 0
+-- week in the plan:
+4:week: W11
+49:**Стратегические приоритеты (из Strategy Session W11):**
+66:**Carry-over из Day Close вчера (2026-12-09):**
+67:  OWN-WEEK-CARRY продолжить каталог с полки 3.
+191:<summary><b>Контекст недели (W11)</b></summary>
+202:<summary><b>Итоги вчера (9 декабря)</b></summary>
+-- lines after «Carry-over» and inside «Итоги вчера»:
+66:**Carry-over из Day Close вчера (2026-12-09):**
+67-  OWN-WEEK-CARRY продолжить каталог с полки 3.
+68-
+69-</details>
+202:<summary><b>Итоги вчера (9 декабря)</b></summary>
+203-
+204-**Коммиты:** 0 в 0 репо | **РП закрыто:** <!-- PENDING: count из Day Close отчёта за 2026-12-09 --> (итоги в WeekReport)
+205-
+206-_Нет сессий за вчера_
+207-
+208-<!-- PENDING: ключевое — 1-3 значимых результата вчерашнего дня (требует синтеза из коммитов) -->
+-- светофор:
+117:| LaunchAgents | 🟢 | per-role агенты OK (2) |
+118:| template-sync | 🟢 | FMT last commit: 3 days ago |
+119:| Scout | ⚪ | не установлен на этой машине |
+120:| Scheduler/триаж | ⚪ | роль feedback-triage не развёрнута на этой машине (юнит планировщика есть, логов триажа не было никогда) |
+121:| gate_log | 🟡 | <WS>/.claude/logs/gate_log.jsonl не найден |
+122:| active-wp | ⚪ | статус не определён |
+123:| Update IWE | 🟡 | не удалось определить статус (пустой вывод или ошибка update.sh --check --fast) |
+-- PENDING or FATAL markers about the week number: 0
+
+=== 2. the model fills «План на сегодня» with its own hours (WP-3: 1h, WP-4: 5h), then step 7a3: reconciliation with the week plan
+  placeholder row found: True
+  table before:
+    57:| ⚫ | В | N | **Саморазвитие** — тема не задана — обсудить с пилотом (нет активных черновиков) | 1-2 | pending |
+    58:| 🔴 | Т | 3 | **Каталог домашней библиотеки** | 1 | in_progress |
+    59:| 🟡 | Т | 4 | **Письмо арендодателю** | 5 | in_progress |
+  week plan taken by the skill's block: WeekPlan W11 2026-12-07.md
+  week-sync said: hours-scope=week
+  stderr: week-sync-patch: в таблице дела вне приоритетов дня и вчерашнего переноса — оставлены с пометкой: WP-4 week-sync-patch: aligned with WeekPlan W11 2026-12-07.md budget-patch: «Портфель в работе» не пересчитан: 1 из 3 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM 
+  table after:
+    57:| ⚫ | В | N | **Саморазвитие** — тема не задана — обсудить с пилотом (нет активных черновиков) | 1-2 | pending |
+    58:| 🔴 | Т | 3 | **Каталог домашней библиотеки** | 6 | in_progress |
+    59:| 🟡 | Т | 4 | **Письмо арендодателю** · не в приоритетах дня | 2 | pending |
+    230:- ⚠️ «Портфель в работе» не пересчитан: 1 из 3 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM
+    231:- ⚠️ Сверка плана дня с неделей: в таблице дела вне приоритетов дня и вчерашнего переноса — оставлены с пометкой: WP-4
+
+=== 3. morning pipeline up to the skeleton: day-open-pipeline.sh --scaffold-only (copy in $IWE_SCRIPTS)
+pipeline rc=10 (10 = skeleton kept as a draft outside the repository, by design)
+1:=== 1.5. Snapshot refresh (opportunistic) ===
+3:<WS>/FMT-exocortex-template/scripts/day-open-pipeline.sh: line 998: <WS>/DS-strategy/logs/personal-guide-update.log: No such fil
+-- last lines:
+=== 1.5. Snapshot refresh (opportunistic) ===
+  snapshot refresh pid=53002 (background, non-blocking)
+<WS>/FMT-exocortex-template/scripts/day-open-pipeline.sh: line 998: <WS>/DS-strategy/logs/personal-guide-update.log: No such file 
+  [no tg credentials] 🌅 Day Open pipeline started for 2026-12-10
+  Incomplete scaffold already exists; preserving it unchanged: <WS>/.tmp/day-open-scaffold/DayPlan 2026-12-10.md
+  Edits in this draft are not copied automatically into a fully filled DayPlan.
+### sandbox exit=0

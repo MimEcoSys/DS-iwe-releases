@@ -1,0 +1,102 @@
+# 2026-12-10T17:09:46Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line6-inbox.sh $RT/cases/c1/home/IWE
+candidate: "version":"0.43.2"; wp-inbox-decision.py in the strategy repo: present
+
+=== 0. a work product in progress (card written by hand in the format of the card template)
+card committed: 6a2f187 WP-9: card
+
+=== 1. another session writes a reference entry and a request letter
+$ inbox add --to WP-9 --from сессия РП-4 --pointer docs/note.md --summary справка: формат карточек каталога изменён
+И-1 записана в <WS>/DS-strategy/inbox/WP-9/INBOX.md
+  rc=0
+$ inbox add --to WP-9 --from сессия РП-4 --pointer docs/ask.md --summary нужен список книг без ISBN --ask Составьте список книг без ISBN и передайте в РП-4
+И-2 записана в <WS>/DS-strategy/inbox/WP-9/INBOX.md
+  rc=0
+$ inbox count --wp WP-9
+2
+  rc=0
+## И-1 · 2026-12-10 · из сессия РП-4 · новое
+Указатель: docs/note.md
+Выжимка: справка: формат карточек каталога изменён
+
+## И-2 · 2026-12-10 · из сессия РП-4 · просьба · новое
+Просьба: Составьте список книг без ISBN и передайте в РП-4
+Указатель: docs/ask.md
+Выжимка: нужен список книг без ISBN
+
+=== 2. archive of the work product with unread entries: must be refused, nothing moved (#1805)
+$ bash <WS>/FMT-exocortex-template/scripts/archive-done-wp.sh 9 <WS>
+## И-1 · 2026-12-10 · из сессия РП-4 · новое
+## И-2 · 2026-12-10 · из сессия РП-4 · просьба · новое
+wp-inbox: РП-9 нельзя переносить в архив: в ящике входящих 2 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 9 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+  rc=1
+  card still in inbox: yes; status: status: in_progress; in archive: 0
+
+=== 3. the reference entry is marked «учтено» the ordinary way
+$ inbox mark --wp WP-9 --id 1 --by перенесено в «Осталось» с согласия пилота
+И-1 помечена «учтено»
+  rc=0
+
+=== 4. the request letter: marks that must be REFUSED (#1803)
+-- 4a. plain mark, as for a reference:
+$ inbox mark --wp WP-9 --id 2 --by учтено с согласия пилота
+wp-inbox-decision: И-2 — просьба: нужно outcome=accepted|done|forwarded|dropped в --by
+wp-inbox: И-2 в ящике РП-9 — просьба: пометка «учтено» отклонена (адрес в карточке и исход не подтверждены, см. выше) 1
+  rc=1
+-- 4b. a decision with outcome=accepted but no task line in the card:
+$ inbox mark --wp WP-9 --id 2 --by session=probe-1; consent=2026-12-10 «берём»; place=Осталось; outcome=accepted
+wp-inbox-decision: в разделе 'Осталось' карточки РП-9 нет задачи письма И-2 вида «И-2: <действие>; исполнитель: <кто>; срок: <дата> | условие: <проверяемое условие>» (строки нет)
+wp-inbox: И-2 в ящике РП-9 — просьба: пометка «учтено» отклонена (адрес в карточке и исход не подтверждены, см. выше) 1
+  rc=1
+-- 4c. a task line without an executor and a term:
+$ inbox mark --wp WP-9 --id 2 --by session=probe-1; consent=2026-12-10 «берём»; place=Осталось; outcome=accepted
+wp-inbox-decision: в разделе 'Осталось' карточки РП-9 нет задачи письма И-2 вида «И-2: <действие>; исполнитель: <кто>; срок: <дата> | условие: <проверяемое условие>» (нет поля «исполнитель:»)
+wp-inbox: И-2 в ящике РП-9 — просьба: пометка «учтено» отклонена (адрес в карточке и исход не подтверждены, см. выше) 1
+  rc=1
+  entry 2 state after the three refusals: ## И-2 · 2026-12-10 · из сессия РП-4 · просьба · новое
+
+=== 5. the task line with an executor and a term, then the same mark: accepted
+13:- [ ] И-2: составить список книг без ISBN; исполнитель: пилот; срок: 2026-12-20
+$ inbox mark --wp WP-9 --id 2 --by session=probe-1; consent=2026-12-10 «берём»; place=Осталось; outcome=accepted
+И-2 помечена «учтено»
+  rc=0
+$ inbox count --wp WP-9
+0
+  rc=0
+
+=== 6. all entries are «учтено», but the accepted request has no final result: archive still refused
+$ bash <WS>/FMT-exocortex-template/scripts/archive-done-wp.sh 9 <WS>
+## И-2 · 2026-12-10 · из сессия РП-4 · просьба · учтено
+wp-inbox: РП-9 нельзя переносить в архив: в ящике просьбы без итога (заголовки выше): задача принята, но не выполнена, не переслана и не снята.
+   Закройте итог: wp-inbox-decision.py resolve --outcome done --commit <sha> | --outcome forwarded --forward "И-<N> РП-<M>" | --outcome dropped --quote "<слова пилота>" (нужны --repo, --wp, --id, --session).
+  rc=1
+  card still in inbox: yes
+-- resolve without a real commit must be refused:
+$ inbox resolve --wp WP-9 --id 2 --by result=done; commit=0000000000000000000000000000000000000000
+wp-inbox-decision: итог done требует commit=<sha> (7-40 hex; для другого репозитория <имя>:<sha>) существующего коммита
+wp-inbox: И-2: итог отклонён (нет outcome=accepted, итог уже есть или доказательства не подтверждены, см. выше) 1
+  rc=1
+
+=== 7. the request is done (a real commit), resolve, then the archive goes through
+$ inbox resolve --wp WP-9 --id 2 --by result=done; commit=67c0139d20e2b43dc0afc647c97025d8df54577f
+И-2: итог записан
+  rc=0
+5:## И-1 · 2026-12-10 · из сессия РП-4 · учтено
+6:Учтено: перенесено в «Осталось» с согласия пилота
+10:## И-2 · 2026-12-10 · из сессия РП-4 · просьба · учтено
+11:Учтено: session=probe-1; consent=2026-12-10 «берём»; place=Осталось; outcome=accepted; result=done; commit=67c0139d20e2b43dc0afc647c97025d8df54577f
+$ bash <WS>/FMT-exocortex-template/scripts/archive-done-wp.sh 9 <WS>
+📦 Архивирую WP-9 (folder): WP-9.md
+ok
+✅ WP-9 → archive/wp-contexts/WP-9
+   Следующий шаг: сверить WP-REGISTRY.md (если статус там ещё не done) + коммит
+  rc=0
+  card in inbox: moved; in archive: WP-9 
+R  inbox/WP-9/INBOX.md -> archive/wp-contexts/WP-9/INBOX.md
+RM inbox/WP-9/WP-9.md -> archive/wp-contexts/WP-9/WP-9.md
+### sandbox exit=0

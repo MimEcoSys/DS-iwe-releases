@@ -1,0 +1,90 @@
+Only in c1/home/IWE/FMT-exocortex-template/.github: aisystant-sync-targets.yaml
+Only in c1/home/IWE/FMT-exocortex-template/.github: promotion-status.yaml
+Files a1/home/IWE/FMT-exocortex-template/.github/workflows/aisystant-sync.yml and c1/home/IWE/FMT-exocortex-template/.github/workflows/aisystant-sync.yml differ
+Files a1/home/IWE/FMT-exocortex-template/.github/workflows/changelog-gate.yml and c1/home/IWE/FMT-exocortex-template/.github/workflows/changelog-gate.yml differ
+Files a1/home/IWE/FMT-exocortex-template/.github/workflows/release-candidate.yml and c1/home/IWE/FMT-exocortex-template/.github/workflows/release-candidate.yml differ
+Files a1/home/IWE/FMT-exocortex-template/.github/workflows/release-watchdog.yml and c1/home/IWE/FMT-exocortex-template/.github/workflows/release-watchdog.yml differ
+Files a1/home/IWE/FMT-exocortex-template/.github/workflows/release.yml and c1/home/IWE/FMT-exocortex-template/.github/workflows/release.yml differ
+Files a1/home/IWE/FMT-exocortex-template/README.md and c1/home/IWE/FMT-exocortex-template/README.md differ
+Only in a1/home/IWE/FMT-exocortex-template: aisystant-sync-targets.yaml
+Files a1/home/IWE/FMT-exocortex-template/docs/developer/PEER-FANOUT-LIVE-CHECK.md and c1/home/IWE/FMT-exocortex-template/docs/developer/PEER-FANOUT-LIVE-CHECK.md differ
+Files a1/home/IWE/FMT-exocortex-template/docs/developer/RELEASE-PROCESS.md and c1/home/IWE/FMT-exocortex-template/docs/developer/RELEASE-PROCESS.md differ
+Files a1/home/IWE/FMT-exocortex-template/docs/developer/SCRIPT-PROMOTION.md and c1/home/IWE/FMT-exocortex-template/docs/developer/SCRIPT-PROMOTION.md differ
+Files a1/home/IWE/FMT-exocortex-template/params.yaml.example and c1/home/IWE/FMT-exocortex-template/params.yaml.example differ
+Only in a1/home/IWE/FMT-exocortex-template: promotion-status.yaml
+Files a1/home/IWE/FMT-exocortex-template/scripts/__pycache__/skill_agents.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/__pycache__/skill_agents.cpython-315.pyc differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/copy-to-aisystant.py and c1/home/IWE/FMT-exocortex-template/scripts/copy-to-aisystant.py differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/compact_dashboard.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/compact_dashboard.cpython-315.pyc diff
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/day_open_attention.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/day_open_attention.cpython-315.pyc di
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/dayplan_sections.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/dayplan_sections.cpython-315.pyc differ
+Only in a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__: ledger_path.cpython-315.pyc
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/plan_hours.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/plan_hours.cpython-315.pyc differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/plan_table.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/plan_table.cpython-315.pyc differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/week_pool.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/week_pool.cpython-315.pyc differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/wp_inbox.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/scripts/lib/__pycache__/wp_inbox.cpython-315.pyc differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/day-open-no-autostash-smoke.py and c1/home/IWE/FMT-exocortex-template/scripts/tests/day-open-no-autostash-smoke.py differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/peer-fanout-smoke.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/peer-fanout-smoke.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-check-changelog-entry.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-check-changelog-entry.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-author-readonly-mirror.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-author-readonly-mirror.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-check-verdict.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-check-verdict.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-install-path-provenance.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-install-path-provenance.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-issue-226.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-issue-226.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-legacy-template-base.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-legacy-template-base.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-modified-hook.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-modified-hook.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-modified-skill-file.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-modified-skill-file.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-modified-skill.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-modified-skill.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-plan-executor.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-plan-executor.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-release-channel.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-release-channel.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-self-overwrite.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-self-overwrite.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-step0-staged-rename.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-update-step0-staged-rename.sh differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test-update-wp-inbox-decision-delivery.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test-wp-inbox-decision-ask.sh
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-wp529-043-rollback-keeps-codex-settings.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-wp529-043-rollback-keeps-codex-settings
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test-wp529-f261-release-branch-base.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test-wp529-f261-release-branch-base.sh differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test-wp529-f268-merge-back-changelog.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test-wp529-f268-release-from-branch.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test-wp529-f268-release-watchdog.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_check_wp_card_schema.sh
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_codex_hooks_update_merge.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_codex_hooks_update_merge.sh differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_codex_memory_access.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_codex_report_lib.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_create_wp_card_template.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_create_wp_isolated_copy.sh
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_day_open_week_sync_patch.py and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_day_open_week_sync_patch.py differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1010_update_idem.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1010_update_idem.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1036_migration_source.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1036_migration_source.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1037_filemode.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1037_filemode.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1410_timezone_param.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_1410_timezone_param.sh differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1677_scaffold_install_paths.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1705_pipeline_master_branch.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1707_sched_light.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1716_ke_cp1251.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1797.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1799_10c.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1820_pipeline_week_closed.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1820_week_label.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1821_update_check_timeout.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_issue_1823_week_pool_budget.sh
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_541_workspace_base.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_541_workspace_base.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_545_sessions_root.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_545_sessions_root.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_596_weekreport_filename.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_issue_596_weekreport_filename.sh differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_release_receipt.sh and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_release_receipt.sh differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_scripts_catalog_check.sh
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_setup_validate_exit_code.sh
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_skill_promote.py and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_skill_promote.py differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_translate_finish_reason.py
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_translate_unapproved_report.py and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_translate_unapproved_report.py differ
+Only in c1/home/IWE/FMT-exocortex-template/scripts/tests: test_update_lib_load.sh
+Files a1/home/IWE/FMT-exocortex-template/scripts/tests/test_week_pool.py and c1/home/IWE/FMT-exocortex-template/scripts/tests/test_week_pool.py differ
+Files a1/home/IWE/FMT-exocortex-template/scripts/translate.py and c1/home/IWE/FMT-exocortex-template/scripts/translate.py differ
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/.gitignore and c1/home/IWE/FMT-exocortex-template/seed/strategy/.gitignore differ
+Only in c1/home/IWE/FMT-exocortex-template/seed/strategy/docs: INBOX-CONVENTION.md
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/compact_dashboard.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/compact_da
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/day_open_attention.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/day_open_
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/plan_hours.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/plan_hours.cpytho
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/plan_table.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/plan_table.cpytho
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/week_pool.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/week_pool.cpython-
+Files a1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/wp_inbox.cpython-315.pyc and c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/__pycache__/wp_inbox.cpython-31
+Files a1/home/IWE/FMT-exocortex-template/translation/glossary-local.csv and c1/home/IWE/FMT-exocortex-template/translation/glossary-local.csv differ
+Files a1/home/IWE/FMT-exocortex-template/translation/glossary-snapshot.csv and c1/home/IWE/FMT-exocortex-template/translation/glossary-snapshot.csv differ
+Files a1/home/IWE/FMT-exocortex-template/translation/glossary-snapshot.meta.json and c1/home/IWE/FMT-exocortex-template/translation/glossary-snapshot.meta.json differ

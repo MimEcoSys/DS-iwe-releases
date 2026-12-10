@@ -1,0 +1,13 @@
+# 2026-12-10T17:01:20Z case=m1 cwd=$RT
+# $ /bin/bash $RT/probes/line3-fix-report.sh $RT/cases/m1/home/IWE
+
+<details>
+<summary><b>Итоги 09.12</b></summary>
+
+**Итоги дня:** OWN-WEEK-YESTERDAY переписано 25 книг каталога.
+
+**Завтра начать с:** OWN-WEEK-CARRY продолжить каталог с полки 3.
+
+</details>
+strategy repo: HEAD c1006b0, status lines 3
+### sandbox exit=0

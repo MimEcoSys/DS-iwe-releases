@@ -1,0 +1,38 @@
+# 2026-12-10T17:15:14Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/own-tests.sh $RT/cases/c1/home/IWE test-wp-inbox-decision-ask.sh test-update-wp-inbox-decision-delivery.sh wp-inbox-close-gate-smoke.sh test-wp-inbox.sh test_issue_1797* test_issue_1799* test_codex_memory_access.sh peer-fanout-smoke.sh test_wp_inbox_bundle_signal.sh
+bash 3.2.57(1)-release; date: 2026-12-10
+BSD (-j works); python3 Python 3.15.0; template: "version":"0.43.2"
+rc=0  scripts/tests/test-wp-inbox-decision-ask.sh  | ok   WP-22: И-4 с итогом не держит, И-1 и И-3 «новое» держат: код 1
+rc=0  scripts/tests/test-update-wp-inbox-decision-delivery.sh  | PASS: wp-inbox-decision.py delivery (#1803, WP-529 F289)
+rc=0  scripts/tests/wp-inbox-close-gate-smoke.sh  | ok   хук без программы проверки: с базой и закрытием ящика → отказ
+rc=0  scripts/test-wp-inbox.sh  | ok   нет проверяющего скрипта: просьба не помечается (закрыто по умолчанию)
+rc=1  scripts/tests/test_issue_1797.sh  | issue #1797: 13 passed, 1 failed
+      --- #1797 A: append + commit leaves a clean working tree ---
+        ✅ PASS: ledger written
+        ✅ PASS: no untracked files after two appends
+        ✅ PASS: backup removed after a successful write
+        ✅ PASS: both events recorded
+      --- #1797 B: mkdir-fallback lock (no flock on PATH) leaves nothing behind ---
+        ❌ FAIL: fallback path wrote 0 events
+      fatal: pathspec 'machine/ledger/week/2099/week-2099-W01.yaml' did not match any files
+        ✅ PASS: no untracked files on the fallback path
+      --- #1797 C: a crashed run's .lockdir/.bak stay out of git status ---
+        ✅ PASS: leftovers of a crashed run are not reported as untracked
+      --- #1797 D: concurrent appends still serialise ---
+        ✅ PASS: 9 events after 1 + 8 parallel appends (no lost update)
+        ✅ PASS: no untracked files after parallel appends
+      --- #1797 E: ledger directory outside any git repo still works ---
+        ✅ PASS: append outside a repo
+      --- #1797 F: seed .gitignore covers the leftovers for new installs ---
+        ✅ PASS: seed .gitignore ignores x.yaml.lock
+        ✅ PASS: seed .gitignore ignores x.yaml.bak
+        ✅ PASS: seed .gitignore ignores x.yaml.lockdir/owner
+        ✅ PASS: ledger itself stays tracked
+      
+      issue #1797: 13 passed, 1 failed
+rc=0  scripts/tests/test_issue_1799_10c.sh  | PASS: day-close step 10c passes the guard and writes the mark
+rc=0  scripts/tests/test_codex_memory_access.sh  | Result: 33 passed, 0 failed
+rc=0  scripts/tests/peer-fanout-smoke.sh  | === peer-fanout smoke: PASS=28 FAIL=0 ===
+rc=0  scripts/tests/test_wp_inbox_bundle_signal.sh  | test_wp_inbox_bundle_signal: ALL PASS
+tests run: 9, failed: 1
+### sandbox exit=0

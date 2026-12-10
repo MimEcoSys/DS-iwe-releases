@@ -1,0 +1,91 @@
+# 2026-12-10T17:01:24Z case=m0 cwd=$RT
+# $ /bin/bash $RT/probes/line3-day-open.sh $RT/cases/m0/home/IWE table
+bash 3.2.57(1)-release; today 2026-12-10, ISO week 50; installed "version":"0.43.1"
+strategy repo: branch master; origin/HEAD -> refs/remotes/origin/master; week plans: WeekPlan W11 2026-12-07.md;
+IWE_SCRIPTS=<WS>/FMT-exocortex-template/scripts; week-label.sh there: ABSENT; in the strategy repo: absent
+
+=== 1. step 7a of the skill: day-open-scaffold.sh 2026-12-10 -> current/DayPlan 2026-12-10.md
+scaffold rc=0, plan written: 234 lines
+stderr lines: 0
+-- week in the plan:
+4:week: W50
+49:**Стратегические приоритеты (из Strategy Session W50):**
+66:**Carry-over из Day Close вчера (2026-12-09):**
+67:  нет (Day Close за 2026-12-09 не найден)
+191:<summary><b>Контекст недели (W50)</b></summary>
+202:<summary><b>Итоги вчера (9 декабря)</b></summary>
+204:**Коммиты:** 0 в 0 репо | **РП закрыто:** нет данных (Day Close за 2026-12-09 не найден)
+-- lines after «Carry-over» and inside «Итоги вчера»:
+66:**Carry-over из Day Close вчера (2026-12-09):**
+67-  нет (Day Close за 2026-12-09 не найден)
+68-
+69-</details>
+202:<summary><b>Итоги вчера (9 декабря)</b></summary>
+203-
+204-**Коммиты:** 0 в 0 репо | **РП закрыто:** нет данных (Day Close за 2026-12-09 не найден)
+205-
+206-_Нет сессий за вчера_
+207-
+208-_Ключевое появится после Day Close за 2026-12-09._
+-- светофор:
+117:| LaunchAgents | 🟢 | per-role агенты OK (2) |
+118:| template-sync | 🟢 | FMT last commit: 3 days ago |
+119:| Scout | ⚪ | не установлен на этой машине |
+120:| Scheduler/триаж | ⚪ | роль feedback-triage не развёрнута на этой машине (юнит планировщика есть, логов триажа не было никогда) |
+121:| gate_log | 🟡 | <WS>/.claude/logs/gate_log.jsonl не найден |
+122:| active-wp | ⚪ | статус не определён |
+123:| Update IWE | 🟡 | не удалось определить статус (тайм-аут или пустой вывод update.sh --check --fast) |
+-- PENDING or FATAL markers about the week number: 0
+
+=== 2. the model fills «План на сегодня» with its own hours (WP-3: 1h, WP-4: 5h), then step 7a3: reconciliation with the week plan
+  placeholder row found: True
+  table before:
+    57:| ⚫ | В | N | **Саморазвитие** — тема не задана — обсудить с пилотом (нет активных черновиков) | 1-2 | pending |
+    58:| 🔴 | Т | 3 | **Каталог домашней библиотеки** | 1 | in_progress |
+    59:| 🟡 | Т | 4 | **Письмо арендодателю** | 5 | in_progress |
+  week plan taken by the skill's block: WeekPlan W11 2026-12-07.md
+  week-sync said: hours-scope=day
+  stderr: week-sync-patch: week plan has no pool table budget-patch: «Портфель в работе» не пересчитан: 1 из 3 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM 
+  table after:
+    57:| ⚫ | В | N | **Саморазвитие** — тема не задана — обсудить с пилотом (нет активных черновиков) | 1-2 | pending |
+    58:| 🔴 | Т | 3 | **Каталог домашней библиотеки** | 1 | in_progress |
+    59:| 🟡 | Т | 4 | **Письмо арендодателю** | 5 | in_progress |
+    230:- ⚠️ «Портфель в работе» не пересчитан: 1 из 3 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM
+    231:- ⚠️ Сверка плана дня с неделей: в плане недели (WeekPlan W11 2026-12-07.md) не найдена таблица дел — раздел «План на неделю» с колонками «#» и «h» и номерами дел; таблица дня оставлена как её составила модель, часы с неделей не сверены
+
+=== 3. morning pipeline up to the skeleton: day-open-pipeline.sh --scaffold-only (copy in $IWE_SCRIPTS)
+pipeline rc=10 (10 = skeleton kept as a draft outside the repository, by design)
+1:=== 1.5. Snapshot refresh (opportunistic) ===
+3:<WS>/FMT-exocortex-template/scripts/day-open-pipeline.sh: line 981: <WS>/DS-strategy/logs/personal-guide-update.log: No such fil
+5:=== 0. Extension graph: before ===
+7:=== 1. Pre-flight ===
+10:=== 1.3. Input freshness self-heal ===
+11:  skipped (origin/main unreadable, e.g. offline): current/priorities.yaml
+12:  skipped (origin/main unreadable, e.g. offline): docs/WP-REGISTRY.md
+13:=== 2. LLM Proxy healthcheck — SKIPPED (--scaffold-only) ===
+14:=== 3. Scaffold ===
+16:=== 4. LLM Fill — SKIPPED (--scaffold-only) ===
+17:=== 4.2. Bottleneck patch ===
+19:=== 4.3. Ledger render ===
+20:  ledger-render-patch: render-open.py not found at <WS>/DS-strategy/scripts/render-open.py — skip
+21:=== 4.45. Week sync patch — SKIPPED (scaffold-only) ===
+22:=== 4.5. Budget patch ===
+23:budget-patch: «Портфель в работе» не пересчитан: 2 из 2 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM
+24:=== 4.55. Priorities patch ===
+27:=== 4.56. Close-error patch ===
+29:=== 4.57. Version-check patch ===
+30:version-check: no origin/main to compare against — skipped (comparison context unavailable, normal for template/offline installs)
+31:=== 4.58. Sync-banner patch ===
+33:=== 4.59. Multiplier backfill patch — SKIPPED (scaffold-only) ===
+34:=== 4.6. Sync + archive ===
+35:  [draft/probe] sync/archive-move skipped — no git state touched
+36:=== 4.8. Extension graph: after ===
+38:=== 5. Checks ===
+-- last lines:
+  ✅ Дата согласована: 2026-12-10
+  ✅ Секция «Требует внимания» на месте
+✅ day-open-checks-runner: all 3 check(s) passed.
+  Incomplete scaffold saved locally: <WS>/.tmp/day-open-scaffold/DayPlan 2026-12-10.md
+  Edits in this draft are not copied automatically into a fully filled DayPlan.
+  Day Open is incomplete; no commit, push, digest or success heartbeat.
+### sandbox exit=0

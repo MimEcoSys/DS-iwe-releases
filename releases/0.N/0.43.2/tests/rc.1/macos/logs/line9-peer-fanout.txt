@@ -1,0 +1,46 @@
+# 2026-12-10T17:14:59Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line9-fanout.sh $RT/cases/c1/home/IWE $RT/mirror.git
+candidate: "version":"0.43.2"; agent CLI on PATH: $RT/tools/fake-agent/claude (0.0.0 (fake agent for the release test))
+
+=== 1. the step 1 example through the check of dangerous commands
+-- candidate:
+    FANOUT_DIR=$(mktemp -d -t fanout.XXXXXX)
+    printf '%s\t%s\t%s\n' \
+      risk-a claude "Назови главный риск варианта А: ... (одним абзацем)" \
+      risk-b claude "Назови главный риск варианта Б: ... (одним абзацем)" \
+      > "$FANOUT_DIR/tasks.tsv"
+    echo "$FANOUT_DIR"
+   -> exit=0; decision: none (goes through without a question)
+-- control, release 0.43.1:
+    FANOUT_DIR=$(mktemp -d "${TMPDIR:-/tmp}/fanout.XXXXXX")
+    printf '%s\t%s\t%s\n' \
+      risk-a claude "Назови главный риск варианта А: ... (одним абзацем)" \
+      risk-b claude "Назови главный риск варианта Б: ... (одним абзацем)" \
+      > "$FANOUT_DIR/tasks.tsv"
+   -> exit=0; decision: ask | перенаправление «>» или tee после комментария с кавычкой или << (или подстановки $(…) с кавычкой внутри) ($FANOUT_DIR/tasks.tsv): такой текст сбивает 
+-- lines about the 0.43 entry condition left in the skill: 0
+
+=== 2. step 1 executed with three subtasks (the third cannot be done)
+$TMP/fanout.XXXXXX.oE0piKc9Zy
+tasks file: 3 lines, tabs per line: 2 2 2 
+
+=== 3. step 2 executed (no confirmation asked anywhere: the program reads no terminal)
+
+=== fan-out summary (done) ===
+id                   | vendor   | status       | bytes    | elapsed_s
+risk-a               | claude   | ok           | 162      | 0
+risk-b               | claude   | ok           | 162      | 0
+risk-c               | claude   | error:1      | 0        | 0
+                       reason: API Error: 529 overloaded_error: the model could not take the request / fake-claude: giving up after 1 attempt / DIAGNOSTIC: vendor=claude cli_exit=3 timeout_seconds=300 stdout_bytes=0 stderr_bytes=109 cli_version=0.0.0 (fake agent for the release test)
+---
+ok=2 total=3 out_dir=$TMP/fanout.XXXXXX.oE0piKc9Zy/out wall_s=0
+exit code: 2 (2 = part of the subtasks not done, ready answers kept)
+-- files:
+risk-a.err risk-a.md risk-a.status risk-a.t0 risk-a.t1 risk-b.err risk-b.md risk-b.status risk-b.t0 risk-b.t1 risk-c.err risk-c.md risk-c.status risk-c.t0 risk-c.t1 
+-- answers: risk-a 162 bytes; risk-b 162 bytes; risk-c 0 bytes
+-- risk-c.err:
+    ERROR: Claude peer call failed with exit code 3.
+    API Error: 529 overloaded_error: the model could not take the request
+    fake-claude: giving up after 1 attempt
+    DIAGNOSTIC: vendor=claude cli_exit=3 timeout_seconds=300 stdout_bytes=0 stderr_bytes=109 cli_version=0.0.0 (fake agent for the release test)
+### sandbox exit=0

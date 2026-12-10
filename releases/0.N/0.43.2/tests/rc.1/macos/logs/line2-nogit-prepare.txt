@@ -1,0 +1,19 @@
+# 2026-12-10T16:56:52Z case=n1 cwd=$RT
+# $ /bin/bash $RT/probes/line2-prepare.sh $RT/cases/n1/home/IWE $RT/cases/n1/state nogit
+installed: "version":"0.43.1"; template HEAD v0.43.1
+strategy repo: branch main, HEAD 4cffd79, status lines 0
+before the update:
+  absent:  FMT-exocortex-template/scripts/lib/week-label.sh
+  absent:  FMT-exocortex-template/seed/strategy/scripts/lib/week-label.sh
+  absent:  DS-strategy/scripts/lib/week-label.sh
+  absent:  DS-strategy/scripts/wp-inbox-decision.py
+  absent:  FMT-exocortex-template/seed/strategy/scripts/wp-inbox-decision.py
+author's service files in the template folder before the update:
+  present: aisystant-sync-targets.yaml
+  present: promotion-status.yaml
+  present: translation-manifest.yaml
+  present: .gitleaks.toml
+  present: scripts/copy-to-aisystant.py
+template folder turned into an install without git: .git removed
+.backups before the update: 
+### sandbox exit=0

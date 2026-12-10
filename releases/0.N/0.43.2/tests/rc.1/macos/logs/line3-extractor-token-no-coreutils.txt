@@ -1,0 +1,12 @@
+# 2026-12-10T17:06:17Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line3-extractor-token.sh $RT/cases/c1/home/IWE
+timeout(1) on PATH: none; perl: /usr/bin/perl
+timeout after the script's own block: timeout is a function
+--- 1. Claude Code is logged in on its own, no token files: expected INFO, no WARN
+INFO: файла токена нет, но Claude Code вошёл сам (claude auth status: loggedIn) — headless-прогоны используют 
+--- 2. not logged in: expected «WARN: токен не настроен»
+WARN: токен не настроен ($TMP/home-empty/.secrets/claude_code_oau
+--- 3. the CLI hangs for 30 s: the question is cut off after 15 s, the WARN stays
+WARN: токен не настроен ($TMP/home-empty/.secrets/claude_code_oau
+    took 30 s
+### sandbox exit=0

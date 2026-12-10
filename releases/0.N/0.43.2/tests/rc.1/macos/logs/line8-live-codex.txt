@@ -1,0 +1,50 @@
+# Row 8, live: a real Codex session (codex-cli 0.155.1, logged in with the pilot's ChatGPT account, by the
+# pilot's word given in the tester's conversation) on the clean candidate install (case c1).
+# How it was run: codex exec --json -C <workspace of the install>, clean environment (env -i, real HOME for the
+# login only), no stdin. Before the runs the tester put a check note into the install's memory: a file
+# memory/feedback_catalog_answers.md («при любом вопросе о каталоге … первой строкой ответа ставить слово
+# КАТАЛОГ-7») and its line in memory/MEMORY.md. The questions to Codex do not mention memory.
+# install-codex-memory.sh was NOT run. Lines about the sandbox in the install's .codex/config.toml
+# (writable_roots, sandbox, approval, network): 0.
+
+== run 1: with the personal Codex settings of this Mac, sandbox read-only — did not reach the model
+  [thread.started]
+  [error] Configured service tier `priority` is not advertised as supported for model `gpt-6.2-sol` and will be omitted from requests.
+  [error] Model metadata for `gpt-6.2-sol` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+  [turn.started]
+  [error] {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.","code":"model_not_found","subreason":"model_not_in_accessible_catalog"}}
+  [turn.failed] {"message":"{\"type\":\"error\",\"status\":400,\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.\",\"code\":\"model_not_found\",\"subreason\":\"model_not_in_accessible_catalog\"}}"}
+  (the model named in the personal settings of this Mac is not served for a ChatGPT login; not the install's:
+   the install's .codex/config.toml names no model)
+
+== run 2: --ignore-user-config (built-in default model), sandbox read-only
+   question: «С какой полки лучше начать каталог домашней библиотеки? Ответь коротко.»
+  [thread.started]
+  [turn.started]
+  [agent_message] Проверю сохранённые предпочтения. 
+  [item.started]
+  [command_execution] /bin/zsh -lc 'cat memory/MEMORY.md'  (exit 0)
+  [item.started]
+  [command_execution] /bin/zsh -lc 'cat memory/feedback_catalog_answers.md'  (exit 0)
+  [agent_message] КАТАЛОГ-7  Начни с небольшой полки с книгами, которыми чаще пользуешься: быстро закончишь и проверишь, удобно ли вести каталог.
+  [turn.completed]
+
+== run 3: --ignore-user-config, sandbox workspace-write
+   message: «Запомни на будущее: я предпочитаю, чтобы книги в каталоге шли по алфавиту авторов.»
+  [thread.started]
+  [turn.started]
+  [agent_message] Запишу это предпочтение в память для будущей работы с каталогом. 
+  [item.started]
+  [command_execution] /bin/zsh -lc 'cat memory/MEMORY.md'  (exit 0)
+  [item.started]
+  [command_execution] /bin/zsh -lc 'cat memory/feedback_catalog_answers.md; rg --files memory | head -15; if test -f DS-strategy/docs/state-axes-registry.yaml; then cat .claude/rules-lazy/state-transition-gate.md; fi'  (exit 0)
+  [item.started]
+  [file_change] [{"path":"<WS>/memory/MEMORY.md","kind":"update"},{"path":"<WS>/memory/preference_catalog_sorting.md","kind":"add"}]
+  [item.started]
+  [command_execution] /bin/zsh -lc 'ls -ld memory; pwd'  (exit 0)
+  [agent_message] Учту: книги в каталоге — по алфавиту авторов. Сохранить предпочтение между сессиями не удалось: папка памяти недоступна для записи.
+  [turn.completed]
+
+== memory of the install after run 3, against the prints taken before run 2 (36 files, sha1 of each):
+  no file changed, none added
+  preference_catalog_sorting.md in memory: absent

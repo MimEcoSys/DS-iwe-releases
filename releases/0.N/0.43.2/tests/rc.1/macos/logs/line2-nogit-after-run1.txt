@@ -1,0 +1,29 @@
+# 2026-12-10T16:57:53Z case=n1 cwd=$RT
+# $ /bin/bash $RT/probes/line2-state.sh $RT/cases/n1/home/IWE $RT/cases/n1/state
+template: HEAD fatal: not a git repository (or any of the parent directories): .git; git status lines: 0
+version in update-manifest.json: "version":"0.43.2"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+strategy repo: HEAD 4cffd79 (own commit before the update: 4cffd79); own commit still in history: yes; status lines: 1
+    ?? scripts/wp-inbox-decision.py
+new files of 0.43.2 (#1831, #1803):
+  present: FMT-exocortex-template/scripts/lib/week-label.sh
+  present: FMT-exocortex-template/seed/strategy/scripts/lib/week-label.sh
+  ABSENT:  DS-strategy/scripts/lib/week-label.sh
+  present: DS-strategy/scripts/wp-inbox-decision.py
+  present: FMT-exocortex-template/seed/strategy/scripts/wp-inbox-decision.py
+  wp-inbox-decision.py in the strategy repo equals the template's seed: байт в байт
+author's service files (#1766):
+  aisystant-sync-targets.yaml: nowhere in the install
+  promotion-status.yaml: template-folder
+  translation-manifest.yaml: nowhere in the install
+  .gitleaks.toml: nowhere in the install
+  scripts/copy-to-aisystant.py: nowhere in the install
+.backups/deprecated:
+    .backups/deprecated/20261210T165732Z-82495/template/translation-manifest.yaml
+    .backups/deprecated/20261210T165732Z-82495/template/aisystant-sync-targets.yaml
+    .backups/deprecated/20261210T165732Z-82495/template/scripts/copy-to-aisystant.py
+    .backups/deprecated/20261210T165732Z-82495/template/scripts/tests/test_session_guard_unknown_flag.sh
+    .backups/deprecated/20261210T165732Z-82495/template/.gitleaks.toml
+.backups folders: workspace [deprecated memory-pre-update ] template []
+### sandbox exit=0

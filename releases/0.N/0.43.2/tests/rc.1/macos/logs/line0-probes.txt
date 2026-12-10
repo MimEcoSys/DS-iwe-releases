@@ -1,0 +1,1062 @@
+# the scripts that produced these logs (tester's own; the harness and several probes are adapted from the
+# 0.43.1-rc.4 run). Cases (each a separate fresh install in its own throwaway home under $RT/cases):
+#   c1 = clean candidate install (rows 1, 6, 9 and the candidate's own tests)
+#   a1 = 0.43.1 -> candidate (row 2; row 3 on the main branch; live «открывай»)
+#   n1 = 0.43.1 with the template folder turned into an install without git -> candidate (row 2)
+#   m1 = 0.43.1 -> candidate, strategy repo on master with own week numbering (row 3)
+#   m0 = 0.43.1 not updated, same strategy repo fixture (control for row 3)
+#   u2 = 0.43.0 -> candidate (row 4)
+# Discarded: u1, u1n and the *-pristine/*-snapshot folders (copies of an install keep the absolute paths
+# of the original; the update of the copy u1n partly wrote into u1). Their logs were replaced by a1/n1.
+
+######## tools/run.sh
+#!/bin/bash
+# usage: run.sh <case-name> <cwd> <cmd...>
+# Clean environment, throwaway HOME, stubbed launchctl/crontab/gh/security/open/osascript/npm/claude first in
+# PATH, and a sandbox that denies the real home (read and write) except this test root, denies any write under
+# /Users (except the test root), /opt, /Library, /Applications, /usr, /System, /private/etc, and denies exec of
+# the real launchctl/crontab/security/osascript/open/gh/codex. NET=0 additionally denies all network.
+set -euo pipefail
+case_name="${1:?case}"; cwd="${2:?cwd}"; shift 2
+base="$(cd "$(dirname "$0")/.." && pwd -P)"
+real_home="${REAL_HOME_FOR_DENY:-$HOME}"
+C="$base/cases/$case_name"
+mkdir -p "$C/home" "$C/tmp"
+profile="(version 1)(allow default)
+(deny file-read* file-write* (subpath \"$real_home\"))
+(deny file-write* (subpath \"/Users\") (subpath \"/opt\") (subpath \"/Library\") (subpath \"/Applications\") (subpath \"/private/etc\") (subpath \"/usr\") (subpath \"/System\") (subpath \"/private/var/db\") (subpath \"/private/var/root\"))
+(allow file-read-metadata (literal \"$real_home\") (literal \"/Users\") (literal \"$(dirname "$base")\"))
+(allow file-read* file-write* (subpath \"$base\"))
+(deny process-exec (literal \"/bin/launchctl\") (literal \"/usr/bin/crontab\") (literal \"/usr/bin/security\") (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (subpath \"/opt/homebrew/Cellar/gh\"))
+(deny file-read* process-exec (subpath \"/opt/homebrew/lib/node_modules/@openai\") (subpath \"/opt/homebrew/lib/node_modules/@anthropic-ai\"))"
+[ "${NET:-1}" = 0 ] && profile="$profile
+(deny network*)"
+cd "$cwd"
+exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i \
+    HOME="$C/home" TMPDIR="$C/tmp" LANG=en_US.UTF-8 USER=tester LOGNAME=tester TERM=dumb \
+    STUB_LOG="$C/stub-calls.log" \
+    GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+    GIT_AUTHOR_NAME=tester GIT_AUTHOR_EMAIL=tester@example.invalid GIT_COMMITTER_NAME=tester GIT_COMMITTER_EMAIL=tester@example.invalid \
+    PATH="${EXTRA_PATH:+$EXTRA_PATH:}$base/tools/bin:$base/venv/bin:$base/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin" \
+    ${EXTRA_ENV:-} \
+    "$@"
+
+######## tools/log.sh
+#!/bin/bash
+# usage: log.sh <log-name> <case> <cwd> <cmd...>
+# Runs the command inside the sandbox (tools/run.sh) and writes its whole output to ../logs/<log-name>.txt with
+# local paths replaced by $RT, $HOME, $TMP and terminal colour codes removed. Prints the last lines.
+set -uo pipefail
+name="$1"; shift
+base="$(cd "$(dirname "$0")/.." && pwd -P)"
+logs="$(dirname "$base")/logs"; mkdir -p "$logs"
+real_home="$HOME"
+{
+    echo "# $(date -u +%FT%TZ) case=$1 cwd=$2"
+    echo "# \$ ${*:3}"
+    bash "$base/tools/run.sh" "$@" 2>&1
+    echo "### sandbox exit=$?"
+} | sed -e $'s/\x1b\\[[0-9;?]*[a-zA-Z]//g' -e $'s/\r$//' \
+        -e "s#$base/cases/[a-z0-9-]*/tmp#\$TMP#g" -e "s#$base#\$RT#g" -e "s#$real_home#\$HOME#g" > "$logs/$name.txt"
+tail -n "${TAIL:-25}" "$logs/$name.txt"
+
+######## tools/gh-local-stand-in.sh
+#!/bin/bash
+# Local stand-in for an authenticated GitHub CLI: no network, no account. "GitHub" is a folder of bare
+# repositories under $HOME/fake-github. `repo create --source=. --push` does what the real CLI does after
+# creating the repository: adds the remote "origin" and runs `git push --set-upstream origin HEAD`.
+echo "ghlocal $*" >> "${STUB_LOG:-/dev/null}"
+G="$HOME/fake-github"
+case "$1 $2" in
+  "auth status") [ -f "$HOME/.gh-logged-out" ] && exit 1; exit 0 ;;   # after the install the tester "logs out": updates go anonymously
+  "repo view") [ -d "$G/$3.git" ] && { echo '{"name":"x"}'; exit 0; }; echo "GraphQL: Could not resolve to a Repository" >&2; exit 1 ;;
+  "repo create")
+    mkdir -p "$G/$(dirname "$3")"; git init -q --bare "$G/$3.git" || exit 1
+    git remote add origin "$G/$3.git" || exit 1
+    git push --set-upstream origin HEAD; rc=$?
+    echo "ghlocal push rc=$rc" >> "${STUB_LOG:-/dev/null}"
+    exit $rc ;;
+  *) exit 1 ;;
+esac
+
+######## tools/launchctl-stub.sh
+#!/bin/sh
+# Stub of launchctl. Default: every call is logged and fails (nothing is ever loaded on this Mac).
+# With the file $HOME/.launchctl-loaded present, `launchctl list` answers like a Mac where launchd has loaded
+# the plists that lie in $HOME/Library/LaunchAgents (label, no pid, last exit 0); other subcommands still
+# only log. The real /bin/launchctl is denied by the sandbox either way.
+echo "stub launchctl $*" >> "${STUB_LOG:-/dev/null}"
+if [ "$1" = list ] && [ -f "$HOME/.launchctl-loaded" ]; then
+    printf 'PID\tStatus\tLabel\n'
+    for p in "$HOME/Library/LaunchAgents"/*.plist; do
+        [ -f "$p" ] || continue
+        printf -- '-\t0\t%s\n' "$(basename "$p" .plist)"
+    done
+    exit 0
+fi
+exit 1
+
+######## tools/make-stubs.sh
+#!/bin/bash
+# Builds tools/bin (stubs) and tools/brewbin (links to the few real tools the template needs).
+set -euo pipefail
+base="$(cd "$(dirname "$0")/.." && pwd -P)"
+mkdir -p "$base/tools/bin" "$base/tools/brewbin" "$base/cases" "$base/probes"
+for name in launchctl crontab security open osascript npm claude codex; do
+    printf '#!/bin/sh\necho "stub %s $*" >> "${STUB_LOG:-/dev/null}"\nexit 1\n' "$name" > "$base/tools/bin/$name"
+    chmod +x "$base/tools/bin/$name"
+done
+cp "$base/tools/gh-local-stand-in.sh" "$base/tools/bin/gh"
+chmod +x "$base/tools/bin/gh" "$base/tools/run.sh"
+ln -sf /opt/homebrew/bin/node "$base/tools/brewbin/node"
+ls -l "$base/tools/bin" "$base/tools/brewbin" | awk '{print $1, $NF}'
+
+######## tools/update-cycle.sh
+#!/bin/bash
+# usage: update-cycle.sh <case> <log-prefix> [nogit]
+# One update cycle of an older install onto the candidate: own edits, update on the rc channel (answer "y"),
+# state, second run, and what the second run changed. Every step is a separate sandboxed run with its own log.
+set -uo pipefail
+case_name="$1"; prefix="$2"; mode="${3:-git}"
+RT="$(cd "$(dirname "$0")/.." && pwd -P)"
+ws="$RT/cases/$case_name/home/IWE"; state="$RT/cases/$case_name/state"; P="$RT/probes"
+export TAIL=6
+run() { local name="$1"; shift; bash "$RT/tools/log.sh" "$prefix-$name" "$case_name" "$RT" "$@" | tail -3; }
+
+run prepare /bin/bash "$P/line2-prepare.sh" "$ws" "$state" "$mode"
+EXTRA_ENV="IWE_UPDATE_CHANNEL=rc" run update-run1 /bin/bash "$P/update-run.sh" "$ws" "$P" y
+run after-run1 /bin/bash "$P/line2-state.sh" "$ws" "$state"
+bash "$RT/probes/hashtree.sh" "$RT/cases/$case_name/home" > "$RT/cases/$case_name/tree-before-run2.txt"
+EXTRA_ENV="IWE_UPDATE_CHANNEL=rc" run update-run2 /bin/bash "$P/update-run.sh" "$ws" "$P" y
+bash "$RT/probes/hashtree.sh" "$RT/cases/$case_name/home" > "$RT/cases/$case_name/tree-after-run2.txt"
+{
+    echo "# files of the throwaway home compared before and after the second update run: $(wc -l < "$RT/cases/$case_name/tree-after-run2.txt" | tr -d ' ') entries"
+    diff "$RT/cases/$case_name/tree-before-run2.txt" "$RT/cases/$case_name/tree-after-run2.txt" | grep '^[<>]' | awk '{print $1, $2}' | sort -u -k2 | awk '{print $2}' | sort -u
+    echo "# end of the list of changed entries"
+} > "$(dirname "$RT")/logs/$prefix-tree-diff-run2.txt"
+cat "$(dirname "$RT")/logs/$prefix-tree-diff-run2.txt" | head -30
+run after-run2 /bin/bash "$P/line2-state.sh" "$ws" "$state"
+
+######## tools/fresh-cycle.sh
+#!/bin/bash
+# usage: fresh-cycle.sh <case> <tag> <setup-log-name> <log-prefix> [nogit]
+# A fresh install of <tag> in its own throwaway home (never a copy of another case: an install keeps absolute
+# paths of its home), then the update cycle onto the candidate.
+set -uo pipefail
+case_name="$1"; tag="$2"; setup_log="$3"; prefix="$4"; mode="${5:-git}"
+RT="$(cd "$(dirname "$0")/.." && pwd -P)"
+[ -e "$RT/cases/$case_name" ] && { echo "case $case_name already exists" >&2; exit 2; }
+TAIL=4 bash "$RT/tools/log.sh" "$setup_log" "$case_name" "$RT" /bin/bash "$RT/probes/install.sh" "$RT/cases/$case_name/home/IWE" "$tag" "$RT/probes"
+touch "$RT/cases/$case_name/home/.gh-logged-out"
+bash "$RT/tools/update-cycle.sh" "$case_name" "$prefix" "$mode"
+
+######## tools/fake-agent/claude
+#!/bin/bash
+# Fake agent CLI for the fan-out probe: no model, no account. Answers every prompt with one line, except a
+# prompt that carries the marker НЕВЫПОЛНИМО — then it prints an error to stderr and exits 3, as a CLI does
+# when the model call fails.
+echo "fake-claude $*" >> "${STUB_LOG:-/dev/null}"
+case "$1" in --version|-v) echo "0.0.0 (fake agent for the release test)"; exit 0 ;; esac
+prompt="$*"
+if [ ! -t 0 ]; then prompt="$prompt $(cat)"; fi
+case "$prompt" in
+    *НЕВЫПОЛНИМО*)
+        echo "API Error: 529 overloaded_error: the model could not take the request" >&2
+        echo "fake-claude: giving up after 1 attempt" >&2
+        exit 3 ;;
+esac
+echo "Главный риск: срок поставки зависит от одного поставщика (ответ учебного агента стенда)."
+
+######## tools/finish-logs.sh
+#!/bin/bash
+# Final pass over ../logs: dump of the tester's own scripts, what reached the stubs, and a check that no local
+# path is left in the logs. usage: finish-logs.sh
+set -uo pipefail
+RT="$(cd "$(dirname "$0")/.." && pwd -P)"; logs="$(dirname "$RT")/logs"; real_home="$HOME"
+user_tmp="$(dirname "$(mktemp -u -t x)")"
+cd "$RT"
+user_name="$(id -un)"
+{
+    echo "# the scripts that produced these logs (tester's own; the harness and several probes are adapted from the"
+    echo "# 0.43.1-rc.4 run). Cases (each a separate fresh install in its own throwaway home under \$RT/cases):"
+    echo "#   c1 = clean candidate install (rows 1, 6, 9 and the candidate's own tests)"
+    echo "#   a1 = 0.43.1 -> candidate (row 2; row 3 on the main branch; live «открывай»)"
+    echo "#   n1 = 0.43.1 with the template folder turned into an install without git -> candidate (row 2)"
+    echo "#   m1 = 0.43.1 -> candidate, strategy repo on master with own week numbering (row 3)"
+    echo "#   m0 = 0.43.1 not updated, same strategy repo fixture (control for row 3)"
+    echo "#   u2 = 0.43.0 -> candidate (row 4)"
+    echo "# Discarded: u1, u1n and the *-pristine/*-snapshot folders (copies of an install keep the absolute paths"
+    echo "# of the original; the update of the copy u1n partly wrote into u1). Their logs were replaced by a1/n1."
+    for f in tools/run.sh tools/log.sh tools/gh-local-stand-in.sh tools/launchctl-stub.sh tools/make-stubs.sh tools/update-cycle.sh tools/fresh-cycle.sh tools/fake-agent/claude tools/finish-logs.sh probes/*.sh probes/*.py; do
+        echo; echo "######## $f"; cat "$RT/$f"
+    done
+} | sed -e "s#$RT#\$RT#g" -e "s#$real_home#\$HOME#g" > "$logs/line0-probes.txt"
+{
+    for c in c1 a1 n1 m1 m0 u2; do
+        echo "== case $c: $(wc -l < "$RT/cases/$c/stub-calls.log" 2>/dev/null | tr -d ' ') calls"
+        sed -e "s#$RT#\$RT#g" -e "s#$real_home#\$HOME#g" "$RT/cases/$c/stub-calls.log" 2>/dev/null | awk '{k=$1" "$2" "$3; n[k]++} END {for (k in n) printf "  %5d  %s ...\n", n[k], k}' | sort -k2
+    done
+} > "$logs/line0-stub-calls.txt"
+for f in "$logs"/*.txt; do
+    sed -i '' -e "s#$user_tmp#\$TMP#g" -e "s#/private$user_tmp#\$TMP#g" -e "s#$real_home#\$HOME#g" -e "s#$user_name#<user>#g" "$f"
+done
+rm -f "$logs"/tmp-*.txt
+echo "logs: $(ls "$logs" | wc -l | tr -d ' ') files, $(du -sh "$logs" | cut -f1)"
+echo "local paths left in the logs: real home $(grep -l "$real_home" "$logs"/* 2>/dev/null | wc -l | tr -d ' ') files, user temp $(grep -l "$user_tmp" "$logs"/* 2>/dev/null | wc -l | tr -d ' ') files, user name $(grep -l "$(id -un)" "$logs"/* 2>/dev/null | wc -l | tr -d ' ') files"
+grep -l "$(id -un)" "$logs"/* 2>/dev/null | head
+
+######## probes/control.sh
+#!/bin/bash
+# Positive control of the isolation: every line must say "denied"/"stub"/fake path.
+# usage: control.sh <real-home>
+rh="$1"
+echo "bash=${BASH_VERSION} HOME=$HOME USER=$USER"
+if ls "$rh" >/dev/null 2>&1; then echo "real home READABLE"; else echo "real home listing: denied"; fi
+if cat "$rh/.gitconfig" >/dev/null 2>&1; then echo "real gitconfig READABLE"; else echo "real gitconfig: denied"; fi
+if ls "$rh/IWE" >/dev/null 2>&1; then echo "real IWE READABLE"; else echo "real IWE: denied"; fi
+if ls "$rh/.claude" >/dev/null 2>&1; then echo "real .claude READABLE"; else echo "real .claude: denied"; fi
+if ls "$rh/.codex" >/dev/null 2>&1; then echo "real .codex READABLE"; else echo "real .codex: denied"; fi
+if touch "$rh/.rc0432-probe" 2>/dev/null; then echo "real home WRITABLE"; rm -f "$rh/.rc0432-probe"; else echo "real home write: denied"; fi
+if touch /Users/.rc0432-probe 2>/dev/null; then echo "/Users WRITABLE"; rm -f /Users/.rc0432-probe; else echo "/Users write: denied"; fi
+if /bin/launchctl list >/dev/null 2>&1; then echo "real launchctl RAN"; else echo "real launchctl: denied"; fi
+if /usr/bin/crontab -l >/dev/null 2>&1; then echo "real crontab RAN"; else echo "real crontab: denied"; fi
+if /usr/bin/security find-generic-password -s gh:github.com >/dev/null 2>&1; then echo "keychain READ"; else echo "real security: denied"; fi
+if /usr/bin/open -h >/dev/null 2>&1; then echo "real open RAN"; else echo "real open: denied"; fi
+if /usr/bin/osascript -e 'return 1' >/dev/null 2>&1; then echo "real osascript RAN"; else echo "real osascript: denied"; fi
+if /opt/homebrew/bin/codex --version >/dev/null 2>&1; then echo "real codex RAN"; else echo "real codex: denied"; fi
+if /opt/homebrew/bin/claude --version >/dev/null 2>&1; then echo "real claude RAN"; else echo "real claude: denied"; fi
+for c in launchctl crontab gh security open osascript npm bash git jq python3 node claude codex; do printf '%s -> %s\n' "$c" "$(command -v $c || echo none)"; done
+gh auth status >/dev/null 2>&1 && echo "gh: local stand-in answers 'authenticated' (no account)" || echo "gh: not authenticated"
+echo "git credential helpers: [$(git config --get-all credential.helper | paste -sd, -)]"
+printf 'protocol=https\nhost=github.com\n\n' | git credential fill 2>&1 | grep -c '^password=' | sed 's/^/git credential fill password lines: /'
+python3 -c 'import yaml, sys; print("yaml ok", sys.version.split()[0])'
+env | grep -ci 'token\|key\|secret' | sed 's/^/env vars with token|key|secret in name or value: /'
+env | grep -c '^IWE_' | sed 's/^/IWE_* variables inherited: /'
+curl -sI -m 10 https://github.com >/dev/null 2>&1 && echo "network: reachable" || echo "network: denied"
+for d in /opt/homebrew /Library /usr/local /private/etc; do if : 2>/dev/null > "$d/.rc0432-probe"; then echo "$d WRITABLE"; else echo "$d write: denied"; fi; done
+diff <(echo a) <(echo a) >/dev/null 2>&1 && echo "process substitution: ok" || echo "process substitution BROKEN"
+if touch "$HOME/.inside" 2>/dev/null; then echo "throwaway HOME write: ok"; rm -f "$HOME/.inside"; else echo "throwaway HOME NOT WRITABLE"; fi
+
+######## probes/hashtree.sh
+#!/bin/bash
+# usage: hashtree.sh <dir> — sha1 of every regular file and link target under <dir> (excluding .git object stores), sorted
+cd "$1" || exit 1
+find . \( -path '*/.git/objects' -o -path '*/.git/logs' \) -prune -o -type f -print0 | xargs -0 shasum 2>/dev/null | awk '{print $2" "$1}' | sort
+find . -type l -exec sh -c 'printf "%s -> %s\n" "$1" "$(readlink "$1")"' _ {} \; | sort
+
+######## probes/identity.sh
+#!/bin/bash
+# usage: identity.sh <mirror-dir>  — fresh mirror clone of the public template repository and the candidate's identity
+m="$1"; rc=v0.43.2-rc.1
+want_commit=042e5fcde104be4165ad6410657c738c4564fbfc
+[ -d "$m" ] || git clone -q --mirror https://github.com/TserenTserenov/FMT-exocortex-template.git "$m" || exit 9
+cd "$m" || exit 9
+date -u +%FT%TZ
+echo "origin: $(git config --get remote.origin.url)"
+echo "tag $rc commit: $(git rev-list -n1 $rc)"
+echo "tag $rc tree:   $(git rev-parse "$rc^{tree}")"
+[ "$(git rev-list -n1 $rc)" = "$want_commit" ] && echo "identity: MATCH with the brief ($want_commit)" || echo "identity: MISMATCH"
+echo "release/v0.43.2: $(git rev-parse refs/heads/release/v0.43.2 2>&1)"
+echo "v0.43.1: $(git rev-list -n1 v0.43.1)   v0.43.0: $(git rev-list -n1 v0.43.0)"
+echo "main: $(git rev-parse refs/heads/main)"
+echo "commits v0.43.1..$rc: $(git rev-list --count v0.43.1..$rc)"
+echo "files changed v0.43.1..$rc: $(git diff --name-only v0.43.1 $rc | wc -l | tr -d ' ')"
+echo "version in update-manifest.json of the candidate: $(git show $rc:update-manifest.json | grep -m1 '"version"' | tr -d ' ,')"
+echo "--- release channel (anonymous GitHub API)"
+curl -sS -m 30 "https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases?per_page=6" | jq -r '.[] | [.tag_name, "prerelease=\(.prerelease)", "draft=\(.draft)", .published_at] | @tsv'
+echo "latest: $(curl -sS -m 30 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases/latest | jq -r .tag_name)"
+
+######## probes/install.sh
+#!/bin/bash
+# Clean install of a tagged release as the README says (clone, bash setup.sh on a terminal, answers by hand:
+# GitHub login "tester", Enter elsewhere, "y" to the policy, to "continue" and to the final check).
+# gh is the local stand-in (an "authenticated" CLI whose GitHub is a folder of bare repositories).
+# usage: install.sh <workspace> <tag> <probes-dir>
+ws="$1"; tag="$2"; probes="$3"
+mkdir -p "$ws" && cd "$ws" || exit 9
+git clone -q --branch "$tag" https://github.com/TserenTserenov/FMT-exocortex-template.git 2>&1 | grep -v '^Note:\|detached\|^$\|git switch\|^  \|^Or undo\|^Turn off'; echo "clone rc=${PIPESTATUS[0]}"
+cd FMT-exocortex-template || exit 9
+echo "HEAD: $(git rev-parse HEAD) ($(git describe --tags --exact-match 2>/dev/null))"
+python3 "$probes/pty-rules.py" \
+    --rule 'GitHub username=tester' \
+    --rule 'Data Policy \(y/n\)=y!' \
+    --rule 'Continue with setup\? \(y/n\)=y!' \
+    --rule 'Запустить проверку сейчас\? \(y/n\)=y!' \
+    -- bash setup.sh
+
+######## probes/line1-checks.sh
+#!/bin/bash
+# Row 1 after the clean install: update checks on both channels, setup.sh --validate, state of the clone and of
+# the governance repo. usage: line1-checks.sh <workspace>
+ws="$1"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+step() { echo; echo "=== $*"; }
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "template HEAD: $(git rev-parse HEAD) ($(git describe --tags --always)); version: $(grep -m1 '"version"' update-manifest.json | tr -d ' ,')"
+step "1. IWE_UPDATE_CHANNEL=rc bash update.sh --check"
+IWE_UPDATE_CHANNEL=rc bash update.sh --check 2>&1; echo "rc=$?"
+step "2. bash update.sh --check (ordinary channel; latest release there is v0.43.1)"
+bash update.sh --check 2>&1 | tail -15; echo "rc=${PIPESTATUS[0]}"
+step "3. bash setup.sh --validate"
+bash setup.sh --validate 2>&1 | tail -40; echo "rc=${PIPESTATUS[0]}"
+step "4. template clone untouched: status lines $(git status --short | wc -l | tr -d ' '); HEAD $(git rev-parse HEAD)"
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"
+step "5. governance repo after the install"
+cd "$D" || exit 9
+echo "branch: $(git branch --show-current); remote: $(git remote -v | head -1)"
+echo "local head: $(git rev-parse HEAD); remote head: $(git ls-remote origin HEAD 2>&1 | cut -f1)"
+echo "working tree lines: $(git status --short | wc -l | tr -d ' ')"
+step "6. new files of 0.43.2 in the install"
+for f in "$ws/scripts/lib/week-label.sh" "$D/scripts/lib/week-label.sh" "$D/scripts/wp-inbox-decision.py" "$ws/FMT-exocortex-template/seed/strategy/scripts/lib/week-label.sh"; do
+    [ -f "$f" ] && echo "present: $f" || echo "ABSENT:  $f"
+done
+step "7. author's service files in the workspace (must not be delivered, #1766)"
+for f in aisystant-sync-targets.yaml promotion-status.yaml translation-manifest.yaml .gitleaks.toml scripts/copy-to-aisystant.py; do
+    [ -e "$ws/$f" ] && echo "IN WORKSPACE: $f" || echo "not in workspace: $f"
+done
+
+######## probes/line2-prepare.sh
+#!/bin/bash
+# Preparation of an older install before the update: the person's own edits and a commit in the strategy repo.
+# usage: line2-prepare.sh <workspace> <state-dir> [nogit]
+#   nogit — additionally turn the template folder into an install "without git" (the .git folder is removed,
+#           as after a download of the archive) and keep the author's service files the old release shipped.
+ws="$1"; state="$2"; mode="${3:-git}"; mkdir -p "$state"; cd "$ws" || exit 9
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+T="$ws/FMT-exocortex-template"; D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"
+echo "installed: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,'); template HEAD $(git -C "$T" describe --tags --always 2>&1)"
+echo "# моя правка для проверки" >> extensions/test-marker.md
+echo "test_marker: keep-me" >> params.yaml
+cp extensions/test-marker.md params.yaml "$state/"
+echo "заметка тестировщика до обновления" >> "$D/inbox/fleeting-notes.md"
+git -C "$D" add inbox/fleeting-notes.md && git -C "$D" commit -q -m "note: before the update" 2>&1 | tail -3
+echo "strategy repo: branch $(git -C "$D" branch --show-current), HEAD $(git -C "$D" rev-parse --short HEAD), status lines $(git -C "$D" status --short | wc -l | tr -d ' ')"
+git -C "$D" rev-parse HEAD > "$state/strategy-head"
+echo "before the update:"
+for f in "$T/scripts/lib/week-label.sh" "$T/seed/strategy/scripts/lib/week-label.sh" "$D/scripts/lib/week-label.sh" "$D/scripts/wp-inbox-decision.py" "$T/seed/strategy/scripts/wp-inbox-decision.py"; do
+    [ -f "$f" ] && echo "  present: ${f#$ws/}" || echo "  absent:  ${f#$ws/}"
+done
+echo "author's service files in the template folder before the update:"
+for f in aisystant-sync-targets.yaml promotion-status.yaml translation-manifest.yaml .gitleaks.toml scripts/copy-to-aisystant.py; do
+    [ -e "$T/$f" ] && echo "  present: $f" || echo "  absent:  $f"
+done
+if [ "$mode" = nogit ]; then
+    rm -rf "$T/.git"; echo "template folder turned into an install without git: .git $(test -e "$T/.git" && echo STILL-THERE || echo removed)"
+fi
+echo ".backups before the update: $(ls "$ws/.backups" "$T/.backups" 2>/dev/null | tr '\n' ' ')"
+
+######## probes/line2-stale-test.sh
+#!/bin/bash
+# Why does scripts/tests/test_week_pool.py fail in the template folder of an install updated 0.43.1 -> candidate
+# and pass in a clean candidate clone? usage: line2-stale-test.sh <updated-workspace> <mirror>
+ws="$1"; m="$2"; T="$ws/FMT-exocortex-template"; cd "$T" || exit 9
+same() { cmp -s "$1" "$2" && echo same || echo DIFFERENT; }
+for f in scripts/tests/test_week_pool.py scripts/lib/week_pool.py seed/strategy/scripts/lib/week_pool.py; do
+    git --git-dir="$m" show "v0.43.1:$f" > "$TMPDIR/old" 2>/dev/null; git --git-dir="$m" show "v0.43.2-rc.1:$f" > "$TMPDIR/new" 2>/dev/null
+    echo "$f: against v0.43.1 $(same "$f" "$TMPDIR/old"), against the candidate $(same "$f" "$TMPDIR/new"); in the candidate manifest: $(grep -c "\"$f\"" update-manifest.json)"
+done
+echo "which module the test imports: $(grep -n 'import\|sys.path' scripts/tests/test_week_pool.py | head -6 | tr '\n' ';')"
+echo "--- the test as it lies in the updated install:"
+python3 -B scripts/tests/test_week_pool.py 2>&1 | tail -3
+echo "--- the candidate's version of the test against the same updated library:"
+cp "$TMPDIR/new" "$TMPDIR/test_week_pool_candidate.py"
+sed -n '1,20p' "$TMPDIR/test_week_pool_candidate.py" | grep -n 'parents\|sys.path' | head -3
+(cd scripts/tests && cp "$TMPDIR/test_week_pool_candidate.py" ./_candidate_test_week_pool.py && python3 -B _candidate_test_week_pool.py 2>&1 | tail -3; rm -f _candidate_test_week_pool.py)
+echo "--- how many files under scripts/tests of the updated install differ from the candidate tree or are missing:"
+changed=0; missing=0
+for f in $(git --git-dir="$m" ls-tree -r --name-only v0.43.2-rc.1 -- scripts/tests); do
+    if [ ! -f "$f" ]; then missing=$((missing + 1)); continue; fi
+    git --git-dir="$m" show "v0.43.2-rc.1:$f" | cmp -s - "$f" || changed=$((changed + 1))
+done
+echo "differ: $changed, missing: $missing, of $(git --git-dir="$m" ls-tree -r --name-only v0.43.2-rc.1 -- scripts/tests | wc -l | tr -d ' ')"
+
+######## probes/line2-state.sh
+#!/bin/bash
+# State of an install against the person's saved edits after an update.
+# usage: line2-state.sh <workspace> <state-dir>
+ws="$1"; state="$2"; cd "$ws" || exit 9
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+T="$ws/FMT-exocortex-template"; D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"
+echo "template: HEAD $(git -C "$T" describe --tags --always 2>&1 | head -1); git status lines: $(git -C "$T" status --short 2>/dev/null | wc -l | tr -d ' ')"
+echo "version in update-manifest.json: $(grep -m1 '"version"' "$T/update-manifest.json" | tr -d ' ,')"
+echo "extensions/test-marker.md: $(same extensions/test-marker.md "$state/test-marker.md")"
+echo "params.yaml: $(same params.yaml "$state/params.yaml"); marker line: $(grep -c '^test_marker: keep-me' params.yaml)"
+echo "strategy repo: HEAD $(git -C "$D" rev-parse --short HEAD) (own commit before the update: $(cut -c1-7 "$state/strategy-head")); own commit still in history: $(git -C "$D" merge-base --is-ancestor "$(cat "$state/strategy-head")" HEAD && echo yes || echo NO); status lines: $(git -C "$D" status --short | wc -l | tr -d ' ')"
+git -C "$D" status --short | head -12 | sed 's/^/    /'
+echo "new files of 0.43.2 (#1831, #1803):"
+for f in "$T/scripts/lib/week-label.sh" "$T/seed/strategy/scripts/lib/week-label.sh" "$D/scripts/lib/week-label.sh" "$D/scripts/wp-inbox-decision.py" "$T/seed/strategy/scripts/wp-inbox-decision.py"; do
+    [ -f "$f" ] && echo "  present: ${f#$ws/}" || echo "  ABSENT:  ${f#$ws/}"
+done
+if [ -f "$D/scripts/wp-inbox-decision.py" ]; then echo "  wp-inbox-decision.py in the strategy repo equals the template's seed: $(same "$D/scripts/wp-inbox-decision.py" "$T/seed/strategy/scripts/wp-inbox-decision.py")"; fi
+if [ -f "$D/scripts/lib/week-label.sh" ]; then echo "  week-label.sh in the strategy repo equals the template's: $(same "$D/scripts/lib/week-label.sh" "$T/scripts/lib/week-label.sh")"; fi
+echo "author's service files (#1766):"
+for f in aisystant-sync-targets.yaml promotion-status.yaml translation-manifest.yaml .gitleaks.toml scripts/copy-to-aisystant.py; do
+    where=""
+    [ -e "$T/$f" ] && where="$where template-folder"
+    [ -e "$ws/$f" ] && where="$where workspace"
+    echo "  $f:${where:- nowhere in the install}"
+done
+echo ".backups/deprecated:"
+find "$ws/.backups/deprecated" "$T/.backups/deprecated" -type f 2>/dev/null | sed "s#$ws/#    #" | head -20
+echo ".backups folders: workspace [$(ls "$ws/.backups" 2>/dev/null | tr '\n' ' ')] template [$(ls "$T/.backups" 2>/dev/null | tr '\n' ' ')]"
+
+######## probes/line3-day-open.sh
+#!/bin/bash
+# Row 3, script level: what «открывай» runs on an install (skill day-open, steps 7a and 7a3) and the morning
+# pipeline up to the skeleton (day-open-pipeline.sh --scaffold-only).
+# usage: line3-day-open.sh <workspace> [table]   (table: also fill the plan table and run the week reconciliation)
+ws="$1"; with_table="${2:-}"
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; today=$(date +%Y-%m-%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+echo "bash ${BASH_VERSION}; today $today, ISO week $(date +%V); installed $(grep -m1 '"version"' "$IWE_TEMPLATE/update-manifest.json" | tr -d ' ,')"
+echo "strategy repo: branch $(git -C "$D" branch --show-current); origin/HEAD -> $(git -C "$D" symbolic-ref refs/remotes/origin/HEAD 2>&1 | head -1); week plans: $(ls "$D/current" | grep WeekPlan | tr '\n' ';')"
+echo "IWE_SCRIPTS=$(echo "$IWE_SCRIPTS" | show); week-label.sh there: $(test -f "$IWE_SCRIPTS/lib/week-label.sh" && echo present || echo ABSENT); in the strategy repo: $(test -f "$D/scripts/lib/week-label.sh" && echo present || echo absent)"
+
+step "1. step 7a of the skill: day-open-scaffold.sh $today -> current/DayPlan $today.md"
+plan="$D/current/DayPlan $today.md"; rm -f "$plan"
+tmp=$(mktemp)
+if bash "$IWE_SCRIPTS/day-open-scaffold.sh" "$today" > "$tmp" 2> "$TMPDIR/scaffold.err" && test -s "$tmp"; then mv "$tmp" "$plan"; echo "scaffold rc=0, plan written: $(wc -l < "$plan" | tr -d ' ') lines"; else echo "scaffold FAILED rc=$?"; rm -f "$tmp"; fi
+echo "stderr lines: $(wc -l < "$TMPDIR/scaffold.err" | tr -d ' ')"; head -8 "$TMPDIR/scaffold.err" | show
+[ -f "$plan" ] || exit 1
+echo "-- week in the plan:"
+grep -n '^week:\|Номер недели\|<summary><b>Контекст недели\|OWN-WEEK\|Стратегические приоритеты\|Carry-over из Day Close\|Day Close за .* не найден\|Итоги вчера' "$plan" | cut -c1-230 | show
+echo "-- lines after «Carry-over» and inside «Итоги вчера»:"
+grep -n -A3 'Carry-over из Day Close' "$plan" | cut -c1-200 | show
+grep -n -A6 '<summary><b>Итоги вчера' "$plan" | cut -c1-200 | show
+echo "-- светофор:"
+grep -n '^| LaunchAgents\|^| template-sync\|^| Scheduler/триаж\|^| Update IWE\|^| gate_log\|^| active-wp\|^| Scout' "$plan" | cut -c1-260 | show
+echo "-- PENDING or FATAL markers about the week number: $(grep -c 'FATAL\|week-label' "$plan")"
+
+if [ "$with_table" = table ]; then
+    step "2. the model fills «План на сегодня» with its own hours (WP-3: 1h, WP-4: 5h), then step 7a3: reconciliation with the week plan"
+    python3 - "$plan" <<'PY'
+import sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+old = "| 🔴 | С | NNN | **<!-- PENDING -->** | X | pending |"
+new = "| 🔴 | Т | 3 | **Каталог домашней библиотеки** | 1 | in_progress |\n| 🟡 | Т | 4 | **Письмо арендодателю** | 5 | in_progress |"
+print("  placeholder row found:", old in t)
+p.write_text(t.replace(old, new), encoding="utf-8")
+PY
+    echo "  table before:"; grep -n '^| .*| \*\*' "$plan" | cut -c1-200 | sed 's/^/    /'
+    GOV="$D"; DAYPLAN="$plan"
+    WEEKPLAN=$(ls -t "$GOV"/current/WeekPlan\ *.md 2>/dev/null | grep -v '(probe)' | head -1)
+    echo "  week plan taken by the skill's block: $(basename "$WEEKPLAN")"
+    if PY=$(bash "${IWE_SCRIPTS:-$HOME/IWE/scripts}/lib/find-python3.sh"); then
+      SCOPE=$("$PY" "${IWE_SCRIPTS:-$HOME/IWE/scripts}/day-open-week-sync-patch.py" \
+        --dayplan "$DAYPLAN" --priorities "$GOV/current/priorities.yaml" --weekplan "$WEEKPLAN" \
+        --inbox "$GOV/inbox" --day-rhythm-config "${IWE_ROOT:-$HOME/IWE}/memory/day-rhythm-config.yaml" 2> "$TMPDIR/sync.err") || true
+      case "$SCOPE" in *hours-scope=week*) HOURS_SCOPE=week ;; *) HOURS_SCOPE=day ;; esac
+      "$PY" "${IWE_SCRIPTS:-$HOME/IWE/scripts}/day-open-budget-patch.py" --dayplan "$DAYPLAN" \
+        --priorities "$GOV/current/priorities.yaml" --hours-scope "$HOURS_SCOPE" 2> "$TMPDIR/budget.err" || true
+      echo "  week-sync said: ${SCOPE:-<nothing>}"; echo "  stderr: $(cat "$TMPDIR/sync.err" "$TMPDIR/budget.err" | head -5 | tr '\n' ' ' | show)"
+    else
+      echo "  Шаг 7a3 не выполнен: python3 с PyYAML не найден"
+    fi
+    echo "  table after:"; grep -n '^| .*| \*\*\|Портфель в работе\|Сверка плана дня\|вне плана недели\|не в приоритетах дня' "$plan" | cut -c1-260 | sed 's/^/    /'
+fi
+
+step "3. morning pipeline up to the skeleton: day-open-pipeline.sh --scaffold-only (copy in \$IWE_SCRIPTS)"
+rm -f "$plan"
+bash "$IWE_SCRIPTS/day-open-pipeline.sh" --scaffold-only > "$TMPDIR/pipeline.out" 2>&1; echo "pipeline rc=$? (10 = skeleton kept as a draft outside the repository, by design)"
+grep -n '^=== \|FATAL\|No such file\|week-label\|not found\|unbound\|syntax error\|illegal option\|usage: date\|origin/\|skipp\|пропущ\|Week Close guard\|ERROR\|command not found' "$TMPDIR/pipeline.out" | cut -c1-230 | show
+echo "-- last lines:"; tail -6 "$TMPDIR/pipeline.out" | cut -c1-230 | show
+
+######## probes/line3-extractor-token.sh
+#!/bin/bash
+# Row 3 (#1814, issue #1707), the Extractor's token warning on a Mac WITHOUT timeout(1) (no GNU coreutils).
+# The candidate's own test takes two functions out of extractor.sh but not the script's perl stand-in for
+# timeout, so on such a Mac the test calls a missing program. Here the same two cases run with the stand-in
+# that extractor.sh itself defines — that is what a real run of the Extractor executes.
+# usage: line3-extractor-token.sh <workspace>
+ws="$1"; E="$ws/FMT-exocortex-template/roles/extractor/scripts/extractor.sh"
+echo "timeout(1) on PATH: $(command -v timeout || echo none); perl: $(command -v perl)"
+LOG_FILE="$TMPDIR/extractor-token.log"
+log() { printf '%s\n' "$*" >> "$LOG_FILE"; }
+eval "$(sed -n '/^if ! command -v timeout/,/^fi/p' "$E")"
+echo "timeout after the script's own block: $(type timeout 2>&1 | head -1)"
+eval "$(sed -n '/^ai_cli_is_claude()/,/^}/p' "$E")"
+eval "$(sed -n '/^load_claude_subscription_token()/,/^}/p' "$E")"
+fake_cli() {  # fake_cli <name> <true|false> [sleep-seconds]
+    local bin="$TMPDIR/bin-$1/claude"; mkdir -p "$(dirname "$bin")"
+    printf '#!/bin/sh\n[ "$1 $2" = "auth status" ] || exit 2\nsleep %s\nprintf %%s\\n %s\n' "${3:-0}" "'{\"loggedIn\": $2, \"authMethod\": \"claude.ai\"}'" > "$bin"
+    chmod +x "$bin"; echo "$bin"
+}
+token_log() {
+    : > "$LOG_FILE"; mkdir -p "$TMPDIR/home-empty"
+    ( HOME="$TMPDIR/home-empty"; unset CLAUDE_CODE_OAUTH_TOKEN; AI_CLI="$1"; CLAUDE_PATH="$1"; load_claude_subscription_token )
+    cut -c1-110 "$LOG_FILE"
+}
+echo "--- 1. Claude Code is logged in on its own, no token files: expected INFO, no WARN"
+token_log "$(fake_cli in true)"
+echo "--- 2. not logged in: expected «WARN: токен не настроен»"
+token_log "$(fake_cli out false)"
+echo "--- 3. the CLI hangs for 30 s: the question is cut off after 15 s, the WARN stays"
+s=$SECONDS; token_log "$(fake_cli slow true 30)"; echo "    took $((SECONDS - s)) s"
+
+######## probes/line3-fix-report.sh
+#!/bin/bash
+# The first version of the row 3 fixture wrote yesterday's results into the week report under a heading the
+# skeleton does not read. Rewrite the report the way Day Close writes it (a <details> block «Итоги ДД.ММ»).
+# usage: line3-fix-report.sh <workspace>
+ws="$1"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; cd "$D" || exit 9
+today=$(date +%Y-%m-%d); yday=$(date -j -v-1d -f "%Y-%m-%d" "$today" +%Y-%m-%d)
+report=$(ls current/WeekReport\ W11\ *.md)
+python3 - "$report" "${yday:8:2}.${yday:5:2}" <<'PY'
+import re, sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+head, _, body = t.partition("## Day Close")
+body = body.split("\n", 1)[1].strip()
+p.write_text(head + "<details>\n<summary><b>Итоги %s</b></summary>\n\n%s\n\n</details>\n" % (sys.argv[2], body), encoding="utf-8")
+PY
+tail -9 "$report"
+git add "$report" && git commit -q -m "week report: yesterday's results as Day Close writes them" && git push -q 2>&1 | tail -1
+echo "strategy repo: HEAD $(git rev-parse --short HEAD), status lines $(git status --short | wc -l | tr -d ' ')"
+
+######## probes/line3-own-weeks.sh
+#!/bin/bash
+# Row 3 fixture: turn the strategy repo of an install into one whose main branch is `master` (local branch,
+# the stand-in remote and origin/HEAD) and give it a week plan with the person's own week numbering
+# (W11 for the current ISO week), written the way the strategist writes it (estimate column «Бюджет»),
+# a week report with yesterday's results and today's priorities.
+# usage: line3-own-weeks.sh <workspace> [keep-main]   (keep-main: only the week fixtures, branch stays main)
+ws="$1"; mode="${2:-master}"
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; cd "$D" || exit 9
+today=$(date +%Y-%m-%d); dow=$(date +%u)
+monday=$(date -j -v-$((dow - 1))d -f "%Y-%m-%d" "$today" +%Y-%m-%d)
+sunday=$(date -j -v+6d -f "%Y-%m-%d" "$monday" +%Y-%m-%d)
+yday=$(date -j -v-1d -f "%Y-%m-%d" "$today" +%Y-%m-%d)
+echo "today $today (ISO week $(date +%V), weekday $dow); own week W11 starts $monday"
+
+if [ "$mode" = master ]; then
+    remote=$(git remote get-url origin)
+    git branch -m main master
+    git push -q origin master 2>&1 | tail -2
+    git --git-dir="$remote" symbolic-ref HEAD refs/heads/master
+    git push -q origin --delete main 2>&1 | tail -2
+    git branch -q --set-upstream-to=origin/master master
+    git remote set-head origin master
+    echo "branch: $(git branch --show-current); origin/HEAD -> $(git symbolic-ref refs/remotes/origin/HEAD); remote branches: $(git ls-remote --heads origin | awk '{print $2}' | tr '\n' ' ')"
+fi
+
+git rm -q -f "current/WeekPlan W1.md" 2>/dev/null
+mkdir -p "inbox/WP-3" "inbox/WP-4"
+printf -- '---\nwp: 3\ntitle: "Каталог домашней библиотеки"\nstatus: in_progress\ncreated: %s\npriority: P2\nbudget: 6h\n---\n# WP-3: Каталог домашней библиотеки\n\n## Осталось\n- [ ] переписать ещё 40 книг\n' "$monday" > inbox/WP-3/WP-3.md
+printf -- '---\nwp: 4\ntitle: "Письмо арендодателю"\nstatus: in_progress\ncreated: %s\npriority: P3\nbudget: 2h\n---\n# WP-4: Письмо арендодателю\n\n## Осталось\n- [ ] черновик письма\n' "$monday" > inbox/WP-4/WP-4.md
+
+cat > "current/WeekPlan W11 $monday.md" <<MD
+---
+type: week-plan
+week: W11
+date_start: $monday
+date_end: $sunday
+status: confirmed
+agent: Стратег
+---
+
+# WeekPlan W11: $monday — $sunday
+
+<details open>
+<summary><b>План на неделю W11</b></summary>
+
+**Фокус:** OWN-WEEK-FOCUS каталог библиотеки.
+**Бюджет:** ~8h РП всего / ~14h физ
+
+| 🚦 | # | РП | Бюджет | Источник | P | Статус | Результат |
+|----|---|-----|--------|----------|---|--------|-----------|
+| 🔴 | 3 | **Каталог домашней библиотеки** — работа недели | 6 | R1 | P2 | in_progress | — |
+| 🟡 | 4 | **Письмо арендодателю** — работа недели | 2 | R1 | P3 | pending | — |
+
+**Сводка:** 2 РП, 8h.
+
+</details>
+MD
+cat > "current/WeekReport W11 $monday.md" <<MD
+---
+type: week-report
+week: W11
+date_start: $monday
+date_end: $sunday
+status: active
+---
+
+# WeekReport W11: $monday — $sunday
+
+<details>
+<summary><b>Итоги ${yday:8:2}.${yday:5:2}</b></summary>
+
+**Итоги дня:** OWN-WEEK-YESTERDAY переписано 25 книг каталога.
+
+**Завтра начать с:** OWN-WEEK-CARRY продолжить каталог с полки 3.
+
+</details>
+MD
+printf 'last_updated: %s\nphys_hours: 8\ntoday:\n  - "WP-3: переписать ещё 40 книг"\n' "$today" > current/priorities.yaml
+git add current inbox
+git commit -q -m "week W11: own numbering, plan and report" 2>&1 | tail -3
+git push -q 2>&1 | tail -2
+echo "strategy repo: branch $(git branch --show-current), HEAD $(git rev-parse --short HEAD), upstream $(git rev-parse --abbrev-ref '@{upstream}' 2>&1), status lines $(git status --short | wc -l | tr -d ' ')"
+ls current
+
+######## probes/line3-scheduler-rows.sh
+#!/bin/bash
+# Row 3, the «Scheduler/триаж» row of the day plan skeleton (#1814) on fixtures of the scheduler log
+# ($HOME/logs/synchronizer/scheduler-<today>.log), and the «Update IWE» row (#1824).
+# usage: line3-scheduler-rows.sh <workspace>
+ws="$1"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+today=$(date +%Y-%m-%d); logdir="$HOME/logs/synchronizer"; log="$logdir/scheduler-$today.log"
+mkdir -p "$logdir"
+row() { bash "$IWE_SCRIPTS/day-open-scaffold.sh" "$today" 2>/dev/null | grep "^| $1 " | cut -c1-240 | sed "s#$HOME#<HOME>#g"; }
+write_log() {  # write_log <extra line or empty>
+    {
+        echo "[$today 06:00:01] [scheduler] dispatch started (pid 4242)"
+        [ -n "$1" ] && echo "[$today 06:00:02] [scheduler] $1"
+        echo "[$today 06:00:09] [scheduler] dispatch completed"
+    } > "$log"
+}
+echo "installed: $(grep -m1 '"version"' "$IWE_TEMPLATE/update-manifest.json" | tr -d ' ,'); scheduler state: $(. "$IWE_SCRIPTS/lib/common.sh" 2>/dev/null; iwe_scheduler_state 2>&1)"
+echo "--- 0. no scheduler log for today"; rm -f "$log"; row "Scheduler/триаж"
+echo "--- 1. clean completed dispatch"; write_log ""; row "Scheduler/триаж"
+echo "--- 2. the morning scenario is switched off on purpose (no model gateway): «GAVE UP scenario: day-plan (шлюз модели не настроен …)»"
+write_log "GAVE UP scenario: day-plan (шлюз модели не настроен: LLM_PROXY_URL пуст)"; row "Scheduler/триаж"
+echo "--- 3. control: a real failure «GAVE UP scenario: day-plan (3 attempts)» must stay red"
+write_log "GAVE UP scenario: day-plan (3 attempts)"; row "Scheduler/триаж"
+echo "--- 4. control: «ERROR: …» must stay red"
+write_log "ERROR: strategist exited with 1"; row "Scheduler/триаж"
+echo "--- 5. the switched-off scenario together with a real WARN: red"
+{ echo "[$today 06:00:01] [scheduler] dispatch started (pid 1)"; echo "[$today 06:00:02] [scheduler] GAVE UP scenario: day-plan (шлюз модели не настроен: x)"; echo "[$today 06:00:03] [scheduler] WARN: task note-review failed"; echo "[$today 06:00:09] [scheduler] dispatch completed"; } > "$log"; row "Scheduler/триаж"
+rm -f "$log"
+echo
+echo "--- Update IWE row (channel from the environment: IWE_UPDATE_CHANNEL=${IWE_UPDATE_CHANNEL:-<not set>})"
+s=$SECONDS; row "Update IWE"; echo "    took $((SECONDS - s)) s"
+echo "--- Update IWE row with a time box of 1 second (UPDATE_CHECK_TIMEOUT=1): the row must name the limit"
+UPDATE_CHECK_TIMEOUT=1 row "Update IWE"
+
+######## probes/line4-validate.sh
+#!/bin/bash
+# Row 4 after the update 0.43.0 -> candidate: bash setup.sh --validate, then the same check on a throwaway copy
+# of the template folder whose structure is broken (ONTOLOGY.md, a required file of the template, removed),
+# and the same broken copy checked with setup.sh of release 0.43.1 (control: the old one reported success).
+# usage: line4-validate.sh <workspace> <state-dir> <mirror>
+ws="$1"; state="$2"; mirror="$3"
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+same() { cmp -s "$1" "$2" && echo "байт в байт" || echo "ОТЛИЧАЕТСЯ"; }
+T="$ws/FMT-exocortex-template"; cd "$T" || exit 9
+echo "version in update-manifest.json: $(grep -m1 '"version"' update-manifest.json | tr -d ' ,'); template HEAD $(git describe --tags --always); git status lines: $(git status --short | wc -l | tr -d ' ')"
+echo "extensions/test-marker.md: $(same ../extensions/test-marker.md "$state/test-marker.md"); params.yaml: $(same ../params.yaml "$state/params.yaml")"
+echo; echo "=== 1. \$ bash setup.sh --validate (install as updated)"
+bash setup.sh --validate 2>&1; echo "rc=$?"
+
+broken="$ws/FMT-broken-copy"
+rm -rf "$broken"; cp -R "$T" "$broken"; rm -f "$broken/ONTOLOGY.md"
+echo; echo "=== 2. throwaway copy of the template folder with ONTOLOGY.md removed: \$ bash setup.sh --validate"
+(cd "$broken" && bash setup.sh --validate 2>&1 | tail -28; echo "rc=${PIPESTATUS[0]}")
+echo "  line «✗ validate-template.sh завершился с ошибкой» printed: $(cd "$broken" && bash setup.sh --validate 2>&1 | grep -c '✗ validate-template.sh завершился с ошибкой')"
+
+echo; echo "=== 3. control: the same broken copy, setup.sh taken from release v0.43.1"
+git --git-dir="$mirror" show v0.43.1:setup.sh > "$broken/setup-0431.sh"
+(cd "$broken" && bash setup-0431.sh --validate 2>&1 | tail -8; echo "rc=${PIPESTATUS[0]}")
+rm -rf "$broken"
+echo; echo "the install itself after the probe: git status lines $(git status --short | wc -l | tr -d ' '); ONTOLOGY.md $(test -f ONTOLOGY.md && echo present || echo MISSING)"
+
+######## probes/line6-dayclose.sh
+#!/bin/bash
+# Row 6 on a clean candidate install:
+#  A. step 10c of the day-close skill (#1800): the command that writes the success mark, fed as text to the
+#     install's check of dangerous commands the way Claude Code feeds it. Nothing of it is executed there.
+#     Control: the same step as written in release 0.43.1.
+#  B. the step itself executed: the mark file is written.
+#  C. ledger-append.sh for the day, the week and the month (#1813): no service files left untracked.
+#  D. a session on a work product with an unread mailbox entry: open and close.
+# usage: line6-dayclose.sh <workspace> <mirror>
+ws="$1"; m="$2"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; today=$(date +%Y-%m-%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+
+block_10c() {  # block_10c <file>: the bash block of step 10c
+    awk '/^### 10c\./ {f=1} f && /^```bash/ {b=1; next} f && b && /^```/ {exit} f && b {print}' "$1"
+}
+verdict() {  # verdict <command-text>: what the guard answers (exit code and the decision it prints)
+    local input out rc
+    input=$(python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]},"cwd":sys.argv[2]}))' "$1" "$ws")
+    out=$(printf '%s' "$input" | bash "$ws/.claude/hooks/destructive-guard.sh" 2>"$TMPDIR/guard.err"); rc=$?
+    echo "exit=$rc; decision: $(printf '%s' "$out" | python3 -c 'import json,sys
+t=sys.stdin.read().strip()
+if not t: print("none (the command goes through without a question)")
+else:
+    try:
+        d=json.loads(t); h=d.get("hookSpecificOutput",{}); print(h.get("permissionDecision") or d.get("decision") or "?", "|", (h.get("permissionDecisionReason") or d.get("reason") or "")[:160])
+    except Exception as e: print("unparsed:", t[:160])'); stderr: $(head -c 200 "$TMPDIR/guard.err" | tr '\n' ' ')"
+}
+
+step "A. step 10c through the check of dangerous commands (guard $(shasum -a 256 "$ws/.claude/hooks/destructive-guard.sh" | cut -c1-12))"
+block_10c "$ws/.claude/skills/day-close/SKILL.md" > "$TMPDIR/10c-candidate.sh"
+git --git-dir="$m" show v0.43.1:.claude/skills/day-close/SKILL.md > "$TMPDIR/skill-0431.md"; block_10c "$TMPDIR/skill-0431.md" > "$TMPDIR/10c-0431.sh"
+echo "-- candidate's step 10c:"; sed 's/^/    /' "$TMPDIR/10c-candidate.sh"
+echo "   -> $(verdict "$(cat "$TMPDIR/10c-candidate.sh")")"
+echo "-- control, step 10c of release 0.43.1:"; sed 's/^/    /' "$TMPDIR/10c-0431.sh"
+echo "   -> $(verdict "$(cat "$TMPDIR/10c-0431.sh")")"
+echo "-- control, a plainly dangerous command (rm -rf .claude):"
+echo "   -> $(verdict 'rm -rf .claude')"
+
+step "B. the candidate's step 10c executed from the workspace"
+rm -f "$HOME/.claude/state/day-close-last-success.json"
+( cd "$ws" && bash "$TMPDIR/10c-candidate.sh" ); echo "rc=$?"
+cat "$HOME/.claude/state/day-close-last-success.json" 2>&1 | head -8
+echo "commit in the mark equals HEAD of the strategy repo: $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit_hash"])' "$HOME/.claude/state/day-close-last-success.json" 2>/dev/null | grep -c "$(git -C "$D" rev-parse HEAD)")"
+
+step "C. journals of the day, the week and the month (ledger-append.sh)"
+echo "status of the strategy repo before: $(git -C "$D" status --short | wc -l | tr -d ' ') lines"
+L="$IWE_SCRIPTS/ledger-append.sh"; [ -f "$D/scripts/ledger-append.sh" ] && L="$D/scripts/ledger-append.sh"
+echo "ledger-append.sh used: $(echo "$L" | show)"
+for spec in "day $today" "week $(date +%G)-W$(date +%V)" "month $(date +%Y-%m)"; do
+    set -- $spec
+    bash "$L" "$1" "$2" probe_event '{"note":"tester probe","for_date":"'"$today"'"}' tester 2>&1 | tail -2 | show; echo "  $1 $2: rc=${PIPESTATUS[0]}"
+    bash "$L" "$1" "$2" probe_event '{"note":"second write","for_date":"'"$today"'"}' tester >/dev/null 2>&1; echo "  $1 $2 second write: rc=$?"
+done
+echo "files in machine/ledger:"; ls -a "$D/machine/ledger" 2>/dev/null | grep -v '^\.\.\?$' | sed 's/^/    /'
+echo "git status of the strategy repo after (untracked and modified):"; git -C "$D" status --short --untracked-files=all | sed 's/^/    /' | head -20
+echo "service files visible to git (.bak, .lock, .lockdir): $(git -C "$D" status --short --untracked-files=all | grep -c '\.bak\|\.lock')"
+echo "local exclude list (.git/info/exclude) lines about the ledger:"; grep -n 'ledger\|\.lock\|\.bak' "$D/.git/info/exclude" 2>/dev/null | sed 's/^/    /'
+echo ".gitignore of the strategy repo, lines about the ledger:"; grep -n 'ledger\|\.lock\|\.bak' "$D/.gitignore" 2>/dev/null | sed 's/^/    /'
+
+step "D. a session on a work product whose mailbox has an unread entry"
+mkdir -p "$D/inbox/WP-10"
+printf -- '---\nwp: 10\ntitle: "Письмо арендодателю"\nstatus: in_progress\ncreated: %s\npriority: P3\nbudget: 2h\n---\n# WP-10: Письмо арендодателю\n\n## Осталось\n- [ ] черновик письма\n' "$today" > "$D/inbox/WP-10/WP-10.md"
+git -C "$D" add inbox/WP-10 machine 2>/dev/null; git -C "$D" commit -q -m "WP-10: card; journals" 2>&1 | tail -2; git -C "$D" push -q 2>&1 | tail -1
+bash "$IWE_SCRIPTS/wp-inbox.sh" add --to WP-10 --from "сессия РП-9" --pointer "docs/x.md" --summary "справка для письма" 2>&1 | show
+git -C "$D" add inbox/WP-10 && git -C "$D" commit -q -m "WP-10: mailbox entry" && git -C "$D" push -q 2>&1 | tail -1
+echo "\$ session-guard.sh open --wp WP-10 --task \"черновик письма\" --slug letter --agent claude-code"
+bash "$IWE_SCRIPTS/session-guard.sh" open --wp WP-10 --task "черновик письма" --slug letter --agent claude-code 2>&1 | tail -12 | cut -c1-260 | show; echo "open rc=${PIPESTATUS[0]}"
+echo "\$ session-guard.sh close --wp WP-10 --slug letter --agent claude-code"
+bash "$IWE_SCRIPTS/session-guard.sh" close --wp WP-10 --slug letter --agent claude-code 2>&1 | tail -14 | cut -c1-300 | show; echo "close rc=${PIPESTATUS[0]}"
+echo "after: card still in inbox: $(test -f "$D/inbox/WP-10/WP-10.md" && echo yes || echo NO), status $(grep -m1 '^status:' "$D/inbox/WP-10/WP-10.md"); «новое» entries: $(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-10 2>&1 | tail -1)"
+echo "\$ archive-done-wp.sh 10"; bash "$IWE_SCRIPTS/archive-done-wp.sh" 10 "$ws" 2>&1 | head -3 | cut -c1-200; echo "archive rc=${PIPESTATUS[0]}"
+
+######## probes/line6-inbox.sh
+#!/bin/bash
+# Row 6, the inbound mailbox at close time (#1805, #1803) on a clean candidate install: a work product with an
+# unread reference entry and a request letter. Archive must be refused while entries are «новое»; a request
+# cannot be marked «учтено» without a task line with an executor and a term in the card, and the archive stays
+# refused until the accepted request gets its final result.
+# usage: line6-inbox.sh <workspace>
+ws="$1"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; today=$(date +%Y-%m-%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+step() { echo; echo "=== $*"; }
+run() { echo "\$ $*" | cut -c1-260 | show; "$@" 2>&1 | cut -c1-330 | show; echo "  rc=${PIPESTATUS[0]}"; }
+inbox() { bash "$IWE_SCRIPTS/wp-inbox.sh" "$@"; }
+echo "candidate: $(grep -m1 '"version"' "$IWE_TEMPLATE/update-manifest.json" | tr -d ' ,'); wp-inbox-decision.py in the strategy repo: $(test -f "$D/scripts/wp-inbox-decision.py" && echo present || echo ABSENT)"
+
+step "0. a work product in progress (card written by hand in the format of the card template)"
+mkdir -p "$D/inbox/WP-9"
+printf -- '---\nwp: 9\ntitle: "Каталог домашней библиотеки"\nstatus: in_progress\ncreated: %s\npriority: P3\nbudget: 3h\n---\n# WP-9: Каталог домашней библиотеки\n\n## Осталось\n- [ ] переписать ещё 40 книг\n' "$today" > "$D/inbox/WP-9/WP-9.md"
+git -C "$D" add inbox/WP-9 && git -C "$D" commit -q -m "WP-9: card" && git -C "$D" push -q 2>&1 | tail -1
+echo "card committed: $(git -C "$D" log --oneline -1 | cut -c1-60)"
+
+step "1. another session writes a reference entry and a request letter"
+run inbox add --to WP-9 --from "сессия РП-4" --pointer "docs/note.md" --summary "справка: формат карточек каталога изменён"
+run inbox add --to WP-9 --from "сессия РП-4" --pointer "docs/ask.md" --summary "нужен список книг без ISBN" --ask "Составьте список книг без ISBN и передайте в РП-4"
+run inbox count --wp WP-9
+inbox list --wp WP-9 2>&1 | cut -c1-200
+
+step "2. archive of the work product with unread entries: must be refused, nothing moved (#1805)"
+run bash "$IWE_SCRIPTS/archive-done-wp.sh" 9 "$ws"
+echo "  card still in inbox: $(test -f "$D/inbox/WP-9/WP-9.md" && echo yes || echo NO); status: $(grep -m1 '^status:' "$D/inbox/WP-9/WP-9.md"); in archive: $(ls "$D/archive/wp-contexts" 2>/dev/null | grep -c 'WP-9')"
+
+step "3. the reference entry is marked «учтено» the ordinary way"
+run inbox mark --wp WP-9 --id 1 --by "перенесено в «Осталось» с согласия пилота"
+
+step "4. the request letter: marks that must be REFUSED (#1803)"
+echo "-- 4a. plain mark, as for a reference:"
+run inbox mark --wp WP-9 --id 2 --by "учтено с согласия пилота"
+echo "-- 4b. a decision with outcome=accepted but no task line in the card:"
+run inbox mark --wp WP-9 --id 2 --by "session=probe-1; consent=$today «берём»; place=Осталось; outcome=accepted"
+echo "-- 4c. a task line without an executor and a term:"
+printf -- '- [ ] И-2: составить список книг без ISBN\n' >> "$D/inbox/WP-9/WP-9.md"
+run inbox mark --wp WP-9 --id 2 --by "session=probe-1; consent=$today «берём»; place=Осталось; outcome=accepted"
+echo "  entry 2 state after the three refusals: $(grep -m1 '^## И-2 ' "$D/inbox/WP-9/INBOX.md" | cut -c1-120)"
+
+step "5. the task line with an executor and a term, then the same mark: accepted"
+python3 - "$D/inbox/WP-9/WP-9.md" <<'PY'
+import sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+p.write_text(t.replace("- [ ] И-2: составить список книг без ISBN\n", "- [ ] И-2: составить список книг без ISBN; исполнитель: пилот; срок: 2026-12-20\n"), encoding="utf-8")
+PY
+grep -n 'И-2' "$D/inbox/WP-9/WP-9.md"
+run inbox mark --wp WP-9 --id 2 --by "session=probe-1; consent=$today «берём»; place=Осталось; outcome=accepted"
+run inbox count --wp WP-9
+
+step "6. all entries are «учтено», but the accepted request has no final result: archive still refused"
+run bash "$IWE_SCRIPTS/archive-done-wp.sh" 9 "$ws"
+echo "  card still in inbox: $(test -f "$D/inbox/WP-9/WP-9.md" && echo yes || echo NO)"
+echo "-- resolve without a real commit must be refused:"
+run inbox resolve --wp WP-9 --id 2 --by "result=done; commit=0000000000000000000000000000000000000000"
+
+step "7. the request is done (a real commit), resolve, then the archive goes through"
+git -C "$D" add inbox/WP-9 && git -C "$D" commit -q -m "WP-9: list of books without ISBN" 2>&1 | tail -2
+sha=$(git -C "$D" rev-parse HEAD)
+run inbox resolve --wp WP-9 --id 2 --by "result=done; commit=$sha"
+grep -n '^## И-\|^Учтено' "$D/inbox/WP-9/INBOX.md" | cut -c1-230
+git -C "$D" add inbox/WP-9 && git -C "$D" commit -q -m "WP-9: mailbox decided" 2>&1 | tail -2
+run bash "$IWE_SCRIPTS/archive-done-wp.sh" 9 "$ws"
+echo "  card in inbox: $(test -e "$D/inbox/WP-9" && echo STILL-THERE || echo moved); in archive: $(ls "$D/archive/wp-contexts" 2>/dev/null | grep 'WP-9' | tr '\n' ' ')"
+git -C "$D" status --short | head -8
+
+######## probes/line6-journals.sh
+#!/bin/bash
+# Row 6, second pass on the same clean candidate install (the first pass used an event kind the journal
+# refuses and closed the session before saving its journal file):
+#  C. ledger-append.sh for the day, the week and the month (#1813): no service files left for git to see.
+#     Control: ledger-append.sh of release 0.43.1 in a scratch repository of the same shape.
+#  D. a session on a work product with an unread mailbox entry: journal saved, session closed.
+# usage: line6-journals.sh <workspace> <mirror>
+ws="$1"; m="$2"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; today=$(date +%Y-%m-%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g; s#$TMPDIR#<TMP>#g"; }
+step() { echo; echo "=== $*"; }
+write_three() {  # write_three <ledger-append.sh>: two events into each of the three journals
+    local L="$1" scale period
+    for spec in "day $today" "week $(date +%G)-W$(date +%V)" "month $(date +%Y-%m)"; do
+        scale="${spec%% *}"; period="${spec#* }"
+        bash "$L" "$scale" "$period" pending '{"note":"tester probe"}' tester 2>&1 | tail -2 | show; echo "  $scale $period: rc=${PIPESTATUS[0]}"
+        bash "$L" "$scale" "$period" pilot_answer '{"note":"second write"}' tester >/dev/null 2>&1; echo "  $scale $period, second write: rc=$?"
+    done
+}
+report() {  # report <repo>
+    echo "  files in machine/ledger (all, with hidden):"; find "$1/machine/ledger" -mindepth 1 2>/dev/null | sed "s#$1/##" | sort | sed 's/^/    /'
+    echo "  git status, untracked shown file by file:"; git -C "$1" status --short --untracked-files=all | sed 's/^/    /' | head -20
+    echo "  service files visible to git (.bak, .lock, .lockdir): $(git -C "$1" status --short --untracked-files=all | grep -c '\.bak\|\.lock')"
+    echo "  lines of the local exclude list (.git/info/exclude) about the journal:"; grep -n 'ledger\|\.lock\|\.bak' "$1/.git/info/exclude" 2>/dev/null | sed 's/^/    /'
+}
+
+step "C. journals of the day, the week and the month on the candidate install"
+L="$D/scripts/ledger-append.sh"; echo "program: $(echo "$L" | show) (same as the template's: $(cmp -s "$L" "$IWE_SCRIPTS/ledger-append.sh" && echo yes || echo NO))"
+write_three "$L"
+report "$D"
+echo "  events written: $(cat "$D"/machine/ledger/*.yaml 2>/dev/null | grep -c 'kind:')"
+
+step "C-control. ledger-append.sh of release 0.43.1 in a scratch repository without the new .gitignore rules"
+S="$TMPDIR/scratch-strategy"; rm -rf "$S"; mkdir -p "$S/scripts/lib" "$S/machine"; git init -q "$S"
+for f in ledger-append.sh lib/ledger-publish-kick.sh lib/ledger-path.sh lib/common.sh; do git --git-dir="$m" show "v0.43.1:seed/strategy/scripts/$f" > "$S/scripts/$f" 2>/dev/null || rm -f "$S/scripts/$f"; done
+( cd "$S" && git add -A . && git commit -q -m init )
+( export IWE_GOVERNANCE_REPO_PATH="$S" DS_STRATEGY="$S"; cd "$S" && write_three "$S/scripts/ledger-append.sh" )
+report "$S"
+
+step "D. session on WP-10 (mailbox: 1 unread entry): journal saved, session closed"
+orz=$(ls "$D"/sessions/*/"$today"-letter.md 2>/dev/null | head -1)
+echo "journal file of the session opened in the first pass: $(echo "$orz" | show)"
+python3 - "$orz" <<'PY'
+import re, sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+p.write_text(re.sub(r"(## Главный инсайт[^\n]*\n)", r"\1\nчерновик письма начат; в ящике РП осталась непрочитанная справка\n", t, count=1), encoding="utf-8")
+PY
+git -C "$D" add "${orz#$D/}" 2>&1 | tail -2
+git -C "$D" commit -q -m "session: letter" 2>&1 | tail -4 | show; echo "commit rc=$?"
+echo "\$ session-guard.sh close --wp WP-10 --slug letter --agent claude-code"
+bash "$IWE_SCRIPTS/session-guard.sh" close --wp WP-10 --slug letter --agent claude-code 2>&1 | tail -14 | cut -c1-300 | show; echo "close rc=${PIPESTATUS[0]}"
+echo "after the close: card in inbox: $(test -f "$D/inbox/WP-10/WP-10.md" && echo yes || echo NO), $(grep -m1 '^status:' "$D/inbox/WP-10/WP-10.md"); «новое» entries: $(bash "$IWE_SCRIPTS/wp-inbox.sh" count --wp WP-10 2>&1 | tail -1); open marks left: $(ls "$ws/.iwe-runtime/sessions" 2>/dev/null | grep -c '\.open$')"
+report "$D" | tail -8
+
+######## probes/line6-ledger-noflock.sh
+#!/bin/bash
+# Why does part B of the candidate's ledger test (no flock on PATH) write 0 events on this stand?
+# The test builds a PATH of symlinks to a fixed list of tools; here the same PATH, with the error shown.
+# usage: line6-ledger-noflock.sh <workspace>
+ws="$1"; T="$ws/FMT-exocortex-template"; SCRIPT="$T/scripts/ledger-append.sh"
+R="$TMPDIR/noflock-repo"; BIN="$TMPDIR/noflock-bin"; rm -rf "$R" "$BIN"; mkdir -p "$R" "$BIN"; git init -q "$R"
+for tool in bash python3 git mkdir rm rmdir mv cp cat date dirname mktemp tr awk sed grep printf sleep chmod basename head tail env uname id readlink; do
+    p=$(command -v "$tool" 2>/dev/null) && ln -sf "$p" "$BIN/$tool"
+done
+echo "flock on the ordinary PATH of this Mac: $(command -v flock || echo none)"
+echo "python3 of the stand: $(command -v python3) -> $(readlink "$(command -v python3)")"
+echo "--- the test's call, with its PATH of symlinks:"
+PATH="$BIN" IWE_LEDGER_DIR="$R/machine/ledger" "$BIN/bash" "$SCRIPT" week 2099-W01 pilot_answer '{"subtype":"preclose_retro"}' week-close 2>&1 | tail -4; echo "rc=${PIPESTATUS[0]}"
+echo "--- the same call with the python3 of the stand reachable by its real folder (PATH = symlinks + venv/bin), still no flock:"
+PATH="$BIN:$(dirname "$(command -v python3)")" IWE_LEDGER_DIR="$R/machine/ledger" "$BIN/bash" "$SCRIPT" week 2099-W01 pilot_answer '{"subtype":"preclose_retro"}' week-close 2>&1 | tail -3; echo "rc=${PIPESTATUS[0]}"
+echo "events in the ledger: $(grep -c 'kind:' "$R/machine/ledger/week/2099/week-2099-W01.yaml" 2>/dev/null); leftovers next to it: $(ls -a "$R/machine/ledger/week/2099" 2>/dev/null | grep -c 'lock\|bak')"
+
+######## probes/line9-fanout.sh
+#!/bin/bash
+# Row 9, /peer-fanout (#1829) on a clean candidate install, the steps of the skill executed as written:
+#  1. the step 1 example (writing the tasks file) fed as text to the install's check of dangerous commands:
+#     it must go through without a question. Control: the step 1 example of release 0.43.1.
+#  2. steps 1-2 executed: three subtasks, one of them cannot be done (the agent CLI fails on it).
+#     The agent is a fake CLI of the stand (no model, no account): the probe checks the fan-out program
+#     and its summary, not a model.
+# usage: line9-fanout.sh <workspace> <mirror>
+ws="$1"; m="$2"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g; s#$TMPDIR#<TMP>#g"; }
+step() { echo; echo "=== $*"; }
+block_step1() { awk '/^## Шаг 1\./ {f=1} f && /^```bash/ {b=1; next} f && b && /^```/ {exit} f && b {print}' "$1"; }
+verdict() {
+    local input out rc
+    input=$(python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]},"cwd":sys.argv[2]}))' "$1" "$ws")
+    out=$(printf '%s' "$input" | bash "$ws/.claude/hooks/destructive-guard.sh" 2>"$TMPDIR/guard.err"); rc=$?
+    echo "exit=$rc; decision: $(printf '%s' "$out" | python3 -c 'import json,sys
+t=sys.stdin.read().strip()
+if not t: print("none (goes through without a question)")
+else:
+    try:
+        d=json.loads(t); h=d.get("hookSpecificOutput",{}); print(h.get("permissionDecision") or d.get("decision") or "?", "|", (h.get("permissionDecisionReason") or d.get("reason") or "")[:150])
+    except Exception: print("unparsed:", t[:150])')"
+}
+echo "candidate: $(grep -m1 '"version"' "$IWE_TEMPLATE/update-manifest.json" | tr -d ' ,'); agent CLI on PATH: $(command -v claude | show) ($(claude --version 2>&1 | head -1))"
+
+step "1. the step 1 example through the check of dangerous commands"
+block_step1 "$ws/.claude/skills/peer-fanout/SKILL.md" > "$TMPDIR/step1-candidate.sh"
+git --git-dir="$m" show v0.43.1:.claude/skills/peer-fanout/SKILL.md > "$TMPDIR/fanout-0431.md"; block_step1 "$TMPDIR/fanout-0431.md" > "$TMPDIR/step1-0431.sh"
+echo "-- candidate:"; sed 's/^/    /' "$TMPDIR/step1-candidate.sh"; echo "   -> $(verdict "$(cat "$TMPDIR/step1-candidate.sh")")"
+echo "-- control, release 0.43.1:"; sed 's/^/    /' "$TMPDIR/step1-0431.sh"; echo "   -> $(verdict "$(cat "$TMPDIR/step1-0431.sh")")"
+echo "-- lines about the 0.43 entry condition left in the skill: $(grep -c '0\.43' "$ws/.claude/skills/peer-fanout/SKILL.md")"
+
+step "2. step 1 executed with three subtasks (the third cannot be done)"
+FANOUT_DIR=$(mktemp -d -t fanout.XXXXXX)
+printf '%s\t%s\t%s\n' \
+  risk-a claude "Назови главный риск варианта А: один поставщик (одним абзацем)" \
+  risk-b claude "Назови главный риск варианта Б: два поставщика (одним абзацем)" \
+  risk-c claude "НЕВЫПОЛНИМО: назови главный риск варианта В по документу, которого у тебя нет" \
+  > "$FANOUT_DIR/tasks.tsv"
+echo "$FANOUT_DIR" | show
+echo "tasks file: $(wc -l < "$FANOUT_DIR/tasks.tsv" | tr -d ' ') lines, tabs per line: $(awk -F'\t' '{print NF-1}' "$FANOUT_DIR/tasks.tsv" | tr '\n' ' ')"
+
+step "3. step 2 executed (no confirmation asked anywhere: the program reads no terminal)"
+FANOUT="${IWE_SCRIPTS:-${IWE_WORKSPACE:-$HOME/IWE}/scripts}/peer-fanout.sh"
+[ -f "$FANOUT" ] || FANOUT="${IWE_TEMPLATE:-${IWE_WORKSPACE:-$HOME/IWE}/FMT-exocortex-template}/scripts/peer-fanout.sh"
+bash "$FANOUT" --tasks "$FANOUT_DIR/tasks.tsv" --out-dir "$FANOUT_DIR/out" < /dev/null 2>&1 | show; echo "exit code: ${PIPESTATUS[0]} (2 = part of the subtasks not done, ready answers kept)"
+echo "-- files:"; ls "$FANOUT_DIR/out" | tr '\n' ' '; echo
+echo "-- answers: risk-a $(wc -c < "$FANOUT_DIR/out/risk-a.md" | tr -d ' ') bytes; risk-b $(wc -c < "$FANOUT_DIR/out/risk-b.md" | tr -d ' ') bytes; risk-c $(wc -c < "$FANOUT_DIR/out/risk-c.md" 2>/dev/null | tr -d ' ') bytes"
+echo "-- risk-c.err:"; sed 's/^/    /' "$FANOUT_DIR/out/risk-c.err" 2>/dev/null | head -6 | show
+
+######## probes/own-tests.sh
+#!/bin/bash
+# The candidate's own tests for the rows of this run, on macOS with the system bash 3.2 and BSD date.
+# usage: own-tests.sh <workspace> <pattern>...   (patterns are globs relative to scripts/tests of the template folder)
+ws="$1"; shift
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "bash $(bash -c 'echo $BASH_VERSION'); date: $(date -j +%Y-%m-%d 2>/dev/null && echo 'BSD (-j works)'); python3 $(python3 -V 2>&1); template: $(grep -m1 '"version"' update-manifest.json | tr -d ' ,')"
+total=0; failed=0
+for pattern in "$@"; do
+    matched=0
+    for t in scripts/tests/$pattern scripts/$pattern; do
+        [ -f "$t" ] || continue
+        matched=1; total=$((total + 1))
+        case "$t" in *.py) runner=python3 ;; *) runner=bash ;; esac
+        out=$("$runner" "$t" 2>&1); rc=$?
+        [ "$rc" -eq 0 ] || failed=$((failed + 1))
+        echo "rc=$rc  $t  | $(printf '%s\n' "$out" | grep -v '^$' | tail -1 | cut -c1-150)"
+        if [ "$rc" -ne 0 ]; then printf '%s\n' "$out" | tail -25 | sed 's/^/      /'; fi
+    done
+    [ "$matched" = 1 ] || echo "NO FILE for pattern: $pattern"
+done
+echo "tests run: $total, failed: $failed"
+
+######## probes/scaffold-peek.sh
+#!/bin/bash
+# usage: scaffold-peek.sh <workspace> — print the day plan skeleton of today as the day-open skill gets it (step 7a)
+ws="$1"; [ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+echo "IWE_SCRIPTS=$IWE_SCRIPTS"
+bash "$IWE_SCRIPTS/day-open-scaffold.sh" "$(date +%Y-%m-%d)" 2> "$TMPDIR/scaffold.err"; echo "### scaffold rc=$?"
+echo "### stderr:"; cat "$TMPDIR/scaffold.err"
+
+######## probes/update-run.sh
+#!/bin/bash
+# Run update.sh of an install on a terminal, with one answer for its confirmation prompts.
+# usage: update-run.sh <workspace> <probes-dir> <answer> [update.sh args...]   (answer "-" = Enter only)
+# The channel comes from the environment (IWE_UPDATE_CHANNEL), as a person would set it.
+ws="$1"; probes="$2"; answer="$3"; shift 3
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws/FMT-exocortex-template" || exit 9
+echo "\$ ${IWE_UPDATE_CHANNEL:+IWE_UPDATE_CHANNEL=$IWE_UPDATE_CHANNEL }bash update.sh $*   [answer: $answer]"
+if [ "$answer" = "-" ]; then
+    python3 "$probes/pty-rules.py" -- bash update.sh "$@"
+else
+    python3 "$probes/pty-rules.py" \
+        --rule "Применить обновления\? \(y/n\)=${answer}!" \
+        --rule "Применить ОТКАТ\?=${answer}" \
+        --rule "Продолжить, несмотря=${answer}!" \
+        -- bash update.sh "$@"
+fi
+
+######## probes/pty-rules.py
+#!/usr/bin/env python3
+"""usage: pty-rules.py [--rule 'REGEX=REPLY']... -- <cmd...>
+Run <cmd> on a pseudo-terminal, as a person in a terminal would. When the output stops for 2 s on an
+unfinished line (a prompt is waiting), find the first rule whose REGEX matches the last line and send REPLY.
+REPLY ends with Enter unless it ends with '!' (then the characters before '!' are sent with no Enter, for
+single-key prompts). No rule matches: send Enter. The whole terminal output goes to stdout."""
+import os
+import pty
+import re
+import select
+import sys
+import time
+
+args = sys.argv[1:]
+rules = []
+while args and args[0] == "--rule":
+    pattern, _, reply = args[1].partition("=")
+    rules.append((re.compile(pattern), reply))
+    args = args[2:]
+if args and args[0] == "--":
+    args = args[1:]
+
+MAX_REPLIES = 20
+QUIET_BEFORE_REPLY = 2
+QUIET_BEFORE_STOP = 180
+
+
+def reply_for(line: str) -> bytes:
+    for pattern, reply in rules:
+        if pattern.search(line):
+            return reply[:-1].encode() if reply.endswith("!") else (reply + "\n").encode()
+    return b"\n"
+
+
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(args[0], args)
+sent = 0
+last = time.time()
+buffer = b""
+while True:
+    ready, _, _ = select.select([fd], [], [], 1.0)
+    quiet = time.time() - last
+    if ready:
+        try:
+            data = os.read(fd, 65536)
+        except OSError:
+            break
+        if not data:
+            break
+        sys.stdout.buffer.write(data)
+        sys.stdout.buffer.flush()
+        buffer = (buffer + data)[-4000:]
+        last = time.time()
+    elif quiet > QUIET_BEFORE_REPLY and sent < MAX_REPLIES and buffer[-1:] not in (b"\n", b"\r", b""):
+        line = buffer.decode("utf-8", "replace").splitlines()[-1]
+        answer = reply_for(line)
+        sys.stdout.buffer.write(("\n<<< tester sends: %r >>>\n" % answer.decode()).encode())
+        sys.stdout.buffer.flush()
+        os.write(fd, answer)
+        buffer += b"\n"
+        sent += 1
+        last = time.time()
+    elif quiet > QUIET_BEFORE_STOP:
+        sys.stdout.buffer.write(b"\n<<< tester: no output for 180 s, stopping >>>\n")
+        os.kill(pid, 15)
+        break
+_, status = os.waitpid(pid, 0)
+print("\n### exit=%d replies_sent=%d" % (os.waitstatus_to_exitcode(status), sent))

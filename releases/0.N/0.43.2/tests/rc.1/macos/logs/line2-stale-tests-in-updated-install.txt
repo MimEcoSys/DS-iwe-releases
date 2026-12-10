@@ -1,0 +1,17 @@
+# 2026-12-10T17:08:07Z case=a1 cwd=$RT
+# $ /bin/bash $RT/probes/line2-stale-test.sh $RT/cases/a1/home/IWE $RT/mirror.git
+scripts/tests/test_week_pool.py: against v0.43.1 same, against the candidate DIFFERENT; in the candidate manifest: 1
+scripts/lib/week_pool.py: against v0.43.1 DIFFERENT, against the candidate same; in the candidate manifest: 1
+seed/strategy/scripts/lib/week_pool.py: against v0.43.1 DIFFERENT, against the candidate same; in the candidate manifest: 1
+which module the test imports: 9:import sys;10:import unittest;11:from pathlib import Path;13:sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"));15:from week_pool import extract_pool_rows  # noqa: E402;
+--- the test as it lies in the updated install:
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)
+--- the candidate's version of the test against the same updated library:
+  File "$RT/cases/a1/home/IWE/FMT-exocortex-template/scripts/tests/_candidate_test_week_pool.py", line 28, in <module>
+    from plan_hours import parse_hours_cell
+ModuleNotFoundError: No module named 'plan_hours'
+--- how many files under scripts/tests of the updated install differ from the candidate tree or are missing:
+differ: 30, missing: 24, of 452
+### sandbox exit=0

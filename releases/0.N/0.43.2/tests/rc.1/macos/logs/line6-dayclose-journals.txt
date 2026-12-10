@@ -1,0 +1,78 @@
+# 2026-12-10T17:10:47Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line6-dayclose.sh $RT/cases/c1/home/IWE $RT/mirror.git
+
+=== A. step 10c through the check of dangerous commands (guard 18554787b299)
+-- candidate's step 10c:
+    mkdir -p ~/.claude/state
+    git -C "${IWE_GOVERNANCE_REPO:-DS-strategy}" rev-parse HEAD | jq -R \
+      --arg date "$(date +%Y-%m-%d)" \
+      --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      '{date: $date, commit_hash: ., timestamp: $ts, status: "success"}' \
+      > ~/.claude/state/day-close-last-success.json
+   -> exit=0; decision: none (the command goes through without a question); stderr: 
+-- control, step 10c of release 0.43.1:
+    mkdir -p ~/.claude/state
+    jq -n \
+      --arg date "$(date +%Y-%m-%d)" \
+      --arg commit "$(git -C "${IWE_GOVERNANCE_REPO:-DS-strategy}" rev-parse HEAD)" \
+      --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      '{date: $date, commit_hash: $commit, timestamp: $ts, status: "success"}' \
+      > ~/.claude/state/day-close-last-success.json
+   -> exit=0; decision: ask | перенаправление «>» или tee после комментария с кавычкой или << (или подстановки $(…) с кавычкой внутри) (~/.claude/state/day-close-last-success.json): такой те; stderr: 
+-- control, a plainly dangerous command (rm -rf .claude):
+   -> exit=2; decision: none (the command goes through without a question); stderr: BLOCKED: rm с -r и -f запрещён — удаление необратимо. Удаляй той же командой через $RT/cases/c1/home/IWE/.claude/
+
+=== B. the candidate's step 10c executed from the workspace
+rc=0
+{
+  "date": "2026-12-10",
+  "commit_hash": "fe1e8db0aca932c90908cb7bf9d5a98ae0a80f5a",
+  "timestamp": "2026-12-10T17:10:49Z",
+  "status": "success"
+}
+commit in the mark equals HEAD of the strategy repo: 1
+
+=== C. journals of the day, the week and the month (ledger-append.sh)
+status of the strategy repo before: 2 lines
+ledger-append.sh used: <WS>/DS-strategy/scripts/ledger-append.sh
+ERROR: invalid kind 'probe_event'
+  day 2026-12-10: rc=1
+  day 2026-12-10 second write: rc=1
+ERROR: invalid kind 'probe_event'
+  week 2026-W50: rc=1
+  week 2026-W50 second write: rc=1
+ERROR: invalid kind 'probe_event'
+  month 2026-12: rc=1
+  month 2026-12 second write: rc=1
+files in machine/ledger:
+git status of the strategy repo after (untracked and modified):
+    R  inbox/WP-9/INBOX.md -> archive/wp-contexts/WP-9/INBOX.md
+    RM inbox/WP-9/WP-9.md -> archive/wp-contexts/WP-9/WP-9.md
+service files visible to git (.bak, .lock, .lockdir): 0
+local exclude list (.git/info/exclude) lines about the ledger:
+.gitignore of the strategy repo, lines about the ledger:
+    15:# issue #1797: scripts/ledger-append.sh keeps its flock file, the pre-write
+    17:# next to the ledger. Runtime state, not history; the script also adds these
+    19:machine/ledger/**/*.yaml.lock
+    20:machine/ledger/**/*.yaml.bak
+    21:machine/ledger/**/*.yaml.lockdir/
+
+=== D. a session on a work product whose mailbox has an unread entry
+И-1 записана в <WS>/DS-strategy/inbox/WP-10/INBOX.md
+$ session-guard.sh open --wp WP-10 --task "черновик письма" --slug letter --agent claude-code
+WARN: MC-sessions не найден (<WS>/MC-sessions) -- использую legacy-путь $GOV_REPO/sessions (обычное поведение немигрированной установки шаблона)
+ORZ scaffold создан: <WS>/DS-strategy/sessions/2026-12/2026-12-10-letter.md
+Session OPEN: <WS>/.iwe-runtime/sessions/claude-code-1796922650-75795-4688.open (WP: WP-10, agent: claude-code, slug: letter)
+open rc=0
+$ session-guard.sh close --wp WP-10 --slug letter --agent claude-code
+Session CLOSE: проверяю ORZ <WS>/DS-strategy/sessions/2026-12/2026-12-10-letter.md ...
+  ❌ ORZ-файл не добавлен в git index (git add 2026-12/2026-12-10-letter.md) и не совпадает ни с одним blob в refs/remotes/*
+session-guard: ORZ не прошёл валидацию. Исправь замечания выше и повтори close. Семафор остаётся активным.
+close rc=5
+after: card still in inbox: yes, status status: in_progress; «новое» entries: 1
+$ archive-done-wp.sh 10
+## И-1 · 2026-12-10 · из сессия РП-9 · новое
+wp-inbox: РП-10 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+archive rc=1
+### sandbox exit=0

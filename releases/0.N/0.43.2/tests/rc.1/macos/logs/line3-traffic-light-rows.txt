@@ -1,0 +1,22 @@
+# 2026-12-10T17:43:39Z case=m1 cwd=$RT
+# $ /bin/bash $RT/probes/line3-scheduler-rows.sh $RT/cases/m1/home/IWE
+installed: "version":"0.43.2"; scheduler state: active
+--- 0. no scheduler log for today
+| Scheduler/триаж | ⚪ | роль feedback-triage не развёрнута на этой машине (юнит планировщика есть, логов триажа не было никогда) |
+--- 1. clean completed dispatch
+| Scheduler/триаж | 🟢 | отчёт или чистый запуск за 2026-12-10 подтверждён (Mode B норм) |
+--- 2. the morning scenario is switched off on purpose (no model gateway): «GAVE UP scenario: day-plan (шлюз модели не настроен …)»
+| Scheduler/триаж | ⚪ | запуск за 2026-12-10 чистый; автоматический утренний план выключен (шлюз модели не настроен) — вручную: «открывай» |
+--- 3. control: a real failure «GAVE UP scenario: day-plan (3 attempts)» must stay red
+| Scheduler/триаж | 🔴 | журнал планировщика за 2026-12-10 содержит ошибку — проверить <HOME>/logs/synchronizer/scheduler-2026-12-10.log |
+--- 4. control: «ERROR: …» must stay red
+| Scheduler/триаж | 🔴 | журнал планировщика за 2026-12-10 содержит ошибку — проверить <HOME>/logs/synchronizer/scheduler-2026-12-10.log |
+--- 5. the switched-off scenario together with a real WARN: red
+| Scheduler/триаж | 🔴 | журнал планировщика за 2026-12-10 содержит ошибку — проверить <HOME>/logs/synchronizer/scheduler-2026-12-10.log |
+
+--- Update IWE row (channel from the environment: IWE_UPDATE_CHANNEL=rc)
+| Update IWE | 🟢 | ✓ Версия и состав манифеста совпадают с upstream (v0.43.2). Обновлений нет. |
+    took 3 s
+--- Update IWE row with a time box of 1 second (UPDATE_CHECK_TIMEOUT=1): the row must name the limit
+| Update IWE | 🟡 | проверка обновления не уложилась в предел 1 с (update.sh --check --fast); чтобы ждать дольше, задайте UPDATE_CHECK_TIMEOUT=<секунды> |
+### sandbox exit=0
