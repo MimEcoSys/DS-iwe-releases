@@ -1,0 +1,20 @@
+== the slide: main entry added after the cut, release PR merged back ==
+  ok: git merges the release branch into main without a conflict
+  ok: the late entry slid under [0.43.0] (reproduced)
+  ok: check refuses the merge (exit 1)
+  ok: names the extra entry
+  ok: tells to move it back to [Unreleased]
+  ok: placeholder outside [Unreleased] reported
+== before the release tag: compared with the last rc ==
+  ok: no tag -> the last rc is the reference, slide still refused
+== the entry moved back to [Unreleased] ==
+  ok: fixed merge passes
+== main without new entries ==
+  ok: plain back-merge passes
+== a released entry lost in the merge ==
+  ok: missing released entry -> refused
+== nothing to compare with ==
+  ok: no tag and no rc -> exit 2
+
+PASS
+exit=0

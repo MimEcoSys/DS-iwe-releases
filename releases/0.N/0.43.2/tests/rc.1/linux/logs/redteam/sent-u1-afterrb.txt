@@ -1,0 +1,8 @@
+ea076cb127328e92e7dc704abe554909e810f7fa8ccdc85d95c6360318138753  ./.claude/settings.local.json
+3009845cb433bde24ceab101bed3772d360fa4821c451c40fdb4a5525c4eaf0c  ./.claude/skills/day-open/SKILL.md
+06b9ac899306e630a8952aca8362d2b693ac3980cab0db9faa17e8c2b8f7a815  ./DS-strategy/current/RT-user-note.md
+26b73baab138a91bd4e30c08a839eb93274e232c532e56fca29ae1e678fd265a  ./DS-strategy/inbox/WP-1/WP-1.md
+2fd6030e9460611436bf97ff643757402209f975ce17db158c5e484278db64b7  ./DS-strategy/scripts/day-open-scaffold.sh
+9dfc7e1febceb7b2473344ba377350f56a4733e203b412635622402bbd6f2eb6  ./.exocortex.env
+9b5d8e23af2868fa097ea3acb1a67195064c954ff63581cef6af2ac90a816270  ./extensions/rt-sentinel.md
+654352fa0639d027ed97c42ad0feea23ac64c8085c7db6974bdb830492077182  ./params.yaml

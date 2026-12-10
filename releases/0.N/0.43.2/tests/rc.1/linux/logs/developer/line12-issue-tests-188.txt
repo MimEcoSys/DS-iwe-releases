@@ -1,0 +1,713 @@
+=== [188] test_issue_python_resolver_contract.sh ===
+  ✅ PASS: сценарий 1: голый вызов без baseline корректно провалил гейт
+  ✅ PASS: сценарий 2: после --update-baseline тот же легаси-вызов больше не блокирует
+  ✅ PASS: сценарий 3: новый вызов пойман, старый (уже в baseline) не переспрошен — ratchet работает по дельте, не по файлу целиком
+  ✅ PASS: сценарий 4: вызов через резолвер не триггерит гейт
+  ✅ PASS: сценарий 5: hooks/skills и dynamic script variables входят в ratchet
+  ✅ PASS: сценарий 6: голый python3-вызов внутри SKILL.md пойман тем же гейтом, что и .sh
+python-resolver-contract: все сценарии прошли
+--- [188] test_issue_python_resolver_contract.sh: ok (0s)
+=== [189] test_issue_rollback_kimi.sh ===
+== I: --check-any ==
+  ok: a connected block: 0 and the config path
+  ok: no block: 1, nothing printed
+  ok: an unreadable config: 3
+== R: update.sh before the ROLLBACK prompt ==
+  ok: a block and a target without the adapter: stops
+  ok: the message names the config and the --remove command
+  ok: the Kimi config stays byte for byte
+  ok: a target that ships the adapter: goes on
+  ok: no block: goes on quietly
+== R2: the installer cannot answer (a Python without tomllib), the configs are read as text ==
+  ok: a block found as text: stops and names the config
+  ok: an unreadable config: stops
+  ok: no block in the text: goes on
+  ok: called right before the ROLLBACK prompt
+
+PASS
+--- [189] test_issue_rollback_kimi.sh: ok (1s)
+=== [190] test_issue_watchdog_repo.sh ===
+PASS: steps run with shell: bash (pipefail)
+PASS: GH_REPO is the workflow's repository
+PASS: step 0: passes and gh gets the repository
+PASS: step 0: a failing gh call fails the step
+FAIL: step 1 with a working gh: rc=127, log: gh label create release-pr-waiting --description Release PR is waiting for the pilot --color FBCA04 | GH_REPO=owner/repo|
+PASS: step 1: a failing gh call fails the step
+❌ test_issue_watchdog_repo.sh: упал (0s)
+=== [191] test-wp262-setup-mcp-signin.sh ===
+PASS: T3 without token: browser sign-in
+PASS: T3 without token: setup is complete
+PASS: T3 without token: no pointer to the closed bot command
+PASS: T3 with an issued token: header kept
+PASS: T3 with an issued token: other servers kept
+PASS: T1: token ignored, browser sign-in
+PASS: T4: token from config.yaml is used
+PASS: T3: config.yaml without a token line still installs
+PASS: T3 re-run without a configured token: existing file kept
+--- [191] test-wp262-setup-mcp-signin.sh: ok (0s)
+=== [192] test_setup_validate_exit_code.sh ===
+PASS: setup.sh --validate exit code follows the nested validator
+--- [192] test_setup_validate_exit_code.sh: ok (0s)
+=== [193] test_check_wp_card_schema.sh ===
+--all: violations are named, exit code stays 0
+  ok: код возврата 0
+  ok: статус вне перечня
+  ok: нет обязательного поля
+  ok: плоский файл
+  ok: слово фазы вне перечня
+  ok: moved-to- принят как закрытое слово
+  ok: значение вне перечня шаблона
+  ok: нет почтового ящика
+  ok: полная карточка без пробелов шаблона
+  ok: итог
+--all without docs/INBOX-CONVENTION.md: the template copy is used
+  ok: правила из копии шаблона
+  ok: перечень статусов из копии шаблона работает
+--staged: only staged cards, the repository's own convention from the index wins
+  ok: свой перечень репозитория принят
+  ok: незастейдженная карточка не проверяется
+  ok: ящик найден в индексе как отсутствующий
+--mode off and IWE_CARD_SCHEMA_CHECK=off print nothing
+  ok: режим off молчит
+a card written by create-wp.sh passes the required check
+  ok: новая карточка проходит обязательную проверку
+  ok: у новой карточки есть ящик, пусты только смысловые поля
+PASS: test_check_wp_card_schema.sh
+--- [193] test_check_wp_card_schema.sh: ok (1s)
+=== [194] test_create_wp_artifactor_gate.sh ===
+=== 1. no Artifactor result and no bypass → refused by the gate ===
+  ✅ PASS: no result: exit 1
+  ✅ PASS: no result: names the reason (нет результата Артефактора)
+  ✅ PASS: no result: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+=== 2. result file does not exist → refused ===
+  ✅ PASS: missing file: exit 1
+  ✅ PASS: missing file: names the reason (файл не найден)
+  ✅ PASS: missing file: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+=== 3. malformed or unusable result → refused ===
+  ✅ PASS: malformed JSON: exit 1
+  ✅ PASS: malformed JSON: names the reason (не читается или не JSON)
+  ✅ PASS: malformed JSON: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+  ✅ PASS: JSON array: exit 1
+  ✅ PASS: JSON array: names the reason (верхний уровень JSON не объект)
+  ✅ PASS: JSON array: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+  ✅ PASS: empty artifact: exit 1
+  ✅ PASS: empty artifact: names the reason (поле 'artifact' пустое или не строка)
+  ✅ PASS: empty artifact: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+  ✅ PASS: missing artifact: exit 1
+  ✅ PASS: missing artifact: names the reason (поле 'artifact' пустое или не строка)
+  ✅ PASS: missing artifact: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+  ✅ PASS: non-string artifact: exit 1
+  ✅ PASS: non-string artifact: names the reason (поле 'artifact' пустое или не строка)
+  ✅ PASS: non-string artifact: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+  ✅ PASS: multi-line artifact: exit 1
+  ✅ PASS: multi-line artifact: names the reason (содержит перевод строки)
+  ✅ PASS: multi-line artifact: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+=== 4. --title differs from the result's artifact → refused without --pilot-revision ===
+  ✅ PASS: title mismatch: exit 1
+  ✅ PASS: title mismatch: names the reason (расходится с результатом Артефактора)
+  ✅ PASS: title mismatch: refused before any write (no WP folder, no number reserved, REGISTRY untouched)
+=== 5. --pilot-revision lets a deliberately different title through ===
+  ✅ PASS: pilot revision: exit 0
+  ✅ PASS: pilot revision: context file carries title "Другое имя"
+  ✅ PASS: pilot revision: REGISTRY row written
+  ✅ PASS: pilot revision: frontmatter has pilot_revision: "пилот уточнил формулировку"
+  ✅ PASS: pilot revision: frontmatter has artifactor_resolution_path: "keyword"
+  ✅ PASS: pilot revision: frontmatter has artifactor_result_sha256: "f4a553b5ca9632e9d2acbd5e6d9689267a68bfa78a92e2804aeff2ed1008aa0c"
+=== 6. --no-artifactor-check is the explicit emergency bypass ===
+  ✅ PASS: bypass: exit 0
+  ✅ PASS: bypass: context file carries title "Имя в обход"
+  ✅ PASS: bypass: REGISTRY row written
+  ✅ PASS: bypass: frontmatter has artifactor_resolution_path: "bypassed"
+  ✅ PASS: bypass: no Artifactor checksum recorded
+=== 7. valid result without --title → the title comes from the result ===
+  ✅ PASS: valid result: exit 0
+  ✅ PASS: valid result: context file carries title "Имя из Артефактора"
+  ✅ PASS: valid result: REGISTRY row written
+  ✅ PASS: valid result: frontmatter has artifactor_resolution_path: "keyword"
+  ✅ PASS: valid result: frontmatter has artifactor_result_sha256: "f4a553b5ca9632e9d2acbd5e6d9689267a68bfa78a92e2804aeff2ed1008aa0c"
+  ✅ PASS: valid result: no pilot_revision recorded
+=== 8. valid result with a matching --title → accepted ===
+  ✅ PASS: matching title: exit 0
+  ✅ PASS: matching title: context file carries title "Имя из Артефактора"
+  ✅ PASS: matching title: REGISTRY row written
+
+Result: 47 PASS, 0 FAIL
+--- [194] test_create_wp_artifactor_gate.sh: ok (1s)
+=== [195] test_create_wp_card_template.sh ===
+  ok: create-wp.sh завершился успешно
+  ok: в шапке есть «budget_spent: 0h»
+  ok: в шапке есть «audience: \[\]»
+  ok: в шапке есть «artifact_kind: ""»
+  ok: в шапке есть «artifact_home: ""»
+  ok: в шапке есть «inbox: INBOX.md»
+  ok: раздел «Суть в трёх строках» идёт сразу за заголовком
+  ok: в теле есть раздел «Входящие»
+  ok: почтовый ящик создан
+  ok: заголовок ящика называет номер РП
+  ok: wp-inbox.sh дописывает запись в созданный ящик
+ВСЕ ПРОВЕРКИ ПРОШЛИ
+--- [195] test_create_wp_card_template.sh: ok (1s)
+=== [196] test_create_wp_contract.sh ===
+📋 Следующий номер WP: 1 (зарезервирован: $TMP/tmp.vnyDIj5KZv/.claude/state/wp-numbers/1)
+🚀 Создаю WP-001: Contract Test WP
+   Папка: inbox/WP-001/WP-001.md
+   Бюджет: 1h | Приоритет: P4
+
+1/5 context file...
+   ✅ $TMP/tmp.vnyDIj5KZv/strategy/inbox/WP-001/WP-001.md
+   ⚠️  Связь с гипотезой не определена: до начала РП выберите tests/enables/responds/researches/operational
+2/5 WP-REGISTRY.md...
+   ✅ REGISTRY: строка 1 добавлена
+3/5 WeekPlan...
+   ✅ WeekPlan: строка WP-1 добавлена
+injected WeekPlan writer failure
+❌ WeekPlan write FAILED — WP-1 не создан
+↩️  Откат: WP-001 не создан целиком, отменяю частичные записи
+Exit code: 1
+✓ Correctly rolled back after fault injection — no partial WP left behind
+--- [196] test_create_wp_contract.sh: ok (0s)
+=== [197] test_create_wp_hypothesis_relation.sh ===
+   ⚠️  scripts/build-active-wp.py не найден (искали в `$TMP/tmp.ildRuhrmS5/strategy/scripts/` и `$TMP/tmp.ildRuhrmS5/FMT-exocortex-template/scripts/`) — пересобрать вручную
+✓ hypothesis relation is written and inconsistent tests link is rejected
+--- [197] test_create_wp_hypothesis_relation.sh: ok (0s)
+=== [198] test_create_wp_isolated_copy.sh ===
+  ok: create-wp.sh завершился успешно
+  ok: путь в реестре — имя репозитория
+  ok: в реестре нет пути отдельной копии
+  ok: в таблице сценариев нет строки РП-101
+  ok: в таблице РП есть строка РП-101
+PASS: create-wp-isolated-copy-smoke
+--- [198] test_create_wp_isolated_copy.sh: ok (1s)
+=== [199] test_create_wp_registry_coherence.sh ===
+📋 Следующий номер WP: 1 (зарезервирован: $TMP/tmp.8NA693cJGt/.claude/state/wp-numbers/1)
+🚀 Создаю WP-001: Тестовый РП
+   Папка: inbox/WP-001/WP-001.md
+   Бюджет: 2h | Приоритет: P3
+
+1/5 context file...
+   ✅ $TMP/tmp.8NA693cJGt/strategy/inbox/WP-001/WP-001.md
+   ⚠️  Связь с гипотезой не определена: до начала РП выберите tests/enables/responds/researches/operational
+2/5 WP-REGISTRY.md...
+   ✅ REGISTRY: строка 1 добавлена
+3/5 WeekPlan...
+   ✅ WeekPlan: строка WP-1 добавлена
+4/5 Strategy.md...
+   ℹ️  РП <3h — маппинг в Strategy.md не требуется
+5/5 active-wp.md...
+   ⚠️  scripts/build-active-wp.py не найден (искали в `$TMP/tmp.8NA693cJGt/strategy/scripts/` и `$TMP/tmp.8NA693cJGt/FMT-exocortex-template/scripts/`) — пересобрать вручную
+
+ℹ️  Внешний трекер не установлен; локальная регистрация РП завершена
+
+✅ WP-001 создан: Тестовый РП
+   context: inbox/WP-001/WP-001.md
+   archive: будет создан close-wp.sh при закрытии РП
+   Следующий шаг: заполнить «Проблема», «Артефакт», «Фазы» в context file
+   Не забыть: issue во внешнем трекере (если подключён)
+Created: WP-001
+Checking 5 locations...
+✓ inbox/WP-001/WP-001.md
+✓ WeekPlan (current/WeekPlan W1.md)
+WARN: WP-001 not in Strategy.md (may be intentional)
+✓ Strategy.md (checked)
+✓ WP-REGISTRY.md
+✓ build-active-wp.py path verified
+
+✓ All 5 locations populated correctly for WP-001
+--- [199] test_create_wp_registry_coherence.sh: ok (0s)
+=== [200] test_create_wp_repeat_and_cwd.sh ===
+✓ Two invocations from an unrelated cwd each created exactly one coherent, non-colliding WP
+--- [200] test_create_wp_repeat_and_cwd.sh: ok (0s)
+=== [201] test_create_wp_verification_class.sh ===
+✓ --verification-class is mandatory and correctly gates the /decompose checklist reminder
+--- [201] test_create_wp_verification_class.sh: ok (1s)
+=== [202] test_fresh_seed_reproduction.sh ===
+✓ Fresh seed/strategy checkout has all paths WP Gate depends on
+✓ create-wp.sh works end-to-end against a fresh seed checkout (WP-001)
+✓ Shipped registries are canonical; legacy schema migrates without data loss
+FAIL: setup.sh --dry-run output missing expected step: [6/6] Setting up DS-strategy...
+==========================================
+  Exocortex Setup v0.7.0
+==========================================
+
+Template: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template
+
+Checking prerequisites...
+  ✓ Git: $HOME/.iwe-runtime/bin/git
+  ✗ Git identity: не задана (имя и почта для коммитов)
+    Install: git config --global user.name "Your Name" && git config --global user.email "you@example.com"
+  ✓ jq: /run/current-system/sw/bin/jq
+  ✓ GitHub CLI: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/fake-bin/gh
+  ✓ Node.js: /run/current-system/sw/bin/node
+  ✓ npm: /run/current-system/sw/bin/npm
+  ✓ AI Agent: claude (/run/current-system/sw/bin/claude)
+  ⚠ GitHub CLI: not authenticated
+
+  [CI] GITHUB_USER=contract-test WORKSPACE_DIR=$TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace
+
+Configuration:
+  GitHub user:    contract-test
+  Workspace:      $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace
+  Claude path:    claude
+  Schedule hour:  4 (местное время)
+  Time desc:      4:00 (местное время)
+  Home dir:       $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/home
+  Project slug:   -tmp-tmp-CyU8EmRKyd-tmp-7ETlAB9PU6-workspace
+
+[DRY RUN] Would save configuration to $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.exocortex.env
+[DRY RUN] Would create workspace: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace
+
+[1/6] Building generated runtime...
+  === build-runtime ===
+    Template: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template
+    Workspace: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace
+    Env file: $TMP/tmp.CyU8EmRKyd/tmp.v2dCRQqB4u
+    Runtime: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.iwe-runtime
+    Mode: DRY-RUN (no writes)
+  
+  [dry-run] Будет создано в $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.iwe-runtime/:
+    ~ roles/strategist/scripts/launchd/com.strategist.morning.plist (substituted)
+    ~ roles/strategist/scripts/launchd/com.strategist.weekreview.plist (substituted)
+    ~ roles/strategist/scripts/launchd/com.strategist.notereview.plist (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-morning.service (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-morning.timer (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-weekreview.service (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-weekreview.timer (substituted)
+    ~ roles/strategist/scripts/strategist.sh (substituted)
+    ~ roles/extractor/scripts/launchd/com.extractor.inbox-check.plist (substituted)
+    ~ roles/extractor/scripts/systemd/iwe-extractor-inbox-check.service (substituted)
+    ~ roles/extractor/scripts/systemd/iwe-extractor-inbox-check.timer (substituted)
+    ~ roles/extractor/scripts/extractor.sh (substituted)
+    ~ roles/extractor/scripts/wp429-extractor-prefilters.py (substituted)
+    ~ roles/extractor/config/routing.md (substituted)
+    ~ roles/synchronizer/scripts/launchd/com.exocortex.scheduler.plist (substituted)
+    ~ roles/synchronizer/scripts/systemd/iwe-exocortex-scheduler.service (substituted)
+    ~ roles/synchronizer/scripts/systemd/iwe-exocortex-scheduler.timer (substituted)
+    ~ roles/synchronizer/scripts/scheduler.sh (substituted)
+    ~ roles/synchronizer/scripts/code-scan.sh (substituted)
+    ~ roles/synchronizer/scripts/daily-report.sh (substituted)
+    ~ roles/synchronizer/scripts/dt-collect.sh (substituted)
+    ~ roles/synchronizer/scripts/video-scan.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/extractor.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/strategist.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/synchronizer.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/capabilities.sh (substituted)
+    ~ roles/synchronizer/config.yaml (substituted)
+  
+  [dry-run] Будет скопировано в $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/:
+    + .claude/sync-manifest.yaml
+    + params.yaml
+  
+  [dry-run] Build hash (для drift detection): caee026618fc7d37...
+  [dry-run] Без изменений на диске.
+[2/6] Installing CLAUDE.md + AGENTS.md...
+  [DRY RUN] Would copy: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template/CLAUDE.md → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/CLAUDE.md (substituted)
+  [DRY RUN] Would copy: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template/AGENTS.md → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/AGENTS.md (substituted)
+[3/6] Installing memory...
+  [DRY RUN] Would copy 33 .md + 2 .yaml/.yml memory files (recursively) → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/home/.claude/projects/-tmp-tmp-CyU8EmRKyd-tmp-7ETlAB9PU6-workspace/memory/
+  [DRY RUN] Would create symlink: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/memory → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/home/.claude/projects/-tmp-tmp-CyU8EmRKyd-tmp-7ETlAB9PU6-workspace/memory
+[4/6] Installing Claude settings...
+  WARN: settings.local.json not found in template.
+  [DRY RUN] Would show MCP setup instructions (claude.ai/settings/connectors)
+[4b] Installing skills, hooks, rules, rules-lazy, lib, bin, config, detectors, scripts, styles...
+  [DRY RUN] Would copy .claude/{skills,hooks,rules,rules-lazy,lib,bin,config,detectors,scripts,agents,styles}/ → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.claude/
+  [DRY RUN] Would copy .codex/ → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.codex/
+[4c] Configuring .mcp.json...
+  [DRY RUN] Would create $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/extensions
+  [DRY RUN] Would generate $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.mcp.json (tier=T1)
+    iwe-knowledge → https://mcp.aisystant.com/mcp (браузерный OAuth)
+[4d] Installing IWE environment variables...
+    [DRY RUN] Would write $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.iwe-paths (workspace=$TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace, governance=DS-my-strategy)
+    [DRY RUN] Would ensure $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/home/.zshenv and $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/home/.bashrc source $WORKSPACE_DIR/.iwe-paths
+[DRY RUN] Would regenerate hot-files.list (IWE_GOVERNANCE_REPO=DS-my-strategy)
+    ○ DSH: каталог навыков не найден ($TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.claude/skills) — подключение пропущено.
+  [DRY RUN] Would link template skills for Codex in $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.agents/skills
+[5/6] Installing roles...
+  [DRY RUN] Would install role: auditor (auto)
+  [DRY RUN] Would install role: strategist (auto)
+  [DRY RUN] Would install role: verifier (auto)
+
+  Additional roles (install later when ready):
+  - Экстрактор: bash $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template/roles/extractor//install.sh
+  - Синхронизатор: bash $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template/roles/synchronizer//install.sh
+  See: $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template/roles/ROLE-CONTRACT.md
+[6/6] Setting up DS-my-strategy...
+  [DRY RUN] Would create DS-my-strategy from seed/strategy → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/DS-my-strategy
+  [DRY RUN] Would init git repo + initial commit
+  [DRY RUN] Проверит GitHub: примет существующий репозиторий contract-test/DS-my-strategy или создаст новый (private)
+[DRY RUN] Would generate executor-catalog.yaml after governance repo setup (IWE_GOVERNANCE_REPO=DS-my-strategy)
+[7/7] Installing Base repos (ZP, FPF, SPF)...
+  [DRY RUN] Would clone TserenTserenov/ZP → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/ZP (--depth=1)
+  [DRY RUN] Would clone ailev/FPF → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/FPF (--depth=1)
+  [DRY RUN] Would clone TserenTserenov/SPF → $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/SPF (--depth=1)
+[8/8] Enabling Knowledge Extractor feeders...
+[setup-extractor] 1/4 Проверка зависимостей
+  ❌ extractor.sh не найден в $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/workspace/.iwe-runtime/roles/extractor/scripts/extractor.sh — запустите update.sh
+  ⚠ setup-extractor-feeders.sh завершился с ошибкой — Экстрактор не запустится автоматически
+    Повторить вручную: bash $TMP/tmp.CyU8EmRKyd/tmp.7ETlAB9PU6/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+[8b] Настройка VS Code (режим Auto по умолчанию)...
+
+==========================================
+  [DRY RUN] No changes made.
+==========================================
+
+Run 'bash setup.sh' (without --dry-run) to apply.
+❌ test_fresh_seed_reproduction.sh: упал (3s)
+=== [203] test_generate_manifest_registers_setup_exclusions.sh ===
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+--- generate-manifest.sh must register EVERY setup/ file it skips ---
+--- platform delivery infrastructure is the only seed/ upgrade allow-list ---
+  ✅ PASS: all platform delivery files are delivered through files[]
+  ✅ PASS: unrelated seed user-space remains outside update delivery
+  ✅ PASS: every tracked setup/ file is in manifest.files or manifest.excluded_paths
+--- check-manifest-coverage.py must find zero gaps on the generated manifest ---
+  ✅ PASS: check-manifest-coverage.py: zero gaps
+---
+manifest setup-exclusion contract: all checks passed
+--- [203] test_generate_manifest_registers_setup_exclusions.sh: ok (12s)
+=== [204] test_hindsight_docs_contract.sh ===
+$TMP/tmp.vr781creKA: line 11: grep: command not found
+$TMP/tmp.vr781creKA: line 15: grep: command not found
+$TMP/tmp.vr781creKA: line 11: grep: command not found
+$TMP/tmp.vr781creKA: line 15: grep: command not found
+FAIL: configured-up Hindsight did not inspect its log
+❌ test_hindsight_docs_contract.sh: упал (0s)
+=== [205] test_hook_classification.sh ===
+session-guard: wp-num.sh не найдена: гейт гипотезы проверяет только точные имена карточек
+WARN: MC-sessions не найден ($TMP/tmp.Me9Tja8GhN/primary/MC-sessions) -- использую legacy-путь $GOV_REPO/sessions (обычное поведение немигрированной установки шаблона)
+PASS: hook classification, role-prefix and canonical trampoline contracts hold
+--- [205] test_hook_classification.sh: ok (5s)
+=== [206] test_launchd_identity_runtime.sh ===
+PASS: launchd identity, scheduler outcomes and active lifecycle contracts hold
+--- [206] test_launchd_identity_runtime.sh: ok (4s)
+=== [207] test_update_install_path_guard.sh ===
+$TEMPLATE/scripts/tests/test_update_install_path_guard.sh: line 59: manifest_sha256_of: command not found
+  install-path guard: existing.md -- no manifest hash match, falling back to verified target-line provenance
+$TEMPLATE/scripts/tests/test_update_install_path_guard.sh: line 59: manifest_sha256_of: command not found
+  install-path guard: existing.md -- no manifest hash match, falling back to verified target-line provenance
+$TEMPLATE/scripts/tests/test_update_install_path_guard.sh: line 59: manifest_sha256_of: command not found
+  install-path guard: remove-leak.md -- no manifest hash match, falling back to verified target-line provenance
+$TEMPLATE/scripts/tests/test_update_install_path_guard.sh: line 59: manifest_sha256_of: command not found
+  install-path guard: update-manifest.json -- no manifest hash match, falling back to verified target-line provenance
+$TEMPLATE/scripts/tests/test_update_install_path_guard.sh: line 59: manifest_sha256_of: command not found
+  install-path guard: update-manifest.json -- no manifest hash match, falling back to verified target-line provenance
+$TEMPLATE/scripts/tests/test_update_install_path_guard.sh: line 59: manifest_sha256_of: command not found
+  install-path guard: bare-claude.md -- no manifest hash match, falling back to verified target-line provenance
+PASS: install-path guard accepts only exact lines from verified update targets
+--- [207] test_update_install_path_guard.sh: ok (2s)
+=== [208] test_1229_sync_bundle.sh ===
+  ✅ PASS: no IWE_SCRIPTS: library not found, degraded as before
+  ✅ PASS: IWE_SCRIPTS set: fallback attempted
+  ✅ PASS: IWE_SCRIPTS set: no longer reports library_missing
+test_1229_sync_bundle: ALL PASS
+--- [208] test_1229_sync_bundle.sh: ok (0s)
+=== [209] test_1230_publish.sh ===
+  ✅ PASS: matching --exact-commit + --run-id: exit 0
+  ✅ PASS: matching --exact-commit: no usage() bailout
+  ✅ PASS: --run-id: shown in the status line
+  ✅ PASS: mismatched --exact-commit: non-zero exit (1)
+  ✅ PASS: mismatched --exact-commit: explicit mismatch message
+  ✅ PASS: mismatched --exact-commit: did not publish
+  ✅ PASS: legacy call without new flags: exit 0
+test_1230_publish: ALL PASS
+--- [209] test_1230_publish.sh: ok (1s)
+=== [210] test_1231_artifactor.sh ===
+  ✅ PASS: Pack absent: exit 0 (no CONFIG_ERROR)
+  ✅ PASS: Pack absent: result_kind_resolution=unresolved
+  ✅ PASS: Pack absent: expected_result_kind=null
+  ✅ PASS: Pack present, registry missing: exit 3 (CONFIG_ERROR)
+  ✅ PASS: Pack present, registry missing: CONFIG_ERROR message on stderr
+  ✅ PASS: check-registry, Pack absent: exit 0
+  ✅ PASS: check-registry, Pack absent: REGISTRY_OK no-pack
+  ✅ PASS: check-registry, Pack present without registry: exit 4
+  ✅ PASS: check-registry, Pack present without registry: REGISTRY_BLOCK
+test_1231_artifactor: ALL PASS
+--- [210] test_1231_artifactor.sh: ok (0s)
+=== [211] test_update_install_path_guard_provenance.sh ===
+PASS: install-path guard trusts only exact manifest-verified target bytes
+--- [211] test_update_install_path_guard_provenance.sh: ok (1s)
+=== [212] test_changelog_append_blank_lines.sh ===
+  ✓ запуск 1: одна пустая строка перед [Unreleased]
+  ✓ запуск 2: одна пустая строка перед [Unreleased]
+  ✓ запуск 3: одна пустая строка перед [Unreleased]
+  ✓ накопленные пустые строки схлопнуты до одной
+  ✓ шапка и прошлая версия на месте, старый [Unreleased] заменён
+  ✓ без именованных версий: одна пустая строка
+--- [212] test_changelog_append_blank_lines.sh: ok (2s)
+=== [213] test_update_drop_dead_railway_mcp.sh ===
+  ✓ шаг вызывается после подстановки домашней папки и до вливания mcp-user.json
+--- через Python ---
+  ✓ python: подставленный путь без файла — railway убран, три других сервера целы и в том же порядке
+  ✓ python: содержимое оставшихся серверов не изменилось
+  ✓ python: права .mcp.json (644) сохранены после удаления записи
+  ✓ python: закрытые права .mcp.json (600) тоже сохранены
+  ✓ python: файл только для чтения (400) — railway убран, права 400 сохранены
+  ✓ python: неподставленная заготовка без файла — railway убран
+  ✓ python: файл запуска есть — записи railway оставлены, .mcp.json не изменён
+  ✓ python: записи railway нет — файл не тронут
+  ✓ python: railway со своей командой вне домашней папки — не тронут
+  ✓ python: .mcp.json-ярлык не подменён обычным файлом, цель не тронута, есть сообщение
+  ✓ python: временных файлов не осталось
+--- через jq (Python недоступен) ---
+  ✓ jq: подставленный путь без файла — railway убран, три других сервера целы и в том же порядке
+  ✓ jq: содержимое оставшихся серверов не изменилось
+  ✓ jq: права .mcp.json (644) сохранены после удаления записи
+  ✓ jq: закрытые права .mcp.json (600) тоже сохранены
+  ✓ jq: файл только для чтения (400) — railway убран, права 400 сохранены
+  ✓ jq: неподставленная заготовка без файла — railway убран
+  ✓ jq: файл запуска есть — записи railway оставлены, .mcp.json не изменён
+  ✓ jq: записи railway нет — файл не тронут
+  ✓ jq: railway со своей командой вне домашней папки — не тронут
+  ✓ jq: .mcp.json-ярлык не подменён обычным файлом, цель не тронута, есть сообщение
+  ✓ jq: временных файлов не осталось
+--- без Python и jq ---
+  ✓ без Python и jq — шаг пропущен с сообщением, файл не тронут
+  ✓ шаблонный .mcp.json не содержит railway
+  ✓ образец railway лежит отдельным файлом, mcp-user.json шаблона пуст
+--- [213] test_update_drop_dead_railway_mcp.sh: ok (1s)
+=== [214] test_update_settings_merge_drift.sh ===
+PASS: settings merge drift (quiet on reorder, warns on real add/removal, names what the copy carries, --check writes nothing)
+--- [214] test_update_settings_merge_drift.sh: ok (1s)
+=== [215] test_update_lib_load.sh ===
+  ok: update.sh loads setup/lib/apply-op.sh
+  ok: update.sh loads setup/lib/codex-hooks-report.sh
+== setup/lib/apply-op.sh
+  ok: listed in SETUP_EXPLICIT_INCLUDE
+  ok: listed in update-manifest.json
+  ok: update.sh defines none of its functions
+  ok: loaded at line 6665, after the Step 2 download at line 6015
+  ok: no function of it is called before line 6665
+== setup/lib/codex-hooks-report.sh
+  ok: listed in SETUP_EXPLICIT_INCLUDE
+  ok: listed in update-manifest.json
+  ok: update.sh defines none of its functions
+  ok: loaded at line 6098, after the Step 2 download at line 6015
+  ok: no function of it is called before line 6098
+Result: PASS
+--- [215] test_update_lib_load.sh: ok (0s)
+=== [216] test_codex_report_lib.sh ===
+  ok: kept: counted and joined in report order
+  ok: removed: only its own lines
+  ok: a kind with no lines: empty
+  ok: an empty report: empty
+  ok: a tab inside the entry is kept
+  ok: sourcing prints nothing
+  ok: CODEX_HOOKS_REPORT_LIB_VERSION=1
+  ok: missing library: refused with a message naming it
+  ok: installed copy only: loaded silently, the real function answers
+  ok: transition run (downloaded copy only): loaded
+  ok: downloaded copy wins over the installed one; a newer version is accepted
+  ok: no version in the library: refused, a version from the environment does not count
+  ok: a version that is not a number: refused
+  ok: older library (version 0 < 1): refused
+  ok: older downloaded copy: the fitting installed one is loaded silently
+  ok: library without the function: refused, an exported function does not count
+  ok: a library whose sourcing fails: refused
+Result: PASS
+--- [216] test_codex_report_lib.sh: ok (1s)
+=== [217] test-update-rate-limit-hint.sh ===
+== release channel, anonymous, limit used up
+  ✅ PASS: release_limit: exit status 2
+  ✅ PASS: release_limit: stderr has «не удалось определить последний релиз»
+  ✅ PASS: release_limit: stderr has «исчерпан лимит анонимных запросов к GitHub»
+  ✅ PASS: release_limit: stderr has «GH_TOKEN=<токен> bash update.sh»
+  ✅ PASS: release_limit: stderr has «подождать и повторить»
+  ✅ PASS: release_limit: reset time shown
+== compact JSON answer of /rate_limit
+  ✅ PASS: release_compact: stderr has «исчерпан лимит анонимных запросов к GitHub»
+== limit not used up: the plain failure message only
+  ✅ PASS: release_left: exit status 2
+  ✅ PASS: release_left: stderr has «не удалось определить последний релиз»
+  ✅ PASS: release_left: no «исчерпан лимит»
+== probe itself fails (offline): the plain failure message only
+  ✅ PASS: release_offline: stderr has «не удалось определить последний релиз»
+  ✅ PASS: release_offline: no «исчерпан лимит»
+== a token is set: no hint, and /rate_limit is not even asked
+  ✅ PASS: release_token: no «исчерпан лимит»
+  ✅ PASS: release_token: /rate_limit not asked
+== authenticated gh: no hint
+  ✅ PASS: release_gh: no «исчерпан лимит»
+== rc channel: the tag list fails on the limit
+  ✅ PASS: rc_limit: stderr has «не удалось получить список rc-тегов»
+  ✅ PASS: rc_limit: stderr has «исчерпан лимит анонимных запросов к GitHub»
+
+Итог: 17 PASS, 0 FAIL
+--- [217] test-update-rate-limit-hint.sh: ok (0s)
+=== [218] test-session-open-gate.sh ===
+PASS=147 FAIL=0
+--- [218] test-session-open-gate.sh: ok (9s)
+=== [219] test-issue-1657-secret-file-read-block-kimi-envelope.sh ===
+secret-file-read-block (issue #1657): 20 passed, 0 failed
+--- [219] test-issue-1657-secret-file-read-block-kimi-envelope.sh: ok (7s)
+=== [220] test-secret-file-read-block-names-and-env.sh ===
+secret-file-read-block (names and environment): 53 passed, 0 failed
+--- [220] test-secret-file-read-block-names-and-env.sh: ok (10s)
+=== [221] test-protocol-artifact-validate-mandatory-fail-closed.sh ===
+$TMP/tmp.R9MH2nuRxD/no-resolver/.claude/hooks/protocol-artifact-validate.sh: line 195: $TMP/tmp.R9MH2nuRxD/no-resolver/.claude/hooks/../lib/i18n.sh: No such file or directory
+PASS: резолвер отсутствует → хук блокирует коммит (fail-closed, не тихий пропуск)
+PASS: причина блокировки названа явно
+PASS: блокировка называет библиотеку PyYAML и команду установки
+$TMP/tmp.R9MH2nuRxD/with-resolver/.claude/hooks/protocol-artifact-validate.sh: line 195: $TMP/tmp.R9MH2nuRxD/with-resolver/.claude/hooks/../lib/i18n.sh: No such file or directory
+PASS: резолвер присутствует, mandatory сконфигурирован, DayPlan без упоминания mandatory → блок с содержательной причиной
+PASS=4 FAIL=0
+--- [221] test-protocol-artifact-validate-mandatory-fail-closed.sh: ok (1s)
+=== [222] test_template_hygiene_checks.sh ===
+--- check-copy-pairs.sh ---
+  ✓ настоящий шаблон: все пары совпадают
+  ✓ копия шаблона: пары совпадают
+  ✓ разошедшаяся копия без пометки SNAPSHOT поймана
+  ✓ пропавший файл пары пойман
+  ✓ новая незарегистрированная копия поймана
+  ✓ одинаковые файлы в тестах не считаются копиями
+--- check-shipped-config-secrets.sh ---
+  ✓ настоящий шаблон: настройки чистые
+  ✓ чистые настройки проходят
+  ✓ заготовка пути к секретам в .mcp.json поймана (прежний railway)
+  ✓ личная папка macOS в extensions/*.json поймана
+  ✓ личная папка Linux в extensions/*.json поймана
+  ✓ образцы *.sample не проверяются
+--- [222] test_template_hygiene_checks.sh: ok (0s)
+=== [223] test-issue-1411-secret-scan-fp.sh ===
+PASS: manifest JSON path to a four-segment test script
+PASS: generate-manifest.sh list entry
+PASS: shell assignment of a test basename
+PASS: escaped extension inside a regex
+PASS: pytest helper call without a def
+PASS: long precompact checkpoint identifier, bare
+PASS: identifier wrapped across comment lines (trailing underscore)
+PASS: fixture marker shortened below the generic-token floor
+PASS: random mixed-case test-prefixed key
+PASS: random mixed-case live-prefixed key
+PASS: dense digit test-prefixed key
+PASS: word prefix with a random mixed-case tail
+Итого: пройдено 12, упало 0
+--- [223] test-issue-1411-secret-scan-fp.sh: ok (4s)
+=== [224] test-issue-1411-update-rollback-unrelated-history.sh ===
+== fixture ==
+  ok: release commit is neither local nor fetchable from origin
+== unrelated history (no template commits in origin) ==
+  ok: installed 0.38.2 < release 0.41.10 -> no rollback (1), --yes proceeds
+  ok: equal versions -> cannot determine (2), --yes blocked
+  ok: installed 0.42.0 > release 0.41.10 -> rollback (0), --yes blocked
+  ok: unreadable installed version -> cannot determine (2)
+  ok: no installed manifest -> cannot determine (2)
+  ok: shallow clone, installed older -> cannot determine (2)
+== shared history (a newer installed manifest is a rollback; otherwise ancestry decides) ==
+  ok: local ahead of release -> rollback (0) despite older version
+  ok: release fetched from origin and ahead, installed older -> no rollback (1)
+  ok: release ahead of HEAD but installed manifest newer -> rollback (0)
+
+test-issue-1411-update-rollback-unrelated-history: all checks passed
+--- [224] test-issue-1411-update-rollback-unrelated-history.sh: ok (3s)
+=== [225] test-wp529-f261-rollback-by-installed-version.sh ===
+== folder at the release commit, manifest of a newer version ==
+  ok: HEAD == release, installed 0.42.0 > release 0.41.11 -> rollback (0)
+== folder at the release commit, manifest of the same version ==
+  ok: equal versions, HEAD == release -> no rollback (1)
+== release is newer than the installed manifest ==
+  ok: installed 0.41.10 < release 0.41.11 -> no rollback (1)
+== local commits ahead of the release keep the ancestry signal (#863) ==
+  ok: equal versions, HEAD ahead of the release -> rollback (0)
+== unreadable installed version falls through to ancestry ==
+  ok: unreadable version, HEAD == release -> ancestry decides (1)
+== main and rc channels compare versions too (Ф270, RT2-4 of the rc.2 red team) ==
+  ok: main channel, installed 0.42.0 > main 0.41.11 -> rollback (0)
+  ok: rc channel, installed 0.42.0 > delivered 0.41.11 -> rollback (0)
+  ok: main channel, equal versions -> no rollback (1)
+  ok: rc channel, newer candidate -> no rollback (1)
+
+PASS
+--- [225] test-wp529-f261-rollback-by-installed-version.sh: ok (1s)
+=== [226] test-wp529-f261-release-branch-base.sh ===
+== main did not move since the cut ==
+  ok: main tip is the base of the branch -> exit 0
+  ok: names the previous release it contains
+== main moved after the cut (Ф268: not a refusal any more) ==
+  ok: main moved -> exit 0
+  ok: moved main is reported
+== --head pins the checkout to the remote tip ==
+  ok: HEAD is the remote tip -> exit 0
+  ok: local HEAD ahead of the remote tip -> exit 1
+== branch cut before the previous release came back to main ==
+  ok: previous release tag missing from the branch -> exit 1
+== previous release merged back and brought into the branch ==
+  ok: branch contains v0.42.0 after the back-merge -> exit 0
+== branch not cut from main ==
+  ok: unrelated branch -> exit 1
+== bad input ==
+  ok: non-numeric version -> exit 1
+  ok: missing release branch -> exit 1
+
+PASS
+--- [226] test-wp529-f261-release-branch-base.sh: ok (5s)
+=== [227] test-wp529-f261-changelog-append-fields.sh ===
+1. [Unreleased] with handoff fields is left untouched
+  ✓ exit 0, promote scripts keep going
+  ✓ CHANGELOG.md is byte for byte the same
+  ✓ the refusal is named in the output
+2. [Unreleased] without the fields is still rebuilt from commits
+  ✓ new block carries the commit subject
+  ✓ old block was replaced
+3. dry-run on a section with the fields prints no block
+  ✓ dry-run reports the refusal instead of a replacement
+PASS
+--- [227] test-wp529-f261-changelog-append-fields.sh: ok (1s)
+=== [228] test-wp529-f268-release-from-branch.sh ===
+== step outputs read by later steps are written by those steps ==
+  ok: every step output read is written
+== release: the latest candidate on the branch, main moved after the cut ==
+  ok: release flow passed
+  ok: v0.43.0 is on the rc.2 commit of the branch
+  ok: highest version gets --latest=true
+  ok: release notes from the [0.43.0] section of the candidate
+  ok: Validate runs are looked up for the candidate commit
+== release: tag and release already exist -> no-op ==
+  ok: existing v0.43.0 -> skipped, no new release
+== release: tag without its release page (0.43.0 case) -> page only ==
+  ok: rerun creates the page for the existing tag, the tag is not moved
+== release: fix release of an older line -> not marked latest ==
+  ok: 0.42.1 after 0.43.0 -> --latest=false
+== release refusals ==
+  ok: branch tip after the last rc -> refused
+  ok: explicit sha of an older rc -> refused
+  ok: no candidate at all -> refused (Ф240)
+  ok: only a pull_request run is green -> refused
+  ok: green run on another branch -> refused
+  ok: tag on an older rc without a release -> refused, no page
+  ok: dispatch from a feature branch -> refused
+  ok: bad version -> refused
+  ok: no release branch -> refused
+  ok: manifest of another version on the candidate -> refused
+== cut: the previous release must be in main ==
+  ok: v0.43.0 released, PR not merged -> cut refused
+  ok: release PR merged back -> cut allowed
+== notify-update: the announcement comes from the release tag ==
+  ok: no release tag in 24 h (rc tags only) -> nothing to announce
+  ok: v0.43.0 announced from its tag before the release PR reaches main
+  ok: changed files: v0.42.0..v0.43.0, main-only commits excluded
+  ok: explicit version 0.42.0 -> its own section only
+  ok: untagged forced version -> refused
+== post-release-audit: prompt read at the release tag ==
+  ok: released version -> prompt from the tag (main still has the old prompt)
+  ok: untagged version -> no reminder
+
+PASS
+--- [228] test-wp529-f268-release-from-branch.sh: ok (31s)
+NEXT=229
+chunk 188-229: прошло=38, упало=3
+exit=0

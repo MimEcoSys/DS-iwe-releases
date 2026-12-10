@@ -1,0 +1,11 @@
+HOME=$SCRATCH/redteam-0432/t0 WORKSPACE_DIR=$SCRATCH/redteam-0432/t0
+/run/current-system/sw/bin/git
+$SCRATCH/redteam-0432/harness/bin/curl
+{"sha":"042e5fcde104be4165ad6410657c738c4564fbfc"}
+{
+  "schema_version": 2,
+  "version": "0.43.1",
+real_curl_rc=7
+systemctl_rc=3
+2
+boundary-guard: BLOCKED: service-manager call attempted inside fixture (record: $SCRATCH/redteam-0432/t0/.iwe-redteam-service-bin.TyTMFf69/blocked-calls)

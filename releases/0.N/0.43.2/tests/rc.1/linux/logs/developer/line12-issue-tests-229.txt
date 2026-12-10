@@ -1,0 +1,198 @@
+=== [229] test-wp529-f268-release-watchdog.sh ===
+== release PR under checking (no tag) ==
+  ok: 3-day-old release PR without v0.43.0 -> no issue
+== tag 30 h ago, PR still open ==
+  ok: one merge-back issue created, names the blocked cut
+== the same, an open issue already exists (new head commit does not matter) ==
+  ok: existing issue #77 edited, no second issue
+== tag only 5 h ago ==
+  ok: fresh release -> no issue yet
+== lightweight tag ==
+  ok: commit-type tag dated by its commit
+== other release/* head keeps the 12 h rule ==
+  ok: non-version release branch -> old notice
+
+PASS
+--- [229] test-wp529-f268-release-watchdog.sh: ok (1s)
+=== [230] test-wp529-f268-merge-back-changelog.sh ===
+== the slide: main entry added after the cut, release PR merged back ==
+  ok: git merges the release branch into main without a conflict
+  ok: the late entry slid under [0.43.0] (reproduced)
+  ok: check refuses the merge (exit 1)
+  ok: names the extra entry
+  ok: tells to move it back to [Unreleased]
+  ok: placeholder outside [Unreleased] reported
+== before the release tag: compared with the last rc ==
+  ok: no tag -> the last rc is the reference, slide still refused
+== the entry moved back to [Unreleased] ==
+  ok: fixed merge passes
+== main without new entries ==
+  ok: plain back-merge passes
+== a released entry lost in the merge ==
+  ok: missing released entry -> refused
+== nothing to compare with ==
+  ok: no tag and no rc -> exit 2
+
+PASS
+--- [230] test-wp529-f268-merge-back-changelog.sh: ok (3s)
+=== [231] test-issue-1411-stop-gate-blocked-skill.sh ===
+PASS=7 FAIL=0
+--- [231] test-issue-1411-stop-gate-blocked-skill.sh: ok (1s)
+=== [232] test_kimi_standalone_preflight.sh ===
+OK: unscoped call keeps the newest-semaphore pick and warns
+OK: --wp selects by WP, not by recency; old mtime reads as stale
+OK: MARKER line leads the skill back to the validated semaphore
+OK: no match fails closed with no marker and an IWE_SCRIPTS hint
+OK: several matches fail closed; --slug narrows to one
+OK: a session_id that does not name its file is refused without a marker
+OK: housekeeping semaphore is accepted by its reason name, a misnamed one is refused
+OK: empty filter value is refused
+PASS: kimi-standalone-preflight resolves its own semaphore by filters and hands the skill a matching MARKER
+--- [232] test_kimi_standalone_preflight.sh: ok (0s)
+=== [233] peer-fanout-smoke.sh ===
+ok - two tasks ok, exit 0
+ok - both results non-empty
+ok - summary line ok=2 total=2
+ok - prompt reached the adapter on stdin
+ok - intervals overlap (parallel run)
+ok - failing stub -> exit 2
+ok - summary contains error:1
+ok - summary shows the failure reason from stderr
+ok - no reason line under a successful task
+ok - neighbour result intact
+ok - timeout -> exit 2
+ok - explicit timeout status
+ok - fast neighbour ok
+ok - 4 invalid manifests -> exit 1, no calls
+ok - timeout kills the adapter and its CLI child (recorded=2 alive=0)
+FAIL - missing vendor CLI -> exit 1 before launch
+ok - CODEX_BIN outside PATH is accepted by the preflight
+ok - TERM -> exit 2
+ok - partial summary on interrupt
+ok - stubs and their children killed down the tree (recorded=4 alive=0)
+ok - out-dir with results -> refused
+ok - existing result not overwritten
+ok - empty answer -> exit 2
+ok - status error:empty
+ok - ids axb and a.b are distinct, exit 0
+ok - both axb and a.b produced results
+ok - step-1 example passes destructive-guard without confirmation
+ok - step-1 example writes two tab-separated tasks and prints the folder
+
+=== peer-fanout smoke: PASS=27 FAIL=1 ===
+❌ peer-fanout-smoke.sh: упал (8s)
+=== [234] test-check-repo-residue.sh ===
+1. Файлы данных с пробелом и кавычкой в имени
+  ✅ файл с пробелом виден
+  ✅ обычный файл виден
+2. Дубли при разной форме адреса
+  ✅ ssh и https — один репозиторий
+  ✅ с суффиксом и без — один репозиторий
+3. Битый репозиторий
+  ✅ битый репозиторий не молчит
+4. Срок хранения архива
+  ✅ нечитаемая дата не прячется
+  ✅ просроченный по ISO виден
+  ✅ будущий срок молчит
+  ✅ заголовок архивов один
+  ✅ заголовок напечатан ровно один раз
+5. Машинный вывод с кавычкой в имени ветки
+  ✅ машинный вывод остаётся валидным
+6. Репозиторий без сервера — одна находка вместо шума
+  ✅ нет серверной копии — сказано прямо
+  ✅ ветки этого репозитория не дублируют находку
+6a. Ветка с именем папки репозитория не теряется
+  ✅ ветка с именем папки найдена
+7. Файл принятых решений с лишним пробелом
+  ✅ лишний пробел не ломает подавление
+  ✅ принят один файл — соседний виден
+8. Срок повторного решения
+  ✅ истёкший срок поднимает решение снова
+  ✅ решение без даты не бессрочное
+8a. Принятая находка скрывает только себя
+  ✅ принятая ветка скрыта
+  ✅ новая ветка того же класса видна
+  ✅ истёкшее принятие показывает ветку снова
+  ✅ звёздочка скрывает весь класс
+  ✅ строка старого формата ничего не скрывает
+  ✅ строка старого формата просит миграции
+8b. Отложенные правки — по одной на запись
+  ✅ принятая отложенная правка скрыта
+  ✅ новая отложенная правка видна
+  ✅ принятая не всплыла из-за сдвига номера
+8c. Данные внутри неотслеживаемых и игнорируемых папок
+  ✅ файл в неотслеживаемой папке виден
+  ✅ файл в игнорируемой папке виден
+  ✅ игнорируемый по маске файл виден
+  ✅ папка зависимостей не обходится в быстром режиме
+  ✅ папка _backups — одна находка
+  ✅ глубокий режим заходит в папку зависимостей
+  ✅ глубокий режим видит то же, что быстрый
+8d. Отслеживаемый файл с маской данных — не находка
+  ✅ изменённый отслеживаемый файл не считается данными вне git
+8e. Машинные находки принимаются поштучно
+  ✅ принятый дубль скрыт
+  ✅ другой дубль виден
+  ✅ принятый архив скрыт
+  ✅ другой архив виден
+  ✅ третья копия возвращает дубль
+  ✅ в машинном выводе у каждой находки есть «что»
+9. Поставляемый файл принятых решений — только шапка
+  ✅ шапка не даёт находок о решениях
+  ✅ в поставке нет ни одной принятой находки
+10. Программа ничего не меняет
+  ✅ файлы рабочих копий и архивов не тронуты
+  ✅ при находках код выхода 2
+
+Итог: успешно 45, провалено 0
+--- [234] test-check-repo-residue.sh: ok (69s)
+=== [235] wp-inbox-close-gate-smoke.sh ===
+ok   pre-commit: без закрытия РП → проходит
+ok   pre-commit: без закрытия РП не требует wp-inbox.sh
+ok   pre-commit: ручной git mv РП с «новое» → отказ
+ok   pre-commit: закрытие без wp-inbox.sh → отказ
+ok   pre-commit: ручной git mv РП без «новое» → проходит
+ok   pre-commit: удаление ящика с «новое» без архива → отказ
+ok   pre-push: закрытие РП без «новое» → проходит (старый архив WP-5 не мешает)
+ok   pre-push: закрытие РП с «новое» → отказ
+ok   pre-push: две ссылки, одна с «новое» → отказ
+ok   pre-push: удаление ссылки пропускается
+ok   pre-push: первая отправка без базы → проходит
+ok   pre-push: новая ветка, база через origin/main → проходит
+ok   pre-push: новая ветка с закрытием РП с «новое» → отказ
+ok   pre-push: запись добавлена после базы, ящик удалён → отказ
+ok   pre-push: запись перенесена в архивную копию в коммите закрытия → отказ
+ok   pre-push: корневой коммит в refs/notes/* (замок публикации) → проходит
+ok   слияние: новая запись дошла в архивную копию
+ok   pre-push: слияние переносит запись «новое» в архив → отказ
+ok   pre-commit: заголовок правлен руками → отказ
+ok   pre-commit: устаревшая архивная копия не подменяет удаляемый ящик → отказ
+ok   pre-commit: запись «новое» вычеркнута из архивной копии руками → отказ
+ok   pre-push: запись «новое» вычеркнута из архивной копии руками → отказ
+ok   pre-push: запись отмечена «учтено» в диапазоне, ящик удалён → проходит
+ok   слияние: поздняя запись ушла в архивную копию закрытого РП
+ok   pre-push: слияние приносит «новое» в архив закрытого РП → отказ
+ok   rebase: поздняя запись ушла в архивную копию закрытого РП
+ok   pre-push: rebase приносит «новое» в архив закрытого РП → отказ
+ok   pre-commit: запись «новое» дописана в архивную копию → отказ
+ok   pre-push: закрытый в базе РП без новых записей → проходит
+ok   pre-push: коммит сервера неизвестен локально → отказ
+ok   первая отправка: только открытый ящик → проходит
+ok   первая отправка: только открытый ящик → без предупреждений
+ok   первая отправка с «новое» в архиве → проходит
+ok   первая отправка с «новое» в архиве → назван РП
+ok   первая отправка с «новое» в архиве → назван заголовок
+ok   первая отправка: заголовок правлен руками → проходит
+ok   первая отправка: заголовок правлен руками → сказано
+ok   первая отправка: заголовок правлен руками → без текста отказа
+ok   первая отправка: посторонние папки с INBOX.md → проходит
+ok   первая отправка: посторонние папки → без предупреждений
+ok   новая ветка, база через origin/master, закрытие с «новое» → отказ
+ok   новая ветка, база через origin/HEAD, закрытие с «новое» → отказ
+ok   вторая отправка с плохим закрытием → отказ
+ok   хук без программы проверки: первая отправка → проходит
+ok   хук без программы проверки: с базой и закрытием ящика → отказ
+--- [235] wp-inbox-close-gate-smoke.sh: ok (20s)
+NEXT=236
+chunk 229-236: прошло=6, упало=1
+exit=0

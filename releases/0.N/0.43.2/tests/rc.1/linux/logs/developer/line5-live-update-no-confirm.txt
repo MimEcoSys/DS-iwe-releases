@@ -1,0 +1,168 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $TMP/live5/ws/FMT-exocortex-template
+
+  Канал поставки: релиз v0.43.1 (снимок e01b3ff0e6a5)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — не заменяю его: сначала решение об откате.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.2
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+  Скачиваю 50 файлов (до 8 параллельно)...
+  (1/50) .claude/skills/day-close/SKILL.md
+  (2/50) .claude/skills/integration-gate/SKILL.md
+  (3/50) .claude/skills/peer-fanout/SKILL.md
+  (4/50) .claude/skills/vdv/SKILL.md
+  (5/50) .claude/skills/wp-new/SKILL.md
+  (6/50) .github/workflows/notify-update.yml
+  (7/50) .github/workflows/post-release-audit.yml
+  (8/50) .github/workflows/validate-template.yml
+  (9/50) AGENTS-agent-blocks.md
+  (10/50) AGENTS.md
+  (11/50) CHANGELOG.md
+  (12/50) aisystant-sync-targets.yaml
+  (13/50) docs/AGENT-VENDOR-SETUP.md
+  (14/50) docs/critical-files-map.yaml
+  (15/50) docs/scripts-catalog.md
+  (16/50) generate-manifest.sh
+  (17/50) memory/protocol-close.md
+  (18/50) roles/extractor/scripts/extractor.sh
+  (19/50) roles/extractor/tests/test_extractor_pipeline.py
+  (20/50) scripts/changelog-diff-lines.sh
+  (21/50) scripts/check-release-branch-base.sh
+  (22/50) scripts/copy-to-aisystant.py
+  (23/50) scripts/create-wp.sh
+  (24/50) scripts/day-open-pipeline.sh
+  (25/50) scripts/day-open-scaffold.sh
+  (26/50) scripts/day-open-version-check-patch.py
+  (27/50) scripts/generate-catalogs.py
+  (28/50) scripts/ke-report-state.py
+  (29/50) scripts/ledger-append.sh
+  (30/50) scripts/lib/common.sh
+  (31/50) scripts/lib/week_pool.py
+  (32/50) scripts/peer-fanout.sh
+  (33/50) scripts/promote-common.sh
+  (34/50) scripts/release-receipt.sh
+  (35/50) scripts/skill-promote.sh
+  (36/50) scripts/style-promote.sh
+  (37/50) scripts/test-wp-inbox.sh
+  (38/50) scripts/tests/fixtures/python-resolver-baseline.txt
+  (39/50) scripts/tests/run-issue-tests.sh
+  (40/50) scripts/tests/test_update_build_runtime_fail_closed.sh
+  (41/50) scripts/validate-fmt-scripts.sh
+  (42/50) scripts/wp-inbox.sh
+  (43/50) seed/strategy/scripts/day-open-pipeline.sh
+  (44/50) seed/strategy/scripts/day-open-scaffold.sh
+  (45/50) seed/strategy/scripts/day-open-version-check-patch.py
+  (46/50) seed/strategy/scripts/ledger-append.sh
+  (47/50) seed/strategy/scripts/lib/common.sh
+  (48/50) seed/strategy/scripts/lib/week_pool.py
+  (49/50) setup.sh
+  (50/50) update.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+Новые файлы (1):
+  + aisystant-sync-targets.yaml
+
+Обновлённые файлы (49):
+  ~ .claude/skills/day-close/SKILL.md             — 9 строк изменено
+  ~ .claude/skills/integration-gate/SKILL.md      — 2 строк изменено
+  ~ .claude/skills/peer-fanout/SKILL.md           — 13 строк изменено
+  ~ .claude/skills/vdv/SKILL.md                   — 6 строк изменено
+  ~ .claude/skills/wp-new/SKILL.md                — 10 строк изменено
+  ~ .github/workflows/notify-update.yml           — 167 строк изменено
+  ~ .github/workflows/post-release-audit.yml      — 41 строк изменено
+  ~ .github/workflows/validate-template.yml       — 24 строк изменено
+  ~ AGENTS-agent-blocks.md                        — 4 строк изменено
+  ~ AGENTS.md                                     — 4 строк изменено
+  ~ CHANGELOG.md                                  — 147 строк изменено
+  ~ docs/AGENT-VENDOR-SETUP.md                    — 11 строк изменено
+  ~ docs/critical-files-map.yaml                  — 2 строк изменено
+  ~ docs/scripts-catalog.md                       — 345 строк изменено
+  ~ generate-manifest.sh                          — 14 строк изменено
+  ~ memory/protocol-close.md                      — 1 строк изменено
+  ~ roles/extractor/scripts/extractor.sh          — 57 строк изменено
+  ~ roles/extractor/tests/test_extractor_pipeline.py — 52 строк изменено
+  ~ scripts/changelog-diff-lines.sh               — 12 строк изменено
+  ~ scripts/check-release-branch-base.sh          — 66 строк изменено
+  ~ scripts/copy-to-aisystant.py                  — 2 строк изменено
+  ~ scripts/create-wp.sh                          — 32 строк изменено
+  ~ scripts/day-open-pipeline.sh                  — 67 строк изменено
+  ~ scripts/day-open-scaffold.sh                  — 201 строк изменено
+  ~ scripts/day-open-version-check-patch.py       — 16 строк изменено
+  ~ scripts/generate-catalogs.py                  — 132 строк изменено
+  ~ scripts/ke-report-state.py                    — 6 строк изменено
+  ~ scripts/ledger-append.sh                      — 37 строк изменено
+  ~ scripts/lib/common.sh                         — 17 строк изменено
+  ~ scripts/lib/week_pool.py                      — 19 строк изменено
+  ~ scripts/peer-fanout.sh                        — 27 строк изменено
+  ~ scripts/promote-common.sh                     — 5 строк изменено
+  ~ scripts/release-receipt.sh                    — 19 строк изменено
+  ~ scripts/skill-promote.sh                      — 2 строк изменено
+  ~ scripts/style-promote.sh                      — 2 строк изменено
+  ~ scripts/test-wp-inbox.sh                      — 76 строк изменено
+  ~ scripts/tests/fixtures/python-resolver-baseline.txt — 7 строк изменено
+  ~ scripts/tests/run-issue-tests.sh              — 9 строк изменено
+  ~ scripts/tests/test_update_build_runtime_fail_closed.sh — 4 строк изменено
+  ~ scripts/validate-fmt-scripts.sh               — 23 строк изменено
+  ~ scripts/wp-inbox.sh                           — 139 строк изменено
+  ~ seed/strategy/scripts/day-open-pipeline.sh    — 67 строк изменено
+  ~ seed/strategy/scripts/day-open-scaffold.sh    — 201 строк изменено
+  ~ seed/strategy/scripts/day-open-version-check-patch.py — 16 строк изменено
+  ~ seed/strategy/scripts/ledger-append.sh        — 37 строк изменено
+  ~ seed/strategy/scripts/lib/common.sh           — 17 строк изменено
+  ~ seed/strategy/scripts/lib/week_pool.py        — 19 строк изменено
+  ~ setup.sh                                      — 11 строк изменено
+  ~ update.sh                                     — 64 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $TMP/live5/ws/.claude/ — рабочие копии скиллов, хуков, правил
+  • $TMP/live5/ws/.codex/ — подключение защитных проверок для Codex
+  • $TMP/live5/home/.claude/projects/$TMP-mangled-live5-ws/memory — рабочие копии memory-файлов
+  • $TMP/live5/ws/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $TMP/live5/ws/.exocortex.env, $TMP/live5/ws/FMT-exocortex-template/.claude.md.base, $TMP/live5/ws/FMT-exocortex-template/update-manifest.json
+  • $TMP/live5/ws/.claude.md.base и $TMP/live5/ws/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $TMP/live5/ws/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $TMP/live5/ws/.iwe-paths и $TMP/live5/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $TMP/live5/ws, где он не задан (свой путь пользователя не меняется, #1688)
+  • $TMP/live5/ws/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $TMP/live5/ws/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $TMP/live5/ws/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $TMP/live5/ws/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $TMP/live5/ws/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $TMP/live5/ws/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $TMP/live5/ws/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 893 файлов
+
+🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+
+Отменено.
+exit=0

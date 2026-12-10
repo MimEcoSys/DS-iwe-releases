@@ -1,0 +1,35 @@
+hour in Asia/Dhaka: 17
+registry clean before: 0 dirty
+iso-noplan: rc=0 | 
+registry after one run without local edits:  M docs/WP-REGISTRY.md
+\ No newline at end of file
+own-plan-not-closed: rc=0 | 
+own-plan-closed: rc=0 | 
+hour in Asia/Dhaka: 23
+own-plan-closed: rc=0 | 10:  Week W11 2026-12-07 already closed ('current/WeekReport W11 2026-12-07.md' found) -- proceeding. 
+error: unknown switch `q'
+usage: git mv [-v] [-f] [-n] [-k] <source> <destination>
+   or: git mv [-v] [-f] [-n] [-k] <source>... <destination-directory>
+
+    -v, --[no-]verbose    be verbose
+    -n, --[no-]dry-run    dry run
+    -f, --[no-]force      force move/rename even if target exists
+    -k                    skip move/rename errors
+    --[no-]sparse         allow updating entries outside of the sparse-checkout cone
+
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docs/WP-REGISTRY.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	current/priorities.yaml
+
+no changes added to commit (use "git add" and/or "git commit -a")
+own-plan-report-under-iso-name: rc=0 | 10:  Week W11 2026-12-07 already closed ('current/WeekReport W11 2026-12-07.md' found) -- proceeding. 
+no-plan-iso: rc=7 | 10:  Week W51 2026-12-14 not closed yet (no 'current/WeekReport W51 2026-12-14.md' in HEAD/origin) -- deferring Day Open 
+own-plan-not-closed: rc=7 | 10:  Week W12 2026-12-14 not closed yet (no 'current/WeekReport W12 2026-12-14.md' in HEAD/origin) -- deferring Day Open 

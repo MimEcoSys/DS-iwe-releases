@@ -1,0 +1,231 @@
+=== [103] test_issue_473_wp_sync_bundle_status.sh ===
+PASS: WP-47 -> 47:✅ done
+PASS: WP-49 -> 49:⏳ pending
+PASS: WP-26 -> 26:⏹ снят
+PASS: WP-25 -> 25:🔁 свёрнут в спринт
+PASS: WP-999 -> 999:_не в реестре_
+PASS: WP-WPPREFIX -> WPPREFIX:✅ done
+PASS: WP-BOGUS -> BOGUS:_некорректный номер РП: abc_
+--- [103] test_issue_473_wp_sync_bundle_status.sh: ok (0s)
+=== [104] test_issue_496_heading_style.sh ===
+== iwe_heading_style: resolution from params.yaml ==
+  ok: missing file -> details
+  ok: explicit markdown -> markdown
+  ok: key absent -> details
+  ok: unknown value -> details (with warning on stderr)
+  ok: unknown value warns on stderr
+== iwe_render_heading_style: details passes through unchanged ==
+  ok: details is a no-op
+  ok: no argument defaults to details
+== iwe_render_heading_style: markdown converts both summary forms ==
+  ok: markdown strips wrappers and renders ##
+== validator still accepts a markdown-style DayPlan (no format migration) ==
+  ok: markdown-headed DayPlan validates OK
+
+OK: все проверки прошли.
+--- [104] test_issue_496_heading_style.sh: ok (1s)
+=== [105] test_issue_511_day_close_commit_guard.sh ===
+  ✅ PASS: directory path is rejected as broad staging
+  ✅ PASS: directory refusal leaves the index untouched
+  ✅ PASS: directory refusal leaves HEAD unchanged
+  ✅ PASS: guard explains that directory scope is forbidden
+  ✅ PASS: deleted directory with tracked descendants is rejected
+  ✅ PASS: deleted-directory refusal leaves the index untouched
+  ✅ PASS: deleted-directory refusal leaves HEAD unchanged
+  ✅ PASS: guard explains the deleted-directory pathspec risk
+  ✅ PASS: stale old-path add fails closed
+  ✅ PASS: commit is unreachable after failed git add
+  ✅ PASS: guard reports the causal stop, not an empty-index approximation
+  ✅ PASS: every explicit path must have staged content of its own
+  ✅ PASS: non-empty unrelated index still cannot bypass the path guard
+  ✅ PASS: guard names the path whose intended content is absent
+  ✅ PASS: current path reaches commit
+  ✅ PASS: committed blob contains the post-move edit
+  ✅ PASS: post-commit content containment remains satisfied
+  ✅ PASS: multi-path call rejects an unchanged path before commit
+  ✅ PASS: multi-path preflight leaves HEAD unchanged
+  ✅ PASS: multi-path preflight creates no partial staged mutation
+  ✅ PASS: multi-path preflight names the unchanged path
+  ✅ PASS: unrelated staged path blocks the whole commit
+  ✅ PASS: shared-index refusal leaves HEAD unchanged
+  ✅ PASS: pre-existing staged evidence remains intact
+  ✅ PASS: intended path was not partially staged before scope refusal
+  ✅ PASS: guard names the unrelated staged path
+issue-511 commit guard: все сценарии прошли
+--- [105] test_issue_511_day_close_commit_guard.sh: ok (2s)
+=== [106] test_issue_529_owner_integrity.sh ===
+✅ issue-529: авторитетный носитель, производная копия и пересказ различены
+--- [106] test_issue_529_owner_integrity.sh: ok (0s)
+=== [107] test_issue_530_staged_self_scan.sh ===
+--- staged standard Homebrew documentation exceptions ---
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: README, PLATFORM-COMPAT and workflow are path-scoped exceptions
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: ordinary staged document remains blocked
+--- pre-commit portability checker self-exclusion ---
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: canonical checker does not scan its own rule literals
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: ordinary shell file remains blocked by exact-path guard
+issue-530 staged self-scan: 4 checks passed
+--- [107] test_issue_530_staged_self_scan.sh: ok (86s)
+=== [108] test_issue_532_dayplan_strategy_gate.sh ===
+PASS: DayPlan Gate вычисляет strategy_day до поиска или создания DayPlan
+--- [108] test_issue_532_dayplan_strategy_gate.sh: ok (0s)
+=== [109] test_issue_536_day_close_backup.sh ===
+=== Backup ownership and byte preservation ===
+  ✅ PASS: first real day-close --backup run succeeds
+  ✅ PASS: first day-rhythm backup is byte-identical
+  ✅ PASS: workspace params.yaml is backed up byte-for-byte
+  ✅ PASS: foreign root Markdown/YAML survive the first sync
+  ✅ PASS: unowned legacy exocortex/memory subtree survives backup
+  ✅ PASS: backup writes a non-empty ownership manifest
+  ✅ PASS: manifest contains only owned memory paths with sha256 values
+  ✅ PASS: second real day-close --backup run succeeds
+  ✅ PASS: second day-rhythm backup preserves comments and key order byte-for-byte
+  ✅ PASS: params.yaml survives repeated backup
+  ✅ PASS: foreign root Markdown/YAML survive repeated backup
+  ✅ PASS: unowned legacy exocortex/memory subtree survives repeated backup
+  ✅ PASS: removed upstream file is pruned when receiver hash still matches the manifest
+  ✅ PASS: modified formerly-owned receiver file survives
+=== Empty source config is fail-closed and observable ===
+  ✅ PASS: empty source cannot erase a non-empty legacy destination
+  ✅ PASS: empty day-rhythm source refusal/warning is observable
+  ✅ PASS: calendar conflict is reflected in the final backup status
+  ✅ PASS: calendar guard does not abort the rest of backup
+=== Backup remains functional without PyYAML ===
+  ✅ PASS: stdlib ownership backup works when PyYAML is unavailable
+  ✅ PASS: ambiguous rhythm is preserved and reported without PyYAML
+  ✅ PASS: backup with zero special targets is safe under Bash 3.2 nounset
+=== Ownership manifest is path-safe and fail-closed ===
+  ✅ PASS: traversal entry cannot delete outside exocortex
+  ✅ PASS: unsafe manifest path refusal/warning is observable
+  ✅ PASS: invalid manifest cannot delete outside exocortex
+  ✅ PASS: invalid manifest refusal/warning is observable
+  ✅ PASS: invalid manifest disables deletion but still allows current source copies
+=== Manifest version and receiver symlink boundaries ===
+  ✅ PASS: schema-version mismatch disables stale deletion
+  ✅ PASS: schema-version mismatch still allows current source copies
+  ✅ PASS: manifest schema-version mismatch is observable
+  ✅ PASS: final receiver symlink is replaced by a regular copied file
+  ✅ PASS: final receiver symlink target remains untouched
+  ✅ PASS: intermediate receiver symlink fails preflight and is never traversed
+  ✅ PASS: intermediate receiver symlink refusal is observable
+  ✅ PASS: destination preflight fails before copy, prune, manifest, or quarantine
+=== Component-wise collision preflight is conservative ===
+  ✅ PASS: case alias to a protected path fails before the first copy
+  ✅ PASS: NFKC-equivalent source files fail before copy
+  ✅ PASS: NFKC file/directory type collision fails before copy
+  ✅ PASS: destination Unicode alias to foreign data blocks all copies
+  ✅ PASS: source root .git is excluded completely
+  ✅ PASS: source stat failure aborts before copy and quarantine
+  ✅ PASS: copy path revalidates opened source identity against preflight
+  ✅ PASS: stdlib resolver rejects a possible Python 2 fallback
+=== Descriptor-bound destination race handling ===
+  ✅ PASS: parent swap during copy cannot redirect bytes outside the bound directory
+  ✅ PASS: params backup stays on the bound root and reports a root-path swap
+  ✅ PASS: parent swap during stale move retains exact bytes without touching outside
+=== Durable incomplete-run quarantine ===
+  ✅ PASS: first successful run after a crash skips prune, publishes current manifest, and clears marker
+  ✅ PASS: backup resumes pruning by retaining hash-owned stale bytes in quarantine
+=== Planned transaction recovery is durable and idempotent ===
+  ✅ PASS: two consecutive recovery failures retain the same journal and exact bytes
+  ✅ PASS: committed planned journal finishes every stale move and clears the journal
+  ✅ PASS: partially quarantined planned transaction resumes idempotently with exact bytes
+=== Invalid recovery journals fail before mutation ===
+  ✅ PASS: malformed journal returns nonzero without receiver mutation
+  ✅ PASS: symlink journal returns nonzero without following or mutating its target
+=== Mid-day hook leaves day-rhythm to conflict-aware backup ===
+  ✅ PASS: direct hook skips day-rhythm but still mirrors ordinary memory
+  ✅ PASS: Bash hook reconcile skips day-rhythm but mirrors ordinary memory
+=== Missing memory source is a real failure ===
+  ✅ PASS: missing memory source returns nonzero and reports backup=fail
+=== Restore routes params.yaml to workspace root ===
+  ✅ PASS: fresh restore succeeds
+  ✅ PASS: fresh restore writes params.yaml to workspace root
+  ✅ PASS: fresh restore keeps params.yaml out of auto-memory
+  ✅ PASS: fresh restore routes canonical day-rhythm to auto-memory
+  ✅ PASS: restore keeps exact, case, and NFKC private roots out of auto-memory
+  ✅ PASS: restore handles quotes, dollars, spaces, and newlines as argv-only filenames
+  ✅ PASS: every variable-filename restore branch treats dash-prefixed names as operands
+  ✅ PASS: restore excludes case and NFKC aliases of day-rhythm
+  ✅ PASS: restore --dry-run creates neither params nor auto-memory
+  ✅ PASS: params source symlink fails before restore writes or leaks bytes
+  ✅ PASS: CLAUDE restore atomically replaces only the final symlink
+  ✅ PASS: restore contains no eval-based command execution
+  ✅ PASS: restore without --force does not overwrite existing workspace params
+  ✅ PASS: no-force restore still keeps params out of auto-memory
+  ✅ PASS: existing params no-overwrite decision is observable
+  ✅ PASS: forced restore succeeds
+  ✅ PASS: --force restores backup params to workspace root
+  ✅ PASS: forced restore keeps params.yaml out of auto-memory
+---
+PASS: issue #536 backup/restore contracts
+--- [109] test_issue_536_day_close_backup.sh: ok (12s)
+NEXT=110
+chunk 103-110: прошло=7, упало=0
+exit=0

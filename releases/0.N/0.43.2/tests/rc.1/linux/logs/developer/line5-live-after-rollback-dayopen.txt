@@ -1,0 +1,65 @@
+## update.sh --check
+  ℹ Режим --check: repair-pass пропущен (может чинить workspace, запусти без --check).
+✓ Всё актуально. Обновлений нет. (943 файлов проверено)
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.
+## setup.sh --validate
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === VALIDATION FAILED ===
+
+✓ Валидация пройдена
+validate rc=0
+## day-open-pipeline.sh --scaffold-only
+=== 1.5. Snapshot refresh (opportunistic) ===
+  snapshot refresh pid=3779544 (background, non-blocking)
+$TMP/live5/ws/DS-strategy/scripts/day-open-pipeline.sh: line 999: $TMP/live5/ws/DS-strategy/logs/personal-guide-update.log: No such file or directory
+  [no tg credentials] 🌅 Day Open pipeline started for 2026-12-10
+=== 0. Extension graph: before ===
+
+=== 1. Pre-flight ===
+  calendar=pending scout=disabled triage=disabled memory=missing
+  No commits for 2026-12-09 (quiet day, nothing to close) — proceeding.
+=== 1.3. Input freshness self-heal ===
+  skipped (origin/main unreadable, e.g. offline): current/priorities.yaml
+  skipped (origin/main unreadable, e.g. offline): docs/WP-REGISTRY.md
+=== 2. LLM Proxy healthcheck — SKIPPED (--scaffold-only) ===
+=== 3. Scaffold ===
+  Scaffold OK: $TMP/live5/ws/.tmp/day-open-scaffold/DayPlan 2026-12-10.md
+=== 4. LLM Fill — SKIPPED (--scaffold-only) ===
+=== 4.2. Bottleneck patch ===
+  bottleneck-patch: inserted
+=== 4.3. Ledger render ===
+  ledger-render-patch: render-open.py not found at $TMP/live5/ws/DS-strategy/scripts/render-open.py — skip
+=== 4.45. Week sync patch — SKIPPED (scaffold-only) ===
+=== 4.5. Budget patch ===
+budget-patch: «Портфель в работе» не пересчитан: 2 из 2 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM
+=== 4.55. Priorities patch ===
+priorities-patch: 1 finding(s) written to «Требует внимания»
+  - phys_hours не задан в priorities.yaml — физ. часы будут посчитаны с fallback 1.0x (не прогноз, а копия суммы РП)
+=== 4.56. Close-error patch ===
+close-error-patch: no close error — no-op
+=== 4.57. Version-check patch ===
+version-check: no origin/main to compare against — skipped (comparison context unavailable, normal for template/offline installs)
+=== 4.58. Sync-banner patch ===
+sync-banner-patch: no marker — no block
+=== 4.59. Multiplier backfill patch — SKIPPED (scaffold-only) ===
+=== 4.6. Sync + archive ===
+  [draft/probe] sync/archive-move skipped — no git state touched
+=== 4.8. Extension graph: after ===
+  deferred: after hooks need a fully filled DayPlan
+=== 5. Checks ===
+  ℹ️  $TMP/live5/ws/extensions has no day-open.checks*.md — using template checks from $TMP/live5/ws/FMT-exocortex-template/extensions
+  ✅ DayPlan существует, заголовок на месте, 241 строк
+  ✅ Дата согласована: 2026-12-10
+  ✅ Секция «Требует внимания» на месте
+✅ day-open-checks-runner: all 3 check(s) passed.
+  Incomplete scaffold saved locally: $TMP/live5/ws/.tmp/day-open-scaffold/DayPlan 2026-12-10.md
+  Edits in this draft are not copied automatically into a fully filled DayPlan.
+  Day Open is incomplete; no commit, push, digest or success heartbeat.
+pipeline rc=10
+WeekPlan W1.md
+exit=0

@@ -1,0 +1,574 @@
+=== scripts/tests/test_issue_1773_sessions_root.sh ===
+FAIL: finalize with MC-sessions looked in: <nothing printed>
+FAIL: finalize without MC-sessions looked in: <nothing printed>
+FAIL: finalize with a missing IWE_SESSIONS_ROOT: rc=1, $TEMPLATE/scripts/peer-session-finalize.sh: line 21: dirname: command not found
+$TEMPLATE/scripts/peer-session-finalize.sh: line 21: $TEMPLATE/lib/common.sh: No such file or directory
+PASS: orz_filled finds today's file in MC-sessions
+PASS: orz_filled falls back to the governance repo's sessions/
+3 FAIL
+--- RESULT scripts/tests/test_issue_1773_sessions_root.sh: FAIL (1s)
+=== scripts/tests/test_issue_463_setup_reuses_resolved_python3.sh ===
+--- find-python3.sh alone: falls through the no-yaml stub to a real interpreter ---
+  ✅ PASS: resolver succeeds despite the no-yaml stub being PATH's first python3
+  ✅ PASS: resolver actually tried the no-yaml stub first (candidate order respected)
+--- setup.sh's executor-catalog step: must reuse the resolved path, not re-call bare python3 ---
+  ✅ PASS: the no-yaml stub was never invoked with generate-executor-catalog.py — the resolved interpreter was reused, not re-derived from bare python3
+  ✅ PASS: snippet completed successfully (exit 0)
+--- generator defaults: actual IWE_ROOT and governance repo, not HOME/IWE literals ---
+  ✅ PASS: generator writes to the configured workspace/governance path
+  ✅ PASS: generated catalog contains no shell-expansion path literal
+  ❌ FAIL: route-task rejects the generated executor catalog
+  ❌ FAIL: compound executor dispatch mismatch: agent=[iwe_resolve_root: cannot determine workspace root; pass an explicit path or set IWE_WORKSPACE/IWE_ROOT] hybrid=[iwe_resolve_root: cannot determine workspace root; pass an explicit path or set IWE_WORKSPACE/IWE_ROOT]
+  ✅ PASS: fresh catalog contains empty reflexes and detailed skip records
+  ✅ PASS: unchanged executor input keeps catalog byte-stable across reruns
+--- generator state boundary: preserve only reflexes and fail closed on bad output ---
+  ✅ PASS: regeneration preserves only reflexes and rebuilds every derived field
+  ✅ PASS: invalid existing catalog (yaml) is rejected without byte changes
+  ✅ PASS: invalid existing catalog (nonmapping) is rejected without byte changes
+  ✅ PASS: invalid existing catalog (missing-reflexes) is rejected without byte changes
+  ✅ PASS: invalid existing catalog (nonlist-reflexes) is rejected without byte changes
+  ✅ PASS: --repair-add-reflexes adds an empty reflexes section, keeps the rest
+  ✅ PASS: generator no longer rejects a catalog repaired by --repair-add-reflexes
+  ✅ PASS: --repair-add-reflexes refuses a catalog that already has reflexes
+  ✅ PASS: --validate checks input only and leaves an invalid output path untouched
+--- update.sh backfill: same resolved Python and explicit installed paths ---
+  ✅ PASS: update backfills executor catalog at the installed governance path
+  ✅ PASS: update reuses the resolver-selected Python for catalog generation
+  ✅ PASS: update backfills the executed governance snapshot updater from release bytes
+  ✅ PASS: setup source, seed payload, and update-backfilled generator are byte-identical
+  ✅ PASS: fresh setup and update backfill generate the same semantic catalog
+  ✅ PASS: update manifest delivers the seed generator required by backfill
+  ✅ PASS: .exocortex governance value wins without exported IWE_GOVERNANCE_REPO
+  ✅ PASS: second update backfill is byte-stable and leaves governance clean
+---
+setup.sh python3-reuse contract: 2 check(s) failed
+--- RESULT scripts/tests/test_issue_463_setup_reuses_resolved_python3.sh: FAIL (12s)
+=== scripts/tests/test_issue_544_staged_precommit.sh ===
+git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/tmp.oUlJFNUWKf/ws/.iwe-runtime/git-wrapper.jsonl
+PASS: слитная форма с невалидным WeekPlan заблокирована
+FAIL: блок с человекочитаемым разбором
+git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/tmp.oUlJFNUWKf/ws/.iwe-runtime/git-wrapper.jsonl
+--- RESULT scripts/tests/test_issue_544_staged_precommit.sh: FAIL (1s)
+=== scripts/tests/test_issue_823_linked_wt.sh ===
+  ✅ PASS: semaphore names the linked worktree the session was opened in
+git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/tmp.CNZAHw82b1/iwe-root/.iwe-runtime/git-wrapper.jsonl
+  ❌ FAIL: close did not warn about the linked worktree:   ❌ ORZ-файл не добавлен в git index (git add 2026-12/2026-12-10-t823-3200436.md) и не совпадает ни с одним blob в refs/remotes/* session-guard: ORZ не прошёл валидацию. Исправь замечания выше и повтори close. Семафор остаётся активным. 
+  ✅ PASS: open from the canonical checkout still records the canonical path
+FAIL: issue #823 has 1 violation(s)
+--- RESULT scripts/tests/test_issue_823_linked_wt.sh: FAIL (2s)
+=== scripts/tests/test_issue_905_build_active_wp_hint.sh ===
+  ✅ PASS: build-active-wp.py still parses
+  ❌ FAIL: expected the FMT-exocortex-template-relative hint, got: python3 $TEMPLATE/scripts/build-active-wp.py
+  ✅ PASS: both print sites (embedded doc line, --check stderr) route through the shared resolver
+--- RESULT scripts/tests/test_issue_905_build_active_wp_hint.sh: FAIL (0s)
+=== scripts/tests/test_issue_974_day_open_pipeline_layout.sh ===
+== A: governance с нестандартным именем, имя задано окружением
+  PASS: A: Scaffold проходит, «WeekPlan not found» нет
+  PASS: A: скелет DayPlan собран в governance-репозитории DS-custom-gov
+  PASS: A: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-custom-gov и IWE_ROOT=$TMP/iwe-issue-974.5VeMcO/a/ws
+  PASS: A: шаг 1.2 не трогает чужой репозиторий
+  PASS: A: каркас дошёл до проверок, но не выдал готовый DayPlan
+  PASS: A: в каталоге шаблона ничего не создано и не удалено
+  PASS: A: имя по умолчанию DS-strategy не подставлялось
+== B: стандартное имя DS-strategy, окружение пустое, logs/ в свежем governance нет; устаревшая копия scripts/
+  PASS: B: Scaffold проходит, «WeekPlan not found» нет
+  PASS: B: скелет DayPlan собран в governance-репозитории DS-strategy
+  PASS: B: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-strategy и IWE_ROOT=$TMP/iwe-issue-974.5VeMcO/b/ws
+  PASS: B: шаг 1.2 не трогает чужой репозиторий
+  PASS: B: каркас дошёл до проверок, но не выдал готовый DayPlan
+  PASS: B: в каталоге шаблона ничего не создано и не удалено
+  PASS: B: исполняемые файлы берутся рядом с конвейером (из шаблона), не из governance
+== C: нестандартное имя, окружения нет — громкий отказ без догадок
+  PASS: C: отказ с понятным текстом и подсказкой про IWE_GOVERNANCE_REPO (rc=1)
+  PASS: C: до Scaffold дело не дошло
+  PASS: C: в каталоге шаблона ничего не создано и не удалено
+== D: контроль — копия, промотированная в governance-репозиторий, при устаревшем окружении
+  PASS: D: Scaffold проходит, «WeekPlan not found» нет
+  PASS: D: скелет DayPlan собран в governance-репозитории DS-promoted-gov
+  PASS: D: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-promoted-gov и IWE_ROOT=$TMP/iwe-issue-974.5VeMcO/d/ws
+  PASS: D: шаг 1.2 не трогает чужой репозиторий
+  PASS: D: каркас дошёл до проверок, но не выдал готовый DayPlan
+== E: копия шаблона вне раскладки рабочего пространства, окружения нет — корень не определить
+  PASS: E: отказ с названием причины (rc=1)
+  PASS: E: ни один шаг конвейера не запускался
+== F: копия шаблона без IWE_SCRIPTS в окружении — общие скрипты берутся рядом с ней
+  PASS: F: Scaffold проходит, «WeekPlan not found» нет
+  PASS: F: скелет DayPlan собран в governance-репозитории DS-strategy
+  PASS: F: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-strategy и IWE_ROOT=$TMP/iwe-issue-974.5VeMcO/f/ws
+  PASS: F: шаг 1.2 не трогает чужой репозиторий
+  PASS: F: каркас дошёл до проверок, но не выдал готовый DayPlan
+  PASS: F: preflight найден
+== G: ранние отказы уведомляют так же, как поздний отказ
+  PASS: G1 (нет governance-репозитория): отказ с понятным текстом (rc=1)
+  PASS: G1 (нет governance-репозитория): одно сообщение в Telegram, тот же формат, что у позднего отказа
+  PASS: G1: подсказка называет источник корня — расположение скрипта
+  PASS: G2 (устаревший IWE_ROOT): отказ с понятным текстом (rc=1)
+  PASS: G2 (устаревший IWE_ROOT): одно сообщение в Telegram, тот же формат, что у позднего отказа
+  PASS: G2: подсказка называет источник корня — IWE_ROOT
+  PASS: G3 (корень не определить): отказ с понятным текстом (rc=1)
+  PASS: G3 (корень не определить): одно сообщение в Telegram, тот же формат, что у позднего отказа
+  PASS: G4: без токена отказ прежний (rc=1), в Telegram ничего не отправлено
+  PASS: G5: под --probe уведомление подавлено, как и у позднего отказа
+== H: #983 — ночной strategist.sh morning: IWE_SCRIPTS=<шаблон>/scripts, шлюза нет, DS-strategy с историей
+  PASS: H: первый вызов отказывает «шлюз не задан» с кодом 9 — по нему strategist.sh выключает утренний план (issue #1346)
+  PASS: H: повтор с --scaffold-only проходит Scaffold, черновик создан вне DS-strategy
+  PASS: H: неполный каркас отмечен в артефакте, полный DayPlan не создан
+  PASS: H: PENDING не закоммичен, не отправлен и не вызвал dirty-guard
+  PASS: H: каркас не меняет governance-дерево и не запускает дозапись ledger/WakaTime
+  PASS: H: повторный scaffold сохраняет правку пользователя побайтно
+  PASS: H: preflight находит память (current/active-wp.md) в DS-strategy, а не memory=missing
+  PASS: H: поиск вчерашних коммитов идёт в DS-strategy (закрытие дня найдено), не «тихий день»
+  PASS: H: журнал personal-guide-update.log появился в DS-strategy/logs, без ошибки записи
+  PASS: H: в каталоге шаблона ничего не создано и не удалено
+== I: ошибка LLM Fill не превращается в успешное Открытие дня
+  PASS: I/1: ошибка заполнения дошла через реальный конвейер до кода 1
+  PASS: I/1: незавершённый скелет сохранён для повтора
+  PASS: I/1: незавершённый план не закоммичен и не отправлен
+  PASS: I/2: ошибка заполнения дошла через реальный конвейер до кода 1
+  PASS: I/2: незавершённый скелет сохранён для повтора
+  PASS: I/2: незавершённый план не закоммичен и не отправлен
+  PASS: I/2: утренний сценарий получает ошибку и не ставит ложную отметку готовности
+== J: локальный каркас, существующий DayPlan, пользовательские hooks и последующее полное заполнение
+  PASS: J: каркас сохранил готовый DayPlan, after hook отложен, пользовательская проверка увидела PENDING
+  FAIL: J: переход каркас → полный план нарушен (rc=1):   ✅ Дата согласована: 2026-12-10   ✅ Секция «Требует внимания» на месте ✅ day-open-checks-runner: all 4 check(s) passed. === 6. Commit + Push === git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/iwe-issue-974.5VeMcO/j/ws/.iwe-runtime/git-wrapper.jsonl git-wrapper: 'commit' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/iwe-issue-974.5VeMcO/j/ws/.iwe-runtime/git-wrapper.jsonl ❌ Git commit failed   [no tg credentials] 🚨 Day Open pipeline aborted: Git commit failed 
+== K: ошибка маркировки не публикует неполный каркас; повтор восстанавливается
+  PASS: K: при ошибке маркировки финальный путь отсутствует
+  PASS: K: повтор создал явно неполный черновик
+== L: реальный morning + pipeline без шлюза шлют одно итоговое сообщение «план выключен» (issue #1346)
+  PASS: L: первый утренний запуск передал ровно одну итоговую тревогу без промежуточного шума
+  PASS: L: следующий штатный запуск не дублирует тревогу
+  PASS: L: прямой вызов конвейера сохранил прежние уведомления
+== M: Mode A в локальном каркасе виден, но не пишет инцидент в governance
+  PASS: M: красный Mode A и оговорка видны в черновике, инцидент не создан
+  PASS: M: обычный прямой scaffold по-прежнему создаёт Mode A инцидент
+== N: успешный morning сохраняет независимую защитную тревогу об отказе install-hooks
+  FAIL: N: успешный утренний запуск скрыл защитную тревогу (rc=1, число=3): Failed to inhibit: Interactive authentication required. [2026-12-10 19:07:01] Morning: running canonical Day Open pipeline [2026-12-10 19:07:01] RECORDED: day-open attempt 1 (предел 3 за день, отсрочки не считаются) [2026-12-10 19:07:12] ALARM: day-open-failed (конвейер Открытия дня завершился с кодом 1, попытка 1 из 3) [2026-12-10 19:07:12] FAILED scenario: day-plan (rc=1) -- план дня не собран, выхожу с кодом 1, повтор при следующем запуске планировщика 
+== O: фатальный сбой авторизации шлюза шлёт одну тревогу от morning; прямой вызов сохраняет подробности
+  PASS: O: morning при фатальном сбое отправил одну итоговую тревогу
+  PASS: O: прямой вызов сохранил подробную тревогу об авторизации шлюза
+== S: ни одной ссылки $DS_STRATEGY/scripts/ в исполняемых строках обеих копий конвейера
+  PASS: S: scripts/day-open-pipeline.sh — ссылок на $DS_STRATEGY/scripts/ нет
+  PASS: S: seed/strategy/scripts/day-open-pipeline.sh — ссылок на $DS_STRATEGY/scripts/ нет
+
+FAIL: issue #974 — провалено проверок: 2
+--- RESULT scripts/tests/test_issue_974_day_open_pipeline_layout.sh: FAIL (102s)
+=== scripts/tests/test_issue_f267_capabilities.sh ===
+  ✅ PASS: no address or secret value in the capability files
+  ✅ PASS: gateway fact: present
+  ✅ PASS: gateway value stays empty
+  ✅ PASS: no gateway variables → absent
+  ✅ PASS: PLATFORM_LLM_PROXY_URL → present
+  ✅ PASS: legacy placeholder in .exocortex.env is ignored
+  ✅ PASS: explicit LLM_PROXY_URL='/' trims to empty → absent (as the pipeline does)
+  ✅ PASS: explicit LLM_PROXY_URL='/v1' trims to empty → absent (as the pipeline does)
+  ✅ PASS: explicit LLM_PROXY_URL='/v1/' trims to empty → absent (as the pipeline does)
+  ✅ PASS: .exocortex.env gateway → present
+iwe-capabilities: cannot create $TMP/tmp.YkCyGs3MtN/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: stale path not re-searched: out='$TMP/tmp.YkCyGs3MtN/fakebin/fakeprog' file='/nonexistent/gone/fakeprog'
+iwe-capabilities: cannot create $TMP/tmp.YkCyGs3MtN/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: double miss: rc=1 status=present
+iwe-capabilities: cannot create $TMP/tmp.YkCyGs3MtN/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: short PATH lost the stored path: ''
+  ✅ PASS: Linux + standard params.yaml.example → undecided (not broken)
+  ✅ PASS: Linux + backup_dir → configured, the target path stays out of the record
+  ✅ PASS: no backup target path in any capability file
+  ✅ PASS: backup_enabled: false → off, even with a target
+  ✅ PASS: pre-exported IWE_ICLOUD_BACKUP_DIR counts as a target
+  ✅ PASS: macOS without params, iCloud Drive present → configured (iCloud default kept)
+  ✅ PASS: macOS without params and WITHOUT iCloud Drive → undecided (the default target is not usable)
+  ✅ PASS: os value is a known OS word
+  ✅ PASS: program capability records a full path
+  ✅ PASS: every file is exactly status/value/checked_at/was/alerted
+  ✅ PASS: undecided: the message comes once, the second run is silent
+  ✅ PASS: undecided again after it was resolved → speaks again
+  ✅ PASS: never probed → get exits 1 (set -u safe)
+  ✅ PASS: get refuses a name outside the capability list (no path escape)
+  ✅ PASS: unwritable runtime → exit 1 with a clear message
+  ✅ PASS: 8 parallel probes: whole files, no temp leftovers
+  ✅ PASS: audit section 8 shows the recorded state and the yellow backup line
+  ✅ PASS: undecided backup adds nothing to the audit's warning counter
+
+FAILED: 3
+--- RESULT scripts/tests/test_issue_f267_capabilities.sh: FAIL (3s)
+=== scripts/tests/test_issue_f267_stage2.sh ===
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+  ❌ FAIL: good→bad: status= was= alerted=
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+  ❌ FAIL: bad→bad lost the memory: alerted= was=
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+  ❌ FAIL: alerted not cleared on recovery: 
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ✅ PASS: never good → 'was' stays empty
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: regression missed: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: never worked → no regression
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: backup switched off by the pilot → not a regression
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: lost target missed: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: tar engine: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: restic engine: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: pending/all split wrong
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: key unset → tar, not explicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: empty key → tar, not explicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: tar: tar implicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: restic: tar implicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: zip: tar implicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: restic decision ignored
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: off lost to restic
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: tar without target: unknown
+  ✅ PASS: a status that changed meanwhile → 'mark alerted' gives up and writes nothing
+  ❌ FAIL: mark_alerted does nothing in the calm case
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: head: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: telegram probe: status=
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: head: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: half config: /
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: head: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: export prefix not recognised: 
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: no env file: 
+  ❌ FAIL: no token with the flag
+  ❌ FAIL: default behaviour changed for a missing token
+  ❌ FAIL: send failure not reported
+  ❌ FAIL: default behaviour changed for a failed send
+  ❌ FAIL: confirmed delivery: rc=127 out=$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 27: dirname: command not found
+$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 50: tr: command not found
+$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 50: sed: command not found
+$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 50: xargs: command not found
+  ❌ FAIL: default exit code for a curl failure: 127
+  ❌ FAIL: curl failure with the flag: 127
+  ❌ FAIL: empty message with the flag
+  ❌ FAIL: default behaviour changed for an empty message
+  ❌ FAIL: regress --notify: rc=1 alerted=false args= out=$TEMPLATE/scripts/iwe-capabilities.sh: line 24: dirname: command not found
+$TEMPLATE/scripts/iwe-capabilities.sh: line 25: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+scripts/tests/test_issue_f267_stage2.sh: line 189: $TMP/tmp.yNTGyddhSr/sent.args: No such file or directory
+  ❌ FAIL: repeated alarm: rc=1 sent=
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+scripts/tests/test_issue_f267_stage2.sh: line 192: $TMP/tmp.yNTGyddhSr/sent.args: No such file or directory
+  ❌ FAIL: no repeat after recovery: sent=
+  ❌ FAIL: failed delivery: rc=1 alerted=false
+  ❌ FAIL: no-telegram path: rc=1 alerted=false out=$TEMPLATE/scripts/iwe-capabilities.sh: line 24: dirname: command not found
+$TEMPLATE/scripts/iwe-capabilities.sh: line 25: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: stale tar path kept: /nonexistent/gone/tar
+  ❌ FAIL: off: rc=1
+  ❌ FAIL: undecided: rc=1 out=$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: default engine: rc=1 marks=
+  ❌ FAIL: Mac without iCloud: rc=1 out=$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.yNTGyddhSr/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: missing iCloud counted as configured
+  ❌ FAIL: Mac with iCloud: rc=1 marks=
+  ❌ FAIL: tar + argument: rc=1
+  ❌ FAIL: invalid engine: rc=1
+  ❌ FAIL: restic engine: rc=1 marks= out=$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: restic+backup_dir: rc=1 out=$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.yNTGyddhSr/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ✅ PASS: restic chosen but not installed → exit 1 with a reason, nothing runs
+  ❌ FAIL: restic engine, section 1: 
+  ❌ FAIL: no backup_dir note in the check
+  ❌ FAIL: tar engine, section 5: 
+  ❌ FAIL: no warning for an invalid engine
+  ✅ PASS: engine unset → old behaviour: neither check is switched off
+  ✅ PASS: audit section 8 warns about an invalid engine before any probe
+  ❌ FAIL: 644 key: rc=1 restic-called=no out=$TEMPLATE/scripts/iwe-backup-run.sh: line 29: dirname: command not found
+$TEMPLATE/scripts/iwe-backup-run.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: symlink key: rc=1 out=$TEMPLATE/scripts/iwe-backup-run.sh: line 29: dirname: command not found
+$TEMPLATE/scripts/iwe-backup-run.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: safe key: rc=1 out=$TEMPLATE/scripts/iwe-backup-run.sh: line 29: dirname: command not found
+$TEMPLATE/scripts/iwe-backup-run.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+stat: cannot read file system information for '%Lp': No such file or directory
+stat: cannot read file system information for '$TMP/tmp.yNTGyddhSr/rhome/.iwe-backup/protect-repo.key': No such file or directory
+  ❌ FAIL: new key: rc=1 mode=
+  ✅ PASS: backup success → day marked done, attempt stamped
+  ✅ PASS: backup failure → day NOT done, attempt stamped (no 10-minute retry loop)
+  ✅ PASS: backup timeout → no retry today (it would hold the shared lock again), logged
+  ✅ PASS: invalid contract → marked done (no retry all day), warning logged
+  ✅ PASS: missing entry points → plain lines (no WARN/SKIP, the DayPlan row stays green), day not done, attempt stamped
+  ✅ PASS: regress check finished → day marked done
+  ✅ PASS: regress check failed (delivery) → day NOT done, attempt stamped (retry after the interval, not every dispatch)
+  ✅ PASS: dispatch calls both tasks behind a once-a-day marker
+
+FAILED: 52
+--- RESULT scripts/tests/test_issue_f267_stage2.sh: FAIL (2s)
+=== scripts/tests/test_issue_watchdog_repo.sh ===
+PASS: steps run with shell: bash (pipefail)
+PASS: GH_REPO is the workflow's repository
+PASS: step 0: passes and gh gets the repository
+PASS: step 0: a failing gh call fails the step
+FAIL: step 1 with a working gh: rc=127, log: gh label create release-pr-waiting --description Release PR is waiting for the pilot --color FBCA04 | GH_REPO=owner/repo|
+PASS: step 1: a failing gh call fails the step
+--- RESULT scripts/tests/test_issue_watchdog_repo.sh: FAIL (0s)
+=== scripts/tests/test_fresh_seed_reproduction.sh ===
+✓ Fresh seed/strategy checkout has all paths WP Gate depends on
+✓ create-wp.sh works end-to-end against a fresh seed checkout (WP-001)
+✓ Shipped registries are canonical; legacy schema migrates without data loss
+FAIL: setup.sh --dry-run output missing expected step: [6/6] Setting up DS-strategy...
+==========================================
+  Exocortex Setup v0.7.0
+==========================================
+
+Template: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template
+
+Checking prerequisites...
+  ✓ Git: $HOME/.iwe-runtime/bin/git
+  ✗ Git identity: не задана (имя и почта для коммитов)
+    Install: git config --global user.name "Your Name" && git config --global user.email "you@example.com"
+  ✓ jq: /run/current-system/sw/bin/jq
+  ✓ GitHub CLI: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/fake-bin/gh
+  ✓ Node.js: /run/current-system/sw/bin/node
+  ✓ npm: /run/current-system/sw/bin/npm
+  ✓ AI Agent: claude (/run/current-system/sw/bin/claude)
+  ⚠ GitHub CLI: not authenticated
+
+  [CI] GITHUB_USER=contract-test WORKSPACE_DIR=$TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace
+
+Configuration:
+  GitHub user:    contract-test
+  Workspace:      $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace
+  Claude path:    claude
+  Schedule hour:  4 (местное время)
+  Time desc:      4:00 (местное время)
+  Home dir:       $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/home
+  Project slug:   -tmp-tmp-KEMEpeI0hP-tmp-CTpFpEVYhY-workspace
+
+[DRY RUN] Would save configuration to $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.exocortex.env
+[DRY RUN] Would create workspace: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace
+
+[1/6] Building generated runtime...
+  === build-runtime ===
+    Template: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template
+    Workspace: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace
+    Env file: $TMP/tmp.KEMEpeI0hP/tmp.vONl4Jozsu
+    Runtime: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.iwe-runtime
+    Mode: DRY-RUN (no writes)
+  
+  [dry-run] Будет создано в $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.iwe-runtime/:
+    ~ roles/strategist/scripts/launchd/com.strategist.morning.plist (substituted)
+    ~ roles/strategist/scripts/launchd/com.strategist.weekreview.plist (substituted)
+    ~ roles/strategist/scripts/launchd/com.strategist.notereview.plist (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-morning.service (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-morning.timer (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-weekreview.service (substituted)
+    ~ roles/strategist/scripts/systemd/iwe-strategist-weekreview.timer (substituted)
+    ~ roles/strategist/scripts/strategist.sh (substituted)
+    ~ roles/extractor/scripts/launchd/com.extractor.inbox-check.plist (substituted)
+    ~ roles/extractor/scripts/systemd/iwe-extractor-inbox-check.service (substituted)
+    ~ roles/extractor/scripts/systemd/iwe-extractor-inbox-check.timer (substituted)
+    ~ roles/extractor/scripts/extractor.sh (substituted)
+    ~ roles/extractor/scripts/wp429-extractor-prefilters.py (substituted)
+    ~ roles/extractor/config/routing.md (substituted)
+    ~ roles/synchronizer/scripts/launchd/com.exocortex.scheduler.plist (substituted)
+    ~ roles/synchronizer/scripts/systemd/iwe-exocortex-scheduler.service (substituted)
+    ~ roles/synchronizer/scripts/systemd/iwe-exocortex-scheduler.timer (substituted)
+    ~ roles/synchronizer/scripts/scheduler.sh (substituted)
+    ~ roles/synchronizer/scripts/code-scan.sh (substituted)
+    ~ roles/synchronizer/scripts/daily-report.sh (substituted)
+    ~ roles/synchronizer/scripts/dt-collect.sh (substituted)
+    ~ roles/synchronizer/scripts/video-scan.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/extractor.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/strategist.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/synchronizer.sh (substituted)
+    ~ roles/synchronizer/scripts/templates/capabilities.sh (substituted)
+    ~ roles/synchronizer/config.yaml (substituted)
+  
+  [dry-run] Будет скопировано в $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/:
+    + .claude/sync-manifest.yaml
+    + params.yaml
+  
+  [dry-run] Build hash (для drift detection): 9cb04993b8b53846...
+  [dry-run] Без изменений на диске.
+[2/6] Installing CLAUDE.md + AGENTS.md...
+  [DRY RUN] Would copy: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template/CLAUDE.md → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/CLAUDE.md (substituted)
+  [DRY RUN] Would copy: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template/AGENTS.md → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/AGENTS.md (substituted)
+[3/6] Installing memory...
+  [DRY RUN] Would copy 33 .md + 2 .yaml/.yml memory files (recursively) → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/home/.claude/projects/-tmp-tmp-KEMEpeI0hP-tmp-CTpFpEVYhY-workspace/memory/
+  [DRY RUN] Would create symlink: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/memory → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/home/.claude/projects/-tmp-tmp-KEMEpeI0hP-tmp-CTpFpEVYhY-workspace/memory
+[4/6] Installing Claude settings...
+  WARN: settings.local.json not found in template.
+  [DRY RUN] Would show MCP setup instructions (claude.ai/settings/connectors)
+[4b] Installing skills, hooks, rules, rules-lazy, lib, bin, config, detectors, scripts, styles...
+  [DRY RUN] Would copy .claude/{skills,hooks,rules,rules-lazy,lib,bin,config,detectors,scripts,agents,styles}/ → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.claude/
+  [DRY RUN] Would copy .codex/ → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.codex/
+[4c] Configuring .mcp.json...
+  [DRY RUN] Would create $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/extensions
+  [DRY RUN] Would generate $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.mcp.json (tier=T1)
+    iwe-knowledge → https://mcp.aisystant.com/mcp (браузерный OAuth)
+[4d] Installing IWE environment variables...
+    [DRY RUN] Would write $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.iwe-paths (workspace=$TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace, governance=DS-my-strategy)
+    [DRY RUN] Would ensure $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/home/.zshenv and $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/home/.bashrc source $WORKSPACE_DIR/.iwe-paths
+[DRY RUN] Would regenerate hot-files.list (IWE_GOVERNANCE_REPO=DS-my-strategy)
+    ○ DSH: каталог навыков не найден ($TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.claude/skills) — подключение пропущено.
+  [DRY RUN] Would link template skills for Codex in $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.agents/skills
+[5/6] Installing roles...
+  [DRY RUN] Would install role: auditor (auto)
+  [DRY RUN] Would install role: strategist (auto)
+  [DRY RUN] Would install role: verifier (auto)
+
+  Additional roles (install later when ready):
+  - Экстрактор: bash $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template/roles/extractor//install.sh
+  - Синхронизатор: bash $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template/roles/synchronizer//install.sh
+  See: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template/roles/ROLE-CONTRACT.md
+[6/6] Setting up DS-my-strategy...
+  [DRY RUN] Would create DS-my-strategy from seed/strategy → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/DS-my-strategy
+  [DRY RUN] Would init git repo + initial commit
+  [DRY RUN] Проверит GitHub: примет существующий репозиторий contract-test/DS-my-strategy или создаст новый (private)
+[DRY RUN] Would generate executor-catalog.yaml after governance repo setup (IWE_GOVERNANCE_REPO=DS-my-strategy)
+[7/7] Installing Base repos (ZP, FPF, SPF)...
+  [DRY RUN] Would clone TserenTserenov/ZP → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/ZP (--depth=1)
+  [DRY RUN] Would clone ailev/FPF → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/FPF (--depth=1)
+  [DRY RUN] Would clone TserenTserenov/SPF → $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/SPF (--depth=1)
+[8/8] Enabling Knowledge Extractor feeders...
+[setup-extractor] 1/4 Проверка зависимостей
+  ❌ extractor.sh не найден в $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/workspace/.iwe-runtime/roles/extractor/scripts/extractor.sh — запустите update.sh
+  ⚠ setup-extractor-feeders.sh завершился с ошибкой — Экстрактор не запустится автоматически
+    Повторить вручную: bash $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+[8b] Настройка VS Code (режим Auto по умолчанию)...
+
+==========================================
+  [DRY RUN] No changes made.
+==========================================
+
+Run 'bash setup.sh' (without --dry-run) to apply.
+--- RESULT scripts/tests/test_fresh_seed_reproduction.sh: FAIL (5s)
+=== scripts/tests/test_hindsight_docs_contract.sh ===
+$TMP/tmp.elIemHqBD0: line 11: grep: command not found
+$TMP/tmp.elIemHqBD0: line 15: grep: command not found
+$TMP/tmp.elIemHqBD0: line 11: grep: command not found
+$TMP/tmp.elIemHqBD0: line 15: grep: command not found
+FAIL: configured-up Hindsight did not inspect its log
+--- RESULT scripts/tests/test_hindsight_docs_contract.sh: FAIL (0s)
+=== scripts/tests/peer-fanout-smoke.sh ===
+ok - two tasks ok, exit 0
+ok - both results non-empty
+ok - summary line ok=2 total=2
+ok - prompt reached the adapter on stdin
+ok - intervals overlap (parallel run)
+ok - failing stub -> exit 2
+ok - summary contains error:1
+ok - neighbour result intact
+ok - timeout -> exit 2
+ok - explicit timeout status
+ok - fast neighbour ok
+ok - 4 invalid manifests -> exit 1, no calls
+ok - timeout kills the adapter and its CLI child (recorded=2 alive=0)
+FAIL - missing vendor CLI -> exit 1 before launch
+ok - CODEX_BIN outside PATH is accepted by the preflight
+ok - TERM -> exit 2
+ok - partial summary on interrupt
+ok - stubs and their children killed down the tree (recorded=4 alive=0)
+ok - out-dir with results -> refused
+ok - existing result not overwritten
+ok - empty answer -> exit 2
+ok - status error:empty
+ok - ids axb and a.b are distinct, exit 0
+ok - both axb and a.b produced results
+
+=== peer-fanout smoke: PASS=23 FAIL=1 ===
+--- RESULT scripts/tests/peer-fanout-smoke.sh: FAIL (8s)
+=== scripts/tests/test_wp529_i40_dayopen_7a3_guard.sh ===
+FAIL: Codex adapter exited non-zero: env: ‘python3’: No such file or directory
+FAIL: Codex adapter check failed
+--- RESULT scripts/tests/test_wp529_i40_dayopen_7a3_guard.sh: FAIL (0s)
+exit=0

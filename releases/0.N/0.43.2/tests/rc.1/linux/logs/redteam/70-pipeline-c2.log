@@ -1,0 +1,29 @@
+== c2
+pipeline rc=10
+hash before: 37f685cd10cc c8348cd937e1 
+hash after:  675eb84dc51f c8348cd937e1 
+sentinel rows left: registry=0 priorities=2
+1:=== 1.5. Snapshot refresh (opportunistic) ===
+5:=== 0. Extension graph: before ===
+7:=== 1. Pre-flight ===
+10:=== 1.3. Input freshness self-heal ===
+11:  skipped (origin/master unreadable, e.g. offline): current/priorities.yaml
+12:  refreshed from origin/master (local was stale): docs/WP-REGISTRY.md
+13:=== 2. LLM Proxy healthcheck — SKIPPED (--scaffold-only) ===
+14:=== 3. Scaffold ===
+16:=== 4. LLM Fill — SKIPPED (--scaffold-only) ===
+17:=== 4.2. Bottleneck patch ===
+19:=== 4.3. Ledger render ===
+21:=== 4.45. Week sync patch — SKIPPED (scaffold-only) ===
+22:=== 4.5. Budget patch ===
+24:=== 4.55. Priorities patch ===
+27:=== 4.56. Close-error patch ===
+29:=== 4.57. Version-check patch ===
+30:version-check-patch: host is current with origin/master — no-op
+31:=== 4.58. Sync-banner patch ===
+33:=== 4.59. Multiplier backfill patch — SKIPPED (scaffold-only) ===
+34:=== 4.6. Sync + archive ===
+35:  [draft/probe] sync/archive-move skipped — no git state touched
+36:=== 4.8. Extension graph: after ===
+37:  deferred: after hooks need a fully filled DayPlan
+38:=== 5. Checks ===

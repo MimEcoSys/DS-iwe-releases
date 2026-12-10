@@ -1,0 +1,597 @@
+=== [177] test_issue_975_completion_reminder_r23.sh ===
+PASS: day-open + key false: steps demanded, no R23/verify
+PASS: day-open + no params.yaml: no R23/verify
+PASS: day-open + key true: Day Open never gets R23
+PASS: day-open reminder is valid PostToolUse JSON
+PASS: wp-new + key true: no R23 (not a closing)
+PASS: Read memory/protocol-open.md + key true: no R23
+PASS: Read memory/protocol-work.md + key true: no R23
+PASS: Read relative memory/protocol-open.md: still matched, no R23
+PASS: day-close + key true: R23 sub-agent reminder
+PASS: day-close reminder is valid PostToolUse JSON
+PASS: day-close + key false: Day Close does not obey the Quick Close key
+PASS: run-protocol close + key true: R23 (Quick Close)
+PASS: run-protocol 'close session' + key true: R23
+PASS: run-protocol Close (capital) + key true: R23
+PASS: run-protocol without args: closing unknown, no R23
+PASS: run-protocol with empty args: no R23
+PASS: run-protocol 'open day': no R23
+PASS: run-protocol day-open: no R23
+PASS: run-protocol 'open session': no R23
+PASS: run-protocol with a task text mentioning close: not a closing
+PASS: run-protocol 'close the PR for issue 5': a task text starting with close is not a closing
+PASS: run-protocol 'close foo': an unknown second word is not a closing
+PASS: run-protocol '  Close   Session ': case and spacing do not matter
+PASS: run-protocol 'close session.' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session,' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session;' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session:' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session!' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session?' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session?!' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close session...' + key true: trailing punctuation does not hide the closing
+PASS: run-protocol 'close.' + key true: punctuation after the first word too
+PASS: run-protocol 'close sessions' + key true: the plural counts as Quick Close
+PASS: run-protocol 'Close Sessions!' + key true: plural, case and punctuation
+PASS: run-protocol 'close day-open': a hyphenated second word is not 'day'
+PASS: run-protocol 'close the PR for issue 5.': still a task text
+PASS: run-protocol 'close foo.': an unknown second word stays unknown
+PASS: run-protocol 'close sessionx': only 'session' and 'sessions' are Quick Close
+PASS: run-protocol 'close ...': a second word of punctuation only is not an empty one
+PASS: run-protocol '? close': punctuation as the first word is no closing
+PASS: run-protocol close + key false: Quick Close reminder silenced
+PASS: run-protocol 'close session' + key false: silenced
+PASS: run-protocol 'close day' + key false: Day Close ignores the key
+PASS: run-protocol day-close + key false: Day Close ignores the key
+PASS: run-protocol week-close + key false: Week Close has its own R23 step, key is Quick Close only
+PASS: run-protocol month-close + key false: Month Close keeps R23 (not a Quick Close)
+PASS: run-protocol 'close week' + key false: Week Close ignores the key
+PASS: run-protocol 'close month' + key false: Month Close ignores the key
+PASS: run-protocol 'close session.' + key false: still Quick Close, silenced
+PASS: run-protocol 'close sessions' + key false: Quick Close, silenced
+PASS: run-protocol 'close day.' + key false: Day Close with punctuation ignores the key
+PASS: run-protocol 'day-close!' + key false: Day Close with punctuation ignores the key
+PASS: run-protocol 'close week;' + key false: Week Close with punctuation ignores the key
+PASS: run-protocol 'Month-Close?' + key false: Month Close with punctuation ignores the key
+PASS: run-protocol close + no params.yaml: default enabled
+PASS: run-protocol close + params.yaml without the key: default enabled
+PASS: Read protocol-close.md + key true: R23
+PASS: Read protocol-close.md + key false: no R23
+PASS: Read protocol-close.md + no key: R23 (default enabled)
+PASS: Read protocol-close.md + no params.yaml: R23
+PASS: Read protocol-month-close.md + no params.yaml: R23 stays
+PASS: Read protocol-month-close.md + key false: Month Close ignores the Quick Close key
+PASS: Read protocol-dt-integration.md: not a closing, no R23
+PASS: Read hooks/protocol-stop-gate.sh: not a protocol, hook silent
+PASS: Read hooks/protocol-artifact-validate.sh: hook silent
+PASS: Read docs/protocol-overview.md (outside memory/): hook silent
+PASS: unrelated skill: hook silent
+PASS: unrelated Read: hook silent
+PASS: malformed stdin: hook still answers {} and exits 0
+PASS: Windows path (backslashes) to memory/protocol-month-close.md: matched, R23
+PASS: Windows path: the protocol is named by its file, not by the whole path
+PASS: Windows path to memory/protocol-open.md: matched, no R23
+PASS: Windows path to hooks/protocol-stop-gate.sh: hook silent
+PASS: Windows path outside memory/: hook silent
+PASS: Windows path to memory/protocol-close.md + key false: Quick Close silenced
+PASS: key off: quoted value with trailing comment
+PASS: key off: single-quoted, capitalised 'False'
+PASS: key off: upper case FALSE
+PASS: key off: extra spaces around the value
+PASS: key off: plain trailing comment
+PASS: key off: CRLF line ending
+PASS: key off: key among other keys
+PASS: key stays on: commented-out key
+PASS: key stays on: true with a comment mentioning false
+PASS: key stays on: only a literal false switches it off (no = still on)
+PASS: key stays on: empty value
+PASS: key stays on: another key sharing the prefix
+PASS: key stays on: false glued to a comment sign is not YAML false
+PASS: key stays on: off is not false either (the docs allow a literal false only)
+PASS: key off: duplicate key, the last one is false
+PASS: key stays on: duplicate key, the last one is true
+PASS: key off: UTF-8 BOM before the key on the first line
+PASS: key off: UTF-8 BOM and CRLF line endings
+PASS: key off: UTF-8 BOM on the first line, the key on the second
+PASS: key off: Latin-1 byte in the comment of the key line (LC_ALL=C.utf8)
+PASS: key off: Latin-1 byte on a line before the key (LC_ALL=C.utf8)
+PASS: key stays on: Latin-1 byte, key true (LC_ALL=C.utf8)
+PASS: key off: a NUL byte on a line of its own
+PASS: key off: a NUL byte on the key line
+PASS: key off: a NUL byte before the key line
+PASS: key stays on: a NUL byte, key true
+PASS: key stays on: a NUL byte, no key
+PASS: key off: UTF-16LE file with a BOM, CRLF
+PASS: key off: UTF-16BE file with a BOM, key on the first line
+PASS: key off: UTF-16BE file with a BOM, key on the second line
+PASS: key off: UTF-16LE file without a BOM, quoted value and a comment
+PASS: key stays on: UTF-16LE file with the key true
+PASS: project dir = governance repo, params.yaml one level up (false): silenced
+PASS: project dir = governance repo, params.yaml one level up (true): R23
+PASS: nearest params.yaml (true) beats a farther one (false)
+PASS: nearest params.yaml (false) beats a farther one (true)
+PASS: cwd outside the workspace, project dir = workspace (false): found via the project dir
+PASS: cwd inside a workspace with false, project dir elsewhere: cwd is not consulted, default on
+PASS: IWE_WORKSPACE points at the params.yaml (false) while the project dir is elsewhere
+PASS: IWE_WORKSPACE without params.yaml wins over a climbed params.yaml (false): default on
+PASS: params.yaml exactly 4 levels above the project dir: found
+PASS: params.yaml 5 levels above the project dir: not looked for, default on
+PASS: CLAUDE_PROJECT_DIR unset: workspace derived from the hook location (false)
+PASS: no CLAUDE_PROJECT_DIR, no IWE_WORKSPACE, cwd outside the workspace (true there): the hook location wins (false)
+PASS: same, the other way round: hook location says true, the foreign cwd says false
+PASS: run-protocol skill: the /verify skill is not named (the closing check is a Haiku sub-agent)
+PASS: run-protocol skill: no unconditional 'last task is always the verification'
+PASS: run-protocol skill step 2: the verification task is for close protocols only
+PASS: run-protocol skill step 4: closings only, Quick Close by verify_quick_close, the other closings ignore it
+PASS: run-protocol skill step 4: names the Haiku sub-agent (R23) checking the closing checklist
+---
+issue #975: passed=125 failed=0
+--- [177] test_issue_975_completion_reminder_r23.sh: ok (4s)
+=== [178] test_issue_982_telegram_plan_list.sh ===
+  ✅ DayPlan: светофор вместо ⬜, без #, без номера для —
+  ✅ WeekPlan: колонки по заголовку
+  ✅ WeekPlan старого формата без 🚦: ⬜ для не начатых
+--- [178] test_issue_982_telegram_plan_list.sh: ok (0s)
+=== [179] test_issue_983_morning_alarm.sh ===
+== 1: конвейер не доставлен — тревога, отказ на сегодня, выход 0, без свободного промпта
+  PASS: 1: код выхода
+  PASS: 1: модель (свободный промпт) не запускалась
+  PASS: 1: в журнале отказ на сегодня GAVE UP
+  PASS: 1: ложного SUCCESS нет
+  PASS: 1: доставлено одно сообщение
+  PASS: 1: сообщение с заголовком
+  PASS: 1: сообщение советует update.sh
+  PASS: 1: повторный запуск в тот же день: выход 0
+  PASS: 1: повторный запуск пропущен как завершённый
+  PASS: 1: повторный запуск не шлёт второе сообщение
+  PASS: 1: модель так и не запускалась
+== 2 (#1346 а): шлюза нет (код 9), первый день — одно сообщение «план выключен», отметка, отказ на день
+  PASS: 2: код выхода
+  PASS: 2: модель не запускалась
+  PASS: 2: конвейер вызван один раз, без повтора --scaffold-only
+  PASS: 2: в журнале отказ на сегодня GAVE UP
+  PASS: 2: ложного SUCCESS и «pipeline OK» нет
+  PASS: 2: ровно одно сообщение
+  PASS: 2: сообщение: план выключен
+  PASS: 2: сообщение: больше не повторится
+  PASS: 2: сообщение: что делать
+  PASS: 2: в журнале тревога называет шлюз
+  PASS: 2: отметка о доставленном сообщении записана
+  PASS: 2: секрет шлюза не попал в сообщение
+  PASS: 2: повторный запуск в тот же день: выход 0, конвейер больше не вызывается, сообщение одно
+== 3 (#1346 б): шлюза нет и на следующий день — ни одного сообщения, отказ на день, выход 0
+  PASS: 3: код выхода
+  PASS: 3: новых сообщений нет
+  PASS: 3: тревога даже не начиналась
+  PASS: 3: GAVE UP с объяснением «сообщение уже отправлено»
+  PASS: 3: конвейер вызывался утром (включится сам, когда шлюз появится), один раз за день
+  PASS: 3: отметка на месте, модель не запускалась
+  PASS: 3: третий день тоже молчит
+== 3е (#1346 д): шлюз появился — план собран, отметка снята; шлюз пропал снова — одно новое сообщение
+  PASS: 3е: день, отданный без шлюза, не перезапускается
+  PASS: 3е: план собран, отметка снята
+  PASS: 3е: в журнале сказано, что отметка снята
+  PASS: 3е: шлюз пропал снова: одно новое сообщение, отметка снова есть
+  PASS: 3е: и снова тишина на следующий день
+== 4: переходный отказ (код 5): код наружу, повтор планировщиком, одна тревога, отказ после 3-й попытки
+  PASS: 4: первая попытка: код конвейера проходит наружу
+  PASS: 4: без повтора --scaffold-only (код не 9)
+  PASS: 4: начало попытки записано
+  PASS: 4: доставлено одно сообщение
+  PASS: 4: сообщение называет код 5
+  PASS: 4: повтор обещан только при планировщике Синхронизатора
+  PASS: 4: первая попытка ещё не сдаётся
+  PASS: 4: вторая попытка: код 5, второе сообщение не уходит
+  PASS: 4: третья попытка: выход 0 (планировщик отметит день)
+  PASS: 4: третья попытка: GAVE UP, сообщение по-прежнему одно
+  PASS: 4: четвёртый запуск пропущен, конвейер не вызывается
+  PASS: 4: модель ни разу не запускалась
+== 5: попытки считаются по началу: три запуска убиты снаружи, четвёртый сдаётся без конвейера
+  PASS: 5: три начала попыток записаны, хотя ни одна не дошла до конца
+  PASS: 5: убитые попытки не слали сообщений
+  PASS: 5: четвёртый запуск: выход 0
+  PASS: 5: четвёртый запуск не запускал конвейер
+  PASS: 5: GAVE UP и одно сообщение
+  PASS: 5: сообщение «попытки исчерпаны»
+  PASS: 5: модель не запускалась
+== 6: конвейер прошёл — без тревоги; повторные запуски после успеха не сдаются ложно
+  PASS: 6: запуск 1: выход 0
+  PASS: 6: запуск 2: выход 0
+  PASS: 6: запуск 3: выход 0
+  PASS: 6: запуск 4: выход 0
+  PASS: 6: конвейер вызывался каждый раз (его собственная дедупликация решает)
+  PASS: 6: сообщений нет, GAVE UP нет, модель не запускалась
+== 7: ручной strategist.sh day-plan по-прежнему запускает промпт
+  PASS: 7: код выхода
+  PASS: 7: модель запущена один раз
+  PASS: 7: модель получила промпт day-plan
+  PASS: 7: конвейер не вызывался
+== 8: отсрочка (код 7, вчерашний день не закрыт) — не сбой: без тревоги, без счёта попыток, код 7
+  PASS: 8: пять отсрочек подряд: каждая выходит с 7, сообщений нет, день не сожжён (GAVE UP нет)
+  PASS: 8: каждая отсрочка записана, с причиной по-русски
+  PASS: 8: шестой запуск после закрытия дня строит план
+  PASS: 8: конвейер вызывался все шесть раз
+  PASS: 8: отсрочка, потом шлюза нет: 7, потом 0 с одним сообщением о шлюзе (отсрочка не засчитана), без --scaffold-only
+== 9: код 2 конвейера не выдаёт себя за «замок занят»
+  PASS: 9: наружу уходит 73, а не 2; одно сообщение с исходным кодом 2
+  PASS: 9: исходный код и замена в журнале
+== 10: первая отправка тревоги не дошла (сети нет) — следующая попытка шлёт снова, потом не шлёт
+  PASS: 10: первая отправка не дошла и не засчитана, вторая попытка доставила тревогу
+  PASS: 10: доставлено именно сообщение «План дня не собран»
+  PASS: 10: третья попытка сдаётся и больше не шлёт
+  PASS: 10: в журнале ровно одна доставка
+  PASS: 10: третья попытка знает о доставке
+== 11: текст сообщения day-open-failed в шаблоне уведомлений
+  PASS: 11: not-delivered — заголовок и что делать (сессия, «открывай»)
+  PASS: 11: no-gateway-disabled — заголовок и что делать (сессия, «открывай»)
+  PASS: 11: pipeline-failed — заголовок и что делать (сессия, «открывай»)
+  PASS: 11: attempts-exhausted — заголовок и что делать (сессия, «открывай»)
+  PASS: 11: unknown-reason — заголовок и что делать (сессия, «открывай»)
+  PASS: 11: «не доставлен» советует запустить update.sh
+  PASS: 11: код отказа виден в сообщении
+  PASS: 11: «шлюз не настроен» обещает, что сообщение не повторится
+  PASS: 11: «шлюз не настроен» говорит, что утренний сбор включится сам
+  PASS: 11: «шлюз не настроен» без внутреннего кода
+  PASS: 11: сообщение собрано, в него попадает только числовой код
+== 12: структурный отказ, Telegram отказал: день не закрывается, тревога уходит со следующим запуском
+  PASS: 12: первый запуск: код 74, день не закрыт (GAVE UP нет), сообщений нет
+  PASS: 12: в журнале тревога и просьба повторить доставку
+  PASS: 12: второй запуск (сеть есть): тревога доставлена, день закрыт: выход 0
+  PASS: 12: доставлено именно сообщение «План дня не собран»
+  PASS: 12: третий запуск пропущен, второго сообщения нет
+  PASS: 12: модель так и не запускалась
+== 12б (#1346 в): шлюза нет, Telegram отказал: отметки нет, доставка повторяется без нового запуска конвейера
+  PASS: 12б: первый запуск: код 74, день не закрыт, конвейер вызван один раз, отметки нет
+  PASS: 12б: в журнале запись об отложенном отказе с причиной и кодом 9
+  PASS: 12б: второй запуск: выход 0, сообщение доставлено, день закрыт, конвейер НЕ вызывался снова
+  PASS: 12б: доставлено именно сообщение «план выключен»
+  PASS: 12б: отметку записал запуск, доставивший сообщение из записи
+  PASS: 12б: начата одна попытка, повторная доставка её не тратила
+  PASS: 12б: следующий день молчит
+  PASS: 12б: Telegram отказывает весь день: 74 74 0, ни одного сообщения, отметки нет
+  PASS: 12б: на следующий день, когда Telegram ответил, сообщение уходит и отметка пишется
+== 12в (#1346 г): шлюза нет, Telegram не настроен: отказ на день, отметки нет — первое сообщение уйдёт после настройки
+  PASS: 12в: выход 0, GAVE UP, сообщений нет, отметки нет
+  PASS: 12в: Telegram настроили — на следующий день одно сообщение и отметка
+== 13: Telegram отказывает всё время: три отправки, потом отказ на день без бесконечных повторов
+  PASS: 13: две попытки с кодом 74, третья сдаётся с кодом 0
+  PASS: 13: три попытки отправки, GAVE UP ровно один, сообщений нет
+  PASS: 13: четвёртый запуск пропущен без новой попытки
+== 14: Telegram не настроен: ждать нечего, отказ на день сразу, код 0
+  PASS: 14: выход 0 и GAVE UP сразу
+  PASS: 14: тревога в журнале есть, отправки нет
+  PASS: 14: без повтора доставки
+== 15: тревога убита снаружи на третьей отправке: следующий запуск не начинает четвёртую
+  PASS: 15: выход 0 (отказ на день)
+  PASS: 15: начатых тревог по-прежнему три
+  PASS: 15: Telegram не получил сообщений
+  PASS: 15: GAVE UP ровно один
+  PASS: 15: в журнале сказано, что больше не шлём
+== 16: повторы после доставленной отсрочки идут тихо: «запущен» и «отложен» уходят один раз
+  PASS: 16: первый запуск без флага, повторы после доставленной отсрочки с флагом (и тот, что построил план)
+  PASS: 16: первое сообщение об отсрочке не дошло: следующий запуск говорит снова, молчат только после доставки
+  PASS: 16: сообщений об отсрочке не было (Telegram не настроен): флага нет
+  PASS: 16: доставленная тревога с цитатой строки об отсрочке внутри тишину не включает
+  PASS: 16: доставленная вчера отсрочка на сегодня не влияет (журнал свой на каждый день)
+  PASS: 16: переходный сбой не отсрочка: повторы громкие, флага нет
+  PASS: 16: после доставленной отсрочки шлюза нет: повтор конвейера тихий, сообщение стратега о шлюзе всё равно уходит
+  PASS: 16: в конвейере одно сообщение «запущен» и четыре «отложен»
+  PASS: 16: с флагом молчат ровно «запущен» и «отложен», остальные уходят (сводка дня, тревоги, предупреждения)
+  PASS: 16: без флага уходят все сообщения конвейера
+  PASS: 16: проверено 18 прочих сообщений конвейера
+  PASS: 16: сводка дня (текст собирается при запуске) с флагом уходит
+  PASS: 16: сводка с фразой «Day Open pipeline started for» внутри с флагом уходит
+  PASS: 16: тревога с текстом отсрочки в причине с флагом уходит
+  PASS: 16: доставленное сообщение об отсрочке оставляет в журнале строку «[tg delivered] ⏸»
+  PASS: 16: недоставленное сообщение строки о доставке не оставляет, код 1
+  PASS: 16: шаблон строки доставки из strategist.sh подходит к строке настоящего tg_notify
+  PASS: 16: шаблон строки доставки не подходит к тревоге, цитирующей строку об отсрочке
+
+PASS: issue #983 — утреннее Открытие дня без свободного промпта, с тревогой и пределом попыток
+--- [179] test_issue_983_morning_alarm.sh: ok (22s)
+=== [180] test_issue_984_feeder_plist_iwe_scripts.sh ===
+  ✅ по умолчанию — каталог scripts шаблона: IWE_SCRIPTS=$TEMPLATE/scripts
+  ✅ явное значение сохраняется: IWE_SCRIPTS=/custom/scripts
+--- [180] test_issue_984_feeder_plist_iwe_scripts.sh: ok (0s)
+=== [181] test_issue_backups_scan.sh ===
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: author name inside .backups/ is not scanned
+  ✅ PASS: a tracked file with the same text is still reported
+--- [181] test_issue_backups_scan.sh: ok (38s)
+=== [182] test_issue_calendar_api_error_named.sh ===
+PASS (день 1/2): 403-ошибка календаря записана по имени и коду, не пропущена молча
+PASS (день 2/2): скрипт вернул ненулевой exit-код при 403-ошибке календаря
+PASS (неделя 1/2): 403-ошибка календаря записана по имени и коду, не пропущена молча
+PASS (неделя 2/2): скрипт вернул ненулевой exit-код при 403-ошибке календаря
+--- [182] test_issue_calendar_api_error_named.sh: ok (0s)
+=== [183] test_issue_extensions_dir_missing.sh ===
+PASS: day-open-hooks-runner.sh before succeeds against a real setup.sh workspace
+--- [183] test_issue_extensions_dir_missing.sh: ok (6s)
+=== [184] test_issue_f267_capabilities.sh ===
+  ✅ PASS: no address or secret value in the capability files
+  ✅ PASS: gateway fact: present
+  ✅ PASS: gateway value stays empty
+  ✅ PASS: no gateway variables → absent
+  ✅ PASS: PLATFORM_LLM_PROXY_URL → present
+  ✅ PASS: legacy placeholder in .exocortex.env is ignored
+  ✅ PASS: explicit LLM_PROXY_URL='/' trims to empty → absent (as the pipeline does)
+  ✅ PASS: explicit LLM_PROXY_URL='/v1' trims to empty → absent (as the pipeline does)
+  ✅ PASS: explicit LLM_PROXY_URL='/v1/' trims to empty → absent (as the pipeline does)
+  ✅ PASS: .exocortex.env gateway → present
+iwe-capabilities: cannot create $TMP/tmp.51sPuf9pc9/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: stale path not re-searched: out='$TMP/tmp.51sPuf9pc9/fakebin/fakeprog' file='/nonexistent/gone/fakeprog'
+iwe-capabilities: cannot create $TMP/tmp.51sPuf9pc9/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: double miss: rc=1 status=present
+iwe-capabilities: cannot create $TMP/tmp.51sPuf9pc9/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: short PATH lost the stored path: ''
+  ✅ PASS: Linux + standard params.yaml.example → undecided (not broken)
+  ✅ PASS: Linux + backup_dir → configured, the target path stays out of the record
+  ✅ PASS: no backup target path in any capability file
+  ✅ PASS: backup_enabled: false → off, even with a target
+  ✅ PASS: pre-exported IWE_ICLOUD_BACKUP_DIR counts as a target
+  ✅ PASS: macOS without params, iCloud Drive present → configured (iCloud default kept)
+  ✅ PASS: macOS without params and WITHOUT iCloud Drive → undecided (the default target is not usable)
+  ✅ PASS: os value is a known OS word
+  ✅ PASS: program capability records a full path
+  ✅ PASS: every file is exactly status/value/checked_at/was/alerted
+  ✅ PASS: undecided: the message comes once, the second run is silent
+  ✅ PASS: undecided again after it was resolved → speaks again
+  ✅ PASS: never probed → get exits 1 (set -u safe)
+  ✅ PASS: get refuses a name outside the capability list (no path escape)
+  ✅ PASS: unwritable runtime → exit 1 with a clear message
+  ✅ PASS: 8 parallel probes: whole files, no temp leftovers
+  ✅ PASS: audit section 8 shows the recorded state and the yellow backup line
+  ✅ PASS: undecided backup adds nothing to the audit's warning counter
+
+FAILED: 3
+❌ test_issue_f267_capabilities.sh: упал (3s)
+=== [185] test_issue_f267_capability_guard.sh ===
+  ✅ PASS: no direct tar/restic/claude presence check outside the allowed places
+  ✅ PASS: every allowed place still has such a check (the list has no dead entries)
+  ✅ PASS: the detector recognises a direct check (a green result is not blindness)
+  ✅ PASS: the detector does not fire on similarly named programs
+
+ALL PASS
+--- [185] test_issue_f267_capability_guard.sh: ok (1s)
+=== [186] test_issue_f267_stage2.sh ===
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+  ❌ FAIL: good→bad: status= was= alerted=
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+  ❌ FAIL: bad→bad lost the memory: alerted= was=
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/gateway: No such file or directory
+  ❌ FAIL: alerted not cleared on recovery: 
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ✅ PASS: never good → 'was' stays empty
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: regression missed: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: never worked → no regression
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: backup switched off by the pilot → not a regression
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: lost target missed: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: tar engine: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: restic engine: ''
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: pending/all split wrong
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: key unset → tar, not explicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ✅ PASS: empty key → tar, not explicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: tar: tar implicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: restic: tar implicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+  ❌ FAIL: zip: tar implicit
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: restic decision ignored
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: off lost to restic
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: tar without target: unknown
+  ✅ PASS: a status that changed meanwhile → 'mark alerted' gives up and writes nothing
+  ❌ FAIL: mark_alerted does nothing in the calm case
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: head: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: telegram probe: status=
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: head: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: half config: /
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 223: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: sed: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 224: head: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: export prefix not recognised: 
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+sed: can't read $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities/telegram: No such file or directory
+  ❌ FAIL: no env file: 
+  ❌ FAIL: no token with the flag
+  ❌ FAIL: default behaviour changed for a missing token
+  ❌ FAIL: send failure not reported
+  ❌ FAIL: default behaviour changed for a failed send
+  ❌ FAIL: confirmed delivery: rc=127 out=$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 27: dirname: command not found
+$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 50: xargs: command not found
+$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 50: tr: command not found
+$TEMPLATE/roles/synchronizer/scripts/notify.sh: line 50: sed: command not found
+  ❌ FAIL: default exit code for a curl failure: 127
+  ❌ FAIL: curl failure with the flag: 127
+  ❌ FAIL: empty message with the flag
+  ❌ FAIL: default behaviour changed for an empty message
+  ❌ FAIL: regress --notify: rc=1 alerted=false args= out=$TEMPLATE/scripts/iwe-capabilities.sh: line 24: dirname: command not found
+$TEMPLATE/scripts/iwe-capabilities.sh: line 25: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_f267_stage2.sh: line 189: $TMP/tmp.553eQz2A7s/sent.args: No such file or directory
+  ❌ FAIL: repeated alarm: rc=1 sent=
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+$TEMPLATE/scripts/tests/test_issue_f267_stage2.sh: line 192: $TMP/tmp.553eQz2A7s/sent.args: No such file or directory
+  ❌ FAIL: no repeat after recovery: sent=
+  ❌ FAIL: failed delivery: rc=1 alerted=false
+  ❌ FAIL: no-telegram path: rc=1 alerted=false out=$TEMPLATE/scripts/iwe-capabilities.sh: line 24: dirname: command not found
+$TEMPLATE/scripts/iwe-capabilities.sh: line 25: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: stale tar path kept: /nonexistent/gone/tar
+  ❌ FAIL: off: rc=1
+  ❌ FAIL: undecided: rc=1 out=$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: default engine: rc=1 marks=
+  ❌ FAIL: Mac without iCloud: rc=1 out=$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 236: head: command not found
+$TEMPLATE/scripts/lib/iwe-capabilities.sh: line 237: sed: command not found
+iwe-capabilities: cannot create $TMP/tmp.553eQz2A7s/ws/.iwe-runtime/state/capabilities (is IWE_RUNTIME writable?)
+  ❌ FAIL: missing iCloud counted as configured
+  ❌ FAIL: Mac with iCloud: rc=1 marks=
+  ❌ FAIL: tar + argument: rc=1
+  ❌ FAIL: invalid engine: rc=1
+  ❌ FAIL: restic engine: rc=1 marks= out=$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: restic+backup_dir: rc=1 out=$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 29: dirname: command not found
+$TMP/tmp.553eQz2A7s/tree/scripts/iwe-backup.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ✅ PASS: restic chosen but not installed → exit 1 with a reason, nothing runs
+  ❌ FAIL: restic engine, section 1: 
+  ❌ FAIL: no backup_dir note in the check
+  ❌ FAIL: tar engine, section 5: 
+  ❌ FAIL: no warning for an invalid engine
+  ✅ PASS: engine unset → old behaviour: neither check is switched off
+  ✅ PASS: audit section 8 warns about an invalid engine before any probe
+  ❌ FAIL: 644 key: rc=1 restic-called=no out=$TEMPLATE/scripts/iwe-backup-run.sh: line 29: dirname: command not found
+$TEMPLATE/scripts/iwe-backup-run.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: symlink key: rc=1 out=$TEMPLATE/scripts/iwe-backup-run.sh: line 29: dirname: command not found
+$TEMPLATE/scripts/iwe-backup-run.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+  ❌ FAIL: safe key: rc=1 out=$TEMPLATE/scripts/iwe-backup-run.sh: line 29: dirname: command not found
+$TEMPLATE/scripts/iwe-backup-run.sh: line 30: $TEMPLATE/../.claude/lib/iwe-env-bootstrap.sh: No such file or directory
+stat: cannot read file system information for '%Lp': No such file or directory
+stat: cannot read file system information for '$TMP/tmp.553eQz2A7s/rhome/.iwe-backup/protect-repo.key': No such file or directory
+  ❌ FAIL: new key: rc=1 mode=
+  ✅ PASS: backup success → day marked done, attempt stamped
+  ✅ PASS: backup failure → day NOT done, attempt stamped (no 10-minute retry loop)
+  ✅ PASS: backup timeout → no retry today (it would hold the shared lock again), logged
+  ✅ PASS: invalid contract → marked done (no retry all day), warning logged
+  ✅ PASS: missing entry points → plain lines (no WARN/SKIP, the DayPlan row stays green), day not done, attempt stamped
+  ✅ PASS: regress check finished → day marked done
+  ✅ PASS: regress check failed (delivery) → day NOT done, attempt stamped (retry after the interval, not every dispatch)
+  ✅ PASS: dispatch calls both tasks behind a once-a-day marker
+
+FAILED: 52
+❌ test_issue_f267_stage2.sh: упал (1s)
+=== [187] test_issue_leftover_scan.sh ===
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  ✅ PASS: author name inside a deprecated leftover is not reported
+  ✅ PASS: the same text in a file that is not deprecated is still reported
+--- [187] test_issue_leftover_scan.sh: ok (39s)
+NEXT=188
+chunk 177-188: прошло=9, упало=2
+exit=0

@@ -1,0 +1,29 @@
+=== [7] test_issue_1006_yml_author_scan.sh ===
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+warning: in the working copy of '.github/workflows/changelog-gate.yml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of '.github/workflows/release-watchdog.yml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of '.github/workflows/translate-sync.yml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of '.github/workflows/validate-template.yml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of '.github/workflows/changelog-gate.yml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of '.github/workflows/changelog-gate.yml', CRLF will be replaced by LF the next time Git touches it
+PASS: issue 1006 .yml author-content scan (staged, pristine, LF/CRLF exact exceptions)
+--- [7] test_issue_1006_yml_author_scan.sh: ok (155s)
+NEXT=8
+chunk 7-8: прошло=1, упало=0
+exit=0

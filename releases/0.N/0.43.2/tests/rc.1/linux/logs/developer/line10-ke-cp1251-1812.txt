@@ -1,0 +1,12 @@
+  ✅ PASS: --dayplan-row exits 0 under a cp1251 console
+  ✅ PASS: --dayplan-row: no Unicode error in the output
+  ✅ PASS: --dayplan-row prints its row
+  ✅ PASS: --human exits 0 under a cp1251 console
+  ✅ PASS: --human: no Unicode error in the output
+  ✅ PASS: --human prints its row
+  ✅ PASS: --list exits 0 under a cp1251 console
+  ✅ PASS: --list: no Unicode error in the output
+  ✅ PASS: --list prints its row
+
+PASS
+exit=0

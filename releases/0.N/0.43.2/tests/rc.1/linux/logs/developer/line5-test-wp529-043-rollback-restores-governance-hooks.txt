@@ -1,0 +1,30 @@
+== untouched hooks return to the older release ==
+  ok: backfill succeeds
+  ok: pre-commit is the older release's copy, executable
+  ok: pre-push is the older release's copy, executable
+  ok: older installer got no unknown flag
+== an edited hook stays and is named ==
+  ok: edited pre-commit untouched
+  ok: warning names pre-commit and the way out
+  ok: untouched pre-push still restored
+== an earlier shipped version counts as untouched ==
+  ok: listed version replaced
+== no rollback, nothing replaced ==
+  ok: ordinary run keeps the hook
+  ok: confirmed rollback remembers hooks before apply
+== interrupted after the older manifest is written (audit install-2) ==
+  ok: rerun backfill succeeds
+  ok: pre-commit is the older release's copy after the rerun
+  ok: pre-push is the older release's copy after the rerun
+== interrupted after apply, before the hooks were returned (0.43.1 code audit, P1) ==
+  ok: rerun succeeds
+  ok: pre-commit is the older release's copy after the rerun
+  ok: pre-push is the older release's copy after the rerun
+  ok: the remembered list is removed after the hooks return
+== a link in place of the temporary list is not written through (0.43.1 code audit on rc.3) ==
+  ok: the linked file keeps its content
+  ok: hooks still return
+  ok: hooks are returned before Step 6e writes the manifest
+
+PASS
+exit=0

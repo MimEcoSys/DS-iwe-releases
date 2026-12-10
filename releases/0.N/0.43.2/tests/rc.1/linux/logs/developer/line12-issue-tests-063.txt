@@ -1,0 +1,270 @@
+=== [63] test_issue_1458_extractor_config_lock.sh ===
+PASS: held config lock: run refused
+PASS: held config lock: no orphan extractor/* branch
+PASS: held config lock: run directory removed
+$TEMPLATE/scripts/tests/test_issue_1458_extractor_config_lock.sh: line 48: cd: $TMP/tmp.uSoHwHF1OL/runs/iwe-extractor-feed.ndwzkr: No such file or directory
+PASS: held config lock: no worktree registered
+PASS: held config lock: lock error logged
+PASS: no lock: worktree created
+PASS: no lock: worktree registered
+PASS: no lock: upstream is origin/main
+PASS: no lock: worktree starts at origin/main
+PASS: pre-existing branch: run refused
+PASS: pre-existing branch: kept at its tip
+PASS: pre-existing branch: run directory removed
+PASS: own empty branch is deleted
+PASS: branch with a commit on top is kept
+PASS: branch outside the isolation pattern is kept
+PASS: branch that existed before the attempt is kept
+--- [63] test_issue_1458_extractor_config_lock.sh: ok (4s)
+=== [64] test_issue_1470_isolate_range_delivered.sh ===
+PASS: delivered chain: exit 0
+PASS: delivered chain: reported as already on origin
+PASS: delivered chain: origin untouched
+PASS: delivered chain: no temp worktree left
+PASS: fresh chain: exit 0
+PASS: fresh chain: not reported as delivered
+PASS: fresh chain: pushed on top of origin
+PASS: partial chain: not reported as delivered
+PASS: per-commit publish: fixture replayed 3 commits
+PASS: per-commit publish: nothing pushed, exit 0
+PASS: stuck range: first run stops on the conflict
+PASS: stuck range: delivered later -> exit 0, saved conflict not resumed
+OK: all checks passed
+--- [64] test_issue_1470_isolate_range_delivered.sh: ok (13s)
+=== [65] test_issue_1471_1474_synchronizer.sh ===
+PASS: #1471 empty set: exit 0
+PASS: #1471 empty set: said in the log
+PASS: #1471 empty set: no phantom repo, no unbound error
+PASS: #1474 installer block found
+PASS: #1474 com.strategist.morning renamed to .plist.disabled
+PASS: #1474 com.strategist.weekreview renamed to .plist.disabled
+PASS: #1474 loaded agent unloaded
+PASS: #1474 not-loaded agent not unloaded
+PASS: #1474 strategist installer honours the marker
+OK: all checks passed
+--- [65] test_issue_1471_1474_synchronizer.sh: ok (0s)
+=== [66] test_issue_1475_pull_on_touch_lib.sh ===
+PASS: IWE_SCRIPTS: exit 0
+PASS: IWE_SCRIPTS: stale clean clone fast-forwarded
+PASS: no library: exit 0
+PASS: no library: clone left as is
+PASS: no library: stale note in additionalContext
+OK: all checks passed
+--- [66] test_issue_1475_pull_on_touch_lib.sh: ok (2s)
+=== [67] test_issue_1488_dayplan_contract.sh ===
+PASS: issue 1488 (5 checks)
+--- [67] test_issue_1488_dayplan_contract.sh: ok (3s)
+=== [68] test_issue_1503_no_weekplan.sh ===
+PASS: issue 1503 (7 scenarios)
+--- [68] test_issue_1503_no_weekplan.sh: ok (4s)
+=== [69] test_issue_1513_skill_paths.sh ===
+PASS: issue 1513 (guard + 6 behaviour checks)
+--- [69] test_issue_1513_skill_paths.sh: ok (1s)
+=== [70] test_issue_1514_pack_duplicates.sh ===
+PASS: issue 1514 (6 groups)
+--- [70] test_issue_1514_pack_duplicates.sh: ok (4s)
+=== [71] test_issue_1542.sh ===
+  ✅ PASS: memory/protocol-open.md: no workspace-path script calls
+  ✅ PASS: memory/protocol-close.md: no workspace-path script calls
+  ✅ PASS: protocol-open: wp-inbox.sh through IWE_SCRIPTS
+  ✅ PASS: protocol-close: snapshot step is skipped when the script is absent
+  ✅ PASS: protocol-close: step 5c is skipped when the scripts are absent
+  ✅ PASS: .claude/hooks/session-open-gate.sh: refusal hint has no workspace-relative session-guard.sh
+  ✅ PASS: scripts/kimi-standalone-preflight.sh: refusal hint has no workspace-relative session-guard.sh
+  ✅ PASS: hook hint renders the IWE_SCRIPTS form
+
+issue #1542: 8 passed, 0 failed
+--- [71] test_issue_1542.sh: ok (0s)
+=== [72] test_issue_1550.sh ===
+--- #1550 A: skill text contract ---
+  ✅ PASS: 0б sets IWE_LEDGER_DIR to the commit copy
+  ✅ PASS: step 11 stages the ledger file
+  ✅ PASS: 0б is not marked done before step 11
+  ✅ PASS: check block found in the skill
+--- #1550 B: ledger committed and pushed -> saved ---
+  ✅ PASS: ledger written into the commit copy
+  ✅ PASS: pushed ledger: step 0б counts as done
+--- #1550 C: ledger written but not committed -> warning with path ---
+  ✅ PASS: unsaved ledger: warning
+  ✅ PASS: unsaved ledger: path printed
+--- #1550 D: committed locally, not pushed -> warning ---
+  ✅ PASS: unpushed ledger: warning
+--- #1550 E: published earlier this week, new retro not committed -> warning ---
+  ✅ PASS: re-appended ledger: warning
+--- #1705 F: governance repo whose default branch is master (no origin/main) ---
+  ✅ PASS: fixture: origin has only master
+  ✅ PASS: pushed ledger on master: step 0б counts as done
+  ✅ PASS: success line names the commit on origin/master
+  ✅ PASS: no false warning on master
+--- #1705 G: master repo, ledger committed but not pushed -> still a warning ---
+  ✅ PASS: unpushed ledger on master: warning
+--- #1705 H: skill text names the remote default branch, no hard-wired origin/main in the check ---
+  ✅ PASS: check block reads origin/HEAD
+  ✅ PASS: check block has no hard-wired origin/main
+
+issue #1550: 17 passed, 0 failed
+--- [72] test_issue_1550.sh: ok (13s)
+=== [73] test_issue_1555.sh ===
+  ✅ PASS: step 8c found
+  ✅ PASS: step 8c has no per-line limit
+  ✅ PASS: pointer to an existing file is protected
+  ✅ PASS: budget is checked by verify-context-budget.sh
+  ✅ PASS: learning path has no MEMORY.md line limit
+
+issue #1555: 5 passed, 0 failed
+--- [73] test_issue_1555.sh: ok (0s)
+=== [74] test_issue_1558.sh ===
+--- #1558 A: standard order | # | P | Название | ... ---
+  ✅ PASS: standard order: exit 0
+  ✅ PASS: standard order: slug from the name column
+--- #1558 B: issue order | # | Название | Статус | P | ... ---
+  ✅ PASS: issue order: exit 0
+  ✅ PASS: issue order: slug from the name column, not the status
+  ✅ PASS: issue order: no status-named archive file
+--- #1558 C: no name column -> error, registry untouched ---
+  ✅ PASS: no name column: exit 1
+  ✅ PASS: no name column: the error names the column
+  ✅ PASS: no name column: registry unchanged
+  ✅ PASS: no name column: no archive file
+--- #1558 D: empty name -> error, registry untouched ---
+  ✅ PASS: empty name: exit 1
+  ✅ PASS: empty name: registry unchanged
+
+issue #1558: 11 passed, 0 failed
+--- [74] test_issue_1558.sh: ok (1s)
+=== [75] test_issue_1577_1578_isolate_root.sh ===
+case: IWE root on 'main'
+  PASS: #1577 the root copy got no inbox/open-sessions.log
+  PASS: #1577 the open-log line is in the governance repo's log
+  PASS: #1578 close found isolate-push.sh
+  PASS: #1578 the session's commit reached origin/main
+  PASS: #1578 the isolated copy is removed after close
+  PASS: close exits 0
+case: IWE root on 'trunk'
+  PASS: #1577 the root copy got no inbox/open-sessions.log
+  PASS: #1577 the open-log line is in the governance repo's log
+  PASS: #1578 close found isolate-push.sh
+  PASS: #1578 the session's commit reached origin/trunk
+  PASS: #1578 the isolated copy is removed after close
+  PASS: close exits 0
+PASS: issues #1577 #1578 isolate of the IWE root
+--- [75] test_issue_1577_1578_isolate_root.sh: ok (8s)
+=== [76] test_issue_1606_name_registry.sh ===
+=== 1. no Pack installed: the check is skipped and the card says so ===
+  ✅ PASS: no pack: exit 0
+  ✅ PASS: no pack: exactly one card created
+  ✅ PASS: no pack: card records registry_check: "no-pack"
+=== 1b. no Pack, result without result_type: still created (artifactor.py alone would refuse it) ===
+  ✅ PASS: no pack, no result_type: exit 0
+  ✅ PASS: no pack, no result_type: exactly one card created
+  ✅ PASS: no pack, no result_type: card records registry_check: "no-pack"
+=== 1c. Pack installed, result without result_type: refused, the Pack user must see why ===
+  ✅ PASS: pack, no result_type: exit 1
+  ✅ PASS: pack, no result_type: names the reason (тип результата)
+  ✅ PASS: pack, no result_type: refused before any write
+=== 1d. no Pack, --producer is still recorded in the card ===
+  ✅ PASS: no pack, producer: exit 0
+  ✅ PASS: no pack, producer: exactly one card created
+  ✅ PASS: no pack, producer: card records registry_check: "no-pack"
+  ✅ PASS: producer: written into the card
+=== 2. Pack installed, the registry knows the word and the kind fits ===
+  ✅ PASS: registry hit: exit 0
+  ✅ PASS: registry hit: exactly one card created
+  ✅ PASS: registry hit: card records registry_check: "registry"
+=== 3. Pack installed, the kind of the word contradicts the result type ===
+  ✅ PASS: kind conflict: exit 1
+  ✅ PASS: kind conflict: names the reason (Registry Gate)
+  ✅ PASS: kind conflict: refused before any write
+=== 4. the same conflict with --registry-waiver: created, waiver recorded ===
+  ✅ PASS: waiver: exit 0
+  ✅ PASS: waiver: exactly one card created
+  ✅ PASS: waiver: card records registry_check: "waived"
+  ✅ PASS: waiver: the reason is written into the card
+=== 4b. a waiver made only of whitespace is not a reason ===
+  ✅ PASS: blank waiver: exit 1
+  ✅ PASS: blank waiver: names the reason (Registry Gate)
+  ✅ PASS: blank waiver: refused before any write
+=== 5. a word the registry does not know: refused, then accepted with the AI answer ===
+  ✅ PASS: unknown word: exit 1
+  ✅ PASS: unknown word: names the reason (Registry Gate)
+  ✅ PASS: unknown word: refused before any write
+  ✅ PASS: ai answer: exit 0
+  ✅ PASS: ai answer: exactly one card created
+  ✅ PASS: ai answer: card records registry_check: "ai"
+=== 5b. the AI is unsure: the pilot must decide ===
+  ✅ PASS: unsure: exit 1
+  ✅ PASS: unsure: names the reason (решение пилота)
+  ✅ PASS: unsure: refused before any write
+=== 6. a kind the registry does not have: refused even with an answer ===
+  ✅ PASS: unknown kind: exit 1
+  ✅ PASS: unknown kind: names the reason (Registry Gate)
+  ✅ PASS: unknown kind: refused before any write
+=== 7. an ambiguous word needs the pilot: asks, then accepts the pilot's decision ===
+  ✅ PASS: ambiguous word: exit 1
+  ✅ PASS: ambiguous word: names the reason (решение пилота)
+  ✅ PASS: ambiguous word: refused before any write
+  ✅ PASS: pilot decision: exit 0
+  ✅ PASS: pilot decision: exactly one card created
+  ✅ PASS: pilot decision: card records registry_check: "pilot"
+=== 2b. IWE_ROOT not exported (default $HOME/IWE): the installed Pack is still found (#1752) ===
+  ✅ PASS: default root: exit 0
+  ✅ PASS: default root: exactly one card created
+  ✅ PASS: default root: card records registry_check: "registry"
+=== 2c. artifactor.py run from a template clone finds the Pack in the workspace root (#1752) ===
+  ✅ PASS: template clone layout: REGISTRY_OK registry
+=== 8. emergency bypass of the Artifactor leaves a mark in the card ===
+  ✅ PASS: skipped: exit 0
+  ✅ PASS: skipped: exactly one card created
+  ✅ PASS: skipped: card records registry_check: "skipped"
+
+Passed: 51, failed: 0
+--- [76] test_issue_1606_name_registry.sh: ok (6s)
+=== [77] test_issue_1625_runtime_warning.sh ===
+  ok   standard runtime from .iwe-paths: no warning
+  ok   standard runtime with trailing slash: no warning
+  ok   other absolute directory: warns
+PASS: issue #1625 (3 checks)
+--- [77] test_issue_1625_runtime_warning.sh: ok (1s)
+=== [78] test_issue_1659_strategy.sh ===
+PASS: open --housekeeping strategy-session --isolate creates the copy
+PASS: session-open-gate accepts the strategy-session binding of this conversation only
+PASS: same conversation re-enters, another one is refused and the copy survives
+PASS: --isolate refused for another housekeeping reason
+PASS: close publishes the commit, removes the copy and closes the session
+PASS: --isolate refused outside the governance repository
+ALL PASS: issue #1659
+--- [78] test_issue_1659_strategy.sh: ok (4s)
+=== [79] test_issue_1670_secret_scan_bytes.sh ===
+PASS: key inside a Windows-1251 CSV blocks
+PASS: key in a UTF-8 file next to a Windows-1251 file blocks
+PASS: key inside a file with a NUL byte blocks
+PASS: key in a file marked -diff in .gitattributes blocks
+PASS: clean Windows-1251 CSV passes
+PASS: clean UTF-8 Russian note passes
+PASS: clean binary file with invalid UTF-8 bytes passes
+PASS: failed diff filtering stops the commit
+PASS: pattern library that fails to load stops the commit
+issue #1670 secret scan: 9 passed, 0 failed
+--- [79] test_issue_1670_secret_scan_bytes.sh: ok (3s)
+=== [80] test_issue_1677_scaffold_install_paths.sh ===
+== units rendered for installation A
+  ok: B: A's scheduler failure is not B's
+  ok: B: scheduler row does not cite the shared log
+  ok: B: A's weekly-review agent is not listed
+  ok: B: agents of another installation are named as such
+  ok: A: its own scheduler failure is red
+  ok: A: the row cites its scheduler log
+  ok: A: its weekly-review status file is read
+  ok: A: recovered status comes from the status file
+== symlinked root of A still counts as A
+  ok: A via symlink: own scheduler failure is red
+== legacy units name no installation: previous behaviour
+  ok: legacy: B still reads the per-user scheduler log
+  ok: legacy: B still checks the agent
+
+PASS
+--- [80] test_issue_1677_scaffold_install_paths.sh: ok (27s)
+NEXT=81
+chunk 63-81: прошло=18, упало=0
+exit=0

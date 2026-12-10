@@ -1,0 +1,144 @@
+## 1. Прежняя карточка — создана create-wp.sh версии 0.43.1
+📋 Следующий номер WP: 1 (зарезервирован: $TMP/live7/ws/.claude/state/wp-numbers/1)
+🚀 Создаю WP-001: Прежняя карточка
+   Папка: inbox/WP-001/WP-001.md
+   Бюджет: 1h | Приоритет: P3
+
+1/5 context file...
+   ✅ $TMP/live7/ws/DS-strategy/inbox/WP-001/WP-001.md
+   ⚠️  Связь с гипотезой не определена: до начала РП выберите tests/enables/responds/researches/operational
+2/5 WP-REGISTRY.md...
+   ✅ REGISTRY: строка 1 добавлена
+3/5 WeekPlan...
+   ✅ WeekPlan: строка WP-1 добавлена
+4/5 Strategy.md...
+   ℹ️  РП <3h — маппинг в Strategy.md не требуется
+5/5 active-wp.md...
+build-active-wp: current/active-wp.md обновлён (1 РП)
+   ✅ active-wp.md пересобран
+
+ℹ️  Внешний трекер не вызывался: --repo должен иметь формат owner/repository
+
+✅ WP-001 создан: Прежняя карточка
+   context: inbox/WP-001/WP-001.md
+   archive: будет создан close-wp.sh при закрытии РП
+   Следующий шаг: заполнить «Проблема», «Артефакт», «Фазы» в context file
+   Не забыть: issue во внешнем трекере (если подключён)
+rc=0
+old: inbox/WP-001
+WP-001.md
+c1f92585c945f4c9598d91509729da5f9763b172905f50aba14dfe5930115102  inbox/WP-001/WP-001.md
+## 2. Новый РП — create-wp.sh кандидата
+📋 Следующий номер WP: 2 (зарезервирован: $TMP/live7/ws/.claude/state/wp-numbers/2)
+🚀 Создаю WP-002: Новая карточка кандидата
+   Папка: inbox/WP-002/WP-002.md
+   Бюджет: 2h | Приоритет: P3
+
+1/5 context file...
+   ✅ $TMP/live7/ws/DS-strategy/inbox/WP-002/WP-002.md
+   ⚠️  Связь с гипотезой не определена: до начала РП выберите tests/enables/responds/researches/operational
+2/5 WP-REGISTRY.md...
+   ✅ REGISTRY: строка 2 добавлена
+3/5 WeekPlan...
+   ✅ WeekPlan: строка WP-2 добавлена
+4/5 Strategy.md...
+   ℹ️  РП <3h — маппинг в Strategy.md не требуется
+5/5 active-wp.md...
+build-active-wp: current/active-wp.md обновлён (2 РП)
+   ✅ active-wp.md пересобран
+
+ℹ️  Внешний трекер не вызывался: --repo должен иметь формат owner/repository
+
+✅ WP-002 создан: Новая карточка кандидата
+   context: inbox/WP-002/WP-002.md
+   archive: будет создан close-wp.sh при закрытии РП
+   Следующий шаг: заполнить «Проблема», «Артефакт», «Фазы» в context file
+   Не забыть: issue во внешнем трекере (если подключён)
+rc=0
+## 3. Прежняя карточка не изменилась
+unchanged: yes
+## 4. Новая карточка
+INBOX.md
+WP-002.md
+---
+wp: 2
+title: "Новая карточка кандидата"
+status: pending
+priority: P3
+budget: 2h
+created: 2026-12-10
+last_session: 2026-12-10
+budget_spent: 0h
+related: []
+audience: []
+artifact_kind: ""
+artifact_home: ""
+inbox: INBOX.md
+verification_class: closed-loop
+hypothesis: "—"
+hypothesis_relation: "unclassified"
+artifactor_resolution_path: "bypassed"
+registry_check: "skipped"
+registry_check_detail: "создано с --no-artifactor-check, название реестром не проверялось"
+activation: on-demand
+---
+
+# WP-002: Новая карточка кандидата
+
+## Суть в трёх строках
+
+[Что это. Что создаётся (предмет в физическом мире). Для кого.]
+
+## Проблема
+
+[Описать неудовлетворённость / проблему, которую решает этот РП]
+
+## Артефакт
+
+[Конкретный результат — существительное-артефакт с критериями]
+
+## Связки с РП
+
+| РП | Сила | Тип | Что передаётся |
+|----|------|-----|----------------|
+| — | — | — | нет связок |
+
+## Фазы реализации
+
+### Ф1 — [Название фазы] (~?h)
+
+- [ ] ...
+
+## Входящие
+
+Почтовый ящик: INBOX.md (непрочитанных записей: 0)
+
+## Что узнали
+
+[Заполняется при сессиях]
+
+## Осталось
+
+**Что пробовали:** не начат
+**Что узнали:** —
+  → memory: не нужно
+**Что дальше:**
+- [ ] Открыть сессию, прочитать задачу, составить план
+**Следующий шаг:** Открыть сессию — прочитать задачу, составить план
+**Контекст для следующей сессии:** РП только создан, нет контекста
+--- INBOX.md:
+# Входящие РП-2
+
+> Только дописывание. Статус записи меняет скрипт wp-inbox.sh (mark), не правка текста.
+## 5. check-wp-card-schema.py --all (только сообщает)
+card-schema [report]: inbox/WP-001/WP-001.md: шаблон карточки: нет `artifact_kind`; нет `artifact_home`; нет `inbox`; нет `budget_spent`; нет почтового ящика INBOX.md
+card-schema [report]: inbox/WP-002/WP-002.md: шаблон карточки: нет `artifact_kind`; нет `artifact_home`
+card-schema [report]: шаблон карточки: 2 из 2 карточек неполны (нет `artifact_kind` — 2, нет `artifact_home` — 2, нет `inbox` — 1, нет `budget_spent` — 1, нет почтового ящика INBOX.md — 1)
+card-schema [report]: 2/2 карточек прошли (100.0%); плоских файлов: 0; правила — docs/INBOX-CONVENTION.md; только отчёт, ничего не блокирует
+rc=0
+## 6. реестр
+|---|---|----------|----|------|--------|
+| 2 | P3 | **Новая карточка кандидата** | ⏳ | DS-strategy/inbox/WP-002/ | 2h |
+| 1 | P3 | **Прежняя карточка** | ⏳ | DS-strategy/inbox/WP-001/ | 1h |
+| — | — | — | — | — | — |
+exit=0

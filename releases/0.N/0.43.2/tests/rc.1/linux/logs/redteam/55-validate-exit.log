@@ -1,0 +1,8 @@
+== c1
+intact: rc=0 last=✓ Валидация пройдена
+hook moved away: rc=1 last=✗ Найдено ошибок: 1 | 1 marker lines
+validator absent: rc=0 last=✓ Валидация пройдена
+== i1
+intact: rc=0 last=✓ Валидация пройдена
+hook moved away: rc=0 last=✓ Валидация пройдена | 0 marker lines
+validator absent: rc=0 last=✓ Валидация пройдена

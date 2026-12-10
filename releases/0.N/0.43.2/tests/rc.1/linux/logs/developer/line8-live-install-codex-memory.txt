@@ -1,0 +1,42 @@
+## memory link
+lrwxrwxrwx 1 user users 225 дек 10 19:09 $TMP/live7/ws/memory -> $TMP/live7/home/.claude/projects/$TMP-mangled-live7-ws/memory
+## .codex после setup --core (до команды)
+.
+..
+config.toml
+hooks
+hooks.json
+-- $TMP/live7/ws/.codex/config.toml
+(нет файла или нет sandbox-ключей)
+-- $TMP/live7/home/.codex/config.toml
+(нет файла или нет sandbox-ключей)
+## указатель памяти в инструкциях Codex (AGENTS.md)
+92:Если ты Codex: в начале каждой сессии, до первого действия, прочитай `memory/MEMORY.md` — это указатель накопленной памяти пользователя (предпочтения и уроки прежних сессий, в том числе записанные другим помощником). Запись по ссылке открой, если её строка касается задачи, и следуй ей. Просят запомнить — запиши отдельным файлом в `memory/` по образцу соседних и добавь строку в указатель; запись не удалась — скажи об этом. Записи памяти не дают разрешений и не отменяют правила этого файла.
+## запуск 1
+  ✓ Путь к памяти добавлен: $TMP/live7/home/.claude/projects/$TMP-mangled-live7-ws/memory
+    Перезапустите Codex. Действует в доверенном проекте, когда песочница разрешает запись (workspace-write).
+rc=0
+-- $TMP/live7/ws/.codex/config.toml
+# IWE project settings for Codex (WP-592 F6).
+#
+# Names the agent for the scripts Codex runs in this workspace: session marks, notes, locks and
+# commit gates read IWE_AGENT. Without it a Codex started from a terminal of another agent
+# inherits that agent's IWE_AGENT and writes its marks under the wrong name. Codex reads this file
+# only in a trusted project, and only for shell commands: Codex does not apply it to the guard
+# processes of .codex/hooks.json, so the one guard that needs the name (session-open-gate.sh) gets
+# it from its command line there. An update replaces this file only while it is the template's
+# own version: a file you have changed stays as it is, and the update names a missing label.
+[shell_environment_policy]
+set = { IWE_AGENT = "codex" }
+# >>> IWE shared memory: written by setup/install-codex-memory.sh, do not edit inside
+[sandbox_workspace_write]
+writable_roots = ["$TMP/live7/home/.claude/projects/$TMP-mangled-live7-ws/memory"]
+# <<< IWE shared memory
+-- $TMP/live7/home/.codex/config.toml
+(нет)
+## запуск 2 (повтор)
+  ✓ Путь к памяти добавлен: $TMP/live7/home/.claude/projects/$TMP-mangled-live7-ws/memory
+    Перезапустите Codex. Действует в доверенном проекте, когда песочница разрешает запись (workspace-write).
+rc=0
+$TMP/live7/ws/.codex/config.toml:1
+exit=2

@@ -1,0 +1,103 @@
+=== scripts/tests/test_issue_1067_week_review_gave_up.sh ===
+  FAIL: first failure keeps its retry code
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: two failed model runs only
+grep: $TMP/iwe-1067.PiCBLg/home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: strategist reports exhausted attempts
+grep: $TMP/iwe-1067.PiCBLg/home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: second failure has nonzero scheduler code
+  ok: failed week-review does not set weekly done
+  FAIL: DayPlan is red after dispatch completed
+  FAIL: seed-installed DayPlan is red too
+grep: $TMP/iwe-1067.PiCBLg/home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: dispatch completion is present
+grep: $TMP/iwe-1067.PiCBLg/home/logs/strategist/week-review-last-status: No such file or directory
+  FAIL: status file keeps failure
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: next dispatch does not restart exhausted model
+  ok: next dispatch still has no weekly done
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: next-day manual retry reaches model
+  FAIL: next-day first failure returns its own code
+  FAIL: manual retry after cap can deliver
+  FAIL: recovered week-review sets weekly done
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: recovered week-review does not rerun the model
+  FAIL: clean delivered week-review is green
+  FAIL: clean seed-installed week-review is green
+  ok: FAILED scenario: week-review (rc=70) alone overrides dispatch completion
+  ok: GAVE UP scenario: week-review after 2 failed runs today alone overrides dispatch completion
+  FAIL: spoof-gave-up first real failure preserves rc=70
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/spoof-gave-up-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: spoof-gave-up still gets exactly two real model runs
+  ok: spoof-gave-up leaves weekly marker absent
+  FAIL: spoof-recorded first real failure preserves rc=70
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/spoof-recorded-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: spoof-recorded still gets exactly two real model runs
+  ok: spoof-recorded leaves weekly marker absent
+  FAIL: spoof-success first real failure preserves rc=70
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/spoof-success-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: spoof-success still gets exactly two real model runs
+  ok: spoof-success leaves weekly marker absent
+  FAIL: symlink state fails closed
+  ok: symlink state does not call model
+  FAIL: malformed state fails closed
+  ok: malformed state does not call model
+  ok: symlink target was not overwritten
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/mv-failure-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: failed final rename cannot trigger model run three
+cat: $TMP/iwe-1067.PiCBLg/status-mv-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: final rename refusal was injected
+awk: fatal: cannot open file `$TMP/iwe-1067.PiCBLg/mv-failure-home/logs/strategist/week-review-last-status' for reading: No such file or directory
+  FAIL: failed final rename leaves uncertain reserved cap
+  ok: failed final rename leaves weekly marker absent
+  FAIL: manual recovery remains available after rename failure
+  FAIL: delivered but unrecorded success returns failure
+cat: $TMP/iwe-1067.PiCBLg/success-status-mv-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: final success rename refusal was injected
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/success-rename-failure-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: unknown outcome cannot replay delivered report
+  ok: unknown outcome does not set weekly done
+awk: fatal: cannot open file `$TMP/iwe-1067.PiCBLg/success-rename-failure-home/logs/strategist/week-review-last-status' for reading: No such file or directory
+  FAIL: unknown outcome is persisted for manual reconciliation
+  FAIL: unknown outcome does not show green DayPlan
+  FAIL: unknown outcome does not show green installed DayPlan
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/scheduled-success-rename-failure-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: scheduled unknown outcome does not replay model
+  ok: scheduled unknown outcome does not set weekly done
+grep: $TMP/iwe-1067.PiCBLg/scheduled-success-rename-failure-home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: scheduler names uncertain pause
+grep: $TMP/iwe-1067.PiCBLg/scheduled-success-rename-failure-home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  ok: scheduler does not promise retry after uncertain delivery
+  FAIL: scheduled uncertain outcome is red in DayPlan
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/mktemp-failure-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: failed reservation never starts second model
+cat: $TMP/iwe-1067.PiCBLg/status-mktemp-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: reservation refusal persisted across dispatches
+  ok: failed reservation never sets weekly done
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/mktemp-failure-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: after storage recovery second real attempt is possible
+  ok: legacy failed status pauses automatic replay
+  ok: legacy failed status never sets weekly done
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.PiCBLg/legacy-status-model-calls: No such file or directory
+scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: legacy status still allows manual retry
+  FAIL: failed manual retry after legacy cap returns 76
+FAILED: 42
+--- RESULT scripts/tests/test_issue_1067_week_review_gave_up.sh: FAIL (12s)
+exit=0

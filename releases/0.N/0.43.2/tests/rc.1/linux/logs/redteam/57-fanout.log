@@ -1,0 +1,10 @@
+
+=== fan-out summary (done) ===
+id                   | vendor   | status       | bytes    | elapsed_s
+t1                   | claude   | error:1      | 0        | 0
+                       reason: fatal: cannot do it / HINT: api.anthropic.com is unreachable from this environment — likely a sandboxed/offline context, not a Claude failure. / DIAGNOSTIC: vendor=claude cli_exit=3 timeout_seconds=300 stdout_bytes=0 stderr_bytes=130 cli_version=
+t2                   | claude   | error:1      | 0        | 0
+                       reason: fatal: cannot do it / HINT: api.anthropic.com is unreachable from this environment — likely a sandboxed/offline context, not a Claude failure. / DIAGNOSTIC: vendor=claude cli_exit=3 timeout_seconds=300 stdout_bytes=0 stderr_bytes=130 cli_version=
+---
+ok=0 total=2 out_dir=$SCRATCH/redteam-0432/c1/fanout.0u40JS/out wall_s=0
+fanout rc=2

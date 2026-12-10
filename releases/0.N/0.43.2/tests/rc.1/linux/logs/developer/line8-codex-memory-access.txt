@@ -1,0 +1,38 @@
+== S: a real setup.sh --core ==
+  ✅ PASS: setup alone does not widen the Codex sandbox
+  ✅ PASS: the command succeeds
+  ✅ PASS: it names the memory folder
+  ✅ PASS: and leaves the template's lines as they were
+  ✅ PASS: the file is valid TOML with this writable root
+  ✅ PASS: a repeated command keeps the file byte for byte
+  ✅ PASS: a repeated setup keeps the file byte for byte
+== C: what stays closed ==
+  ✅ PASS: a link to a folder that is not Claude Code memory stays closed
+  ✅ PASS: and the lines to add are printed
+  ✅ PASS: a link to the home folder stays closed
+  ✅ PASS: a config with the user's sandbox settings stays
+  ✅ PASS: and the advice does not offer a second section
+  ✅ PASS: the memory path in an unrelated key is no success
+  ✅ PASS: and no second section is offered
+  ✅ PASS: our section leaves a file where the user added their own one
+  ✅ PASS: the list of a moved Codex home is seen
+  ✅ PASS: taking the section back keeps the lines the user added after it
+  ✅ PASS: a commented list in the user config is no list
+  ✅ PASS: so the section is written
+  ✅ PASS: the user's own list is not replaced by ours
+  ✅ PASS: the output points at the user config
+  ✅ PASS: a list added later makes the command take its section back
+  ✅ PASS: a linked config stays
+  ✅ PASS: the link stays a link
+  ✅ PASS: a linked .codex folder stays
+  ✅ PASS: memory inside the workspace needs nothing
+  ✅ PASS: and nothing is written
+  ✅ PASS: a folder without MEMORY.md stays closed
+  ✅ PASS: a line break in the path does not reach the config
+  ✅ PASS: spaces and Cyrillic in the path are fine
+  ✅ PASS: and the file stays valid TOML
+  ✅ PASS: a moved memory folder replaces the old path
+  ✅ PASS: with one section, not two
+
+Result: 33 passed, 0 failed
+exit=0
