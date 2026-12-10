@@ -1,0 +1,40 @@
+checked 2026-12-10T20:24:47Z
+## tag and branch refs
+tag 8add434ccfab581f8307e40a1316e4341ceadbe2
+tag object -> commit 1ef23e116a83f433f24ee028744b877b58eb586c
+release/v0.43.2 -> 1ef23e116a83f433f24ee028744b877b58eb586c
+latest release: v0.43.1
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/git/refs#get-a-reference","status":"404"}gh: Not Found (HTTP 404)
+## workflow runs on 1ef23e11
+Release Candidate	workflow_dispatch	completed	success	release/v0.43.2	48630093813	1	2026-12-10T19:36:17Z	2026-12-10T19:53:27Z
+Attestation — compute digest (diagnostic)	pull_request	completed	success	release/v0.43.2	48623792594	1	2026-12-10T19:04:36Z	2026-12-10T19:05:01Z
+Author Source Gate	pull_request	completed	success	release/v0.43.2	48623792668	1	2026-12-10T19:04:36Z	2026-12-10T19:05:08Z
+Changelog Gate	pull_request	completed	success	release/v0.43.2	48623792665	2	2026-12-10T19:04:36Z	2026-12-10T19:54:28Z
+Validate Template	pull_request	completed	success	release/v0.43.2	48623792622	1	2026-12-10T19:04:36Z	2026-12-10T19:46:42Z
+Validate Template	push	completed	success	release/v0.43.2	48623779817	1	2026-12-10T19:04:32Z	2026-12-10T19:36:08Z
+## combined status / check runs
+      1 author-source-gate	completed	success
+      1 changelog-entry	completed	success
+      1 compute-digest	completed	success
+      1 cut	completed	skipped
+      2 guarded-rm-windows	completed	success
+      1 guide-kit-drift	completed	success
+      2 integration-contract-macos (DS-pilot-strategy)	completed	success
+      2 integration-contract-macos (DS-strategy)	completed	success
+      2 integration-contract-ubuntu (DS-pilot-strategy)	completed	success
+      1 integration-contract-ubuntu (DS-strategy)	completed	success
+      1 issue-1030-windows	completed	success
+      1 next-rc	completed	success
+      1 platform-compat	completed	success
+      1 release-merge-back	completed	success
+      2 release-receipt	completed	success
+      1 release-run	completed	success
+      1 release-sync	completed	success
+      1 shellcheck	completed	success
+      1 upgrade-from-release (macos-latest, latest)	completed	success
+      1 upgrade-from-release (macos-latest, v0.36.3)	completed	success
+      1 upgrade-from-release (ubuntu-latest, latest)	completed	success
+      1 upgrade-from-release (ubuntu-latest, v0.36.3)	completed	success
+      1 upgrade-test	completed	success
+      1 validate	completed	success
+      1 windows-session-guard	completed	success

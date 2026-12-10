@@ -1,0 +1,3 @@
+r1-after-rollback governance copy: rc=0 size=12490 sections=18 week-line=W50 FATAL=0 stderr-lines=0
+r1-after-rollback template copy: rc=0 size=12510 sections=18 week-line=W50 FATAL=0 stderr-lines=0
+boundary-guard: BLOCKED: service-manager call attempted inside fixture (record: $SCRATCH/r1/.iwe-redteam-service-bin.Tc1J09b9/blocked-calls)

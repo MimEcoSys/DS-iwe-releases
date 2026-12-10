@@ -1,0 +1,6 @@
+## known-bad control: rc.1 update.sh under the rc.2 test
+test-wp529-f270-rollback-cleanup.sh rc=1 | FAILED: 2 check(s)
+  FAIL: queued set: FOUND=scripts/a.sh setup/lib/updater-lib.sh
+  FAIL: updater library queued: an interrupted rollback could not restart
+FAILED: 2 check(s)
+0
