@@ -414,7 +414,7 @@ Template: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/FMT-exocortex-template
 Checking prerequisites...
   ✓ Git: $HOME/.iwe-runtime/bin/git
   ✗ Git identity: не задана (имя и почта для коммитов)
-    Install: git config --global user.name "Your Name" && git config --global user.email "you@example.com"
+    Install: git config --global user.name "Your Name" && git config --global user.email "<email>"
   ✓ jq: /run/current-system/sw/bin/jq
   ✓ GitHub CLI: $TMP/tmp.KEMEpeI0hP/tmp.CTpFpEVYhY/fake-bin/gh
   ✓ Node.js: /run/current-system/sw/bin/node
