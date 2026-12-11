@@ -187,7 +187,7 @@ user_name="$(id -un)"
     echo "#   u2 = 0.43.0 -> candidate (row 4)"
     echo "# Discarded: u1, u1n and the *-pristine/*-snapshot folders (copies of an install keep the absolute paths"
     echo "# of the original; the update of the copy u1n partly wrote into u1). Their logs were replaced by a1/n1."
-    for f in tools/run.sh tools/log.sh tools/gh-local-stand-in.sh tools/launchctl-stub.sh tools/make-stubs.sh tools/update-cycle.sh tools/fresh-cycle.sh tools/fake-agent/claude tools/finish-logs.sh probes/*.sh probes/*.py; do
+    for f in tools/run.sh tools/log.sh tools/gh-local-stand-in.sh tools/launchctl-stub.sh tools/make-stubs.sh tools/update-cycle.sh tools/fresh-cycle.sh tools/fake-agent/claude tools/finish-logs.sh tools/review-extras.sh probes/*.sh probes/*.py; do
         echo; echo "######## $f"; cat "$RT/$f"
     done
 } | sed -e "s#$RT#\$RT#g" -e "s#$real_home#\$HOME#g" > "$logs/line0-probes.txt"
@@ -198,12 +198,61 @@ user_name="$(id -un)"
     done
 } > "$logs/line0-stub-calls.txt"
 for f in "$logs"/*.txt; do
-    sed -i '' -e "s#$user_tmp#\$TMP#g" -e "s#/private$user_tmp#\$TMP#g" -e "s#$real_home#\$HOME#g" -e "s#$user_name#<user>#g" "$f"
+    sed -i '' -e "s#$user_tmp#\$TMP#g" -e "s#/private$user_tmp#\$TMP#g" -e "s#$real_home#\$HOME#g" -e "s#$user_name#<user>#g" -e "s#tester@example\\.invalid#<email>#g" "$f"
 done
 rm -f "$logs"/tmp-*.txt
 echo "logs: $(ls "$logs" | wc -l | tr -d ' ') files, $(du -sh "$logs" | cut -f1)"
 echo "local paths left in the logs: real home $(grep -l "$real_home" "$logs"/* 2>/dev/null | wc -l | tr -d ' ') files, user temp $(grep -l "$user_tmp" "$logs"/* 2>/dev/null | wc -l | tr -d ' ') files, user name $(grep -l "$(id -un)" "$logs"/* 2>/dev/null | wc -l | tr -d ' ') files"
 grep -l "$(id -un)" "$logs"/* 2>/dev/null | head
+
+######## tools/review-extras.sh
+#!/bin/bash
+# Extra evidence asked for by the independent review; run outside the sandbox (reads the mirror, runs the
+# sandboxed update once more). usage: review-extras.sh
+set -uo pipefail
+RT="$(cd "$(dirname "$0")/.." && pwd -P)"; logs="$(dirname "$RT")/logs"; M="$RT/mirror.git"; rc=v0.43.2-rc.1
+
+# 1. second update run on the clean-update install a1, repeated after the GitHub limit reset
+bash "$RT/probes/hashtree.sh" "$RT/cases/a1/home" > "$RT/cases/a1/tree-before-run2c.txt"
+EXTRA_ENV="IWE_UPDATE_CHANNEL=rc" TAIL=4 bash "$RT/tools/log.sh" line2-update-run2-repeat a1 "$RT" /bin/bash "$RT/probes/update-run.sh" "$RT/cases/a1/home/IWE" "$RT/probes" y
+bash "$RT/probes/hashtree.sh" "$RT/cases/a1/home" > "$RT/cases/a1/tree-after-run2c.txt"
+for c in a1:line2-tree-diff-run2-repeat:tree-before-run2c.txt:tree-after-run2c.txt n1:line2-nogit-tree-diff-run2:tree-before-run2.txt:tree-after-run2b.txt; do
+    IFS=: read -r case_name log before after <<< "$c"
+    {
+        echo "# files of the throwaway home of case $case_name compared before and after the second update run that"
+        echo "# reached GitHub (after the anonymous limit reset): $(wc -l < "$RT/cases/$case_name/$after" | tr -d ' ') entries; changed entries:"
+        diff "$RT/cases/$case_name/$before" "$RT/cases/$case_name/$after" | grep '^[<>]' | awk '{print $2}' | sort -u
+        echo "# end of the list"
+    } > "$logs/$log.txt"
+done
+
+# 2. what differs between releases in the files the notes speak about (read from the public mirror)
+{
+    echo "# read from a mirror clone of the public template repository"
+    echo "== programs behind finding Н7, v0.43.1 against $rc (empty = unchanged):"
+    for f in .claude/hooks/protocol-artifact-validate.sh scripts/validate-staged-artifacts.sh; do
+        echo "  $f: $(git -C "$M" diff --numstat v0.43.1 "$rc" -- "$f" | awk '{print "+"$1" -"$2}')"
+    done
+    echo "  scripts/day-open-scaffold.sh, lines «Mandatory check:** WP-7»: v0.43.1 $(git -C "$M" show v0.43.1:scripts/day-open-scaffold.sh | grep -c 'Mandatory check:\*\* WP-7'), candidate $(git -C "$M" show "$rc":scripts/day-open-scaffold.sh | grep -c 'Mandatory check:\*\* WP-7')"
+    echo "== step 1.3 of day-open-pipeline.sh (finding Н4): the comparison and the rewrite, per release"
+    for tag in v0.43.0 v0.43.1 "$rc"; do
+        echo "-- $tag:"; git -C "$M" show "$tag:scripts/day-open-pipeline.sh" | grep -n '_f_origin=\|diff -q <(printf\|printf .%s. "$_f_origin" >' | sed 's/^/    /'
+    done
+    echo "== params.yaml.example, v0.43.1 against $rc (finding Н3; the file is not in the candidate's update manifest: $(git -C "$M" show "$rc":update-manifest.json | grep -c '"params.yaml.example"') entries):"
+    git -C "$M" diff v0.43.1 "$rc" -- params.yaml.example | grep '^[+-]' | grep -v '^+++\|^---' | cut -c1-200 | sed 's/^/    /'
+    echo "== the candidate's test of issue #1707 (finding Н5): what it takes from extractor.sh"
+    t=$(git -C "$M" ls-tree -r --name-only "$rc" -- scripts/tests | grep 'issue_1707')
+    git -C "$M" show "$rc:$t" | grep -n 'eval "\$(sed' | sed 's/^/    /'
+    echo "   the script's own stand-in for timeout starts at: $(git -C "$M" show "$rc":roles/extractor/scripts/extractor.sh | grep -n '^if ! command -v timeout' | head -1)"
+} > "$logs/line0-release-diffs.txt"
+
+# 3. environment of the stand
+{
+    echo "macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion)); $(/bin/bash --version | head -1); $(/usr/bin/git --version); jq $(jq --version); python3 of the stand $("$RT/venv/bin/python3" -V 2>&1)"
+    echo "timeout(1) in /usr/bin or /bin: $(ls /usr/bin/timeout /bin/timeout 2>/dev/null | wc -l | tr -d ' '); flock in /usr/bin or /bin: $(ls /usr/bin/flock /bin/flock 2>/dev/null | wc -l | tr -d ' ')"
+    echo "real gh inside the sandbox: $(bash "$RT/tools/run.sh" ctl "$RT" /bin/sh -c '/opt/homebrew/bin/gh --version >/dev/null 2>&1 && echo RAN || echo denied')"
+} > "$logs/line0-environment.txt"
+cat "$logs/line0-environment.txt"; tail -3 "$logs/line2-update-run2-repeat.txt"; cat "$logs/line2-tree-diff-run2-repeat.txt" "$logs/line2-nogit-tree-diff-run2.txt"; sed -n '1,12p;18,40p' "$logs/line0-release-diffs.txt" | cut -c1-200
 
 ######## probes/control.sh
 #!/bin/bash
@@ -961,6 +1010,87 @@ for pattern in "$@"; do
     [ "$matched" = 1 ] || echo "NO FILE for pattern: $pattern"
 done
 echo "tests run: $total, failed: $failed"
+
+######## probes/review-fixes.sh
+#!/bin/bash
+# Probes added after the independent review of the marks (the reviewer found claims the logs did not show).
+# usage: review-fixes.sh <part> <workspace> [mirror]
+#   pipeline-steps  — rows 3: day-open-pipeline.sh --scaffold-only from a clean state of the two input files and
+#                     with no kept draft: which steps read origin/<branch>, and what the run leaves modified
+#   journals        — row 6: content of the three journals written earlier, and whether flock exists here
+#   inbox-more      — row 6: a request letter whose task line lacks only the term; a session closed on a work
+#                     product whose mailbox holds a request letter
+part="$1"; ws="$2"; m="${3:-}"
+[ -f "$HOME/.zshenv" ] && . "$HOME/.zshenv" 2>/dev/null
+cd "$ws" || exit 9
+D="$ws/${IWE_GOVERNANCE_REPO:-DS-strategy}"; today=$(date +%Y-%m-%d)
+show() { sed "s#$ws#<WS>#g; s#$HOME#<HOME>#g"; }
+
+case "$part" in
+pipeline-steps)
+    echo "installed: $(grep -m1 '"version"' "$IWE_TEMPLATE/update-manifest.json" | tr -d ' ,'); strategy repo branch: $(git -C "$D" branch --show-current); origin/HEAD -> $(git -C "$D" symbolic-ref refs/remotes/origin/HEAD 2>&1 | head -1)"
+    git -C "$D" checkout -q -- current/priorities.yaml docs/WP-REGISTRY.md 2>&1 | head -2
+    rm -rf "$ws/.tmp/day-open-scaffold"; rm -f "$D/current/DayPlan $today.md"
+    echo "before the run: the two input files against HEAD: $(git -C "$D" status --short -- current/priorities.yaml docs/WP-REGISTRY.md | wc -l | tr -d ' ') modified; against origin: $(git -C "$D" diff --stat "origin/$(git -C "$D" branch --show-current)" -- current/priorities.yaml docs/WP-REGISTRY.md | wc -l | tr -d ' ') lines of difference"
+    echo "\$ day-open-pipeline.sh --scaffold-only"
+    bash "$IWE_SCRIPTS/day-open-pipeline.sh" --scaffold-only > "$TMPDIR/pipeline.out" 2>&1; echo "rc=$? (10 = skeleton kept as a draft, by design)"
+    if ! grep -q '^=== 3. Scaffold' "$TMPDIR/pipeline.out"; then
+        echo "the run stopped in the pre-flight (the day before was not closed on this install); its words:"
+        sed -n '/^=== 1. Pre-flight/,$p' "$TMPDIR/pipeline.out" | head -8 | cut -c1-260 | show | sed 's/^/    /'
+        echo "\$ day-open-pipeline.sh --scaffold-only --force   (the flag skips the guards about yesterday, nothing else)"
+        bash "$IWE_SCRIPTS/day-open-pipeline.sh" --scaffold-only --force > "$TMPDIR/pipeline.out" 2>&1; echo "rc=$?"
+    fi
+    grep -n '^=== \|origin/\|skipp\|refreshed\|already fresh\|Week Close guard\|FATAL\|week-label\|No such file' "$TMPDIR/pipeline.out" | cut -c1-220 | show
+    echo "after the run, git status of the two input files:"; git -C "$D" status --short -- current/priorities.yaml docs/WP-REGISTRY.md | sed 's/^/    /'
+    for f in current/priorities.yaml docs/WP-REGISTRY.md; do
+        [ -f "$D/$f" ] && echo "    $f: last byte is a newline: $(tail -c1 "$D/$f" | od -An -c | grep -c '\\n'); diff against HEAD: $(git -C "$D" diff --numstat -- "$f" | awk '{print "+"$1" -"$2}')"
+    done
+    echo "second run (files now as the first run left them):"
+    rm -rf "$ws/.tmp/day-open-scaffold"
+    bash "$IWE_SCRIPTS/day-open-pipeline.sh" --scaffold-only --force 2>&1 | grep 'refreshed\|already fresh\|skipped (origin' | cut -c1-160
+    ;;
+journals)
+    echo "flock on PATH: $(command -v flock || echo none); macOS $(sw_vers -productVersion); bash $(bash -c 'echo $BASH_VERSION')"
+    for f in $(find "$D/machine/ledger" -name '*.yaml' | sort); do
+        echo "== ${f#$D/}: events (lines «- ts:»): $(grep -c '^- ts:' "$f"); kinds: $(grep '^  kind:' "$f" | awk '{print $2}' | tr '\n' ' ')"
+        sed 's/^/    /' "$f"
+    done
+    echo "files next to the journals (all): $(find "$D/machine/ledger" -type f | sed "s#$D/##" | tr '\n' ' ')"
+    echo "ledger-append.sh of the strategy repo against the template's two copies: scripts/ $(cmp -s "$D/scripts/ledger-append.sh" "$IWE_TEMPLATE/scripts/ledger-append.sh" && echo same || echo different), seed/strategy/scripts/ $(cmp -s "$D/scripts/ledger-append.sh" "$IWE_TEMPLATE/seed/strategy/scripts/ledger-append.sh" && echo same || echo different)"
+    ;;
+inbox-more)
+    inbox() { bash "$IWE_SCRIPTS/wp-inbox.sh" "$@"; }
+    run() { echo "\$ $*" | cut -c1-250 | show; "$@" 2>&1 | cut -c1-320 | show; echo "  rc=${PIPESTATUS[0]}"; }
+    mkdir -p "$D/inbox/WP-11"
+    printf -- '---\nwp: 11\ntitle: "Реставрация книг"\nstatus: in_progress\ncreated: %s\npriority: P3\nbudget: 2h\n---\n# WP-11: Реставрация книг\n\n## Осталось\n- [ ] выбрать мастера\n' "$today" > "$D/inbox/WP-11/WP-11.md"
+    git -C "$D" add inbox/WP-11 && git -C "$D" commit -q -m "WP-11: card" && git -C "$D" push -q 2>&1 | tail -1
+    run inbox add --to WP-11 --from "сессия РП-9" --pointer "docs/ask2.md" --summary "нужен список книг на реставрацию" --ask "Пришлите список книг на реставрацию"
+    echo "--- a task line with an executor but WITHOUT a term or a condition: the mark must be refused"
+    printf -- '- [ ] И-1: прислать список книг на реставрацию; исполнитель: пилот\n' >> "$D/inbox/WP-11/WP-11.md"
+    run inbox mark --wp WP-11 --id 1 --by "session=probe-2; consent=$today «берём»; place=Осталось; outcome=accepted"
+    echo "--- a task line with a term but WITHOUT an executor: the mark must be refused"
+    python3 - "$D/inbox/WP-11/WP-11.md" <<'PY'
+import sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+p.write_text(t.replace("; исполнитель: пилот\n", "; срок: 2026-12-20\n"), encoding="utf-8")
+PY
+    run inbox mark --wp WP-11 --id 1 --by "session=probe-2; consent=$today «берём»; place=Осталось; outcome=accepted"
+    echo "  entry state: $(grep -m1 '^## И-1 ' "$D/inbox/WP-11/INBOX.md" | cut -c1-100)"
+    git -C "$D" add inbox/WP-11 && git -C "$D" commit -q -m "WP-11: request letter" && git -C "$D" push -q 2>&1 | tail -1
+    echo "--- a session on this work product (mailbox: one request letter, «новое»): open, journal saved, close"
+    bash "$IWE_SCRIPTS/session-guard.sh" open --wp WP-11 --task "выбор мастера" --slug restore --agent claude-code 2>&1 | tail -2 | show; echo "open rc=${PIPESTATUS[0]}"
+    orz=$(ls "$D"/sessions/*/"$today"-restore.md 2>/dev/null | head -1)
+    python3 - "$orz" <<'PY'
+import re, sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+p.write_text(re.sub(r"(## Главный инсайт[^\n]*\n)", r"\1\nмастер выбран; письмо-просьба в ящике РП не разобрано\n", t, count=1), encoding="utf-8")
+PY
+    git -C "$D" add "${orz#$D/}" && git -C "$D" commit -q -m "session: restore" 2>&1 | tail -3
+    bash "$IWE_SCRIPTS/session-guard.sh" close --wp WP-11 --slug restore --agent claude-code 2>&1 | tail -6 | cut -c1-260 | show; echo "close rc=${PIPESTATUS[0]}"
+    echo "after the close: card in inbox: $(test -f "$D/inbox/WP-11/WP-11.md" && echo yes || echo NO), $(grep -m1 '^status:' "$D/inbox/WP-11/WP-11.md"); «новое» entries: $(inbox count --wp WP-11 2>&1 | tail -1)"
+    run bash "$IWE_SCRIPTS/archive-done-wp.sh" 11 "$ws"
+    ;;
+esac
 
 ######## probes/scaffold-peek.sh
 #!/bin/bash

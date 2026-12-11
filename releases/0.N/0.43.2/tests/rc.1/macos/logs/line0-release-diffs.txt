@@ -1,0 +1,36 @@
+# read from a mirror clone of the public template repository
+== programs behind finding Н7, v0.43.1 against v0.43.2-rc.1 (empty = unchanged):
+  .claude/hooks/protocol-artifact-validate.sh: 
+  scripts/validate-staged-artifacts.sh: 
+  scripts/day-open-scaffold.sh, lines «Mandatory check:** WP-7»: v0.43.1 1, candidate 1
+== step 1.3 of day-open-pipeline.sh (finding Н4): the comparison and the rewrite, per release
+-- v0.43.0:
+    1556:  _f_origin=$(cd "$DS_STRATEGY" && git show "origin/main:$_f_rel" 2>/dev/null || true)
+    1559:  elif diff -q <(printf '%s' "$_f_origin") "$_f_abs" >/dev/null 2>&1; then
+    1562:    printf '%s' "$_f_origin" > "$_f_abs"
+-- v0.43.1:
+    1556:  _f_origin=$(cd "$DS_STRATEGY" && git show "origin/main:$_f_rel" 2>/dev/null || true)
+    1559:  elif diff -q <(printf '%s' "$_f_origin") "$_f_abs" >/dev/null 2>&1; then
+    1562:    printf '%s' "$_f_origin" > "$_f_abs"
+-- v0.43.2-rc.1:
+    1578:  _f_origin=$(cd "$DS_STRATEGY" && git show "origin/${GOV_BRANCH}:$_f_rel" 2>/dev/null || true)
+    1581:  elif diff -q <(printf '%s' "$_f_origin") "$_f_abs" >/dev/null 2>&1; then
+    1584:    printf '%s' "$_f_origin" > "$_f_abs"
+== params.yaml.example, v0.43.1 against v0.43.2-rc.1 (finding Н3; the file is not in the candidate's update manifest: 0 entries):
+    +# === Экстрактор: модели фоновых сценариев (issue #1746) ===
+    +
+    +# Алиас модели для сценариев roles/extractor/scripts/extractor.sh. По умолчанию
+    +# ключей нет: Экстрактор берёт модель Claude Code по умолчанию, как раньше.
+    +# Порядок: ключ сценария > scheduler_model_extractor > модель CLI по умолчанию.
+    +# Ключи сценариев: scheduler_model_inbox_check, scheduler_model_git_diff_feed,
+    +# scheduler_model_session_close_feed, scheduler_model_knowledge_audit (audit),
+    +# scheduler_model_session_close, scheduler_model_on_demand.
+    +# --model, уже заданный в AI_CLI_EXTRA_FLAGS / IWE_EXTRACTOR_INBOX_AI_FLAGS, важнее.
+    +# Пустое значение — ошибка конфигурации, сценарий не запускается.
+    +# scheduler_model_extractor: claude-sonnet-4-6
+    +# scheduler_model_inbox_check: claude-haiku-4-5-20251001
+    +
+== the candidate's test of issue #1707 (finding Н5): what it takes from extractor.sh
+    31:eval "$(sed -n '/^ai_cli_is_claude()/,/^}/p' "$EXTRACTOR")"
+    32:eval "$(sed -n '/^load_claude_subscription_token()/,/^}/p' "$EXTRACTOR")"
+   the script's own stand-in for timeout starts at: 121:if ! command -v timeout >/dev/null 2>&1; then

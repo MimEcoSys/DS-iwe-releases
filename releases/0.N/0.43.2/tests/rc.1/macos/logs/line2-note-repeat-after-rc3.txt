@@ -1,0 +1,11 @@
+# Note of the tester, 11.12.2026. A repeat of the second update run on the install a1 was made on 11.12 to
+# re-check it after the GitHub limit reset. By then the rc channel already served v0.43.2-rc.3 (snapshot
+# 696941f2d576; the release v0.43.2 stands on the same commit), so that run applied rc.3 (4 files) and is NOT
+# evidence about rc.1; its log is not kept. Since that moment the install a1 is on rc.3.
+# Evidence about rc.1 for the second run of a1 is the run of 10.12 (line2-update-run2): channel line
+# «кандидат v0.43.2-rc.1 (снимок 042e5fcde104)», «Всё актуально. Обновлений нет. (946 файлов проверено)»;
+# in it only the freshness check of the candidate (releases/latest) got 403 from the exhausted anonymous limit:
+# «⚠ Актуальность кандидата проверить не удалось». The same holds for line3-master-update-update-run2.
+# The second run of the install without git (n1) was repeated on 10.12 after the limit reset, still on rc.1.
+# All probes of 11.12 (line3-*-pipeline-steps, line6-journals-content, line6-inbox-request-more) ran on installs
+# that were still on rc.1 (m1, c1, and a1 before the repeat).

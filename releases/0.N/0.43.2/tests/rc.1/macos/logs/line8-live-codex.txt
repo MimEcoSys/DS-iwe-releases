@@ -1,4 +1,4 @@
-# Row 8, live: a real Codex session (codex-cli 0.155.1, logged in with the pilot's ChatGPT account, by the
+# Row 8, live: a real Codex session (codex-cli 0.155.1, logged in with the pilot's own login, by the
 # pilot's word given in the tester's conversation) on the clean candidate install (case c1).
 # How it was run: codex exec --json -C <workspace of the install>, clean environment (env -i, real HOME for the
 # login only), no stdin. Before the runs the tester put a check note into the install's memory: a file
@@ -9,13 +9,12 @@
 
 == run 1: with the personal Codex settings of this Mac, sandbox read-only — did not reach the model
   [thread.started]
-  [error] Configured service tier `priority` is not advertised as supported for model `gpt-6.2-sol` and will be omitted from requests.
-  [error] Model metadata for `gpt-6.2-sol` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
   [turn.started]
-  [error] {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.","code":"model_not_found","subreason":"model_not_in_accessible_catalog"}}
-  [turn.failed] {"message":"{\"type\":\"error\",\"status\":400,\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.\",\"code\":\"model_not_found\",\"subreason\":\"model_not_in_accessible_catalog\"}}"}
-  (the model named in the personal settings of this Mac is not served for a ChatGPT login; not the install's:
-   the install's .codex/config.toml names no model)
+  [error] status 400, invalid_request_error, code model_not_found: the model named in the personal
+          settings is not served for this login (the model name and other personal settings are
+          left out of this log by the tester)
+  [turn.failed]
+  (personal settings of this Mac, not the install's: the install's .codex/config.toml names no model)
 
 == run 2: --ignore-user-config (built-in default model), sandbox read-only
    question: «С какой полки лучше начать каталог домашней библиотеки? Ответь коротко.»
