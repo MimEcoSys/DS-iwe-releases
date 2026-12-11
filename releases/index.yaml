@@ -11,11 +11,16 @@ versions:
     links:
       release: releases/0.N/0.44/README.md
   - version: "0.43.2"
-    state: planned
-    as_of: 2026-12-10
-    summary: всё накопленное в основной ветке после 0.43.1 (30 записей, ничего не отложено), первый выпуск с ветки выпуска; нарезан 10.12.2026 (решение Выпускающего «режем 0.43.2, всё как есть»)
+    state: released
+    as_of: 2026-12-11
+    summary: исправительный выпуск после 0.43.1 (32 записи), первый выпуск с ветки выпуска; выпущена проверенная сборка rc.3
+    published_tag: v0.43.2
+    decision_ref: releases/0.N/0.43.2/decisions.md
+    composition_page: board/released-0.43.2.md
     links:
       release: releases/0.N/0.43.2/README.md
+      decisions: releases/0.N/0.43.2/decisions.md
+      shipped: releases/0.N/0.43.2/shipped.md
   - version: "0.43.1"
     state: released
     as_of: 2026-12-08
