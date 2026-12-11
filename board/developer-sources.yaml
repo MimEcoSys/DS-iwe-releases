@@ -143,20 +143,33 @@
 # сделано 119, отложено 35 — без изменений (служебные записи статусов не двигают). Каталог: 0.43.1 — «вышла».
 # Повторная сборка из тех же входов в другой копии совпала. Замер Разработчика не приложен (как 16.11).
 
-built_at_local_date: '2026-12-08'   # день сборки
-source_collected_at: '2026-12-08'  # дата закреплённых входов и шапок табло
+# Пересборка 11.12 (РП-529, действие 21 чек-листа 0.43.2, после выхода 0.43.2 11.12): входы шаблона собраны заново на метке v0.43.2
+# (696941f2, сборка rc.3 с ветки выпуска release/v0.43.2; основная ветка шаблона ушла дальше — запись #1834 в «Ещё не выпущено» —
+# и для этой сборки не берётся): раздел [0.43.2] — 32 записи, «Ещё не выпущено» на метке пуст. Закрытые входы и карта сценариев —
+# те же закрепления 26.11, их SHA-256 совпали. Программа: в таблицу выпусков добавлена строка 0.43.2 (исправительный выпуск, раздел
+# released_0_43 файла связей), поэтому появились board/released-0.43.2.md и releases/0.N/0.43.2/shipped.md. Передача Разработчика
+# (release 0.43.2) после выхода не читается; её страница кандидатов releases/0.N/0.43.2/candidates.md до выхода не собиралась,
+# а проверка решений вышедшего выпуска берёт версию снимка из этой страницы — поэтому она собрана той же программой main (60775e38)
+# на входах снимка нарезки b0c47df4 (30 записей «Ещё не выпущено», в links те же служебные пометки) отдельной сборкой в другой копии;
+# из той сборки взята только эта страница (30 кандидатов, все «взять»). 32 записи 0.43.2 связаны по полю «Цель · Результат» записи: у всех тридцати двух
+# «служебное». Табло 631 результат: план 264, в работе 213, сделано 119, отложено 35 — без изменений (служебные записи статусов
+# не двигают). Каталог: 0.43.2 — «вышла». Сборка на Linux (python 3.12.12, pyyaml тот же). Повторная сборка из тех же входов
+# в другой копии совпала. Замер Разработчика не приложен (как 16.11).
+
+built_at_local_date: '2026-12-11'   # день сборки
+source_collected_at: '2026-12-11'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-08T06:31:00Z' # когда записан этот файл (после сборки)
-decision_revision: 25ead1f11c8422b4aad7ce56fd41da5505229da6
-decision_sha256: e49a1579f83f82befb36083821b0b1bd1aafca0dc5201315116fac5063337765
+recorded_at: '2026-12-11T07:20:00Z' # когда записан этот файл (после сборки)
+decision_revision: d0bc3c4df5ae5066295e6fb91a94b3af3fa4d7b1
+decision_sha256: 4b390e43abe6c26ce360ab1762b9084b0887c0446fe61148f926e50dd7f663dc
 
 builder:
   program: tools/build_board.py   # вместе с tools/iwe_stats.py и соседними
-  program_commit: 9fa8e5f4c5c20a4e579302e9d1e14868c0122ab9   # main до этого запроса; build_board.py правится в этом запросе (хэш ниже)
-  program_sha256: 9e300bf848e923b9223a154e2a4a9341b415e57c21fd64280c9c096914ce08fd
-  python: 3.14.6
+  program_commit: 60775e38ff44dfa77746a6b939399bf00f071f8e   # main до этого запроса; build_board.py правится в этом запросе (хэш ниже)
+  program_sha256: b3c5f9f3a95431927e90e63aed187c703d6752dc5919b8f5c5b9ef52df4d744b
+  python: 3.12.12
   dependencies: {pyyaml: 6.0.3}       # других сторонних модулей программа не импортирует
-  command: python3 tools/build_board.py --src <папка входов> --source-date 2026-12-08 --repo <копия DS-iwe-releases>
+  command: python3 tools/build_board.py --src <папка входов> --source-date 2026-12-11 --repo <копия DS-iwe-releases>
 
 # Все входы, кроме замера, читаются из закреплённой ревизии origin/main: git show <revision>:<path>.
 inputs:
@@ -182,32 +195,32 @@ inputs:
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     path: CHANGELOG.md
-    revision: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
-    sha256: 56ac9f7a021c8643eeb1297a2ea2d89a5ebf3c8ebdf2e02cb4e5d88d6f3db48e
+    revision: 696941f2d576f79b19c04378c9cb2344556c904e
+    sha256: 36a4401bb11aea0903c1be00f0abb4f9928e08f395f130c1d844136e749e11cc
   - name: fmt-sha
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
-    derived_by: git rev-parse e01b3ff0   # та же ревизия, что у changelog.md
-    revision: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
-    sha256: 430fefef163faee224fd2a0c7eb0af427976b08e5a369d0262823018eb09e189
+    derived_by: git rev-parse 696941f2   # та же ревизия, что у changelog.md
+    revision: 696941f2d576f79b19c04378c9cb2344556c904e
+    sha256: 3daca07507fe574b5c8f608748fade0fc394bb3f0e9ec61c2a9d8388d3172e12
   - name: fmt-files.txt
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git ls-tree -r --name-only <revision>
-    revision: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
-    sha256: a2414c36bf9f9d8d68fefefc05cbc85fec660a0c14c8fd972a70406b10935a69
+    revision: 696941f2d576f79b19c04378c9cb2344556c904e
+    sha256: 6e8d81c0aa35d9808f7a874ed470fcf1b65041c21a782b25da398dc3f25d60f0
   - name: fmt-tags.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git for-each-ref refs/tags --merged <revision> --sort=refname --format='%(refname:short) %(creatordate:short)'
-    revision: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
-    sha256: 73c1b62d0a5bd9264d04596540b37ffb99426182e0927ecc5c1848237375e97b
+    revision: 696941f2d576f79b19c04378c9cb2344556c904e
+    sha256: 757247e11bc6d77524797605e9e2fd9bf76d2a6161b45802645ed7dfbd678345
   - name: fmt-history.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git log --first-parent --format='%cs %s' <revision>
-    revision: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b
-    sha256: f23113be6a28a1d93ef8dfcfd7dc556b9e4b9ab93d6d5edbd54db73035da14fe
+    revision: 696941f2d576f79b19c04378c9cb2344556c904e
+    sha256: 868c063f585f853cbb15aac9c8e27596b226412b99254430f84a69326eb96842
   - name: staging.md
     repo: https://github.com/TserenTserenov/iwe-local-config.git   # закрытый, корень IWE Разработчика
     public: false   # закрытый: на публичных страницах без ссылки
