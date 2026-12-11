@@ -1,0 +1,400 @@
+=== [110] test_issue_541_workspace_base.sh ===
+=== case 1: modern layout, template copy without local edits ===
+  ✅ PASS: 1 update.sh --yes exits 0
+  ✅ PASS: 1 no .update-incomplete is left
+  ✅ PASS: 1 the template copy is upstream's CLAUDE.md byte for byte
+  ✅ PASS: 1 no merge base is written into the template repo
+  ✅ PASS: 1 the run names the reason it took upstream as is
+  ✅ PASS: 1 the workspace copy is merged: upstream change plus the pilot line, nothing else
+  ✅ PASS: 1 the pilot line in section 9 survives
+  ✅ PASS: 1 the workspace base advances to the substituted upstream copy
+=== case 2: an install stuck by the refusal heals on the next run ===
+  ✅ PASS: 2 stuck run: exit 49
+  ✅ PASS: 2 stuck run: marker left behind
+  ✅ PASS: 2 stuck run: the installed manifest is already the new one
+  ✅ PASS: 2 stuck run: the template copy is still the old one
+  ✅ PASS: 2 stuck state: the workspace copy was not touched
+  ✅ PASS: 2 next run: exit 0
+  ✅ PASS: 2 next run: the marker is removed
+  ✅ PASS: 2 next run: the run reports the removed marker
+  ✅ PASS: 2 next run: the template copy is upstream's CLAUDE.md
+  ✅ PASS: 2 next run: no merge base in the template repo
+  ✅ PASS: 2 next run: the workspace copy is merged with the pilot line kept
+  ✅ PASS: 2 rerun: exit 0
+  ✅ PASS: 2 rerun: reports that nothing is left to update
+  ✅ PASS: 2 rerun: no file in the workspace changes
+  ✅ PASS: 2 rerun: no marker
+=== case 3: edited template copy without a base in the template repo ===
+  ✅ PASS: 3 exit 49
+  ✅ PASS: 3 the edited template copy is untouched
+  ✅ PASS: 3 no base is invented in the template repo
+  ✅ PASS: 3 the marker stays
+  ✅ PASS: 3 the refusal is reported
+  ✅ PASS: 3 upstream is not taken as is
+=== case 4: no merge base anywhere ===
+  ✅ PASS: 4 exit 49
+  ✅ PASS: 4 the template copy is untouched
+  ✅ PASS: 4 no base is invented in the template repo
+  ✅ PASS: 4 no base is invented in the workspace
+  ✅ PASS: 4 the workspace copy is untouched
+  ✅ PASS: 4 the marker stays
+  ✅ PASS: 4 the refusal is reported
+  ✅ PASS: 4 upstream is not taken as is
+=== case 5: old layout, base in the template repo ===
+  ✅ PASS: 5 exit 0
+  ✅ PASS: 5 the unedited template copy is replaced without a merge
+  ✅ PASS: 5 the new shortcut is not used when a template base exists
+  ✅ PASS: 5 the template copy is upstream's CLAUDE.md
+  ✅ PASS: 5 the template base advances to upstream
+  ✅ PASS: 5 the workspace copy is merged with the pilot line kept
+  ✅ PASS: 5 no marker
+=== case 6: the pilot edited a line upstream also changed ===
+  ✅ PASS: 6 exit 49
+  ✅ PASS: 6 conflict markers in the workspace copy
+  ✅ PASS: 6 the pilot's version of the line is kept inside the conflict
+  ✅ PASS: 6 upstream's version of the line is offered inside the conflict
+  ✅ PASS: 6 the workspace base does not advance past an unresolved conflict
+  ✅ PASS: 6 the marker stays
+  ✅ PASS: 6 no merge base in the template repo
+=== case 7: author_mode, unpromoted edit of the template copy ===
+  ✅ PASS: 7 exit 0
+  ✅ PASS: 7 the author guard reports the skip
+  ✅ PASS: 7 the shortcut does not run
+  ✅ PASS: 7 the template copy with the author's edit is untouched
+  ✅ PASS: 7 no merge base in the template repo
+=== case 8: the refusal must not arm the shortcut for an edited template copy ===
+  ✅ PASS: 8 run 1: exit 49
+  ✅ PASS: 8 run 1: the edited template copy is untouched
+  ✅ PASS: 8 run 1: the refusal says the copy looks edited by hand
+  ✅ PASS: 8 run 2: exit 49 again
+  ✅ PASS: 8 run 2: the edited template copy is still untouched
+  ✅ PASS: 8 run 2: the edit is still in the template copy
+  ✅ PASS: 8 run 2: the edit is still in the workspace copy
+  ✅ PASS: 8 run 2: upstream is not taken as is
+  ✅ PASS: 8 run 2: no merge base in the template repo
+=== case 9: the second update on a healed install ===
+  ✅ PASS: 9 first update: exit 0
+  ✅ PASS: 9 first update: the shortcut ran
+  ✅ PASS: 9 the copy is no longer the committed one
+  ✅ PASS: 9 second update: exit 0
+  ✅ PASS: 9 second update: no marker
+  ✅ PASS: 9 second update: the shortcut ran, not the refusal
+  ✅ PASS: 9 second update: the template copy is upstream's v3
+  ✅ PASS: 9 second update: the workspace copy is merged with the pilot line kept
+=== case 10: a broken git must not empty the workspace copy ===
+  ✅ PASS: 10 broken git: exit 49
+  ✅ PASS: 10 broken git: the workspace copy is byte for byte what it was
+  ✅ PASS: 10 broken git: the workspace copy is not empty
+  ✅ PASS: 10 broken git: the workspace base does not advance
+  ✅ PASS: 10 broken git: the failure is reported as a git failure
+  ✅ PASS: 10 broken git: the summary points at git
+  ✅ PASS: 10 broken git: the marker stays
+  ✅ PASS: 10 git repaired: exit 0
+  ✅ PASS: 10 git repaired: the marker is removed
+  ✅ PASS: 10 git repaired: the workspace copy is merged with the pilot line kept
+=== case 11: a broken git must not empty the template copy either (old layout) ===
+  ✅ PASS: 11 broken git: exit 49
+  ✅ PASS: 11 broken git: the unedited template copy is upstream's, no git needed
+  ✅ PASS: 11 broken git: the template copy is not empty
+  ✅ PASS: 11 broken git: the template base follows the replaced copy
+  ✅ PASS: 11 broken git: the marker stays
+  ✅ PASS: 11 broken git: the failure is reported as a git failure
+=== case 12: an empty template copy equal to an empty base is not unedited ===
+  ✅ PASS: 12 exit 49
+  ✅ PASS: 12 the shortcut does not run
+  ✅ PASS: 12 the workspace copy is untouched
+=== case 13: the heal run ends in a workspace conflict, the pilot resolves it, the next release changes CLAUDE.md again ===
+  ✅ PASS: 13 run 1: exit 49 (the workspace conflict)
+  ✅ PASS: 13 run 1: the shortcut ran
+  ✅ PASS: 13 run 1: the template copy took upstream's v2
+  ✅ PASS: 13 run 1: conflict markers in the workspace copy
+  ✅ PASS: 13 run 1: the delivered copy is on record
+  ✅ PASS: 13 run 2: the shortcut ran, not the refusal
+  ✅ PASS: 13 run 2: no refusal
+  ✅ PASS: 13 run 2: the template copy is upstream's v3
+  ✅ PASS: 13 run 2: exit 49 (a real conflict to resolve, not a refusal)
+  ✅ PASS: 13 run 2: conflict markers in the workspace copy
+  ✅ PASS: 13 run 3: exit 0
+  ✅ PASS: 13 run 3: no marker
+  ✅ PASS: 13 run 3: the workspace copy is the resolved one
+  ✅ PASS: 13 run 3: the workspace base advanced to v3
+  ✅ PASS: 13 run 4: exit 0
+  ✅ PASS: 13 run 4: nothing changed
+=== case 14: the record never vouches for a template copy edited after update.sh wrote it ===
+  ✅ PASS: 14 run 1: exit 49 (the workspace conflict)
+  ✅ PASS: 14 run 1: the delivered copy is on record
+  ✅ PASS: 14 run 2: exit 49
+  ✅ PASS: 14 run 2: the refusal, not the shortcut
+  ✅ PASS: 14 run 2: upstream is not taken as is
+  ✅ PASS: 14 run 2: the edited template copy is untouched
+  ✅ PASS: 14 run 2: the edit is still there
+=== case 15: a run that replaced the copy but stopped before the manifest was replaced, then the next release ===
+  ✅ PASS: 15 run 1: exit 0
+  ✅ PASS: 15 run 1: the shortcut ran
+  ✅ PASS: 15 run 1: the delivered copy is on record
+  ✅ PASS: 15 run 2: exit 0
+  ✅ PASS: 15 run 2: the shortcut ran, not the refusal
+  ✅ PASS: 15 run 2: the template copy is upstream's v3
+  ✅ PASS: 15 run 2: the workspace copy is merged with the pilot line kept
+=== case 16: a failed copy stops the run, it is not reported as an update ===
+  ✅ PASS: 16 the run does not report success
+  ✅ PASS: 16 no false 'updated' line
+  ✅ PASS: 16 the workspace copy is untouched
+=== case 17: the proof for the copy in place survives a copy that fails ===
+  ✅ PASS: 17 run 1: exit 0
+  ✅ PASS: 17 run 2: the failed copy stops the run
+  ✅ PASS: 17 run 2: the copy in place is still v2
+  ✅ PASS: 17 run 2: the record vouches for the copy in place (v2)
+  ✅ PASS: 17 run 2: the record already holds the new file (v3)
+  ✅ PASS: 17 run 3: exit 0
+  ✅ PASS: 17 run 3: the shortcut ran, not the refusal
+  ✅ PASS: 17 run 3: the template copy is upstream's v3
+  ✅ PASS: 17 run 3: the workspace copy is merged with the pilot line kept
+=== case 18: several failed deliveries in a row do not lose the proof for the copy in place ===
+  ✅ PASS: 18 run 1: exit 0
+  ✅ PASS: 18 failed delivery 'three': the run stops
+  ✅ PASS: 18 failed delivery 'four': the run stops
+  ✅ PASS: 18 failed delivery 'five': the run stops
+  ✅ PASS: 18 failed delivery 'six': the run stops
+  ✅ PASS: 18 the copy in place is still v2
+  ✅ PASS: 18 retry: exit 0
+  ✅ PASS: 18 retry: the shortcut ran, not the refusal
+  ✅ PASS: 18 retry: the template copy is upstream's latest
+=== case 19: a FIFO standing where the record belongs does not hang the update ===
+  ✅ PASS: 19 run 1: finished in time
+  ✅ PASS: 19 run 1: exit 0
+  ✅ PASS: 19 run 1: the shortcut ran
+  ✅ PASS: 19 run 1: the template copy is upstream's v2
+  ✅ PASS: 19 run 1: a regular file stands where the FIFO was
+  ✅ PASS: 19 run 1: it holds the delivered copy
+=== case 20: a symlink in place of the record vouches for nothing ===
+  ✅ PASS: 20 exit 49 (the refusal)
+  ✅ PASS: 20 the refusal line is printed
+  ✅ PASS: 20 upstream is not taken as is
+  ✅ PASS: 20 the edited template copy is untouched
+  ✅ PASS: 20 the link was not rewritten
+=== case 21: a record far bigger than four hashes vouches for nothing ===
+  ✅ PASS: 21 exit 49 (the refusal)
+  ✅ PASS: 21 upstream is not taken as is
+  ✅ PASS: 21 the edited template copy is untouched
+=== case 22: a record with junk in it is ignored and rewritten clean ===
+  ✅ PASS: 22 exit 0
+  ✅ PASS: 22 the shortcut ran
+  ✅ PASS: 22 every line of the record is a sha256
+  ✅ PASS: 22 at most four lines
+  ✅ PASS: 22 the junk text is gone
+  ✅ PASS: 22 so is the earlier well-formed line (the whole record was ignored)
+  ✅ PASS: 22 the delivered copy is on record
+=== case 23: a directory standing at the record's path is left alone ===
+  ✅ PASS: 23 exit 0
+  ✅ PASS: 23 the shortcut ran
+  ✅ PASS: 23 the template copy is upstream's v2
+  ✅ PASS: 23 the directory is still there
+  ✅ PASS: 23 and nothing was moved into it
+=== case 24: hex lines of a wrong length are not carried, a well-formed foreign one is ===
+  ✅ PASS: 24 exit 0
+  ✅ PASS: 24 every line of the record is a sha256
+  ✅ PASS: 24 the short line is gone
+  ✅ PASS: 24 the well-formed earlier line is kept
+  ✅ PASS: 24 the delivered copy is on record
+=== case 25: a NUL byte in the record is not dropped on the way in ===
+  ✅ PASS: 25 exit 49 (the refusal)
+  ✅ PASS: 25 upstream is not taken as is
+  ✅ PASS: 25 the edited template copy is untouched
+=== case 26: a record saved with CRLF line ends is replaced by a clean one ===
+  ✅ PASS: 26 exit 0
+  ✅ PASS: 26 the shortcut ran
+  ✅ PASS: 26 every line of the record is a sha256
+  ✅ PASS: 26 the delivered copy is on record
+=== case 27: a failing filter in the record check means the record is not usable ===
+  ✅ PASS: 27 exit 49 (the refusal)
+  ✅ PASS: 27 upstream is not taken as is
+  ✅ PASS: 27 the edited template copy is untouched
+=== case 28: an edit committed in the clone is replaced by the release, the commit stays ===
+  ✅ PASS: 28 exit 0
+  ✅ PASS: 28 the shortcut ran
+  ✅ PASS: 28 the message tells the edit stays in the clone's history
+  ✅ PASS: 28 the template copy is upstream's v2
+  ✅ PASS: 28 the pilot's commit is untouched: HEAD still holds the edit
+=== case 29: an untouched template copy with install-time paths does not trip the install-path guard (#1493) ===
+  ✅ PASS: 29 exit 49 (the refusal, not the guard abort)
+  ✅ PASS: 29 the refusal is reported
+  ✅ PASS: 29 the template copy is untouched
+  ✅ PASS: 29 the install-path guard does not stop the update
+
+Result: 193 PASS, 0 FAIL
+--- [110] test_issue_541_workspace_base.sh: ok (82s)
+=== [111] test_issue_544_staged_precommit.sh ===
+git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/tmp.8RF81K6cdO/ws/.iwe-runtime/git-wrapper.jsonl
+PASS: слитная форма с невалидным WeekPlan заблокирована
+FAIL: блок с человекочитаемым разбором
+git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/tmp.8RF81K6cdO/ws/.iwe-runtime/git-wrapper.jsonl
+❌ test_issue_544_staged_precommit.sh: упал (0s)
+=== [112] test_issue_545_sessions_root.sh ===
+PASS: legacy: без MC-sessions — $GOV_REPO/sessions
+PASS: migrated: есть MC-sessions — он и есть корень
+PASS: explicit: IWE_SESSIONS_ROOT побеждает
+PASS: сломанный явный IWE_SESSIONS_ROOT → ошибка (не молчаливый откат)
+PASS: legacy: GOVERNANCE_REPO=MyStrategy без IWE_GOVERNANCE_REPO
+PASS: пустой root (нет IWE_ROOT/IWE_WORKSPACE) → ошибка
+PASS: scaffold: нет безусловного хардкода legacy-пути
+PASS: scaffold: читатели через iwe_sessions_dir
+PASS: scaffold: WARN не ссылается на несуществующий $GOV_REPO
+PASS: scaffold: плоская раскладка — запасной путь carry-over
+PASS: day-close: подключает lib/common.sh
+PASS: day-close: консолидация через iwe_sessions_dir
+PASS: day-close: пропуск называет фактический путь
+PASS: интеграция: сессия из MC-sessions попала в сводку
+PASS: интеграция: сломанный IWE_SESSIONS_ROOT → WARN виден
+PASS: интеграция: нет падения на unbound variable
+PASS: интеграция: fallback читает legacy-каталог custom-репо
+PASS: интеграция: WARN про сломанный override виден
+PASS: интеграция: scaffold находит carry-over в MC-sessions
+PASS: интеграция: scaffold работает без IWE_SCRIPTS (нет unbound variable)
+PASS: интеграция: carry-over находится и без IWE_SCRIPTS
+PASS: sessions readers resolve the writer's root contract (issue #545)
+--- [112] test_issue_545_sessions_root.sh: ok (2s)
+=== [113] test_issue_549_dryrun_redesign.sh ===
+PASS: чистая установка: write разрешён
+PASS: активная репетиция: write заблокирован
+PASS: активная репетиция: read-only разрешён
+PASS: helper: завершение без token отклонено
+PASS: helper: неверный token отклонён
+PASS: helper: после отказов state остался active
+PASS: helper: завершение с верным token
+PASS: helper: sentinel снят после completed
+PASS: после completed: write разрешён
+PASS: helper: повторное завершение идемпотентно
+PASS: sentinel+completed: самолечение, write разрешён
+PASS: sentinel+completed: stale sentinel снят
+PASS: нет sentinel+active+живой владелец: блок
+PASS: блок называет команду восстановления с gate_id
+PASS: мёртвый pid + живой pgid: блок (дерево живо)
+PASS: доказуемое сиротство: sweep, write разрешён
+PASS: sweep записал reason=orphan-sweep
+PASS: legacy owner-token: вечный блок
+PASS: два active-state: corruption блок
+PASS: битый state без sentinel: fail-closed
+PASS: filename/gate_id mismatch: corruption блок
+PASS: sentinel-симлинк: fail-closed
+PASS: Stop-hook: fallback завершил свою репетицию
+PASS: Stop-hook: чужую репетицию не тронул
+PASS: helper: --trusted-stop отклонён (флаг упразднён)
+PASS: после --trusted-stop state остался active
+PASS: override без маркера: гейт на production-путях
+PASS: override с маркером: гейт видит тестовую репетицию
+PASS: begin: репетиция создана
+PASS: begin: gate_id и token выданы
+PASS: begin: в state нет token-preimage
+PASS: begin: вторая активная репетиция отклонена
+PASS: begin: write под репетицией заблокирован
+PASS: end-to-end: завершение с token
+PASS: end-to-end: после цикла write разрешён
+SKIP 17: шаблон лежит под $TMP и скрылся бы под личным tmpfs
+PASS: begin: отказ при существующем sentinel
+PASS: begin: после отказа не осталось state-файлов
+PASS: dry-run state machine — locked exclusive begin, capability completion, provable orphan sweep, locked self-heal (issue #549 stage 2)
+--- [113] test_issue_549_dryrun_redesign.sh: ok (2s)
+=== [114] test_issue_555_claude_silent_loss.sh ===
+--- pilot line silently dropped by the merge (no conflict markers) ---
+  ✅ PASS: lossy merge detected: count=1, warning names the exact pilot line
+--- clean merge that genuinely preserved the pilot line ---
+  ✅ PASS: genuinely clean merge reports zero loss and stays silent
+--- pilot never customized the file (before == base) — nothing to lose ---
+  ✅ PASS: no pilot customization → nothing flagged even though merged differs from base
+issue-555 CLAUDE.md silent-loss guard: 3 checks passed
+--- [114] test_issue_555_claude_silent_loss.sh: ok (1s)
+=== [115] test_issue_557_zsh_special_vars.sh ===
+  ✅ PASS: guard avoids zsh special parameter names (path/status/…)
+  SKIP: zsh not installed — behavioral leg not run (static check done)
+--- [115] test_issue_557_zsh_special_vars.sh: ok (0s)
+=== [116] test_issue_581_calendar_single_source.sh ===
+PASS: scaffold: нет mcp__ext-google-calendar
+PASS: seed scaffold: нет mcp__ext-google-calendar
+PASS: SKILL 4c: коннектор первичен
+PASS: SKILL 4c: регистр имени коннектора оговорён
+PASS: SKILL 4c: скрипт — фоллбэк
+PASS: details 4c: скрипт помечен фоллбэком
+PASS: details 4c: «credentials не настроены» честно атрибутировано скрипту
+PASS: scaffold PENDING: коннектор первичен
+PASS: scaffold PENDING: фоллбэк назван
+PASS: day-plan.md: шаг календаря через коннектор
+PASS: day-plan.md: регистр имени коннектора оговорён
+PASS: day-plan.md: «credentials не настроены» — факт о скрипте
+PASS: day-plan.md: честный маркер недоступности
+PASS: strategist: календарный коннектор в --allowedTools
+PASS: strategist: имя сервера конфигурируемо (IWE_CALENDAR_MCP_SERVERS)
+PASS: calendar section has a single connector-first source with a documented fallback (issue #581)
+--- [116] test_issue_581_calendar_single_source.sh: ok (0s)
+=== [117] test_issue_582_audit_promoted_layout.sh ===
+PASS: A: scaffold зелёный
+PASS: A: pipeline зелёный
+PASS: A: common зелёный
+PASS: A: нет предупреждений 3b
+PASS: A: нет критичных ❌ в 3b
+PASS: A: нет ложного «конвейер неполный»
+PASS: A: нет ссылки на governance-репо
+PASS: B: честный «конвейер неполный» в промотированной раскладке
+PASS: B2: scaffold зелёный
+PASS: B2: pipeline зелёный
+PASS: B2: common зелёный
+PASS: B2: нет предупреждений 3b
+PASS: B2: нет критичных ❌ в 3b
+PASS: E: отставшая исполняемая копия названа
+PASS: E: совет ведёт к канону scripts/ шаблона
+PASS: F: отставший снимок назван
+PASS: F: совет — штатный check-seed-drift --fix
+PASS: F: исполняемая копия не обвиняется (она и есть канон)
+PASS: G: отставший seed назван
+PASS: G: совет — check-seed-drift --fix
+PASS: G: исполняемая копия НЕ обвиняется — она совпадает с каноном
+PASS: H: расхождение без канона — ручная сверка
+PASS: H: отсутствие канона само названо регрессией
+PASS: I: отсутствие seed названо
+PASS: I: отставшая исполняемая копия тоже названа
+PASS: C: несуществующий каталог исполнения назван критичным
+PASS: C: текст честно говорит «не запустится»
+PASS: C: нет ложного «неполный» про отсутствующий каталог
+PASS: D: исполнение из seed → N/A
+PASS: D: нет предупреждений
+PASS: iwe-audit section 3b follows the actual $IWE_SCRIPTS execution layout (issue #582)
+--- [117] test_issue_582_audit_promoted_layout.sh: ok (1s)
+=== [118] test_issue_583_dayopen_yaml.sh ===
+--- YAML-frontmatter DayPlan, date matches filename (real scaffold shape) ---
+  ✅ PASS: YAML-frontmatter DayPlan with matching date passes all default checks
+--- YAML-frontmatter DayPlan, H1 date mismatched (negative control) ---
+  ✅ PASS: date mismatch between filename and H1 is still caught (fix did not remove the real check)
+--- YAML-frontmatter DayPlan with no '# '-heading anywhere (must fail loudly, not silently) ---
+  ✅ PASS: DayPlan without any H1 heading is blocked with a visible failure, not a silent set -e death
+issue-583 day-open.checks.md YAML fix: 3 checks passed
+--- [118] test_issue_583_dayopen_yaml.sh: ok (0s)
+=== [119] test_issue_584_build_version.sh ===
+--- Unreleased section present above the latest real version (real repo shape) ---
+  ✅ PASS: parses the real latest version (0.39.1), not Unreleased
+--- No Unreleased section (older CHANGELOG shape, must still work) ---
+  ✅ PASS: still parses the version when there is no Unreleased section at all
+--- Nothing released yet (Unreleased only) — must not crash, empty is acceptable ---
+  ✅ PASS: no released version yet → empty FMT_VERSION, no crash (honest 'nothing shipped' state)
+issue-584 build-runtime.sh version fix: 3 checks passed
+--- [119] test_issue_584_build_version.sh: ok (0s)
+=== [120] test_issue_596_weekreport_filename.sh ===
+PASS: воскресенье 30.08.2026 -> W35, понедельник 24.08
+PASS: воскресенье 06.09.2026 -> W36, понедельник 31.08
+PASS: воскресенье 01.02.2026 -> W5 (без ведущего нуля), понедельник 26.01
+PASS: pipeline строит корректное имя файла
+PASS: pipeline больше не использует ISO-год-неделю в имени файла
+PASS: pipeline вычисляет номер недели без ведущего нуля
+issue #596 weekreport filename: все проверки пройдены
+--- [120] test_issue_596_weekreport_filename.sh: ok (0s)
+=== [121] test_issue_633_resolve_governance_branch.sh ===
+PASS: resolves 'master' from origin/HEAD when no override is set
+PASS: IWE_GOVERNANCE_BRANCH override takes precedence
+PASS: falls back to the checked-out branch when there is no origin/HEAD
+--- [121] test_issue_633_resolve_governance_branch.sh: ok (0s)
+=== [122] test_issue_657.sh ===
+✅ issue #1030 signal, stale-retry, and owner-only cleanup: OK
+✅ test_issue_657: OK
+--- [122] test_issue_657.sh: ok (2s)
+NEXT=123
+chunk 110-123: прошло=12, упало=1
+exit=0

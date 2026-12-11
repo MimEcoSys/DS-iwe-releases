@@ -1,0 +1,40 @@
+== step outputs read by later steps are written by those steps ==
+  ok: every step output read is written
+== release: the latest candidate on the branch, main moved after the cut ==
+  ok: release flow passed
+  ok: v0.43.0 is on the rc.2 commit of the branch
+  ok: highest version gets --latest=true
+  ok: release notes from the [0.43.0] section of the candidate
+  ok: Validate runs are looked up for the candidate commit
+== release: tag and release already exist -> no-op ==
+  ok: existing v0.43.0 -> skipped, no new release
+== release: tag without its release page (0.43.0 case) -> page only ==
+  ok: rerun creates the page for the existing tag, the tag is not moved
+== release: fix release of an older line -> not marked latest ==
+  ok: 0.42.1 after 0.43.0 -> --latest=false
+== release refusals ==
+  ok: branch tip after the last rc -> refused
+  ok: explicit sha of an older rc -> refused
+  ok: no candidate at all -> refused (Ф240)
+  ok: only a pull_request run is green -> refused
+  ok: green run on another branch -> refused
+  ok: tag on an older rc without a release -> refused, no page
+  ok: dispatch from a feature branch -> refused
+  ok: bad version -> refused
+  ok: no release branch -> refused
+  ok: manifest of another version on the candidate -> refused
+== cut: the previous release must be in main ==
+  ok: v0.43.0 released, PR not merged -> cut refused
+  ok: release PR merged back -> cut allowed
+== notify-update: the announcement comes from the release tag ==
+  ok: no release tag in 24 h (rc tags only) -> nothing to announce
+  ok: v0.43.0 announced from its tag before the release PR reaches main
+  ok: changed files: v0.42.0..v0.43.0, main-only commits excluded
+  ok: explicit version 0.42.0 -> its own section only
+  ok: untagged forced version -> refused
+== post-release-audit: prompt read at the release tag ==
+  ok: released version -> prompt from the tag (main still has the old prompt)
+  ok: untagged version -> no reminder
+
+PASS
+exit=0

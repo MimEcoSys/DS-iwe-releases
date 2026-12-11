@@ -1,0 +1,21 @@
+== main did not move since the cut ==
+  ok: main tip is the base of the branch -> exit 0
+  ok: names the previous release it contains
+== main moved after the cut (Ф268: not a refusal any more) ==
+  ok: main moved -> exit 0
+  ok: moved main is reported
+== --head pins the checkout to the remote tip ==
+  ok: HEAD is the remote tip -> exit 0
+  ok: local HEAD ahead of the remote tip -> exit 1
+== branch cut before the previous release came back to main ==
+  ok: previous release tag missing from the branch -> exit 1
+== previous release merged back and brought into the branch ==
+  ok: branch contains v0.42.0 after the back-merge -> exit 0
+== branch not cut from main ==
+  ok: unrelated branch -> exit 1
+== bad input ==
+  ok: non-numeric version -> exit 1
+  ok: missing release branch -> exit 1
+
+PASS
+exit=0

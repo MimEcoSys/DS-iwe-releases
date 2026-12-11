@@ -1,0 +1,94 @@
+# Отметки Разработчика (ИИ-агент) по своим строкам, кандидат v0.43.2-rc.1
+# Метка: коммит 042e5fcde104be4165ad6410657c738c4564fbfc, дерево d43c64cb7aad1b5ecef3eba5d3a4afcd6950778f
+# (logs/developer/line0-identity.txt).
+# Машина: Linux (linux-host, NixOS), не macOS.
+# Номера line — номера строк таблицы «Строки проверки» releases/0.N/0.43.2/protocol.md.
+# Программы запущены 10.12.2026 на свежей копии шаблона в метке v0.43.2-rc.1; каждая программа сама
+# работает в одноразовой папке. Живые проверки — на одноразовых установках `setup.sh --core` из метки
+# кандидата (свой HOME, PATH без обёртки git ~/.iwe-runtime/bin). Провалившиеся программы прогнаны
+# и на метке v0.43.1 (e01b3ff0) — отличить новое в 0.43.2 от унаследованного и от среды.
+# Журналы — logs/developer/, пути локальной машины заменены на $TEMPLATE, $HOME, $TMP.
+build: 0.43.2-rc.1
+marks:
+  - line: 5
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      Программы возврата (Linux): test-wp529-043-rollback-restores-governance-hooks.sh, test_issue_rollback_kimi.sh,
+      test-wp529-043-rollback-keeps-codex-settings.sh (19 прошло), test-wp529-f261-rollback-by-installed-version.sh,
+      test-wp529-f270-rollback-cleanup.sh, test-issue-1411-update-rollback-unrelated-history.sh — все проверки;
+      test-update-write-sites.sh — 69 блоков, все места записи описаны. Живьём на одноразовой установке кандидата
+      (setup.sh --core, свои правки в extensions/day-open.after.md и params.yaml), обычный канал, последний выпуск
+      на GitHub — 0.43.1: `bash update.sh` без ROLLBACK — «Это ОТКАТ… введите ROLLBACK», «Отменено», ни один из
+      1917 файлов установки не изменился (сверка sha256); с ROLLBACK — версия 0.43.1, все файлы списка версии 0.43.1
+      совпадают с меткой v0.43.1, свои правки на месте; затем `update.sh --check` — «Всё актуально… ВЕРДИКТ: можно
+      ставить», `setup.sh --validate` — код 0; открытие дня `day-open-pipeline.sh --scaffold-only` собрало черновик
+      плана дня, проверки 3 из 3 (полное открытие с моделью не проверялось: на установке нет шлюза модели).
+      Наблюдения, не провал строки: (1) файлы, которых нет в 0.43.1 (scripts/lib/week-label.sh,
+      setup/install-codex-memory.sh, check-wp-card-schema.py и др., 32 файла), остались в каталоге шаблона —
+      каталог шаблона здесь клон git, для него update.sh по замыслу не убирает их (is_upstream_git_mirror);
+      (2) `setup.sh --validate` версии 0.43.1 после возврата печатает «VALIDATION FAILED» и затем «Валидация
+      пройдена» с кодом 0 — это ошибка 0.43.1, которую 0.43.2 чинит (#1830), не новое. Журналы:
+      logs/developer/line5-*.txt.
+  - line: 7
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      test_create_wp_card_template.sh — все проверки (11); test_check_wp_card_schema.sh — PASS (19 проверок).
+      Живьём на одноразовой установке кандидата (Linux): карточка WP-001 создана create-wp.sh версии 0.43.1
+      («прежняя»), затем WP-002 — create-wp.sh кандидата: новая карточка по единому шаблону (budget_spent,
+      audience, artifact_kind, artifact_home, inbox; «Суть в трёх строках» сразу за заголовком, раздел
+      «Входящие»), рядом INBOX.md; прежняя карточка не изменилась (sha256 совпал); строка в реестре добавлена.
+      `check-wp-card-schema.py --all --template-details` на этих карточках — только отчёт («только отчёт, ничего
+      не блокирует»), код 0. Свои карточки автора не проверялись: агенту запрещено трогать рабочую установку.
+      Журналы: logs/developer/line7-*.txt.
+  - line: 8
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      Часть Разработчика (Linux): test_codex_memory_access.sh — 33 прошло, 0 отказов. На одноразовой установке
+      кандидата: в AGENTS.md правило для Codex читать memory/MEMORY.md в начале сессии; после setup.sh --core
+      ни .codex/config.toml установки, ни ~/.codex/config.toml не содержат writable_roots (песочница не
+      расширена); `setup/install-codex-memory.sh --workspace` добавляет один раздел writable_roots с путём
+      памяти, повторный запуск не дублирует (1 раздел). CHANGELOG 0.43.2 (#1802) предупреждает: «Всё, что
+      читает Codex, уходит в OpenAI». Живая сессия Codex — у тестировщика на Маке. Журналы:
+      logs/developer/line8-*.txt.
+  - line: 10
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      Linux: test_issue_1716_ke_cp1251.sh (#1812) — все проверки; тест обращения #1734 (#1816) —
+      test_issue_1410_timezone_param.sh из run-issue-tests.sh — все проверки, в том числе «нет базы часовых
+      поясов (Git Bash)». У #1746 (#1827) теста в run-issue-tests.sh нет: его проверки — в
+      roles/extractor/tests/test_extractor_pipeline.py (pytest через nix-shell) — 67 прошло. Живьём на
+      одноразовой установке кандидата, собранный Экстрактор (.iwe-runtime) `extractor.sh on-demand` с заглушкой
+      claude: без ключа — без --model; scheduler_model_extractor — --model claude-haiku-4-5; ключ сценария
+      scheduler_model_on_demand важнее; пустое значение — ошибка до запуска сценария, код 1. Журналы:
+      logs/developer/line10-*.txt.
+  - line: 11
+    result: пройдено
+    tester: developer-agent
+    note: >-
+      Программы (Linux): test-wp529-f268-release-from-branch.sh (29 проверок), test-wp529-f268-release-watchdog.sh
+      (7), test-wp529-f268-merge-back-changelog.sh (12), test-wp529-f261-release-branch-base.sh (12),
+      .github/scripts/test-release-body.sh — все PASS. Живая часть (метка на ветке выпуска, v0.43.2 на коммите
+      последнего кандидата, слияние #1833, check_decisions --after-release) — на действиях 7, 17, 17а и 18.
+      Журналы: logs/developer/line11-*.txt.
+  - line: 12
+    result: не проверено
+    tester: developer-agent
+    note: >-
+      Задание «Validate Template» на коммите кандидата 042e5fcd (ветка release/v0.43.2, запуск 48586928164,
+      событие pull_request) не выполнялось: состояние action_required — ждёт одобрения запуска в GitHub; так же
+      Changelog Gate, Author Source Gate и Attestation на этом коммите (logs/developer/line12-validate-template-runs.json,
+      line12-runs-on-candidate-commit.tsv). Без успешного задания программа выпуска откажет. Локально на Linux
+      scripts/tests/run-issue-tests.sh (239 программ, прогон частями тем же порядком и окружением):
+      225 прошло, 14 упало. Все 14 падают и на v0.43.1 с теми же сообщениями — унаследовано или среда, нового
+      в 0.43.2 нет: обёртка git ~/.iwe-runtime/bin (test_issue_544, test_issue_823, test_issue_974 J и N; 544 и
+      823 проходят без обёртки); короткий PATH без cat/grep/dirname/head на NixOS (test_issue_1773,
+      test_issue_f267_capabilities, test_issue_f267_stage2, test_hindsight_docs_contract, test_issue_watchdog_repo,
+      test_wp529_i40_dayopen_7a3_guard — python3 не найден); изолированные сценарии стратега
+      (test_issue_1067_week_review_gave_up); peer-fanout-smoke «missing vendor CLI»; test_issue_905 —
+      копия названа не FMT-exocortex-template (в копии с этим именем проходит); test_issue_463 setup reuses
+      resolved python3 (iwe_resolve_root) и test_fresh_seed_reproduction — тоже падают на v0.43.1.
+      Журналы: logs/developer/line12-*.txt.

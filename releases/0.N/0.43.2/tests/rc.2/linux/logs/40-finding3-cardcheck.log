@@ -1,0 +1,27 @@
+## r1: no user convention in the strategy repo -> template copy
+ls: cannot access '$SCRATCH/r1/DS-strategy/docs/INBOX-CONVENTION.md': No such file or directory
+installed template copy: 7ef9f32c5869531b8a253efd2fe831f8a79fe39ad34d9e5c90f15de99c634531
+rc.2 tag copy:           7ef9f32c5869531b8a253efd2fe831f8a79fe39ad34d9e5c90f15de99c634531
+r1-with-yaml: rc=0 | only-required-fields message: 0 | lines=3
+card-schema [report]: inbox/WP-1/WP-1.md: нет поля `wp`; нет поля `created`
+card-schema [report]: шаблон карточки: 1 из 1 карточек неполны (нет `artifact_kind` — 1, нет `artifact_home` — 1, нет `inbox` — 1, нет `budget_spent` — 1, нет почтового ящика INBOX.md — 1)
+card-schema [report]: 0/1 карточек прошли (0.0%); плоских файлов: 0; правила — $SCRATCH/r1/FMT-exocortex-template/seed/strategy/docs/I
+r1-no-yaml: rc=0 | only-required-fields message: 0 | lines=1
+card-schema: проверка пропущена — нет модуля PyYAML (pip install pyyaml)
+## control: template copy moved aside (state of an rc.1 upgrade)
+r1-control-no-copy: rc=0 | only-required-fields message: 1 | lines=3
+card-schema [report]: нет docs/INBOX-CONVENTION.md ни в репозитории, ни в копии шаблона; проверены только обязательные поля
+card-schema [report]: inbox/WP-1/WP-1.md: нет поля `wp`; нет поля `created`
+card-schema [report]: 0/1 карточек прошли (0.0%); плоских файлов: 0; правила — docs/INBOX-CONVENTION.md; только отчёт, ничего не блокирует
+## g1: user's own (non-standard) convention file in the strategy repo
+g1-with-yaml: rc=0 | only-required-fields message: 0 | lines=3
+card-schema [report]: ошибка в описании правил — в docs/INBOX-CONVENTION.md нет блока <!-- wp-status-list:begin --> … <!-- wp-status-list:end -->; проверка статусов РП пропущена
+card-schema [report]: inbox/WP-1/WP-1.md: нет поля `wp`; нет поля `created`
+card-schema [report]: 0/1 карточек прошли (0.0%); плоских файлов: 0; правила — docs/INBOX-CONVENTION.md; только отчёт, ничего не блокирует
+## n1 (non-git install)
+n1-with-yaml: rc=0 | only-required-fields message: 0 | lines=3
+card-schema [report]: ошибка в описании правил — в docs/INBOX-CONVENTION.md нет блока <!-- wp-status-list:begin --> … <!-- wp-status-list:end -->; проверка статусов РП пропущена
+card-schema [report]: inbox/WP-1/WP-1.md: нет поля `wp`; нет поля `created`
+card-schema [report]: 0/1 карточек прошли (0.0%); плоских файлов: 0; правила — docs/INBOX-CONVENTION.md; только отчёт, ничего не блокирует
+g1 user convention: before 7f15545b82f92e51dfdd10241eb321ee9bdbd530af0e34c26c56628035e8c645 after 7f15545b82f92e51dfdd10241eb321ee9bdbd530af0e34c26c56628035e8c645 | template copy present
+n1 user convention: before b0404f2b10ee0b10df9afda749e1f1b25ff4cc82a79f6e9ee07f76a7a9430b63 after b0404f2b10ee0b10df9afda749e1f1b25ff4cc82a79f6e9ee07f76a7a9430b63 | template copy present

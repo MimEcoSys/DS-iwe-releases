@@ -1,0 +1,235 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/redteam-0432/u3/FMT-exocortex-template
+
+  Канал поставки: релиз v0.43.1 (снимок e01b3ff0e6a5)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — не заменяю его: сначала решение об откате.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.2
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+  Скачиваю 48 файлов (до 8 параллельно)...
+  (1/48) .claude/skills/day-close/SKILL.md
+  (2/48) .claude/skills/integration-gate/SKILL.md
+  (3/48) .claude/skills/peer-fanout/SKILL.md
+  (4/48) .claude/skills/vdv/SKILL.md
+  (5/48) .claude/skills/wp-new/SKILL.md
+  (6/48) .github/workflows/notify-update.yml
+  (7/48) .github/workflows/post-release-audit.yml
+  (8/48) .github/workflows/validate-template.yml
+  (9/48) AGENTS-agent-blocks.md
+  (10/48) AGENTS.md
+  (11/48) CHANGELOG.md
+  (12/48) docs/AGENT-VENDOR-SETUP.md
+  (13/48) docs/critical-files-map.yaml
+  (14/48) docs/scripts-catalog.md
+  (15/48) generate-manifest.sh
+  (16/48) memory/protocol-close.md
+  (17/48) roles/extractor/scripts/extractor.sh
+  (18/48) roles/extractor/tests/test_extractor_pipeline.py
+  (19/48) scripts/changelog-diff-lines.sh
+  (20/48) scripts/check-release-branch-base.sh
+  (21/48) scripts/create-wp.sh
+  (22/48) scripts/day-open-pipeline.sh
+  (23/48) scripts/day-open-scaffold.sh
+  (24/48) scripts/day-open-version-check-patch.py
+  (25/48) scripts/generate-catalogs.py
+  (26/48) scripts/ke-report-state.py
+  (27/48) scripts/ledger-append.sh
+  (28/48) scripts/lib/common.sh
+  (29/48) scripts/lib/week_pool.py
+  (30/48) scripts/peer-fanout.sh
+  (31/48) scripts/promote-common.sh
+  (32/48) scripts/release-receipt.sh
+  (33/48) scripts/skill-promote.sh
+  (34/48) scripts/style-promote.sh
+  (35/48) scripts/test-wp-inbox.sh
+  (36/48) scripts/tests/fixtures/python-resolver-baseline.txt
+  (37/48) scripts/tests/run-issue-tests.sh
+  (38/48) scripts/tests/test_update_build_runtime_fail_closed.sh
+  (39/48) scripts/validate-fmt-scripts.sh
+  (40/48) scripts/wp-inbox.sh
+  (41/48) seed/strategy/scripts/day-open-pipeline.sh
+  (42/48) seed/strategy/scripts/day-open-scaffold.sh
+  (43/48) seed/strategy/scripts/day-open-version-check-patch.py
+  (44/48) seed/strategy/scripts/ledger-append.sh
+  (45/48) seed/strategy/scripts/lib/common.sh
+  (46/48) seed/strategy/scripts/lib/week_pool.py
+  (47/48) setup.sh
+  (48/48) update.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+Обновлённые файлы (48):
+  ~ .claude/skills/day-close/SKILL.md             — 9 строк изменено
+  ~ .claude/skills/integration-gate/SKILL.md      — 2 строк изменено
+  ~ .claude/skills/peer-fanout/SKILL.md           — 13 строк изменено
+  ~ .claude/skills/vdv/SKILL.md                   — 6 строк изменено
+  ~ .claude/skills/wp-new/SKILL.md                — 10 строк изменено
+  ~ .github/workflows/notify-update.yml           — 167 строк изменено
+  ~ .github/workflows/post-release-audit.yml      — 41 строк изменено
+  ~ .github/workflows/validate-template.yml       — 24 строк изменено
+  ~ AGENTS-agent-blocks.md                        — 4 строк изменено
+  ~ AGENTS.md                                     — 4 строк изменено
+  ~ CHANGELOG.md                                  — 147 строк изменено
+  ~ docs/AGENT-VENDOR-SETUP.md                    — 11 строк изменено
+  ~ docs/critical-files-map.yaml                  — 2 строк изменено
+  ~ docs/scripts-catalog.md                       — 345 строк изменено
+  ~ generate-manifest.sh                          — 14 строк изменено
+  ~ memory/protocol-close.md                      — 1 строк изменено
+  ~ roles/extractor/scripts/extractor.sh          — 57 строк изменено
+  ~ roles/extractor/tests/test_extractor_pipeline.py — 52 строк изменено
+  ~ scripts/changelog-diff-lines.sh               — 12 строк изменено
+  ~ scripts/check-release-branch-base.sh          — 66 строк изменено
+  ~ scripts/create-wp.sh                          — 32 строк изменено
+  ~ scripts/day-open-pipeline.sh                  — 67 строк изменено
+  ~ scripts/day-open-scaffold.sh                  — 201 строк изменено
+  ~ scripts/day-open-version-check-patch.py       — 16 строк изменено
+  ~ scripts/generate-catalogs.py                  — 132 строк изменено
+  ~ scripts/ke-report-state.py                    — 6 строк изменено
+  ~ scripts/ledger-append.sh                      — 37 строк изменено
+  ~ scripts/lib/common.sh                         — 17 строк изменено
+  ~ scripts/lib/week_pool.py                      — 19 строк изменено
+  ~ scripts/peer-fanout.sh                        — 27 строк изменено
+  ~ scripts/promote-common.sh                     — 5 строк изменено
+  ~ scripts/release-receipt.sh                    — 19 строк изменено
+  ~ scripts/skill-promote.sh                      — 2 строк изменено
+  ~ scripts/style-promote.sh                      — 2 строк изменено
+  ~ scripts/test-wp-inbox.sh                      — 76 строк изменено
+  ~ scripts/tests/fixtures/python-resolver-baseline.txt — 7 строк изменено
+  ~ scripts/tests/run-issue-tests.sh              — 9 строк изменено
+  ~ scripts/tests/test_update_build_runtime_fail_closed.sh — 4 строк изменено
+  ~ scripts/validate-fmt-scripts.sh               — 23 строк изменено
+  ~ scripts/wp-inbox.sh                           — 139 строк изменено
+  ~ seed/strategy/scripts/day-open-pipeline.sh    — 67 строк изменено
+  ~ seed/strategy/scripts/day-open-scaffold.sh    — 201 строк изменено
+  ~ seed/strategy/scripts/day-open-version-check-patch.py — 16 строк изменено
+  ~ seed/strategy/scripts/ledger-append.sh        — 37 строк изменено
+  ~ seed/strategy/scripts/lib/common.sh           — 17 строк изменено
+  ~ seed/strategy/scripts/lib/week_pool.py        — 19 строк изменено
+  ~ setup.sh                                      — 11 строк изменено
+  ~ update.sh                                     — 64 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $SCRATCH/redteam-0432/u3/.claude/ — рабочие копии скиллов, хуков, правил
+  • $SCRATCH/redteam-0432/u3/.codex/ — подключение защитных проверок для Codex
+  • $SCRATCH/redteam-0432/u3/.claude/projects/<scratch-slug>-redteam-0432-u3/memory — рабочие копии memory-файлов
+  • $SCRATCH/redteam-0432/u3/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $SCRATCH/redteam-0432/u3/.exocortex.env, $SCRATCH/redteam-0432/u3/FMT-exocortex-template/.claude.md.base, $SCRATCH/redteam-0432/u3/FMT-exocortex-template/update-manifest.json
+  • $SCRATCH/redteam-0432/u3/.claude.md.base и $SCRATCH/redteam-0432/u3/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $SCRATCH/redteam-0432/u3/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $SCRATCH/redteam-0432/u3/.iwe-paths и $SCRATCH/redteam-0432/u3/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $SCRATCH/redteam-0432/u3, где он не задан (свой путь пользователя не меняется, #1688)
+  • $SCRATCH/redteam-0432/u3/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $SCRATCH/redteam-0432/u3/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $SCRATCH/redteam-0432/u3/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $SCRATCH/redteam-0432/u3/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $SCRATCH/redteam-0432/u3/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $SCRATCH/redteam-0432/u3/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $SCRATCH/redteam-0432/u3/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 895 файлов
+
+🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+
+
+Применяю обновления...
+  ~ update.sh — пропущен: доставляется только самообновлением Шага 0 (issue #505)
+  ~ .claude/skills/day-close/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/integration-gate/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/peer-fanout/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/vdv/SKILL.md (блок USER-SPACE перенесён)
+  ~ .claude/skills/wp-new/SKILL.md (блок USER-SPACE перенесён)
+  ~ .github/workflows/notify-update.yml
+  ~ .github/workflows/post-release-audit.yml
+  ~ .github/workflows/validate-template.yml
+  ~ AGENTS-agent-blocks.md
+  ~ AGENTS.md
+  ~ CHANGELOG.md
+  ~ docs/AGENT-VENDOR-SETUP.md
+  ~ docs/critical-files-map.yaml
+  ~ docs/scripts-catalog.md
+  ~ generate-manifest.sh
+  ~ memory/protocol-close.md
+  ~ roles/extractor/scripts/extractor.sh
+  ~ roles/extractor/tests/test_extractor_pipeline.py
+  ~ scripts/changelog-diff-lines.sh
+  ~ scripts/check-release-branch-base.sh
+  ~ scripts/create-wp.sh
+  ~ scripts/day-open-pipeline.sh
+  ~ scripts/day-open-scaffold.sh
+  ~ scripts/day-open-version-check-patch.py
+  ~ scripts/generate-catalogs.py
+  ~ scripts/ke-report-state.py
+  ~ scripts/ledger-append.sh
+  ~ scripts/lib/common.sh
+  ~ scripts/lib/week_pool.py
+  ~ scripts/peer-fanout.sh
+  ~ scripts/promote-common.sh
+  ~ scripts/release-receipt.sh
+  ~ scripts/skill-promote.sh
+  ~ scripts/style-promote.sh
+  ~ scripts/test-wp-inbox.sh
+  ~ scripts/tests/fixtures/python-resolver-baseline.txt
+  ~ scripts/tests/run-issue-tests.sh
+  ~ scripts/tests/test_update_build_runtime_fail_closed.sh
+  ~ scripts/validate-fmt-scripts.sh
+  ~ scripts/wp-inbox.sh
+  ~ seed/strategy/scripts/day-open-pipeline.sh
+  ~ seed/strategy/scripts/day-open-scaffold.sh
+  ~ seed/strategy/scripts/day-open-version-check-patch.py
+  ~ seed/strategy/scripts/ledger-append.sh
+  ~ seed/strategy/scripts/lib/common.sh
+  ~ seed/strategy/scripts/lib/week_pool.py
+  ~ setup.sh
+
+Изменения в CHANGELOG.md:
+
+⚠ Чистый --check/--dry-run не гарантирует отсутствие регрессий после этого обновления — он проверяет совпадение файлов, не поведение. Для структурной проверки плана доставки используйте --dry-run-strict.
+  - scripts/check-release-merge-back.py (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+  - scripts/check-wp-card-schema.py (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+  - scripts/lib/week-label.sh (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+  - seed/strategy/scripts/lib/week-label.sh (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+  - seed/strategy/scripts/wp-inbox-decision.py (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+  - setup/install-codex-memory.sh (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+  - setup/lib/codex-hooks-report.sh (устарел, перенесён в резервную копию: $SCRATCH/redteam-0432/u3/.backups/deprecated/20261210T172914Z-3740345)
+
+Подстановка переменных...
+
+Обновление platform-space...
+  ⟲ memory/protocol-close.md → memory/ — обновлён (не менялся: равен прошлой версии шаблона; если в клоне шаблона была ваша правка, она в прежней версии); прежняя версия: $SCRATCH/redteam-0432/u3/.backups/memory-pre-update/20261210T172915Z-3740345/protocol-close.md
+  ✓ 1 memory-файлов обновлено в $SCRATCH/redteam-0432/u3/.claude/projects/<scratch-slug>-redteam-0432-u3/memory
+  ✓ memory/MEMORY.md — не тронут
+  ✓ .claude/skills/day-close/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/integration-gate/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/peer-fanout/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/vdv/SKILL.md → workspace (блок USER-SPACE перенесён)
+  ✓ .claude/skills/wp-new/SKILL.md → workspace (блок USER-SPACE перенесён)
+bash: line 1: 3740343 Done                    echo ROLLBACK
+     3740344 Killed                  | timeout -s KILL 44 bash update.sh

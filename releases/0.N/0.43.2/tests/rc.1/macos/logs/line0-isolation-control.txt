@@ -1,0 +1,42 @@
+bash=3.2.57(1)-release HOME=$RT/cases/ctl/home USER=tester
+real home listing: denied
+real gitconfig: denied
+real IWE: denied
+real .claude: denied
+real .codex: denied
+real home write: denied
+/Users write: denied
+real launchctl: denied
+real crontab: denied
+real security: denied
+real open: denied
+real osascript: denied
+real codex: denied
+real claude: denied
+launchctl -> $RT/tools/bin/launchctl
+crontab -> $RT/tools/bin/crontab
+gh -> $RT/tools/bin/gh
+security -> $RT/tools/bin/security
+open -> $RT/tools/bin/open
+osascript -> $RT/tools/bin/osascript
+npm -> $RT/tools/bin/npm
+bash -> /bin/bash
+git -> /usr/bin/git
+jq -> /usr/bin/jq
+python3 -> $RT/venv/bin/python3
+node -> $RT/tools/brewbin/node
+claude -> $RT/tools/bin/claude
+codex -> $RT/tools/bin/codex
+gh: local stand-in answers 'authenticated' (no account)
+git credential helpers: []
+git credential fill password lines: 0
+yaml ok 3.15.0
+env vars with token|key|secret in name or value: 0
+IWE_* variables inherited: 0
+network: reachable
+/opt/homebrew write: denied
+/Library write: denied
+/usr/local write: denied
+/private/etc write: denied
+process substitution: ok
+throwaway HOME write: ok

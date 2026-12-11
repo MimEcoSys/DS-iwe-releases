@@ -1,0 +1,25 @@
+## без ключа
+warning: could not open directory 'inbox/extraction-reports/': No such file or directory
+[2026-12-10 19:49:52] No new changes to commit in DS-strategy
+[2026-12-10 19:49:52] Done
+rc=0
+CLI calls: 3; prompt call --model: <none> 
+## scheduler_model_extractor
+warning: could not open directory 'inbox/extraction-reports/': No such file or directory
+[2026-12-10 19:49:52] No new changes to commit in DS-strategy
+[2026-12-10 19:49:52] Done
+rc=0
+CLI calls: 3; prompt call --model: claude-haiku-4-5 
+## ключ сценария важнее
+warning: could not open directory 'inbox/extraction-reports/': No such file or directory
+[2026-12-10 19:49:52] No new changes to commit in DS-strategy
+[2026-12-10 19:49:52] Done
+rc=0
+CLI calls: 3; prompt call --model: claude-sonnet-4-6 
+## пустое значение
+[2026-12-10 19:49:52] Command file: $TMP/live7/ws/FMT-exocortex-template/roles/extractor/prompts/on-demand.md
+ERROR: params.yaml: scheduler_model_extractor задан пустым значением — укажи алиас модели строкой или убери строку целиком, чтобы использовать 
+[2026-12-10 19:49:52] ERROR: модель для on-demand из params.yaml не прочитана
+rc=1
+CLI calls: 2; prompt call --model: 
+exit=0

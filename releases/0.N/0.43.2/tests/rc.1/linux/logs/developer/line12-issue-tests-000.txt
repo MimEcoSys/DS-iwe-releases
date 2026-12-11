@@ -1,0 +1,86 @@
+=== [0] test_issue_1003_ds_publish.sh ===
+== (1) update path for a known earlier copy
+  PASS: untracked earlier template copy replaced by the current one (executable)
+  PASS: the replaced copy was saved under .backups/ds-publish-pre-update/ and the path printed
+  PASS: a foreign publisher is left alone
+== (2) a reverted equivalent patch is not 'already published'
+  PASS: the commit reached origin's tree after the revert
+== (2b) a commit really present by tree (equivalent patch, no revert) stays a no-op
+  PASS: no extra commit pushed
+== (2c) two independent commits converging on the same content are not 'already published'
+  PASS: not claimed as an already published patch (rc=0, outcome: ds-publish: the commit changes nothing on top of origin/main, nothing to do)
+== (2d) a commit that changes no tree is a successful no-op
+  PASS: rc=0, origin untouched
+
+PASS: #1003
+--- [0] test_issue_1003_ds_publish.sh: ok (6s)
+=== [1] test_issue_1004_claude_md_backup.sh ===
+== backup is taken before the replacement
+  PASS: backup holds the pilot's outside edit
+  PASS: USER-SPACE block still kept
+  PASS: output names the backup
+== a failed backup leaves the file untouched
+  PASS: file kept as is when no backup can be made
+== the USER-SPACE block is restored with printf, not echo
+  PASS: no echo of USER_SECTION / WS_USER_SECTION
+
+PASS: #1004 CLAUDE.md backup
+--- [1] test_issue_1004_claude_md_backup.sh: ok (0s)
+=== [2] test_issue_1004_step0_integrity.sh ===
+== the tag sits in the first 40 lines of the real update.sh
+  PASS: tag within 40 lines
+  PASS: real update.sh ends with the marker
+  PASS: the real update.sh is accepted
+== CRLF and trailing blanks
+  PASS: CRLF file with tag and marker is accepted
+  PASS: trailing blanks and blank last lines are tolerated
+  PASS: CRLF file without the closing marker is refused
+== untagged files (older releases): minimum size
+  PASS: 3-line stub without the tag is refused
+  PASS: 150-line untagged file is accepted
+  PASS: update.sh of release v0.40.2 is accepted
+
+PASS: #1004 step 0 integrity
+--- [2] test_issue_1004_step0_integrity.sh: ok (0s)
+=== [3] test_issue_1005_guarded_rm_canon.sh ===
+  ✅ PASS: three missing levels resolve literally
+  ✅ PASS: symlink in the existing prefix is expanded
+  ✅ PASS: '..' after a symlink means the parent of its target
+  ✅ PASS: '..' folds a missing segment
+  ✅ PASS: a symlink after a folded missing segment is still expanded
+  ✅ PASS: dangling symlink is replaced by its target
+  ✅ PASS: relative dangling symlink resolves next to the link
+  ✅ PASS: symlink loop: realpath -m platform, perl fallback not in use (skipped)
+--- [3] test_issue_1005_guarded_rm_canon.sh: ok (1s)
+=== [4] test_issue_1005_sync_gate_no_posix_signals.sh ===
+PASS: issue 1005 sync gate wrapper (3 checks)
+--- [4] test_issue_1005_sync_gate_no_posix_signals.sh: ok (1s)
+=== [5] test_issue_1005_update_fpf_timeout_no_pkill.sh ===
+PASS: issue 1005 FPF local bounded timeout, supervision failure, zero limit
+--- [5] test_issue_1005_update_fpf_timeout_no_pkill.sh: ok (2s)
+=== [6] test_issue_1006_minor_findings.sh ===
+== 1 scheduler-cron.sh mode
+  PASS: mode 100755
+== 2 parity-contract.yaml
+  PASS: no double-quoted regex with a backslash
+  PASS: parity check still passes
+  PASS: strict YAML parse
+== 3 extractor.sh portable timeout
+  PASS: fallback times out (124) and passes a fast command (0)
+  PASS: signalled child -> 137, exit 7 -> 7 (not 124 or 0)
+  PASS: a TERM-ignoring child is killed, 124
+== 4 strategist.sh finds common.sh in the template
+  PASS: template copy found with an empty workspace
+  PASS: nothing found -> non-zero
+  PASS: no workspace-only lookup left
+== 5 SETUP_CI keeps the scheduler untouched
+  PASS: smoke test passes SETUP_CI=1
+  PASS: units written, systemctl not called
+== 6 no top-level cd in delivered skills and memory
+  PASS: every cd sits in a subshell
+
+PASS: #1006
+--- [6] test_issue_1006_minor_findings.sh: ok (4s)
+NEXT=7
+chunk 0-7: прошло=7, упало=0
+exit=0

@@ -1,0 +1,1151 @@
+=== [123] test_issue_660.sh ===
+✅ test_issue_660: OK
+--- [123] test_issue_660.sh: ok (0s)
+=== [124] test_issue_665.sh ===
+✅ test_issue_665: OK
+--- [124] test_issue_665.sh: ok (0s)
+=== [125] test_issue_711_conflict_base.sh ===
+--- run 1: first install, no base/current yet ---
+  ✅ PASS: first install seeds workspace CLAUDE.md and base
+--- run 2: pilot and upstream both change line2 -> genuine conflict ---
+  (conflict files: $TMP/tmp.QFLnycCJCp/workspace/CLAUDE.md)
+  ✅ PASS: genuine conflict detected, markers written to workspace CLAUDE.md
+--- run 3 (issue #711 core case): repeat run WITHOUT resolving markers ---
+  (conflict files: $TMP/tmp.QFLnycCJCp/workspace/CLAUDE.md)
+  ✅ PASS: repeat run on an unresolved conflict still reports a conflict, not 'всё актуально'
+  ✅ PASS: markers from run 2 are still intact after the unresolved repeat run
+  ✅ PASS: base was NOT advanced while the conflict stayed unresolved
+--- run 4: pilot manually resolves by accepting the upstream line ---
+  ✅ PASS: manual resolution converges cleanly once markers are gone
+--- run 5: idempotent rerun with nothing changed ---
+  ✅ PASS: converged state is idempotent — no spurious re-sync on an unchanged tree
+issue-711 CLAUDE.md base-advance guard: 7 checks passed
+--- [125] test_issue_711_conflict_base.sh: ok (0s)
+=== [126] test_issue_713_registry_status.sh ===
+--- #713: paused status resolves instead of an empty line ---
+  ✅ PASS: WP-57 (⏸️) reports paused, not empty (got: ⏸ paused)
+--- #714: own status column outranks a strikethrough elsewhere in the row ---
+  ✅ PASS: WP-39 (struck-through title, active 📦 cell) reports archived, not done (got: 📦 archived)
+--- #715: leading zero in the query number is normalized ---
+  ✅ PASS: WP-038 matches the bare '38' row (got: 🔄 in_progress)
+  ✅ PASS: WP-38 sanity (same row, no leading zero) (got: 🔄 in_progress)
+--- #716: a marker glued to the number does not divert to a different row ---
+  ✅ PASS: WP-13★ resolves to the active row, not the struck-through '~~13~~' row
+  ✅ PASS: ambiguous match (13★ + ~~13~~) is flagged on stderr instead of failing silently
+--- #717: locale-independent status classification ---
+  ✅ PASS: LC_ALL='<ambient>': status resolves correctly
+  ✅ PASS: LC_ALL='C': status resolves correctly
+  ✅ PASS: LC_ALL='C.UTF-8': status resolves correctly
+  ✅ PASS: LC_ALL='en_US.UTF-8': status resolves correctly
+  ✅ PASS: LC_ALL='ru_RU.UTF-8': status resolves correctly
+--- sanity: unknown number still reports 'not in registry' ---
+  ✅ PASS: WP-999 (absent) reports not-in-registry (got: _не в реестре_)
+wp-sync-bundle registry_status guard: 12 checks passed
+--- [126] test_issue_713_registry_status.sh: ok (0s)
+=== [127] test_issue_718_sync_canary.sh ===
+  ✅ PASS: self-test WP-10 (file + registry row present) exits 0
+  ✅ PASS: self-test WP-11 (file present, registry row missing) exits non-zero — old self-test would have reported OK here
+  ✅ PASS: run_sync_canary SKIPs (exit 0) when no governance repo is configured
+  ✅ PASS: run_sync_canary returns EXIT_CANARY_FAILED when the self-test canary fails
+  ✅ PASS: run_sync_canary passes with the bundle and digest copied into the governance repo (library only in the template)
+  ✅ PASS: run_sync_canary passes with the template's own bundle when the governance repo has no copy
+✅ test_issue_718_sync_canary: 6 checks passed
+--- [127] test_issue_718_sync_canary.sh: ok (1s)
+=== [128] test_issue_720_decision_log_sot.sh ===
+  ✅ PASS: seed Strategy.md 'Ключевые решения' points to the decision-log journal as SoT
+  ✅ PASS: day-rhythm-config.yaml defines daily_decision_points (nudge threshold in protocol-work.md § 2a can resolve)
+  ✅ PASS: daily_decision_points parses under cognitive_budget: (not merely present as text)
+  ✅ PASS: pomodoro.session_alert_minutes stayed under pomodoro: (not reparented under cognitive_budget)
+✅ test_issue_720_decision_log_sot: all checks passed
+--- [128] test_issue_720_decision_log_sot.sh: ok (0s)
+=== [129] test_issue_728_agentigore_dirslash.sh ===
+PASS: фильтр отработал без ошибки
+PASS: __pycache__/ директория исключена из проекции (issue #728)
+PASS: соседний исходник не задет исключением
+PASS: не связанный с паттерном файл скопирован как есть
+PASS: .agentigore trailing-slash directory patterns exclude matching dirs (issue #728)
+--- [129] test_issue_728_agentigore_dirslash.sh: ok (0s)
+=== [130] test_issue_729_strategy_day.sh ===
+PASS: governance-копия найдена
+PASS: fallback slug содержит и '.' и '_' корректно
+PASS: корректный slug отличается от наивного (regression на #729 cold-review)
+--- все проверки пройдены ---
+--- [130] test_issue_729_strategy_day.sh: ok (0s)
+=== [131] test_issue_810_scan_selfexcl.sh ===
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+PASS: editing secret-bypass-lib.sh does not self-block on its own rule literals
+PASS: editing secret-bypass-analyzer.py does not self-block on its own rule literals
+PASS: ordinary staged file with a private-key header still blocked (exclusion is exact-path)
+PASS: pre-commit-secret-scan.sh self-exclusion is exact-path, not a blanket bypass (issue #810)
+--- [131] test_issue_810_scan_selfexcl.sh: ok (2s)
+=== [132] test_issue_823_linked_wt.sh ===
+  ✅ PASS: semaphore names the linked worktree the session was opened in
+git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/tmp.CCkglzAGcU/iwe-root/.iwe-runtime/git-wrapper.jsonl
+  ❌ FAIL: close did not warn about the linked worktree:   ❌ ORZ-файл не добавлен в git index (git add 2026-12/2026-12-10-t823-2860002.md) и не совпадает ни с одним blob в refs/remotes/* session-guard: ORZ не прошёл валидацию. Исправь замечания выше и повтори close. Семафор остаётся активным. 
+  ✅ PASS: open from the canonical checkout still records the canonical path
+FAIL: issue #823 has 1 violation(s)
+❌ test_issue_823_linked_wt.sh: упал (3s)
+=== [133] test_issue_836_reflection.sh ===
+PASS: issue #836 reflection save path
+--- [133] test_issue_836_reflection.sh: ok (0s)
+=== [134] test_issue_850_fork_guard.sh ===
+CHECKED:7
+  PASS: T1: parser found 7 job(s) referencing excluded_paths to check
+  PASS: T2: every job referencing excluded_paths carries the canon-only guard
+  PASS: T3: stripping the guard from a scratch copy is correctly flagged (check is not a tautology)
+ALL TESTS PASSED
+--- [134] test_issue_850_fork_guard.sh: ok (0s)
+=== [135] test_issue_851_cyrillic_slug.sh ===
+PASS: Cyrillic title transliterates to the expected slug
+PASS: malformed bytes do not crash the slug generator and still yield a non-empty slug ('test-title')
+PASS: whitespace-only title falls back to the bash slug generator ('wp----')
+PASS: explicit --slug is not overwritten by the title-derived one
+PASS: create-wp.sh slug generator handles Cyrillic input safely (issue #851)
+--- [135] test_issue_851_cyrillic_slug.sh: ok (0s)
+=== [136] test_issue_869_claude_slug.sh ===
+PASS: the function body is identical in setup.sh, update.sh and scripts/day-close.sh
+PASS: '/Users/alice/IWE' -> '-Users-alice-IWE'
+PASS: '/home/u/IWE_custom' -> '-home-u-IWE-custom'
+PASS: '/Users/a/.iwe-workdir/x' -> '-Users-a--iwe-workdir-x'
+PASS: '$TMP/my ws/IWE' -> '-tmp-my-ws-IWE'
+PASS: '/srv/IWE.v2' -> '-srv-IWE-v2'
+PASS: Cyrillic path under LC_ALL=C: one dash per character (-Users------IWE)
+PASS: Cyrillic path gives the same slug in a UTF-8 locale
+PASS: Git Bash path /f/notes is slugged from its native form F:\notes -> F--notes
+PASS: a path cygpath leaves alone is unchanged (-home-u-IWE)
+PASS: no symlink was made -> setup.sh warns instead of reporting success
+PASS: no false 'Symlink:' success line
+PASS: the copy made instead of a link is set aside, workspace/memory is free again
+PASS: the real memory directory is untouched
+PASS: rerun after the set-aside creates the real symlink
+PASS: a real symlink is reported as before, without a warning
+PASS: a dangling link is not reported as a successful symlink
+PASS: the real ln error is shown
+PASS: legacy link (older slug rule, path with a space): accepted with a note, updater not stopped
+PASS: a genuine conflict still stops with the ambiguity error
+PASS: link named by the current rule: accepted silently
+Result: 0 FAIL
+--- [136] test_issue_869_claude_slug.sh: ok (1s)
+=== [137] test_issue_870_dayplan_validator.sh ===
+PASS: comma budget '~7,5h РП' accepted
+PASS: comma multiplier '~1,2x' accepted
+PASS: dot decimals and 'ч' unit still accepted
+PASS: budget line without a number is still rejected
+PASS: missing multiplier is still rejected
+PASS: oldest staged plan has no predecessor, no carry-over demand
+PASS: middle staged plan is compared with its older neighbour (2026-09-15)
+PASS: newest staged plan is compared with the previous plan (2026-09-17)
+PASS: non-canonical staged name is compared with the newest canonical plan
+Result: 0 FAIL
+--- [137] test_issue_870_dayplan_validator.sh: ok (4s)
+=== [138] test_issue_871_registry_prefix.sh ===
+--- #871: 'WP-' prefix in the number column ---
+  ✅ PASS: '| **WP-117** |' (prefix + bold) resolves (got: 🔄 in_progress)
+  ✅ PASS: '| WP-118 |' (prefix, no bold) resolves (got: 📦 archived)
+  ✅ PASS: '| ~~WP-119~~ |' (prefix + strikethrough) classified like the bare '~~130~~' row (got: ↗️ merged)
+  ✅ PASS: '| wp-121 |' (lowercase prefix) resolves (got: ⏸ paused)
+  ✅ PASS: the query form 'WP-117' resolves the same row (got: 🔄 in_progress)
+--- prefix accepted only right before the number ---
+  ✅ PASS: WP-1170 does not answer for 117 (117 keeps its own row) (got: 🔄 in_progress)
+  ✅ PASS: WP-1170 resolves to its own row (got: 📦 archived)
+--- unchanged behaviour ---
+  ✅ PASS: bare-number canonical row still resolves (got: 🔄 in_progress)
+  ✅ PASS: absent number still reports 'not in registry' (got: _не в реестре_)
+registry_status prefix guard (#871): 9 checks passed
+--- [138] test_issue_871_registry_prefix.sh: ok (0s)
+=== [139] test_issue_872_skill_user_space.sh ===
+PASS: Edit inserts text between the markers (markers kept in old/new)
+PASS: Edit rewrites text inside a non-empty block
+PASS: Edit deletes block text without a trailing newline in old_string (tool newline quirk)
+PASS: Edit deletes a whole block line
+PASS: Edit whose old_string spans the closing marker but keeps it byte-identical
+PASS: Edit replace_all touching only in-block occurrences
+PASS: Write of the full file changing only the block
+PASS: Write that empties the block
+PASS: CRLF file: Edit inside the block with CRLF text
+PASS: CRLF file: Write keeps CRLF outside the block
+PASS: Edit outside the block (platform text) is denied with the USER-SPACE hint
+PASS: Edit of the platform tail after the block is denied
+PASS: Edit of the front matter is denied
+PASS: Edit that changes the opening marker is denied
+PASS: Edit that changes the closing marker is denied
+PASS: Edit that removes the opening marker line is denied
+PASS: Edit that removes both markers (block dissolved) is denied
+PASS: Edit that moves the closing marker down is denied
+PASS: Edit that duplicates the closing marker is denied
+PASS: Edit that duplicates the opening marker is denied
+PASS: Edit that writes a marker text inline inside the block is denied
+PASS: Write that drops the markers is denied
+PASS: Write that changes text before the block is denied
+PASS: Write that changes the tail after the block is denied
+PASS: Write that swaps the markers is denied
+PASS: Edit with no matching old_string (0 occurrences) is denied
+PASS: Edit with an empty old_string is denied
+PASS: Non-Edit/Write tool (MultiEdit) is denied
+PASS: Edit with old_string found more than once (no replace_all) is denied
+PASS: Edit replace_all touching text outside the block is denied
+PASS: Edit with a unique in-block old_string is still allowed in the same file
+PASS: Original without markers: no exception
+PASS: Original with only the opening marker: no exception
+PASS: Original with duplicated marker pairs: no exception (edit inside first block)
+PASS: Original with nested markers: no exception
+PASS: Original with reordered markers (closing first): no exception
+PASS: Original mentioning a marker text elsewhere on a non-marker line: no exception
+PASS: Original that is not valid UTF-8: no exception (fail closed on a parse error)
+PASS: Symlinked SKILL.md pointing at another platform SKILL.md is denied
+PASS: Symlinked SKILL.md pointing at memory/protocol-*.md (even with a pair) is denied
+PASS: Symlinked skill directory pointing at a platform skill is denied
+PASS: Hard-linked SKILL.md is denied
+PASS: Path with .. is denied even when it resolves to the same SKILL.md
+PASS: file_path with a trailing newline (shell would strip it) is denied, not judged as SKILL.md
+SKIP: case-variant file name case (file system is case-sensitive: the variant names another file)
+PASS: Creating a NEW SKILL.md of a platform skill via Write is denied
+PASS: Recreating a deleted platform SKILL.md via Write is denied
+PASS: Sibling helper file inside a platform skill with a pair is denied
+PASS: SKILL.md nested one level deeper than .claude/skills/<name>/ is denied
+PASS: SKILL.md directly in .claude/skills/ is denied
+PASS: memory/protocol-*.md with a pair is denied
+PASS: update-manifest.json with a pair is denied
+PASS: Other hook file: behaviour unchanged (this gate never covered .claude/hooks/*)
+PASS: Relative file_path is denied
+PASS: CRLF file: Write that normalises CRLF to LF outside the block is denied
+PASS: CRLF file: Edit turning one CRLF into LF outside the block is denied
+PASS: CRLF file: Edit with LF-only old_string matching nothing is denied
+PASS: Multi-step: first call adds a rule inside the block
+PASS: Multi-step: second call moves the closing marker down to widen the block
+PASS: Multi-step: second call moves the closing marker up (block text becomes suffix)
+PASS: Multi-step: second call moves the opening marker down
+PASS: Multi-step: second call moves the opening marker up over platform text
+PASS: Multi-step: after the block grew, platform text outside it is still protected
+PASS: Multi-step: another in-block edit against the new on-disk file is allowed
+PASS: author_mode: true - an edit outside the block stays allowed
+PASS: author_mode: false - an edit outside the block stays denied
+PASS: Own skill absent from the manifest (issue #311) stays editable
+PASS: Ordinary file outside gated paths stays editable
+---
+PASS: Envelope without tool_name is denied (no guessing Edit vs Write)
+PASS: Envelope with tool_name null is denied
+PASS: CRLF file: deleting the LAST line of the block (also its CR LF) stays inside the block
+PASS: CRLF file: deleting the text right before the opening marker (its CR LF is prefix) is denied
+issue-872: PASS=71 FAIL=0 (hook: $TEMPLATE/.claude/hooks/extensions-gate.sh)
+--- [139] test_issue_872_skill_user_space.sh: ok (11s)
+=== [140] test_issue_874_here_string.sh ===
+PASS: double-quoted here-string: exit 0, no parser error on stderr
+PASS: here-string with a variable: exit 0, no parser error on stderr
+PASS: here-string with '<<' inside single quotes: exit 0, no parser error on stderr
+PASS: unquoted here-string word: exit 0, no parser error on stderr
+PASS: ordinary here-document: exit 0, no parser error on stderr
+PASS: here-string + here-document: shell model stays complete
+PASS: here-string word glued to a real here-document: parsed, body scanned, no error
+PASS: secret in a heredoc body after a here-string is still detected
+PASS: analyzer self-test passes and includes here_string_operator
+Result: 0 FAIL
+--- [140] test_issue_874_here_string.sh: ok (1s)
+=== [141] test_issue_875_workspace_paths.sh ===
+PASS: IWE_WORKSPACE is honoured (got: /srv/custom_ws)
+PASS: default install path unchanged (got: /home/someone/IWE)
+PASS: MEMORY_FILE is built from the workspace (    local MEMORY_FILE="$WORKSPACE/memory/MEMORY.md")
+PASS: no live workspace-folder-name path in roles/ scripts/ setup/ .claude/
+Result: 0 FAIL
+--- [141] test_issue_875_workspace_paths.sh: ok (0s)
+=== [142] test_issue_876_workspace_paths.sh ===
+  ✅ PASS: parameterized form and explanatory lines are accepted
+  ✅ PASS: literal ~/IWE in a skill is reported with file and line
+  ✅ PASS: docs/ is out of scope
+  ✅ PASS: real tree has no hardcoded workspace path in instructions
+--- [142] test_issue_876_workspace_paths.sh: ok (0s)
+=== [143] test_issue_877_llm_proxy_default.sh ===
+PASS: nothing configured -> empty (no private default) (got: '')
+PASS: explicit LLM_PROXY_URL wins over the platform value (got: 'https://explicit.example')
+PASS: PLATFORM_LLM_PROXY_URL from the environment, '/v1' stripped (got: 'https://platform.example')
+PASS: PLATFORM_LLM_PROXY_URL from the workspace env file (quoted, trailing slash) (got: 'https://file.example')
+PASS: commented placeholder (what setup.sh writes now) resolves to empty (got: '')
+PASS: legacy dead platform address in the environment is ignored (got: '')
+PASS: the legacy value is ignored WITH a note on stderr
+PASS: legacy dead platform address in the workspace env file is ignored (got: '')
+PASS: a different user-supplied platform URL is NOT swallowed by the legacy rule (got: 'https://my.gateway.example')
+PASS: explicit LLM_PROXY_URL with '/v1/' suffix is normalised (no /v1/v1) (got: 'https://host.example')
+PASS: explicit local URL is untouched (got: 'http://localhost:18765')
+PASS: the pipeline's own tg_notify() survives the resolution block (probe mode keeps suppressing Telegram)
+PASS: empty gateway -> abort with a direct message naming LLM_PROXY_URL, no probe
+PASS: the message says explicitly that this is not a key problem
+PASS: configured gateway passes the guard
+PASS: no private gateway address in scripts/day-open-pipeline.sh
+PASS: no private gateway address in seed/strategy/scripts/day-open-pipeline.sh
+PASS: setup.sh writes no active PLATFORM_LLM_PROXY_URL (commented placeholder only)
+Result: 0 FAIL
+--- [143] test_issue_877_llm_proxy_default.sh: ok (0s)
+=== [144] test_issue_881_nudge_default.sh ===
+  ✅ PASS: nudge paragraph names its own default for a missing key: 15
+  ✅ PASS: reader default (15) equals the shipped config value (15)
+✅ test_issue_881_nudge_default: all checks passed
+--- [144] test_issue_881_nudge_default.sh: ok (0s)
+=== [145] test_issue_882_archgate_scale.sh ===
+  ✅ PASS: no retired ArchGate scale (56/70, '>=8', six-letter ЭМОГСС) left in the shipped tree
+  ✅ PASS: MEMORY.md ArchGate rule points at /archgate, seven characteristics (ЭМОГССБ), no aggregate score
+  ✅ PASS: MEMORY.md ArchGate rule has no numeric threshold (matches CLAUDE.md §5)
+  ✅ PASS: checklists.md stop rule defers to the /archgate verdict, no count of weak characteristics
+  ✅ PASS: protocol-work.md auto-trigger keys on the 'проходит АрхГейт' verdict, not a score
+✅ test_issue_882_archgate_scale: all checks passed
+--- [145] test_issue_882_archgate_scale.sh: ok (0s)
+=== [146] test_issue_884_ds_publish_missing.sh ===
+  ✅ PASS: missing script: function reports failure (rc=1)
+  ✅ PASS: missing script: log says the script is not installed
+  ✅ PASS: missing script: log names the commit and says it stayed local
+  ✅ PASS: missing script: no false success and no bare 'No such file or directory'
+  ✅ PASS: present+ok: function reports success (rc=0)
+  ✅ PASS: present+ok: publisher got workspace, 'normal', --reason and the exact --from-commit SHA
+  ✅ PASS: present+ok: success message logged
+  ✅ PASS: present+failing: failure reported and logged, no success claim
+  ✅ PASS: all publish sites (main push, notes cleanup, isolated copy) use publish_commit_or_explain
+  ✅ PASS: the isolated site is a checked condition (set -e safe)
+  ✅ PASS: both call sites are guarded with '|| true' (set -e safe)
+  ✅ PASS: no direct ds-publish.sh call bypasses the missing-script check
+✅ test_issue_884_ds_publish_missing: all checks passed
+--- [146] test_issue_884_ds_publish_missing.sh: ok (0s)
+=== [147] test_issue_884_ext.sh ===
+  ✅ PASS: $TEMPLATE/roles/strategist/prompts/day-plan.md calls load-extensions.sh day-open before
+  ✅ PASS: $TEMPLATE/roles/strategist/prompts/day-plan.md calls load-extensions.sh day-open after
+  ✅ PASS: $TEMPLATE/roles/strategist/prompts/month-close.md calls load-extensions.sh month-close before
+  ✅ PASS: $TEMPLATE/roles/strategist/prompts/month-close.md calls load-extensions.sh month-close after
+  ✅ PASS: week-review.md still calls load-extensions.sh week-close before (#1195, no regression)
+--- [147] test_issue_884_ext.sh: ok (0s)
+=== [148] test_issue_886_weekreport_skeleton.sh ===
+  ✅ PASS: no WeekPlan: skipped, exit 0
+  ✅ PASS: skeleton created next to the newest WeekPlan (paired name)
+  ✅ PASS: frontmatter and «Итоги» section present
+  ✅ PASS: existing WeekReport is not touched
+  ✅ PASS: a report of the same week (other date) is reused, no duplicate
+  ✅ PASS: day-close skill calls week-report-ensure.sh
+--- [148] test_issue_886_weekreport_skeleton.sh: ok (1s)
+=== [149] test_issue_888_pull_on_touch_sync.sh ===
+  ✅ PASS: CLAUDE.md and blocking-rules-full.md carry the identical Pull-on-Touch wording
+  ✅ PASS: expanded rule names the PreToolUse hook (not manual git pull)
+✅ test_issue_888_pull_on_touch_sync: all checks passed
+--- [149] test_issue_888_pull_on_touch_sync.sh: ok (0s)
+=== [150] test_issue_891_loose_claude_files_delivery.sh ===
+PASS: setup.sh --core exit 0
+PASS: setup.sh delivers .claude/runtime-overlay.yaml byte-identical
+PASS: setup.sh delivers .claude/parity-contract.yaml byte-identical
+PASS: setup.sh delivers .claude/rules-registry.yaml byte-identical
+PASS: setup.sh delivers .claude/sync-manifest.yaml byte-identical
+PASS: setup.sh delivers .claude/skills-catalog.yaml byte-identical
+PASS: setup.sh delivers .claude/capture-config.sh.example byte-identical
+PASS: setup.sh delivers .claude/process-pattern-catalog.yaml byte-identical
+PASS: update.sh has the loose .claude/*.yaml|*.yml|*.example arm in both case statements
+PASS: the loose-file arm shares one case label (and so one body) with the subdir arms, in both statements
+Result: 0 FAIL
+--- [150] test_issue_891_loose_claude_files_delivery.sh: ok (5s)
+=== [151] test_issue_893_scaffold_only_fallback.sh ===
+  ✅ PASS: day-open-pipeline.sh: no-gateway abort passes exit code 9
+  ✅ PASS: exit 9: no --scaffold-only retry
+  ✅ PASS: exit 9: gives up for the day with one no-gateway alarm, free-form prompt NOT called
+  ✅ PASS: exit 9 with the message on record: quiet give-up, no alarm, free-form prompt NOT called
+  ✅ PASS: exit 1 (non-gateway): no --scaffold-only retry attempted
+  ✅ PASS: exit 1 (non-gateway): the code goes out with an alarm, free-form prompt NOT called
+✅ All checks passed (issue #893)
+--- [151] test_issue_893_scaffold_only_fallback.sh: ok (0s)
+=== [152] test_issue_894_routing.sh ===
+  ✅ valid-script: --validate-catalog → pass (got pass)
+  ✅ valid-script: --validate-skill agrees with --validate-catalog (pass)
+  ✅ valid-script: route-task.sh --validate → pass (got pass)
+  ✅ no-script-path: --validate-catalog → fail (got fail)
+  ✅ no-script-path: --validate-skill agrees with --validate-catalog (fail)
+  ✅ no-script-path: route-task.sh --validate → fail (got fail)
+  ✅ missing-file: --validate-catalog → fail (got fail)
+  ✅ missing-file: --validate-skill agrees with --validate-catalog (fail)
+  ✅ missing-file: route-task.sh --validate → fail (got fail)
+  ✅ det-model: --validate-catalog → fail (got fail)
+  ✅ det-model: --validate-skill agrees with --validate-catalog (fail)
+  ✅ det-model: route-task.sh --validate → fail (got fail)
+  ✅ valid-model: --validate-catalog → pass (got pass)
+  ✅ valid-model: --validate-skill agrees with --validate-catalog (pass)
+  ✅ valid-model: route-task.sh --validate → pass (got pass)
+  ✅ class-model-opus: --validate-catalog → pass (got pass)
+  ✅ class-model-opus: --validate-skill agrees with --validate-catalog (pass)
+  ✅ class-model-opus: route-task.sh --validate → pass (got pass)
+  ✅ class-model-haiku-det: --validate-catalog → fail (got fail)
+  ✅ class-model-haiku-det: --validate-skill agrees with --validate-catalog (fail)
+  ✅ class-model-haiku-det: route-task.sh --validate → fail (got fail)
+  ✅ class-agent-model: --validate-catalog → pass (got pass)
+  ✅ class-agent-model: --validate-skill agrees with --validate-catalog (pass)
+  ✅ class-agent-model: route-task.sh --validate → pass (got pass)
+  ✅ class-agent-no-model: --validate-catalog → fail (got fail)
+  ✅ class-agent-no-model: --validate-skill agrees with --validate-catalog (fail)
+  ✅ class-agent-no-model: route-task.sh --validate → fail (got fail)
+  ✅ class-agent-det: --validate-catalog → fail (got fail)
+  ✅ class-agent-det: --validate-skill agrees with --validate-catalog (fail)
+  ✅ class-agent-det: route-task.sh --validate → fail (got fail)
+  ✅ class-mcp-direct-det: --validate-catalog → pass (got pass)
+  ✅ class-mcp-direct-det: --validate-skill agrees with --validate-catalog (pass)
+  ✅ class-mcp-direct-det: route-task.sh --validate → pass (got pass)
+  ✅ class-unknown-model-word: --validate-catalog → fail (got fail)
+  ✅ class-unknown-model-word: --validate-skill agrees with --validate-catalog (fail)
+  ✅ class-unknown-model-word: route-task.sh --validate → fail (got fail)
+  ✅ mixed-with-step: --validate-catalog → pass (got pass)
+  ✅ mixed-with-step: --validate-skill agrees with --validate-catalog (pass)
+  ✅ mixed-with-step: route-task.sh --validate → pass (got pass)
+  ✅ mixed-no-step: --validate-catalog → fail (got fail)
+  ✅ mixed-no-step: --validate-skill agrees with --validate-catalog (fail)
+  ✅ mixed-no-step: route-task.sh --validate → fail (got fail)
+  ✅ mixed-empty-step: --validate-catalog → fail (got fail)
+  ✅ mixed-empty-step: --validate-skill agrees with --validate-catalog (fail)
+  ✅ mixed-empty-step: route-task.sh --validate → fail (got fail)
+  ✅ mixed-list-step: --validate-catalog → fail (got fail)
+  ✅ mixed-list-step: --validate-skill agrees with --validate-catalog (fail)
+  ✅ mixed-list-step: route-task.sh --validate → fail (got fail)
+  ✅ mixed-det: --validate-catalog → fail (got fail)
+  ✅ mixed-det: --validate-skill agrees with --validate-catalog (fail)
+  ✅ mixed-det: route-task.sh --validate → fail (got fail)
+  ✅ verify-skill.sh reports the routing error of missing-file
+  ✅ verify-skill.sh reports the routing error of det-model
+  ✅ skill without routing block fails --validate-skill, message names its SKILL.md
+  ✅ verify-skill.sh fails a skill without routing block
+  ✅ unparseable routing block fails --validate-skill as invalid YAML
+  ✅ routing: with a trailing comment is parsed
+  ✅ every shipped skill passes --validate-skill
+  ✅ skill-scaffold-minimal.md has a routing block
+  ✅ minimal scaffold without --executor fails --validate-skill (placeholder TODO)
+  ✅ minimal scaffold with --executor script+judgment --model-step passes
+  ✅ skill-scaffold-full.md has a routing block
+  ✅ full scaffold without --executor fails --validate-skill (placeholder TODO)
+  ✅ full scaffold with --executor script+judgment --model-step passes
+  ✅ catalog build skips _template as a template, not as a skill
+  ✅ route-task.sh --validate without a generator fails with a clear message
+--- [152] test_issue_894_routing.sh: ok (10s)
+=== [153] test_issue_895_dangling_classifier_stub.sh ===
+  ✅ PASS: classifier absent: stdout JSON contract unchanged (phase:unknown, skip_detected:false)
+  ✅ PASS: classifier absent: stderr names the known-stub reason (#310/#895)
+  ✅ PASS: classifier present: real classifier output passed through
+  ✅ PASS: classifier present: no stub warning (only fires when the file is actually missing)
+✅ All checks passed (issue #895)
+--- [153] test_issue_895_dangling_classifier_stub.sh: ok (0s)
+=== [154] test_issue_896_yookassa_digit_segment.sh ===
+PASS: def-line context rescues a digit-led segment
+PASS: pytest node-id context rescues a digit-led segment
+PASS: bare lowercase word identifier passes (#1411)
+PASS: an unbroken 30+ char token is still flagged as a real candidate
+PASS: analyzer self-test passes with the widened corpus
+Result: 0 FAIL
+--- [154] test_issue_896_yookassa_digit_segment.sh: ok (1s)
+=== [155] test_issue_898_truncation_signal.sh ===
+  ✅ PASS: report template carries the TRUNCATED marker
+  ✅ PASS: limit step references issue #898 (traceable to the report)
+  ✅ PASS: instructions explicitly forbid emitting TRUNCATED when the limit was not actually hit
+  ✅ PASS: limit step says how the 8 captured candidates are prioritized
+✅ test_issue_898_truncation_signal: all checks passed
+--- [155] test_issue_898_truncation_signal.sh: ok (0s)
+=== [156] test_issue_901_strategy_table_separator.sh ===
+✓ --result inserted into the correct table despite a four-dash separator
+--- [156] test_issue_901_strategy_table_separator.sh: ok (0s)
+=== [157] test_issue_902_budget_spread_working_days.sh ===
+  ✅ PASS: working_days key exists in day-rhythm-config.yaml with the mon-fri default
+  ✅ PASS: day-open-details.md's days_left rule reads budget_spread.working_days
+  ✅ PASS: instruction text preserves the old mon-fri behavior when the key is absent (no silent change for existing users)
+✅ test_issue_902_budget_spread_working_days: all checks passed
+--- [157] test_issue_902_budget_spread_working_days.sh: ok (0s)
+=== [158] test_issue_905_build_active_wp_hint.sh ===
+  ✅ PASS: build-active-wp.py still parses
+  ❌ FAIL: expected the FMT-exocortex-template-relative hint, got: python3 $TEMPLATE/scripts/build-active-wp.py
+  ✅ PASS: both print sites (embedded doc line, --check stderr) route through the shared resolver
+❌ test_issue_905_build_active_wp_hint.sh: упал (0s)
+=== [159] test_issue_909_token_not_configured_message.sh ===
+  ✅ PASS: missing-token case logs the distinct 'not configured' warning
+  ✅ PASS: missing-token case does not claim the token 'expired' (it was simply never set)
+  ✅ PASS: no token variable is exported when nothing was found
+  ✅ PASS: existing-token case still loads the token correctly (no regression)
+  ✅ PASS: existing-token case stays silent (no false warning)
+✅ test_issue_909_token_not_configured_message: all checks passed
+--- [159] test_issue_909_token_not_configured_message.sh: ok (0s)
+=== [160] test_issue_912_extensions_gate_memory_symlink.sh ===
+  ✅ PASS: editing memory/protocol-open.md through the symlink is denied (was: silently allowed as 'external')
+  ✅ PASS: a genuinely external file (unrelated to memory/) stays editable
+✅ test_issue_912_extensions_gate_memory_symlink: all checks passed (Windows path-form half of #912 needs a real Windows host, not covered here)
+--- [160] test_issue_912_extensions_gate_memory_symlink.sh: ok (0s)
+=== [161] test_issue_913_skills_catalog_symlink.sh ===
+  ✅ PASS: PROTOCOLS_DIR lookup uses a trailing slash (descends into a symlink)
+  ✅ PASS: live symlink probe reproduces the bug (0 without slash) and confirms the fix (1 with slash)
+✅ test_issue_913_skills_catalog_symlink: all checks passed
+--- [161] test_issue_913_skills_catalog_symlink.sh: ok (0s)
+=== [162] test_issue_915_extractor_no_origin_pack.sh ===
+  ✅ PASS: run did not abort with a local-only (no-origin) Pack present
+  ✅ PASS: the Pack with a real origin was mounted (PACK-good=d6330c2d6f0944462e544e85a0c921f7b14eec3e)
+  ✅ PASS: PACK-frozen landed in the frozen-skip list, not misclassified
+  ✅ PASS: PACK-local landed in the no-origin-skip list, not the frozen list
+  ✅ PASS: prompt context still labels PACK-frozen as frozen
+  ✅ PASS: prompt context mentions PACK-local without falsely calling it frozen
+  ✅ PASS: PACK-broken (no .git of its own, nested in a git workspace) still hard-aborts the run, not misclassified as local-only-no-origin
+✅ test_issue_915_extractor_no_origin_pack: all checks passed
+--- [162] test_issue_915_extractor_no_origin_pack.sh: ok (2s)
+=== [163] test_issue_924_day_window.sh ===
+  ✅ PASS: both scripts carry an identical iwe_day_window
+  ✅ PASS: day-close-prepare.sh carries the same iwe_day_window
+  ✅ PASS: boundary 04:30 -> [04:30:00, next day 04:29:59]
+  ✅ PASS: no boundary keeps the calendar day
+  ✅ PASS: boundary 00:00 keeps the calendar day
+  ✅ PASS: single-digit hour is parsed
+  ✅ PASS: invalid boundary falls back to the calendar day
+  ✅ PASS: window selects exactly the commits of the business day
+--- [163] test_issue_924_day_window.sh: ok (1s)
+=== [164] test_issue_927_windows_console_encoding.sh ===
+PASS: issue 927 (2 checks, detectors 1/9/10 asserted)
+--- [164] test_issue_927_windows_console_encoding.sh: ok (0s)
+=== [165] test_issue_932_audit_skill_paths.sh ===
+PASS: issue 932 (3 checks)
+--- [165] test_issue_932_audit_skill_paths.sh: ok (0s)
+=== [166] test_issue_933_renamed_template_dir.sh ===
+PASS: issue 933 bootstrap (4 checks)
+--- [166] test_issue_933_renamed_template_dir.sh: ok (1s)
+=== [167] test_issue_954_gate_ids.sh ===
+--- unclassified card in the canonical padded folder: every spelling is blocked ---
+  ✅ PASS: --wp WP-044 on WP-044/WP-044.md (unclassified): blocked by the gate
+  ✅ PASS: --wp 44 on WP-044/WP-044.md (unclassified): blocked by the gate
+  ✅ PASS: --wp 044 on WP-044/WP-044.md (unclassified): blocked by the gate
+  ✅ PASS: --wp WP-44 on WP-044/WP-044.md (unclassified): blocked by the gate
+  ✅ PASS: --wp wp-044 on WP-044/WP-044.md (unclassified): blocked by the gate
+--- unclassified card in an older unpadded folder: every spelling is blocked ---
+  ✅ PASS: --wp WP-45 on WP-45/WP-45.md (unclassified): blocked by the gate
+  ✅ PASS: --wp 45 on WP-45/WP-45.md (unclassified): blocked by the gate
+  ✅ PASS: --wp 045 on WP-45/WP-45.md (unclassified): blocked by the gate
+  ✅ PASS: --wp WP-045 on WP-45/WP-45.md (unclassified): blocked by the gate
+--- unclassified flat legacy card: every spelling is blocked ---
+  ✅ PASS: --wp WP-046 on WP-046.md (unclassified): blocked by the gate
+  ✅ PASS: --wp 46 on WP-046.md (unclassified): blocked by the gate
+  ✅ PASS: --wp 046 on WP-046.md (unclassified): blocked by the gate
+  ✅ PASS: --wp WP-46 on WP-046.md (unclassified): blocked by the gate
+--- the same cards once classified: every spelling opens (the block is not a side effect of the form) ---
+  ✅ PASS: --wp WP-044 on WP-044/WP-044.md (tests): opens
+  ✅ PASS: --wp 44 on WP-044/WP-044.md (tests): opens
+  ✅ PASS: --wp 044 on WP-044/WP-044.md (tests): opens
+  ✅ PASS: --wp WP-44 on WP-044/WP-044.md (tests): opens
+  ✅ PASS: --wp 45 on WP-45/WP-45.md (operational): opens
+  ✅ PASS: --wp 045 on WP-45/WP-45.md (operational): opens
+--- an id that is not a number keeps the old exact-id lookup ---
+  ✅ PASS: --wp WP-X: still blocked by the exact-id lookup
+--- the card is judged by its own file: a note that merely carries 'wp: 46' neither hides it nor blocks ---
+  ✅ PASS: --wp WP-046: flat unclassified card + a note with 'wp: 46' -> blocked
+  ✅ PASS: --wp 46: flat unclassified card + a note with 'wp: 46' -> blocked
+  ✅ PASS: --wp 046: flat unclassified card + a note with 'wp: 46' -> blocked
+  ✅ PASS: --wp WP-46: flat unclassified card + a note with 'wp: 46' -> blocked
+  ✅ PASS: --wp WP-046: only a note (never a card) -> opens
+  ✅ PASS: --wp 46: only a note (never a card) -> opens
+--- every place the card is written counts: any unclassified candidate blocks ---
+  ✅ PASS: --wp WP-044: classified folder card + unclassified flat duplicate -> blocked
+  ✅ PASS: --wp 44: classified folder card + unclassified flat duplicate -> blocked
+--- a flat card with a slug (WP-044-task.md) is a card: the library and wp-list.py read it, so does the gate ---
+  ✅ PASS: --wp WP-044: the only card is flat with a slug and unclassified -> blocked
+  ✅ PASS: --wp 44: the only card is flat with a slug and unclassified -> blocked
+  ✅ PASS: --wp 044: the only card is flat with a slug and unclassified -> blocked
+  ✅ PASS: --wp WP-44: the only card is flat with a slug and unclassified -> blocked
+  ✅ PASS: --wp wp-044: the only card is flat with a slug and unclassified -> blocked
+  ✅ PASS: --wp 44: the same flat card with a slug, classified -> opens
+  ✅ PASS: --wp 44: an unpadded flat card with a slug (WP-44-old-slug.md), unclassified -> blocked
+  ✅ PASS: --wp 44: unclassified cards of 440 and 0440 are other WPs -> opens
+--- a copy of the guard with no lib/wp-num.sh next to it finds the library through IWE_TEMPLATE ---
+  ✅ PASS: copy + IWE_TEMPLATE, --wp 44: canonical unclassified card -> blocked
+  ✅ PASS: copy + IWE_TEMPLATE, --wp 44: no missing-library warning
+  ✅ PASS: copy + IWE_TEMPLATE, --wp wp-044: canonical unclassified card -> blocked
+  ✅ PASS: copy + IWE_TEMPLATE, --wp wp-044: no missing-library warning
+  ✅ PASS: copy + IWE_TEMPLATE, --wp WP-044: canonical unclassified card -> blocked
+  ✅ PASS: copy + IWE_TEMPLATE, --wp WP-044: no missing-library warning
+--- a symlink to the guard: the library is looked for next to the REAL file, then in the usual places ---
+  ✅ PASS: symlink guard-a.sh (real file with its library), --wp 44: blocked
+  ✅ PASS: symlink guard-a.sh: no missing-library warning
+  ✅ PASS: symlink guard-b.sh (real file with its library), --wp 44: blocked
+  ✅ PASS: symlink guard-b.sh: no missing-library warning
+  ✅ PASS: symlink to a copy with no library + IWE_TEMPLATE, --wp 44: blocked
+  ✅ PASS: symlink to a copy + IWE_TEMPLATE: no missing-library warning
+--- the template clone next to the workspace is found without any variable ---
+  ✅ PASS: workspace copy + sibling FMT-exocortex-template, --wp 44: blocked
+  ✅ PASS: symlink to that workspace copy (its sibling clone is found from the real file), --wp 44: blocked
+--- no library anywhere: the session still opens on the exact names, and the gate says it checks less ---
+  ✅ PASS: no library, --wp 44: the card is reachable only through the number -> opens
+  ✅ PASS: no library, --wp 44: the warning is printed once
+  ✅ PASS: IWE_TEMPLATE without the library, --wp 44: opens
+  ✅ PASS: IWE_TEMPLATE without the library: the warning is printed once
+  ✅ PASS: no library, --wp WP-044: the exact name still blocks
+  ✅ PASS: no library, --wp WP-044: the warning is printed once
+  ✅ PASS: library present (the guard in the repository), classified card -> opens
+  ✅ PASS: library present: no warning
+--- the value is a single-line plain or quoted scalar (a subset of YAML): a quoted one is taken whole, only a comment may follow its closing quote ---
+  ✅ PASS: bare value -> blocked
+  ✅ PASS: double-quoted value (what create-wp.sh writes) -> blocked
+  ✅ PASS: single-quoted value -> blocked
+  ✅ PASS: bare value + trailing comment -> blocked
+  ✅ PASS: double-quoted value + trailing comment -> blocked
+  ✅ PASS: single-quoted value + trailing comment -> blocked
+  ✅ PASS: CRLF line endings -> blocked
+  ✅ PASS: a # inside double quotes belongs to the value ("unclassified # example") -> opens
+  ✅ PASS: a # inside single quotes belongs to the value ('unclassified # example') -> opens
+  ✅ PASS: an unterminated quote is not stripped on its own ("unclassified) -> opens
+  ✅ PASS: a stray closing quote is not stripped on its own (unclassified") -> opens
+  ✅ PASS: text after the closing quote that is not a comment -> opens
+  ✅ PASS: a value that only starts with the word -> opens
+  ✅ PASS: a chosen value + trailing comment -> opens
+  ✅ PASS: documented limit: an escape sequence is not decoded ("unclassifi\u0065d" stays literal) -> opens
+  ✅ PASS: documented limit: a multi-line plain scalar is judged by its first line (unclassified + a continuation line) -> blocked
+--- where the field is looked for: the first NON-EMPTY line --- makes a frontmatter, and only the frontmatter is read ---
+  ✅ PASS: frontmatter says operational, a YAML example in the body says unclassified -> opens
+  ✅ PASS: frontmatter says tests, a second --- block in the body says unclassified -> opens
+  ✅ PASS: no such field in the frontmatter, an example in the body -> opens (an absent field is not blocked)
+  ✅ PASS: a UTF-8 BOM before the first --- does not hide the frontmatter (operational + an example in the body) -> opens
+  ✅ PASS: a UTF-8 BOM before the first --- (the frontmatter says unclassified) -> blocked
+  ✅ PASS: a blank first line, a frontmatter that says independent, a fenced example with unclassified in the body -> opens
+  ✅ PASS: blank lines before the frontmatter (the frontmatter says tests, a bare example line below it) -> opens
+  ✅ PASS: blank lines before the frontmatter (the frontmatter says unclassified) -> blocked
+  ✅ PASS: CRLF: a blank first line, then a frontmatter that says unclassified -> blocked
+  ✅ PASS: CRLF: a blank first line, a frontmatter that says operational, an example below -> opens
+  ✅ PASS: a BOM, a blank line, then the frontmatter that says unclassified -> blocked
+--- no frontmatter: only the initial block of key: value lines is read, never the rest of the document ---
+  ✅ PASS: a file of one line, the field only (the WP-518 fixture) -> blocked
+  ✅ PASS: the same line without the final newline -> blocked
+  ✅ PASS: key: value lines, the field among them -> blocked
+  ✅ PASS: blank lines, then key: value lines with the field -> blocked
+  ✅ PASS: a BOM, then key: value lines with the field -> blocked
+  ✅ PASS: CRLF key: value lines with the field -> blocked
+  ✅ PASS: no space after the colon (hypothesis_relation:"unclassified", what the old gate also recognised) -> blocked
+  ✅ PASS: key: value lines with a chosen value -> opens
+  ✅ PASS: a quoted # belongs to the value here too -> opens
+  ✅ PASS: the field after a Markdown heading -> opens
+  ✅ PASS: a heading, then a --- block with the field: the delimiter is not the first line, the block is body -> opens
+  ✅ PASS: a heading, a prose line, then the field -> opens
+  ✅ PASS: the field after a blank line -> opens
+  ✅ PASS: the field after a prose line -> opens
+  ✅ PASS: key: value lines, then a heading, then the field -> opens
+  ✅ PASS: the field only inside a backtick fence below key: value lines -> opens
+  ✅ PASS: the field only inside a tilde fence below a heading -> opens
+  ✅ PASS: a file that starts with a fence -> opens
+  ✅ PASS: a --- line that is not the first line, the field below it -> opens
+  ✅ PASS: an empty card file -> opens (nothing to read is not a block, and not a crash under set -u)
+
+✅ test_issue_954_gate_ids: 105 checks passed
+--- [167] test_issue_954_gate_ids.sh: ok (31s)
+=== [168] test_issue_954_locate.sh ===
+--- the lookup block is identical in the five scripts and in session-guard.sh (the markers are the contract) ---
+  ✅ PASS: the reference block exists in wp-sync-bundle.sh
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: exactly one begin and one end marker
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: the block is identical to the reference
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: _WPN_ROOT_UP (the one per-file difference, set above the block) matches the file's depth
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: _WPN_ROOT_UP is set before the block
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: _WPN_OPTIONAL is declared ("": optional only where the gate degrades instead of failing)
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: _WPN_OPTIONAL is set before the block
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: exactly one begin and one end marker
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: the block is identical to the reference
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: _WPN_ROOT_UP (the one per-file difference, set above the block) matches the file's depth
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: _WPN_ROOT_UP is set before the block
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: _WPN_OPTIONAL is declared ("": optional only where the gate degrades instead of failing)
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: _WPN_OPTIONAL is set before the block
+  ✅ PASS: scripts/close-wp.sh: exactly one begin and one end marker
+  ✅ PASS: scripts/close-wp.sh: the block is identical to the reference
+  ✅ PASS: scripts/close-wp.sh: _WPN_ROOT_UP (the one per-file difference, set above the block) matches the file's depth
+  ✅ PASS: scripts/close-wp.sh: _WPN_ROOT_UP is set before the block
+  ✅ PASS: scripts/close-wp.sh: _WPN_OPTIONAL is declared ("": optional only where the gate degrades instead of failing)
+  ✅ PASS: scripts/close-wp.sh: _WPN_OPTIONAL is set before the block
+  ✅ PASS: scripts/archive-done-wp.sh: exactly one begin and one end marker
+  ✅ PASS: scripts/archive-done-wp.sh: the block is identical to the reference
+  ✅ PASS: scripts/archive-done-wp.sh: _WPN_ROOT_UP (the one per-file difference, set above the block) matches the file's depth
+  ✅ PASS: scripts/archive-done-wp.sh: _WPN_ROOT_UP is set before the block
+  ✅ PASS: scripts/archive-done-wp.sh: _WPN_OPTIONAL is declared ("": optional only where the gate degrades instead of failing)
+  ✅ PASS: scripts/archive-done-wp.sh: _WPN_OPTIONAL is set before the block
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: exactly one begin and one end marker
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: the block is identical to the reference
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: _WPN_ROOT_UP (the one per-file difference, set above the block) matches the file's depth
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: _WPN_ROOT_UP is set before the block
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: _WPN_OPTIONAL is declared ("": optional only where the gate degrades instead of failing)
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: _WPN_OPTIONAL is set before the block
+  ✅ PASS: scripts/session-guard.sh: exactly one begin and one end marker
+  ✅ PASS: scripts/session-guard.sh: the block is identical to the reference
+  ✅ PASS: scripts/session-guard.sh: _WPN_ROOT_UP (the one per-file difference, set above the block) matches the file's depth
+  ✅ PASS: scripts/session-guard.sh: _WPN_ROOT_UP is set before the block
+  ✅ PASS: scripts/session-guard.sh: _WPN_OPTIONAL is declared (1: optional only where the gate degrades instead of failing)
+  ✅ PASS: scripts/session-guard.sh: _WPN_OPTIONAL is set before the block
+--- no library: exit 4 (an installation error, not 'WP not found') and a message that names the places ---
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh without the library exits 4
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: the message names wp-num.sh
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: the message prints the VALUE of IWE_TEMPLATE
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: no literal ${IWE_TEMPLATE} in the message
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh without the library and without IWE_TEMPLATE exits 4
+  ✅ PASS: .claude/scripts/wp-sync-bundle.sh: an unset IWE_TEMPLATE is said so
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh without the library exits 4
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: the message names wp-num.sh
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: the message prints the VALUE of IWE_TEMPLATE
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: no literal ${IWE_TEMPLATE} in the message
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh without the library and without IWE_TEMPLATE exits 4
+  ✅ PASS: .claude/scripts/wp-phase-digest.sh: an unset IWE_TEMPLATE is said so
+  ✅ PASS: scripts/close-wp.sh without the library exits 4
+  ✅ PASS: scripts/close-wp.sh: the message names wp-num.sh
+  ✅ PASS: scripts/close-wp.sh: the message prints the VALUE of IWE_TEMPLATE
+  ✅ PASS: scripts/close-wp.sh: no literal ${IWE_TEMPLATE} in the message
+  ✅ PASS: scripts/close-wp.sh without the library and without IWE_TEMPLATE exits 4
+  ✅ PASS: scripts/close-wp.sh: an unset IWE_TEMPLATE is said so
+  ✅ PASS: scripts/archive-done-wp.sh without the library exits 4
+  ✅ PASS: scripts/archive-done-wp.sh: the message names wp-num.sh
+  ✅ PASS: scripts/archive-done-wp.sh: the message prints the VALUE of IWE_TEMPLATE
+  ✅ PASS: scripts/archive-done-wp.sh: no literal ${IWE_TEMPLATE} in the message
+  ✅ PASS: scripts/archive-done-wp.sh without the library and without IWE_TEMPLATE exits 4
+  ✅ PASS: scripts/archive-done-wp.sh: an unset IWE_TEMPLATE is said so
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh without the library exits 4
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: the message names wp-num.sh
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: the message prints the VALUE of IWE_TEMPLATE
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: no literal ${IWE_TEMPLATE} in the message
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh without the library and without IWE_TEMPLATE exits 4
+  ✅ PASS: scripts/check-wp-transfer-completeness.sh: an unset IWE_TEMPLATE is said so
+--- the exit-code contract is written down ---
+  ✅ PASS: the bundle header lists exit 4
+  ✅ PASS: the bundle header says what exit 4 means
+  ✅ PASS: protocol-open.md says exit 4 is an installation error, not 'WP not found'
+--- a script started through a symlink finds the library from the real file's location ---
+  ✅ PASS: bundle through an absolute symlink: exit code
+  ✅ PASS: bundle through an absolute symlink reaches the card
+  ✅ PASS: bundle through a chain of relative symlinks: exit code
+  ✅ PASS: bundle through a chain of relative symlinks reaches the card
+  ✅ PASS: digest through a symlink: exit code
+  ✅ PASS: digest through a symlink reads the card
+  ✅ PASS: transfer check (scripts/ layout) through a symlink: exit code
+  ✅ PASS: transfer check through a symlink finds the padded card
+--- the helper fails with 4 (no library): the bundle exits 4 with the helper's message, not a bare 1 ---
+  ✅ PASS: digest exit 4 -> bundle exit 4
+  ✅ PASS: the helper's own message reaches the user
+  ✅ PASS: the bundle says it is an installation error
+  ✅ PASS: the bundle names the helper and the WP it was asked about
+--- any other failure of the helper still ends the bundle with exit 1, as before, but says what failed ---
+  ✅ PASS: digest exit 1 -> bundle exit 1
+  ✅ PASS: the helper's own message reaches the user
+  ✅ PASS: the bundle says which exit code the helper gave
+  ✅ PASS: digest exit 7 -> bundle exit 1
+  ✅ PASS: the bundle says which exit code the helper gave
+--- the helper's contract: exit 0 means a status= AND a phase_digest= line; an answer without them is a broken helper, not 'no drift' ---
+  ✅ PASS: digest exit 0 with no output -> bundle exit 1 (nothing was compared)
+  ✅ PASS: the message names the broken contract and both missing lines
+  ✅ PASS: the message says it is a helper contract violation
+  ✅ PASS: no 'no drift' is reported for a comparison that did not happen
+  ✅ PASS: digest exit 0 with only a status line -> bundle exit 1
+  ✅ PASS: the message names the missing phase_digest line
+  ✅ PASS: the helper's own stderr reaches the user
+  ✅ PASS: digest exit 0 with only a phase_digest line -> bundle exit 1
+  ✅ PASS: the message names the missing status line
+  ✅ PASS: digest exit 0 with an empty status= value -> bundle exit 1
+--- a complete answer drives the comparison ---
+  ✅ PASS: digest = the snapshot -> bundle exit 0
+  ✅ PASS: digest = the snapshot -> no drift
+  ✅ PASS: another status than the snapshot -> bundle exit 0
+  ✅ PASS: another status than the snapshot -> the drift is reported
+  ✅ PASS: the real helper: bundle exit 0
+  ✅ PASS: the real helper's digest differs from the snapshot -> the drift is reported
+--- the helper is pointed at the library the bundle loaded (what update.sh passes for the canary) ---
+  ✅ PASS: the helper alone, from the tree with no library, exits 4 (the premise of this check)
+  ✅ PASS: bundle with a linked helper and no IWE_TEMPLATE in the environment: exit 0
+  ✅ PASS: the helper found the library through the path the bundle handed over: the drift is reported
+
+✅ test_issue_954_locate: 106 checks passed
+--- [168] test_issue_954_locate.sh: ok (3s)
+=== [169] test_issue_954_wp_number_forms.sh ===
+--- library: normalisation, spellings, registry cell regex ---
+  ✅ PASS: normalize [44]
+  ✅ PASS: normalize [044]
+  ✅ PASS: normalize [WP-44]
+  ✅ PASS: normalize [WP-044]
+  ✅ PASS: normalize [wp-044]
+  ✅ PASS: normalize [~~WP-044~~]
+  ✅ PASS: normalize [**WP-044**]
+  ✅ PASS: normalize [ 044 ]
+  ✅ PASS: normalize [0]
+  ✅ PASS: normalize [000]
+  ✅ PASS: normalize rejects [] without output
+  ✅ PASS: normalize rejects [abc] without output
+  ✅ PASS: normalize rejects [WP-] without output
+  ✅ PASS: normalize rejects [13*] without output
+  ✅ PASS: normalize rejects [WP-44-slug] without output
+  ✅ PASS: normalize rejects [-5] without output
+  ✅ PASS: normalize rejects [1.5] without output
+  ✅ PASS: normalize rejects [4 4] without output
+  ✅ PASS: normalize rejects [1234567890] without output
+  ✅ PASS: 50000 zeros are refused (rc 1, no output)
+  ✅ PASS: 5000 nested ~~ wrappers are refused (rc 1, no output)
+  ✅ PASS: a 64-character input is still read (rc 0, the number)
+  ✅ PASS: a 65-character input is refused (rc 1, no output)
+  ✅ PASS: padded 44
+  ✅ PASS: padded WP-7
+  ✅ PASS: padded 1234 (four digits stay as they are)
+  ✅ PASS: cell regex (ERE) matches [44] for 44
+  ✅ PASS: cell regex (ERE) matches [044] for 44
+  ✅ PASS: cell regex (ERE) matches [WP-44] for 44
+  ✅ PASS: cell regex (ERE) matches [WP-044] for 44
+  ✅ PASS: cell regex (ERE) matches [wp-044] for 44
+  ✅ PASS: cell regex (ERE) matches [~~WP-044~~] for 44
+  ✅ PASS: cell regex (ERE) matches [**WP-044**] for 44
+  ✅ PASS: cell regex (ERE) matches [44★] for 44
+  ✅ PASS: cell regex (ERE) rejects [440] for 44
+  ✅ PASS: cell regex (ERE) rejects [0440] for 44
+  ✅ PASS: cell regex (ERE) rejects [4] for 44
+  ✅ PASS: cell regex (ERE) rejects [144] for 44
+  ✅ PASS: cell regex (ERE) rejects [WP-0440] for 44
+  ✅ PASS: cell regex (ERE) rejects [~~440~~] for 44
+  ✅ PASS: the same regex means the same in Python re
+  ✅ PASS: sourcing prints nothing
+  ✅ PASS: sourcing leaves shell options alone
+  ✅ PASS: library runs under /bin/bash
+--- #954 A: registry_status finds '| WP-044 |' (functions taken from the bundle) ---
+  ✅ PASS: registry_status 44 finds '| WP-044 |'
+  ✅ PASS: registry_status 044 finds '| WP-044 |'
+  ✅ PASS: registry_status WP-044 finds '| WP-044 |'
+  ✅ PASS: registry_status wp-44 finds '| WP-044 |'
+  ✅ PASS: registry_status 45 finds '| 045 |', not '| 0450 |'
+  ✅ PASS: registry_status 46 (canonical bare number) still resolves
+  ✅ PASS: registry_status 47 finds '| ~~WP-047~~ |'
+  ✅ PASS: registry_status 48 finds '| **WP-048** |'
+  ✅ PASS: registry_status 440 keeps its own row
+  ✅ PASS: registry_status 450 finds '| 0450 |'
+  ✅ PASS: registry_status 4 does not match 44/440
+  ✅ PASS: registry_status 00044 (five characters, zeros) finds '| WP-044 |'
+  ✅ PASS: registry_status WP-00044 finds '| WP-044 |'
+  ✅ PASS: registry_status of 64 digits (zeros and 44) finds '| WP-044 |'
+  ✅ PASS: input [44] (2 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [44] (2 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [044] (3 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [044] (3 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [0044] (4 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [0044] (4 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [00044] (5 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [00044] (5 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [000000044] (9 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [000000044] (9 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [999999999] (9 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [999999999] (9 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [1234567890] (10 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [0] (1 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [0] (1 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [000] (3 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [000] (3 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [] (0 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [00000000000000] (64 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [00000000000000] (64 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [00000000000000] (65 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [00000000000000] (64 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [00000000000000] (64 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [00000000000000] (65 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [WP-044] (6 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [WP-044] (6 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [wp-044] (6 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [wp-044] (6 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [wP-044] (6 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [wP-044] (6 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [Wp-044] (6 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [Wp-044] (6 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [WP-00044] (8 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [WP-00044] (8 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [WP-] (3 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [wp-] (3 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [WP-WP-44] (8 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [WP-44-slug] (10 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [13*] (3 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [-5] (2 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [1.5] (3 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [4 4] (3 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [ 44 ] (4 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [ 44 ] (4 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [~~44~~] (6 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [~~44~~] (6 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [**WP-044**] (10 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [**WP-044**] (10 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [~~**wP-044**~~] (14 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [~~**wP-044**~~] (14 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [~~44] (4 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [WP-00000000000] (62 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [WP-00000000000] (62 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [WP-00000000000] (63 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [WP-00000000000] (63 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [WP-00000000000] (65 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [WP-00000000000] (67 characters): the bundle's registry_status and the library agree (library refuses)
+  ✅ PASS: input [wP-00000000000] (62 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [wP-00000000000] (62 characters): registry_status reaches the row of the library's number
+  ✅ PASS: input [wP-00000000000] (63 characters): the bundle's registry_status and the library agree (library accepts)
+  ✅ PASS: input [wP-00000000000] (63 characters): registry_status reaches the row of the library's number
+  ✅ PASS: registry cell [44] for 44: the bundle's regex and the library's agree (bundle=yes)
+  ✅ PASS: registry cell [44] for 44: both say yes
+  ✅ PASS: registry cell [044] for 44: the bundle's regex and the library's agree (bundle=yes)
+  ✅ PASS: registry cell [044] for 44: both say yes
+  ✅ PASS: registry cell [WP-044] for 44: the bundle's regex and the library's agree (bundle=yes)
+  ✅ PASS: registry cell [WP-044] for 44: both say yes
+  ✅ PASS: registry cell [~~44~~] for 44: the bundle's regex and the library's agree (bundle=yes)
+  ✅ PASS: registry cell [~~44~~] for 44: both say yes
+  ✅ PASS: registry cell [  44  ] for 44: the bundle's regex and the library's agree (bundle=yes)
+  ✅ PASS: registry cell [  44  ] for 44: both say yes
+  ✅ PASS: registry cell [440] for 44: the bundle's regex and the library's agree (bundle=no)
+  ✅ PASS: registry cell [440] for 44: both say no
+  ✅ PASS: registry cell [0440] for 44: the bundle's regex and the library's agree (bundle=no)
+  ✅ PASS: registry cell [0440] for 44: both say no
+  ✅ PASS: registry cell [] for 44: the bundle's regex and the library's agree (bundle=no)
+  ✅ PASS: registry cell [] for 44: both say no
+--- #954 B: find_wp_file returns the card, not the first file that says 'wp: N' ---
+  ✅ PASS: find_wp_file 44 -> the padded folder card
+  ✅ PASS: find_wp_file 044 -> the padded folder card
+  ✅ PASS: find_wp_file WP-044 -> the padded folder card
+  ✅ PASS: find_wp_file 46 -> the card even though a note carries 'wp: 46'
+  ✅ PASS: find_wp_file 45 -> the real unpadded folder card
+  ✅ PASS: find_wp_file 045 -> the real unpadded folder card
+  ✅ PASS: find_wp_file 70 -> the live flat card in inbox, not the archive stub (inbox goes first)
+  ✅ PASS: find_wp_file 50 -> archive folder card
+  ✅ PASS: find_wp_file 050 -> archive folder card
+  ✅ PASS: find_wp_file 60 -> flat archive context, not a note in inbox (the wp: grep goes last)
+  ✅ PASS: find_wp_file 469 -> its own archive file
+  ✅ PASS: find_wp_file 47 -> nothing (46/469 prefixes are not IDs)
+  ✅ PASS: find_wp_file 440 -> nothing
+--- #954 A+B end to end: wp-sync-bundle.sh on the stand from the issue ---
+  ✅ PASS: A: --self-test exits 0 (Canary resolves the '| WP-044 |' row)
+  ✅ PASS: A: the row's status is resolved
+  ✅ PASS: A: no 'not in registry'
+  ✅ PASS: B: --self-test 44 exits 0
+  ✅ PASS: B: --self-test 44 names the card, not the notes
+  ✅ PASS: B: --self-test 044 exits 0
+  ✅ PASS: B: --self-test 044 names the card, not the notes
+  ✅ PASS: bundle 46 exits 0
+  ✅ PASS: bundle 46 reads the padded card
+  ✅ PASS: bundle 046 exits 0
+  ✅ PASS: bundle 046 reads the padded card
+  ✅ PASS: bundle WP-046 exits 0
+  ✅ PASS: bundle WP-046 reads the padded card
+  ✅ PASS: bundle WP-70 (legacy card in inbox, stub in archive) exits 0
+  ✅ PASS: bundle WP-70 reads the live inbox card, not the archive stub
+  ✅ PASS: bundle WP-70 shows the live card's status
+  ✅ PASS: bundle 44 (WP-044 in its own body) exits 0
+  ✅ PASS: bundle 44 (WP-044 in its own body): the other WP is listed as related
+  ✅ PASS: bundle 44 (WP-044 in its own body): not related to itself (as WP-044)
+  ✅ PASS: bundle 44 (WP-044 in its own body): not related to itself (as WP-44)
+  ✅ PASS: bundle 044 (WP-44 in its own body) exits 0
+  ✅ PASS: bundle 044 (WP-44 in its own body): the other WP is listed as related
+  ✅ PASS: bundle 044 (WP-44 in its own body): not related to itself (as WP-044)
+  ✅ PASS: bundle 044 (WP-44 in its own body): not related to itself (as WP-44)
+  ✅ PASS: bundle WP-044 (WP-044 in its own body) exits 0
+  ✅ PASS: bundle WP-044 (WP-044 in its own body): the other WP is listed as related
+  ✅ PASS: bundle WP-044 (WP-044 in its own body): not related to itself (as WP-044)
+  ✅ PASS: bundle WP-044 (WP-044 in its own body): not related to itself (as WP-44)
+  ✅ PASS: bundle 44 (WP-44 in its own body) exits 0
+  ✅ PASS: bundle 44 (WP-44 in its own body): the other WP is listed as related
+  ✅ PASS: bundle 44 (WP-44 in its own body): not related to itself (as WP-044)
+  ✅ PASS: bundle 44 (WP-44 in its own body): not related to itself (as WP-44)
+--- #954 bundle input: one reader (wp_num_normalize) for the plain run and for --self-test ---
+  ✅ PASS: bundle [44] exits 0
+  ✅ PASS: bundle [44] is the bundle of WP 44
+  ✅ PASS: bundle [44] reads the padded card
+  ✅ PASS: --self-test [44] exits 0
+  ✅ PASS: --self-test [44] resolves the registry row
+  ✅ PASS: --self-test [44]: the number is not called malformed
+  ✅ PASS: bundle [044] exits 0
+  ✅ PASS: bundle [044] is the bundle of WP 44
+  ✅ PASS: bundle [044] reads the padded card
+  ✅ PASS: --self-test [044] exits 0
+  ✅ PASS: --self-test [044] resolves the registry row
+  ✅ PASS: --self-test [044]: the number is not called malformed
+  ✅ PASS: bundle [WP-44] exits 0
+  ✅ PASS: bundle [WP-44] is the bundle of WP 44
+  ✅ PASS: bundle [WP-44] reads the padded card
+  ✅ PASS: --self-test [WP-44] exits 0
+  ✅ PASS: --self-test [WP-44] resolves the registry row
+  ✅ PASS: --self-test [WP-44]: the number is not called malformed
+  ✅ PASS: bundle [WP-044] exits 0
+  ✅ PASS: bundle [WP-044] is the bundle of WP 44
+  ✅ PASS: bundle [WP-044] reads the padded card
+  ✅ PASS: --self-test [WP-044] exits 0
+  ✅ PASS: --self-test [WP-044] resolves the registry row
+  ✅ PASS: --self-test [WP-044]: the number is not called malformed
+  ✅ PASS: bundle [wp-44] exits 0
+  ✅ PASS: bundle [wp-44] is the bundle of WP 44
+  ✅ PASS: bundle [wp-44] reads the padded card
+  ✅ PASS: --self-test [wp-44] exits 0
+  ✅ PASS: --self-test [wp-44] resolves the registry row
+  ✅ PASS: --self-test [wp-44]: the number is not called malformed
+  ✅ PASS: bundle [wp-044] exits 0
+  ✅ PASS: bundle [wp-044] is the bundle of WP 44
+  ✅ PASS: bundle [wp-044] reads the padded card
+  ✅ PASS: --self-test [wp-044] exits 0
+  ✅ PASS: --self-test [wp-044] resolves the registry row
+  ✅ PASS: --self-test [wp-044]: the number is not called malformed
+  ✅ PASS: bundle [WP-00044] exits 0
+  ✅ PASS: bundle [WP-00044] is the bundle of WP 44
+  ✅ PASS: bundle [WP-00044] reads the padded card
+  ✅ PASS: --self-test [WP-00044] exits 0
+  ✅ PASS: --self-test [WP-00044] resolves the registry row
+  ✅ PASS: --self-test [WP-00044]: the number is not called malformed
+  ✅ PASS: bundle [00044] exits 0
+  ✅ PASS: bundle [00044] is the bundle of WP 44
+  ✅ PASS: bundle [00044] reads the padded card
+  ✅ PASS: --self-test [00044] exits 0
+  ✅ PASS: --self-test [00044] resolves the registry row
+  ✅ PASS: --self-test [00044]: the number is not called malformed
+  ✅ PASS: bundle [ WP-044 ] exits 0
+  ✅ PASS: bundle [ WP-044 ] is the bundle of WP 44
+  ✅ PASS: bundle [ WP-044 ] reads the padded card
+  ✅ PASS: --self-test [ WP-044 ] exits 0
+  ✅ PASS: --self-test [ WP-044 ] resolves the registry row
+  ✅ PASS: --self-test [ WP-044 ]: the number is not called malformed
+  ✅ PASS: bundle [abc] is refused with exit 1
+  ✅ PASS: bundle [abc]: the refusal says why
+  ✅ PASS: --self-test [abc] is refused with exit 2
+  ✅ PASS: --self-test [abc]: the refusal says why
+  ✅ PASS: bundle [WP-] is refused with exit 1
+  ✅ PASS: bundle [WP-]: the refusal says why
+  ✅ PASS: --self-test [WP-] is refused with exit 2
+  ✅ PASS: --self-test [WP-]: the refusal says why
+  ✅ PASS: bundle [44x] is refused with exit 1
+  ✅ PASS: bundle [44x]: the refusal says why
+  ✅ PASS: --self-test [44x] is refused with exit 2
+  ✅ PASS: --self-test [44x]: the refusal says why
+  ✅ PASS: bundle [000000000000] is refused with exit 1
+  ✅ PASS: bundle [000000000000]: the refusal says why
+  ✅ PASS: --self-test [000000000000] is refused with exit 2
+  ✅ PASS: --self-test [000000000000]: the refusal says why
+--- #954 C: close-wp.sh strikes the row whatever the cell looks like ---
+  ✅ PASS: close-wp --wp 44 exits 0
+  ✅ PASS: close-wp --wp 44: the '| WP-044 |' row is struck
+  ✅ PASS: close-wp --wp 44: the neighbour row 440 is untouched
+  ✅ PASS: close-wp --wp 44: no 'row not found' warning
+  ✅ PASS: close-wp --wp 44: the context file takes its slug from the struck row
+  ✅ PASS: close-wp --wp 44: card status is done
+  ✅ PASS: close-wp --wp WP-044 exits 0
+  ✅ PASS: close-wp --wp WP-044: the '| WP-044 |' row is struck
+  ✅ PASS: close-wp --wp WP-044: the neighbour row 440 is untouched
+  ✅ PASS: close-wp --wp WP-044: no 'row not found' warning
+  ✅ PASS: close-wp --wp WP-044: the context file takes its slug from the struck row
+  ✅ PASS: close-wp --wp WP-044: card status is done
+  ✅ PASS: close-wp --wp wp-044 exits 0
+  ✅ PASS: close-wp --wp wp-044: the '| WP-044 |' row is struck
+  ✅ PASS: close-wp --wp wp-044: the neighbour row 440 is untouched
+  ✅ PASS: close-wp --wp wp-044: no 'row not found' warning
+  ✅ PASS: close-wp --wp wp-044: the context file takes its slug from the struck row
+  ✅ PASS: close-wp --wp wp-044: card status is done
+  ✅ PASS: close-wp: the canonical bare-number row is still struck
+--- #954 L2: close-wp.sh finds the older context and the flat card spelled with zeros ---
+  ✅ PASS: close-wp --wp 44 (older context WP-044-old-title.md) exits 0
+  ✅ PASS: close-wp --wp 44: no second context is created beside the older one
+  ✅ PASS: close-wp --wp 44: the closure is appended to the older context
+  ✅ PASS: close-wp --wp 44 (flat card WP-044-flat.md) exits 0
+  ✅ PASS: close-wp --wp 44: the flat card is marked done
+  ✅ PASS: close-wp --wp 44: no 'update by hand' warning for the flat card
+  ✅ PASS: close-wp --wp 044 (older context WP-044-old-title.md) exits 0
+  ✅ PASS: close-wp --wp 044: no second context is created beside the older one
+  ✅ PASS: close-wp --wp 044: the closure is appended to the older context
+  ✅ PASS: close-wp --wp 044 (flat card WP-044-flat.md) exits 0
+  ✅ PASS: close-wp --wp 044: the flat card is marked done
+  ✅ PASS: close-wp --wp 044: no 'update by hand' warning for the flat card
+--- #954 D: archive-done-wp.sh moves the padded folder and reports failures honestly ---
+  ✅ PASS: archive-done-wp 44 exits 0
+  ✅ PASS: archive-done-wp 44: not mistaken for a flat file
+  ✅ PASS: archive-done-wp 44: the whole folder moved to archive/wp-contexts/WP-044
+  ✅ PASS: archive-done-wp 44: card status is done
+  ✅ PASS: archive-done-wp 044 exits 0
+  ✅ PASS: archive-done-wp 044: not mistaken for a flat file
+  ✅ PASS: archive-done-wp 044: the whole folder moved to archive/wp-contexts/WP-044
+  ✅ PASS: archive-done-wp 044: card status is done
+  ✅ PASS: archive-done-wp WP-044 exits 0
+  ✅ PASS: archive-done-wp WP-044: not mistaken for a flat file
+  ✅ PASS: archive-done-wp WP-044: the whole folder moved to archive/wp-contexts/WP-044
+  ✅ PASS: archive-done-wp WP-044: card status is done
+  ✅ PASS: archive-done-wp 45 (unpadded legacy folder) exits 0
+  ✅ PASS: archive-done-wp 45: the real folder name is kept
+  ✅ PASS: archive-done-wp 44 in a git repository exits 0
+  ✅ PASS: archive-done-wp 44 in a git repository: plain git mv worked
+  ✅ PASS: archive-done-wp 44 in a git repository: folder moved
+  ✅ PASS: archive-done-wp: a failed move exits non-zero (rc=1)
+  ✅ PASS: archive-done-wp: no success line after a failed move
+  ✅ PASS: archive-done-wp: the failure is stated
+  ✅ PASS: archive-done-wp: the card is still in inbox after the failed move
+--- #954 D: check-wp-transfer-completeness.sh and wp-phase-digest.sh use the same lookup ---
+  ✅ PASS: transfer check 44 exits 0
+  ✅ PASS: transfer check 44 finds the padded card
+  ✅ PASS: transfer check 44 inspects it
+  ✅ PASS: transfer check 044 exits 0
+  ✅ PASS: transfer check 044 finds the padded card
+  ✅ PASS: transfer check 044 inspects it
+  ✅ PASS: transfer check WP-044 exits 0
+  ✅ PASS: transfer check WP-044 finds the padded card
+  ✅ PASS: transfer check WP-044 inspects it
+  ✅ PASS: transfer check --all still walks the padded folder
+  ✅ PASS: phase digest 46 exits 0
+  ✅ PASS: phase digest 46 reads the card, not the notes
+  ✅ PASS: phase digest 46 counts both checkboxes
+  ✅ PASS: phase digest 046 exits 0
+  ✅ PASS: phase digest 046 reads the card, not the notes
+  ✅ PASS: phase digest 046 counts both checkboxes
+  ✅ PASS: phase digest WP-046 exits 0
+  ✅ PASS: phase digest WP-046 reads the card, not the notes
+  ✅ PASS: phase digest WP-046 counts both checkboxes
+--- library lookup: from the code's own location, never from the data root ---
+  ✅ PASS: layout 1 (repository checkout: <root>/scripts/lib): wp-sync-bundle.sh finds the library
+  ✅ PASS: layout 1 (repository checkout: <root>/scripts/lib): wp-phase-digest.sh finds the library
+  ✅ PASS: layout 1 (repository checkout: <root>/scripts/lib): check-wp-transfer-completeness.sh finds the library
+  ✅ PASS: layout 1 (repository checkout: <root>/scripts/lib): close-wp.sh finds the library
+  ✅ PASS: layout 1 (repository checkout: <root>/scripts/lib): archive-done-wp.sh finds the library
+  ✅ PASS: layout 2 (workspace scripts without lib, template clone next to them): wp-sync-bundle.sh finds the library
+  ✅ PASS: layout 2 (workspace scripts without lib, template clone next to them): wp-phase-digest.sh finds the library
+  ✅ PASS: layout 2 (workspace scripts without lib, template clone next to them): check-wp-transfer-completeness.sh finds the library
+  ✅ PASS: layout 2 (workspace scripts without lib, template clone next to them): close-wp.sh finds the library
+  ✅ PASS: layout 2 (workspace scripts without lib, template clone next to them): archive-done-wp.sh finds the library
+  ✅ PASS: layout 3 (library only under IWE_TEMPLATE): wp-sync-bundle.sh finds the library
+  ✅ PASS: layout 3 (library only under IWE_TEMPLATE): wp-phase-digest.sh finds the library
+  ✅ PASS: layout 3 (library only under IWE_TEMPLATE): check-wp-transfer-completeness.sh finds the library
+  ✅ PASS: layout 3 (library only under IWE_TEMPLATE): close-wp.sh finds the library
+  ✅ PASS: layout 3 (library only under IWE_TEMPLATE): archive-done-wp.sh finds the library
+  ✅ PASS: layout 4 (data root with a decoy library): the library next to the code wins
+  ✅ PASS: no library: .claude/scripts/wp-sync-bundle.sh stops with a message naming wp-num.sh (rc=4)
+  ✅ PASS: no library: .claude/scripts/wp-phase-digest.sh stops with a message naming wp-num.sh (rc=4)
+  ✅ PASS: no library: scripts/check-wp-transfer-completeness.sh stops with a message naming wp-num.sh (rc=4)
+  ✅ PASS: no library: scripts/close-wp.sh stops with a message naming wp-num.sh (rc=4)
+  ✅ PASS: no library: scripts/archive-done-wp.sh stops with a message naming wp-num.sh (rc=4)
+  ✅ PASS: no library: nothing was moved or changed
+--- wp-list.py on the padded-folder fixture (the full key rules are in test_issue_954_wp_list_keys.py) ---
+  ✅ PASS: wp-list.py runs on the fixture
+  ✅ PASS: wp-list.py: the struck '~~WP-044~~' row marks the padded card done, the open row does not
+
+✅ test_issue_954_wp_number_forms: 345 checks passed
+--- [169] test_issue_954_wp_number_forms.sh: ok (11s)
+=== [170] test_issue_957_iwe_scripts_marker.sh ===
+--- seven layouts, both writers of IWE_SCRIPTS ---
+PASS: audit-logs-only: install-iwe-paths.sh -> scripts/ of the template
+PASS: audit-logs-only: iwe-env-bootstrap.sh  -> scripts/ of the template
+PASS: hybrid-symlinks: install-iwe-paths.sh -> scripts/ of the template
+PASS: hybrid-symlinks: iwe-env-bootstrap.sh  -> scripts/ of the template
+PASS: live-copy: install-iwe-paths.sh -> scripts/ of the workspace
+PASS: live-copy: iwe-env-bootstrap.sh  -> scripts/ of the workspace
+PASS: no-scripts: install-iwe-paths.sh -> scripts/ of the template
+PASS: no-scripts: iwe-env-bootstrap.sh  -> scripts/ of the template
+PASS: personal-name-clash: install-iwe-paths.sh -> scripts/ of the template
+PASS: personal-name-clash: iwe-env-bootstrap.sh  -> scripts/ of the template
+PASS: scripts-dir-symlink: install-iwe-paths.sh -> scripts/ of the workspace
+PASS: scripts-dir-symlink: iwe-env-bootstrap.sh  -> scripts/ of the workspace
+PASS: scripts-dangling-symlink: install-iwe-paths.sh -> scripts/ of the template
+PASS: scripts-dangling-symlink: iwe-env-bootstrap.sh  -> scripts/ of the template
+--- regeneration announces an IWE_SCRIPTS change even under --quiet ---
+PASS: первая генерация: старого значения нет, вывод пуст
+PASS: повторная генерация без изменений: вывод пуст
+PASS: маркер пропал: «старое → новое» напечатано при --quiet
+PASS: маркер пропал: сказано, что значение подхватят только новые оболочки
+PASS: маркер пропал: .iwe-paths указывает на шаблон
+PASS: маркер вернулся: «старое → новое» напечатано при --quiet
+PASS: тот же каталог другой записью: вывод пуст
+--- workspace path with a space and '&' (bash 5.2+ patsub_replacement) ---
+PASS: путь с пробелом и «&»: install-iwe-paths.sh -> scripts/ рабочей копии
+PASS: путь с пробелом и «&»: iwe-env-bootstrap.sh  -> scripts/ рабочей копии
+PASS: путь с «&», тот же каталог другой записью: вывод пуст
+PASS: путь с «&»: смена показана без искажения пути
+PASS: IWE_SCRIPTS is the workspace scripts/ only with a regular session-guard.sh (issue #957)
+--- [170] test_issue_957_iwe_scripts_marker.sh: ok (1s)
+NEXT=171
+chunk 123-171: прошло=46, упало=2
+exit=0

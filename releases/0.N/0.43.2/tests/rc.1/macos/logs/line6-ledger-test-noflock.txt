@@ -1,0 +1,17 @@
+# 2026-12-10T17:16:53Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line6-ledger-noflock.sh $RT/cases/c1/home/IWE
+flock on the ordinary PATH of this Mac: none
+python3 of the stand: $RT/venv/bin/python3 -> python3.15
+--- the test's call, with its PATH of symlinks:
+  - macOS (Homebrew): brew install python3 && pip3 install pyyaml
+  - Debian/Ubuntu:    sudo apt install python3-yaml   (или python3.10 + pip3 install pyyaml)
+  - универсально:     установи Python 3.10+, затем pip3 install pyyaml
+ERROR: python3 module 'yaml' not found (pip install pyyaml)
+rc=1
+--- the same call with the python3 of the stand reachable by its real folder (PATH = symlinks + venv/bin), still no flock:
+  - Debian/Ubuntu:    sudo apt install python3-yaml   (или python3.10 + pip3 install pyyaml)
+  - универсально:     установи Python 3.10+, затем pip3 install pyyaml
+ERROR: python3 module 'yaml' not found (pip install pyyaml)
+rc=1
+events in the ledger: ; leftovers next to it: 0
+### sandbox exit=0

@@ -1,0 +1,286 @@
+=== [81] test_issue_1688_hooks_path_kept.sh ===
+PASS: local .husky kept
+PASS: warning names the kept value
+PASS: warning gives the switch command
+PASS: no local value over a global one
+PASS: warning names the global value
+PASS: unset -> .githooks
+PASS: no warning when unset
+PASS: .githooks unchanged
+PASS: no warning for .githooks
+PASS: /dev/null -> .githooks
+PASS: no warning for /dev/null
+--- [81] test_issue_1688_hooks_path_kept.sh: ok (1s)
+=== [82] test_issue_1691_guide_switch.sh ===
+--- #1691 A: personal_guide_enabled: false -> no claude call, a logged skip ---
+  ✅ PASS: A: exit code 0 (a skip is not a failure)
+  ✅ PASS: A: headless claude was not called
+  ✅ PASS: A: the log names the reason
+  ✅ PASS: A: the log names the params file
+  ✅ PASS: A: no snapshot is written
+--- #1691 B: false with a trailing comment, and with --dry-run / without flags ---
+  ✅ PASS: B: commented false: no claude call
+  ✅ PASS: B: commented false: skip logged
+  ✅ PASS: B: --dry-run with false: no claude call
+  ✅ PASS: B: --dry-run with false prints no snapshot
+--- #1691 C: true, key missing, params.yaml missing -> the refresh runs as before ---
+  ✅ PASS: C: true: exit code 0
+  ✅ PASS: C: true: claude called once
+  ✅ PASS: C: true: the snapshot is written from the stub reply
+  ✅ PASS: C: true: no skip message
+  ✅ PASS: C: key missing: claude called once
+  ✅ PASS: C: no params.yaml: claude called once
+--- #1691 D: only the literal false counts (the convention of wp_new_add_to_weekplan, #1503) ---
+  ✅ PASS: D: ["false"] does not switch the refresh off
+  ✅ PASS: D: [False] does not switch the refresh off
+  ✅ PASS: D: [no] does not switch the refresh off
+  ✅ PASS: D: [off] does not switch the refresh off
+  ✅ PASS: D: an indented line is not a top-level key: the refresh runs
+--- #1691 E: the installed copy in the governance repo reads the workspace params.yaml ---
+  ✅ PASS: E: installed copy, false: exit code 0
+  ✅ PASS: E: installed copy, false: no claude call
+  ✅ PASS: E: installed copy: the skip names the workspace params.yaml
+  ✅ PASS: E: installed copy: no snapshot written
+  ✅ PASS: E: installed copy, true: claude called once
+  ✅ PASS: E: installed copy, true: snapshot written
+--- #1691 F: the shipped params example documents the key with the default true ---
+  ✅ PASS: F: params.yaml.example has personal_guide_enabled: true
+  ✅ PASS: F: the seed copy matches scripts/
+
+issue #1691: 28 passed, 0 failed
+--- [82] test_issue_1691_guide_switch.sh: ok (1s)
+=== [83] test_issue_1692_bug_report_commit.sh ===
+  ✅ PASS: step 3 block found in the skill
+--- #1692 A: fork + upstream -> the upstream commit ---
+  ✅ PASS: A: the upstream commit and its date are reported
+  ✅ PASS: A: the fork's own commit is not reported
+  ✅ PASS: A: no 'local copy' note when upstream/main is known
+--- #1692 B: origin is the upstream -> the copy's commit, no note ---
+  ✅ PASS: B: the copy's commit and date
+  ✅ PASS: B: no 'local copy' note
+--- #1692 C: fork, no upstream -> commit with the note ---
+  ✅ PASS: C: the copy's commit is still given
+  ✅ PASS: C: the note says the commit may not be in the upstream history
+  ✅ PASS: C: the note names the missing upstream/main
+--- #1692 D: upstream remote not fetched -> note ---
+  ✅ PASS: D: the note is present
+--- #1692 E: no repository -> неизвестно ---
+  ✅ PASS: E: unknown version is reported
+
+issue #1692: 11 passed, 0 failed
+--- [83] test_issue_1692_bug_report_commit.sh: ok (2s)
+=== [84] test_issue_1705_pipeline_master_branch.sh ===
+  PASS: default branch resolved from origin/HEAD: master
+  PASS: shared copy fast-forwarded to origin/master
+  PASS: week-closed guard finds the report on origin/master
+  PASS: input freshness refreshed priorities.yaml from origin/master
+  PASS: version check counts commits behind origin/master
+  PASS: no hard-coded main in git commands
+issue #1705 pipeline master branch: all checks passed
+--- [84] test_issue_1705_pipeline_master_branch.sh: ok (2s)
+=== [85] test_issue_1706_sweep_path.sh ===
+PASS: the prompt does not name the sweep under the workspace scripts folder
+PASS: both mentions use the IWE_SCRIPTS form
+PASS: the command finds the sweep through IWE_SCRIPTS
+PASS: the command falls back to $HOME/IWE/scripts when IWE_SCRIPTS is not set
+--- [85] test_issue_1706_sweep_path.sh: ok (0s)
+=== [86] test_issue_1707_sched_light.sh ===
+== #1707 token check counts a Claude Code login
+  ok: logged-in Claude Code: no token WARN
+  ok: not logged in: token WARN stays
+== #1707 scheduler row: disabled scenario is not red
+  ok: disabled day-plan alone is not red
+  ok: disabled day-plan shows the neutral state
+  ok: disabled day-plan says it is switched off
+  ok: real ERROR next to disabled scenario stays red
+  ok: FAILED scenario stays red
+  ok: other GAVE UP stays red
+  ok: clean run without disabled scenario stays green
+✅ test_issue_1707: all checks passed
+--- [86] test_issue_1707_sched_light.sh: ok (31s)
+=== [87] test_issue_1709_arch_refs.sh ===
+--- #1709 A: references in the changed files ---
+  ✅ PASS: .claude/skills/archgate/SKILL.md names: DP.ARCH.001 §15 «Архитектурные принципы (2-й уровень)»
+  ✅ PASS: .claude/skills/archgate/SKILL.md names: DP.ARCH.001 §12.8–12.15
+  ✅ PASS: .claude/skills/archgate/SKILL.md names: Экономичность — §12.15
+  ✅ PASS: .claude/skills/archgate/SKILL.md names: DP.ARCH.001 §15.1 «Покрытие характеристик принципами»
+  ✅ PASS: .claude/skills/archgate/SKILL.md has no: DP.ARCH.001 §7
+  ✅ PASS: .claude/skills/archgate/SKILL.md has no: DP.ARCH.001 §4.
+  ✅ PASS: .claude/skills/verify/SKILL.md names: DP.ARCH.001 §15 «Архитектурные принципы (2-й уровень)»
+  ✅ PASS: .claude/skills/verify/SKILL.md has no: DP.ARCH.001 §7
+  ✅ PASS: .claude/skills/verify/SKILL.md has no: (21 принцип)
+  ✅ PASS: extensions/agent-inbox/SPEC.md names: DP.ARCH.001 §15 «Архитектурные принципы (2-й уровень)»
+  ✅ PASS: extensions/agent-inbox/SPEC.md has no: DP.ARCH.001 §7
+  ✅ PASS: docs/learning-path/08-quality-and-architecture.md names: DP.ARCH.001 § 12.7]
+  ✅ PASS: docs/learning-path/08-quality-and-architecture.md has no: DP.ARCH.001 § 4.7
+--- #1709 B: the numbers exist in DP.ARCH.001 under these titles ---
+  ✅ PASS: DP.ARCH.001 has: §15 Архитектурные принципы (2-й уровень)
+  ✅ PASS: DP.ARCH.001 has: §15.1 Покрытие характеристик принципами
+  ✅ PASS: DP.ARCH.001 has: §12 Архитектурные характеристики
+  ✅ PASS: DP.ARCH.001 has: §12.7 Безопасность
+  ✅ PASS: DP.ARCH.001 has: §12.8
+  ✅ PASS: DP.ARCH.001 has: §12.15 Экономичность
+
+issue #1709: 19 passed, 0 failed
+--- [87] test_issue_1709_arch_refs.sh: ok (0s)
+=== [88] test_issue_1716_ke_cp1251.sh ===
+  ✅ PASS: --dayplan-row exits 0 under a cp1251 console
+  ✅ PASS: --dayplan-row: no Unicode error in the output
+  ✅ PASS: --dayplan-row prints its row
+  ✅ PASS: --human exits 0 under a cp1251 console
+  ✅ PASS: --human: no Unicode error in the output
+  ✅ PASS: --human prints its row
+  ✅ PASS: --list exits 0 under a cp1251 console
+  ✅ PASS: --list: no Unicode error in the output
+  ✅ PASS: --list prints its row
+
+PASS
+--- [88] test_issue_1716_ke_cp1251.sh: ok (0s)
+=== [89] test_issue_1741_worktree.sh ===
+PASS: worktree commit validates the worktree's plan
+PASS: bad plan in the worktree is still rejected
+PASS: relative cd into the worktree is followed
+PASS: hook cwd inside the worktree is used
+PASS: main checkout commit still validates the main checkout
+PASS: unrelated repo keeps the previous behaviour (main checkout validated)
+PASS: 'cd a || cd b' does not switch to the second directory
+test_issue_1741: ALL PASS
+--- [89] test_issue_1741_worktree.sh: ok (6s)
+=== [90] test_issue_1773_sessions_root.sh ===
+FAIL: finalize with MC-sessions looked in: <nothing printed>
+FAIL: finalize without MC-sessions looked in: <nothing printed>
+FAIL: finalize with a missing IWE_SESSIONS_ROOT: rc=1, $TEMPLATE/scripts/peer-session-finalize.sh: line 21: dirname: command not found
+$TEMPLATE/scripts/peer-session-finalize.sh: line 21: $TEMPLATE/lib/common.sh: No such file or directory
+PASS: orz_filled finds today's file in MC-sessions
+PASS: orz_filled falls back to the governance repo's sessions/
+3 FAIL
+❌ test_issue_1773_sessions_root.sh: упал (0s)
+=== [91] test_issue_1787_cp1251.sh ===
+  ✅ PASS: create-wp.sh exits 0 under a cp1251 console
+  ✅ PASS: no Unicode error in the output
+  ✅ PASS: one card created
+  ✅ PASS: one new row in WP-REGISTRY.md
+
+PASS
+--- [91] test_issue_1787_cp1251.sh: ok (0s)
+=== [92] test_issue_1797.sh ===
+--- #1797 A: append + commit leaves a clean working tree ---
+  ✅ PASS: ledger written
+  ✅ PASS: no untracked files after two appends
+  ✅ PASS: backup removed after a successful write
+  ✅ PASS: both events recorded
+--- #1797 B: mkdir-fallback lock (no flock on PATH) leaves nothing behind ---
+  ✅ PASS: fallback path wrote both events
+  ✅ PASS: no untracked files on the fallback path
+--- #1797 C: a crashed run's .lockdir/.bak stay out of git status ---
+  ✅ PASS: leftovers of a crashed run are not reported as untracked
+--- #1797 D: concurrent appends still serialise ---
+  ✅ PASS: 9 events after 1 + 8 parallel appends (no lost update)
+  ✅ PASS: no untracked files after parallel appends
+--- #1797 E: ledger directory outside any git repo still works ---
+  ✅ PASS: append outside a repo
+--- #1797 F: seed .gitignore covers the leftovers for new installs ---
+  ✅ PASS: seed .gitignore ignores x.yaml.lock
+  ✅ PASS: seed .gitignore ignores x.yaml.bak
+  ✅ PASS: seed .gitignore ignores x.yaml.lockdir/owner
+  ✅ PASS: ledger itself stays tracked
+
+issue #1797: 14 passed, 0 failed
+--- [92] test_issue_1797.sh: ok (7s)
+=== [93] test_issue_1799_10c.sh ===
+SKIP: zsh is not installed
+PASS: day-close step 10c passes the guard and writes the mark
+--- [93] test_issue_1799_10c.sh: ok (2s)
+=== [94] test_issue_1820_pipeline_week_closed.sh ===
+  PASS: WeekPlan W11 + WeekReport W11: week counted closed
+  PASS: WeekPlan W11 without WeekReport: deferred (exit 7)
+  PASS: no WeekPlan, WeekReport W50: ISO label keeps working
+  PASS: scaffold and pipeline share lib/week-label.sh
+issue #1820 pipeline week-closed guard: all checks passed
+--- [94] test_issue_1820_pipeline_week_closed.sh: ok (1s)
+=== [95] test_issue_1820_week_label.sh ===
+  PASS: local plan: week: W11
+  PASS: local plan: week context is W11
+  PASS: local plan: priorities read from WeekPlan W11
+  PASS: local plan: yesterday's summary found in WeekReport W11
+  PASS: local plan: no 'Day Close not found'
+  PASS: local plan: no ISO fallback note
+  PASS: no plan: ISO week: W50
+  PASS: no plan: explicit 'WeekPlan not found' line
+  PASS: ISO plan: week: W50
+  PASS: ISO plan: priorities read from WeekPlan W50
+  PASS: ISO plan: yesterday's summary found
+  PASS: ISO plan: no fallback note
+test_issue_1820_week_label: PASS
+--- [95] test_issue_1820_week_label.sh: ok (3s)
+=== [96] test_issue_1821_update_check_timeout.sh ===
+  PASS: seed copy is identical to scripts/day-open-scaffold.sh
+  PASS: default limit waits for a 12 s check and shows its verdict
+  PASS: 1 s limit: the row names the exceeded limit and UPDATE_CHECK_TIMEOUT
+--- [96] test_issue_1821_update_check_timeout.sh: ok (13s)
+=== [97] test_issue_1823_week_pool_budget.sh ===
+PASS: «h» table: 2 rows
+PASS: «h» table: hours read
+PASS: «Бюджет» table: 3 rows (Monday table ignored)
+PASS: «Бюджет» table: WP ids
+PASS: «Бюджет» table: hours read
+PASS: «Бюджет» table: titles and status
+PASS: table without hours column: 0 rows
+PASS: short row: both WPs kept
+PASS: short row: missing hours read as empty
+OK: issue #1823 week pool reader accepts «h» and «Бюджет»
+--- [97] test_issue_1823_week_pool_budget.sh: ok (0s)
+=== [98] test_issue_434_pipeline_scaffold_only.sh ===
+PASS (1/2): --scaffold-only пропускает healthcheck целиком, curl не вызывается, abort не срабатывает
+PASS (2/2): обычный режим (без флага) по-прежнему абортит при недоступном прокси — поведение не ослаблено
+--- [98] test_issue_434_pipeline_scaffold_only.sh: ok (20s)
+=== [99] test_issue_453_calendar_private_visibility.sh ===
+PASS (1/2): непубличное событие по-прежнему показывается
+PASS (2/2): пропуск приватного события зафиксирован явно, не молча
+--- [99] test_issue_453_calendar_private_visibility.sh: ok (0s)
+=== [100] test_issue_455_scaffold_missing_lib_fatal.sh ===
+PASS: отсутствие lib/common.sh — явная фатальная ошибка, не тихая деградация
+--- [100] test_issue_455_scaffold_missing_lib_fatal.sh: ok (0s)
+=== [101] test_issue_463_pyyaml_explicit_diagnostics.sh ===
+PASS (1/2): requirements.txt декларирует pyyaml
+PASS (2/2): memory-drift-scan.py даёт понятную диагностику без pyyaml
+--- [101] test_issue_463_pyyaml_explicit_diagnostics.sh: ok (0s)
+=== [102] test_issue_463_setup_reuses_resolved_python3.sh ===
+--- find-python3.sh alone: falls through the no-yaml stub to a real interpreter ---
+  ✅ PASS: resolver succeeds despite the no-yaml stub being PATH's first python3
+  ✅ PASS: resolver actually tried the no-yaml stub first (candidate order respected)
+--- setup.sh's executor-catalog step: must reuse the resolved path, not re-call bare python3 ---
+  ✅ PASS: the no-yaml stub was never invoked with generate-executor-catalog.py — the resolved interpreter was reused, not re-derived from bare python3
+  ✅ PASS: snippet completed successfully (exit 0)
+--- generator defaults: actual IWE_ROOT and governance repo, not HOME/IWE literals ---
+  ✅ PASS: generator writes to the configured workspace/governance path
+  ✅ PASS: generated catalog contains no shell-expansion path literal
+  ❌ FAIL: route-task rejects the generated executor catalog
+  ❌ FAIL: compound executor dispatch mismatch: agent=[iwe_resolve_root: cannot determine workspace root; pass an explicit path or set IWE_WORKSPACE/IWE_ROOT] hybrid=[iwe_resolve_root: cannot determine workspace root; pass an explicit path or set IWE_WORKSPACE/IWE_ROOT]
+  ✅ PASS: fresh catalog contains empty reflexes and detailed skip records
+  ✅ PASS: unchanged executor input keeps catalog byte-stable across reruns
+--- generator state boundary: preserve only reflexes and fail closed on bad output ---
+  ✅ PASS: regeneration preserves only reflexes and rebuilds every derived field
+  ✅ PASS: invalid existing catalog (yaml) is rejected without byte changes
+  ✅ PASS: invalid existing catalog (nonmapping) is rejected without byte changes
+  ✅ PASS: invalid existing catalog (missing-reflexes) is rejected without byte changes
+  ✅ PASS: invalid existing catalog (nonlist-reflexes) is rejected without byte changes
+  ✅ PASS: --repair-add-reflexes adds an empty reflexes section, keeps the rest
+  ✅ PASS: generator no longer rejects a catalog repaired by --repair-add-reflexes
+  ✅ PASS: --repair-add-reflexes refuses a catalog that already has reflexes
+  ✅ PASS: --validate checks input only and leaves an invalid output path untouched
+--- update.sh backfill: same resolved Python and explicit installed paths ---
+  ✅ PASS: update backfills executor catalog at the installed governance path
+  ✅ PASS: update reuses the resolver-selected Python for catalog generation
+  ✅ PASS: update backfills the executed governance snapshot updater from release bytes
+  ✅ PASS: setup source, seed payload, and update-backfilled generator are byte-identical
+  ✅ PASS: fresh setup and update backfill generate the same semantic catalog
+  ✅ PASS: update manifest delivers the seed generator required by backfill
+  ✅ PASS: .exocortex governance value wins without exported IWE_GOVERNANCE_REPO
+  ✅ PASS: second update backfill is byte-stable and leaves governance clean
+---
+setup.sh python3-reuse contract: 2 check(s) failed
+❌ test_issue_463_setup_reuses_resolved_python3.sh: упал (13s)
+NEXT=103
+chunk 81-103: прошло=20, упало=2
+exit=0

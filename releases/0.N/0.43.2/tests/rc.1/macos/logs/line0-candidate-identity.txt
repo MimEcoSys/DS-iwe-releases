@@ -1,0 +1,22 @@
+# 2026-12-10T16:44:59Z case=id cwd=$RT
+# $ /bin/bash $RT/probes/identity.sh $RT/mirror.git
+2026-12-10T16:45:03Z
+origin: https://github.com/TserenTserenov/FMT-exocortex-template.git
+tag v0.43.2-rc.1 commit: 042e5fcde104be4165ad6410657c738c4564fbfc
+tag v0.43.2-rc.1 tree:   d43c64cb7aad1b5ecef3eba5d3a4afcd6950778f
+identity: MATCH with the brief (042e5fcde104be4165ad6410657c738c4564fbfc)
+release/v0.43.2: 042e5fcde104be4165ad6410657c738c4564fbfc
+v0.43.1: e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b   v0.43.0: 24dc1dfd9ce9af058a44780402f4a79886e43d75
+main: b0c47df4abf5494d96cbbfec302bb650d80aed33
+commits v0.43.1..v0.43.2-rc.1: 173
+files changed v0.43.1..v0.43.2-rc.1: 129
+version in update-manifest.json of the candidate: "version":"0.43.2"
+--- release channel (anonymous GitHub API)
+v0.43.1	prerelease=false	draft=false	2026-12-07T18:58:20Z
+v0.43.0	prerelease=false	draft=false	2026-12-05T13:55:59Z
+v0.42.2	prerelease=false	draft=false	2026-11-25T18:41:11Z
+v0.42.1	prerelease=false	draft=false	2026-11-20T14:15:28Z
+v0.42.0	prerelease=false	draft=false	2026-11-16T09:18:02Z
+v0.41.11	prerelease=false	draft=false	2026-11-02T20:23:39Z
+latest: v0.43.1
+### sandbox exit=0

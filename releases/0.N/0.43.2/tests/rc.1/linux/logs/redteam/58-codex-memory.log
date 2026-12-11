@@ -1,0 +1,22 @@
+expected: rc=0 |   ✓ Путь к памяти добавлен: ~/out/.claude/projects/p1/memory     Перезапустите Codex. Действует в доверенном проекте, когда песочница разрешает з
+expected-rerun: rc=0 |   ✓ Путь к памяти добавлен: ~/out/.claude/projects/p1/memory     Перезапустите Codex. Действует в доверенном проекте, когда песочница разрешает з
+1
+# >>> IWE shared memory: written by setup/install-codex-memory.sh, do not edit inside
+[sandbox_workspace_write]
+writable_roots = ["~/out/.claude/projects/p1/memory"]
+# <<< IWE shared memory
+not-memory-folder: rc=1 |   ✗ Команда доступ к памяти не открывала: memory ведёт не в папку памяти Claude Code, а в ~/out/notes-vault.     В конец файла ~/cm/homelink/.codex/config.toml до�
+0
+deep-pattern: rc=0 |   ✓ Путь к памяти добавлен: ~/out/vault/.claude/projects/a/b/c/memory     Перезапустите Codex. Действует в доверенном проекте, когда песочница разреш
+1
+user-sandbox-section: rc=1 |   ✗ Команда доступ к памяти не открывала: в ~/cm/own/.codex/config.toml есть ваши настройки песочницы, команда их не меняет.     В файле ~/cm/own/.
+  config untouched
+quote-in-path: rc=1 |   ✗ Команда доступ к памяти не открывала: в пути к памяти есть кавычка, обратная черта или перевод строки. 
+0
+config-is-link: rc=1 |   ✗ Команда доступ к памяти не открывала: ~/cm/linkcfg/.codex/config.toml подключён ссылкой, это ваш файл.     В конец файла ~/cm/linkcfg/.codex/config.toml д�
+0
+memory-inside-workspace: rc=0 |   ✓ Память лежит внутри рабочей папки, Codex уже может писать в неё. 
+0
+user-level-roots: rc=1 |   ✗ Команда доступ к памяти не открывала: в ~/.codex-user/config.toml есть ваши настройки песочницы, команда их не меняет. 
+memory-moved: rc=0 |   ✓ Путь к памяти добавлен: ~/out/.claude/projects/p8/memory     Перезапустите Codex. Действует в доверенном проекте, когда песочница разрешает з
+writable_roots = ["~/out/.claude/projects/p8/memory"]

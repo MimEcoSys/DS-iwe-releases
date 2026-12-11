@@ -1,0 +1,24 @@
+# 2026-12-10T16:51:16Z case=u2 cwd=$RT
+# $ /bin/bash $RT/probes/line2-state.sh $RT/cases/u2/home/IWE $RT/cases/u2/state
+template: HEAD v0.43.0; git status lines: 80
+version in update-manifest.json: "version":"0.43.2"
+extensions/test-marker.md: байт в байт
+params.yaml: байт в байт; marker line: 1
+strategy repo: HEAD c83625e (own commit before the update: c83625e); own commit still in history: yes; status lines: 1
+    ?? scripts/wp-inbox-decision.py
+new files of 0.43.2 (#1831, #1803):
+  present: FMT-exocortex-template/scripts/lib/week-label.sh
+  present: FMT-exocortex-template/seed/strategy/scripts/lib/week-label.sh
+  ABSENT:  DS-strategy/scripts/lib/week-label.sh
+  present: DS-strategy/scripts/wp-inbox-decision.py
+  present: FMT-exocortex-template/seed/strategy/scripts/wp-inbox-decision.py
+  wp-inbox-decision.py in the strategy repo equals the template's seed: байт в байт
+author's service files (#1766):
+  aisystant-sync-targets.yaml: template-folder
+  promotion-status.yaml: template-folder
+  translation-manifest.yaml: template-folder
+  .gitleaks.toml: template-folder
+  scripts/copy-to-aisystant.py: template-folder
+.backups/deprecated:
+.backups folders: workspace [memory-pre-update ] template []
+### sandbox exit=0

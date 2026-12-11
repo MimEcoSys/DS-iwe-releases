@@ -1,0 +1,25 @@
+--all: violations are named, exit code stays 0
+  ok: код возврата 0
+  ok: статус вне перечня
+  ok: нет обязательного поля
+  ok: плоский файл
+  ok: слово фазы вне перечня
+  ok: moved-to- принят как закрытое слово
+  ok: значение вне перечня шаблона
+  ok: нет почтового ящика
+  ok: полная карточка без пробелов шаблона
+  ok: итог
+--all without docs/INBOX-CONVENTION.md: the template copy is used
+  ok: правила из копии шаблона
+  ok: перечень статусов из копии шаблона работает
+--staged: only staged cards, the repository's own convention from the index wins
+  ok: свой перечень репозитория принят
+  ok: незастейдженная карточка не проверяется
+  ok: ящик найден в индексе как отсутствующий
+--mode off and IWE_CARD_SCHEMA_CHECK=off print nothing
+  ok: режим off молчит
+a card written by create-wp.sh passes the required check
+  ok: новая карточка проходит обязательную проверку
+  ok: у новой карточки есть ящик, пусты только смысловые поля
+PASS: test_check_wp_card_schema.sh
+exit=0

@@ -1,0 +1,101 @@
+# Row 3, live: «открывай» on the install updated 0.43.1 -> candidate (case a1, strategy repo on main, ISO weeks).
+# Who played the agent: a fresh helper agent of the tester's conversation (Claude Fable 5.2, no knowledge of
+# the release or of the expected outcome). It read the install's CLAUDE.md and the day-open skill and ran every
+# command of the skill through the stand's sandbox wrapper (throwaway home, stubs, IWE_UPDATE_CHANNEL=rc).
+# Boundary: not a Claude Code session opened in the install, so the install's own hooks did not run on the
+# helper's tool calls (the git hooks of the strategy repo did run); no calendar connector, no subagents;
+# gh not logged in; the anonymous GitHub limit was exhausted at that moment (the update check failed closed).
+# Two things the helper did on its own: it set CLAUDE_CODE_SESSION_ID in its scripts (a real Claude Code
+# always gives it; without it `session-guard.sh whoami --field harness` prints an empty line with code 0), and
+# it switched the light onboarding off before step 0 (its state was `active`).
+# The helper's scripts: $RT/cases/a1/live/ (s0.sh … s7e.sh). Paths below are shortened by the tester.
+
+== STEPS (helper's table, shortened)
+date ............................ done: Thu Dec 10 2026, W50; not a strategy day
+step control .................... TodoWrite not available, explicit numbering, noted in the day journal
+0  extensions (before) .......... done: code 1, none
+0а session mark ................. done: Housekeeping OPEN … claude-code-housekeeping-day-open.open (reason: day-open)
+1  yesterday .................... done: no plan and no commits for 09.12
+1b GitHub issues ................ error by the stand: fmt-critical-alert.sh --no-telegram -> «Error: gh not authenticated…» (code 2)
+1c notes ........................ done: one unmarked note in the mailbox
+2  plan for today ............... done: one row from MEMORY.md («Первая стратегическая сессия, 1h»)
+3  self-development ............. done: no topic -> «Требует внимания»
+4c calendar ..................... no data (no connector; fallback: «Google credentials не настроены», code 0)
+5  IWE overnight ................ update check failed: anonymous GitHub limit (text below)
+5a2, 5c, 6 ...................... skipped by config (video, content editor, news off)
+6b, 6b2, 6c ..................... done
+7a day plan ..................... done: generator skeleton written, PENDING sections filled
+7a2 day journal ................. done: DS-strategy/sessions/2026-12-10.md (no MC-sessions folder)
+7a3 reconciliation with the week  done, code 0; table not rebuilt, two warning lines added
+7b checks ....................... done: code 1, none
+7c commit and push .............. first commit REFUSED by pre-commit (text below); after the budget line was rewritten: commit 9cee401, push ok
+7d compact dashboard ............ done
+7e mark removed ................. done: Housekeeping CLOSE: day-open ✅
+No manual confirmation was needed anywhere.
+
+== DAY PLAN
+file: DS-strategy/current/DayPlan 2026-12-10.md; header line: week: W50
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| ⚫ | В | N | **Саморазвитие** — тема не задана — обсудить с пилотом (нет активных черновиков) | 1-2 | pending |
+| 🟡 | В | 1 | **Первая стратегическая сессия** | 1 | pending |
+
+traffic light, verbatim:
+| LaunchAgents | 🟢 | per-role агенты OK (2) |
+| template-sync | 🟢 | FMT last commit: 3 days ago |
+| Scout | ⚪ | не установлен на этой машине |
+| Scheduler/триаж | ⚪ | роль feedback-triage не развёрнута на этой машине (юнит планировщика есть, логов триажа не было никогда) |
+| gate_log | 🟡 | $RT/cases/a1/home/IWE/.claude/logs/gate_log.jsonl не найден |
+| active-wp | ⚪ | статус не определён |
+| Update IWE | 🟡 | не удалось определить статус (пустой вывод или ошибка update.sh --check --fast) |
+
+step 7a3 printed (week plan taken: WeekPlan W1.md):
+week-sync-patch: week plan has no pool table
+SCOPE=[hours-scope=day]
+budget-patch: «Портфель в работе» не пересчитан: 1 из 2 строк(и) плана с колонкой «h» не распознаны как число часов — детерминированный патч пропущен, строка осталась как её написал LLM
+
+== FAILURES AND ODDITIES, caused by the stand
+update check (step 5), code 2:
+  curl: (56) The requested URL returned error: 403
+  ОШИБКА: не удалось получить список rc-тегов (API недоступен, страница 1).
+    Причина: исчерпан лимит анонимных запросов к GitHub (60 в час с одного адреса); сбросится около 19:42 по времени этого компьютера.
+    Что делать: подождать и повторить либо задать токен GitHub (достаточно обычного, без особых прав): GH_TOKEN=<токен> bash update.sh — с токеном лимит 5000 в час.
+    Канал rc fail-closed: без списка кандидатов обновление не выполняется.
+  (in the traffic light this became the general yellow line without the reason)
+gh not logged in; calendar not configured; one read command of the helper refused by this computer's own check
+(top-level cd), the helper then read the same files by absolute paths.
+Before the helper came, the strategy repo already had ` M docs/WP-REGISTRY.md` (the final newline gone — left by
+the tester's earlier run of day-open-pipeline.sh, see line3-updated-main) and `?? scripts/wp-inbox-decision.py`.
+
+== FAILURES AND ODDITIES, caused by the install itself (helper's findings; none compared with 0.43.1 by the helper)
+1. The budget line: the skill sends to templates.md («~Yh РП всего / ~Xh физ / Плановый мультипликатор ~N.Nx»),
+   the generator leaves PENDING there. A line natural for a new install («~2-3h РП … мультипликатор — нет
+   данных») was refused by the pre-commit check of the strategy repo:
+     ⛔ PROTOCOL ARTIFACT VALIDATION FAILED (pre-commit, staged blob):
+       - DayPlan current/DayPlan 2026-12-10.md: мультипликатор не найден — нужен '~N.Nx' в строке бюджета или явная оговорка «мультипликатор не считаю»
+       - DayPlan current/DayPlan 2026-12-10.md: бюджет дня не в формате '~Xч РП / ~Yч физ'
+   The check takes one number before «h РП» and the words «мультипликатор не считаю»; neither the skill nor
+   the template says so. The second attempt passed.
+2. The generator itself writes `1-2` hours into the «Саморазвитие» row, and day-open-budget-patch.py answers
+   «1 из 2 строк(и) … не распознаны как число часов … строка осталась как её написал LLM».
+3. Week number on a fresh strategy repo: the install ships current/WeekPlan W1.md (no date in the name); the
+   generator finds no plan for the week and prints W50 (ISO), while step 7a3 takes the newest WeekPlan *.md,
+   i.e. W1 — two programs of one protocol look at different plans.
+4. Author's traces in a new user's skeleton: «Mandatory check: WP-7 (техдолг бота, ≥30 мин) + ≥1 контентный
+   РП» right under «mandatory_daily_wps не задан»; an example «WP-362 закрыт» in a comment; «Source:
+   extensions/day-open.after.md:158-191» (no such file in the install); advice to run iwe-agent-dispatcher.py
+   or overnight-auditor.sh.
+5. KE row: `ke-queue-stats.sh --dayplan-row` returned code 1 and a row «… ошибок проверки: 1 …» (without the
+   flag: "diagnostics": [{"code": "queue_unavailable"}]) while the skeleton says «Очередь чиста — 0 отчётов».
+6. «Разбор заметок»: the generator writes «нет заметок» while one unmarked note lies in the mailbox.
+7. Light onboarding was `active` in an install that already had the person's note and commit.
+8. Step 7c warns that pre-commit-deny-legacy-sessions.sh refuses a new file in sessions/, yet step 7a2 puts the
+   day journal there when there is no MC-sessions; on the stand the commit with sessions/2026-12-10.md passed.
+
+== GIT after step 7c
+9cee401 day-open: DayPlan 2026-12-10
+99d6479 note: before the update
+af3bf32 Initial exocortex: DS-strategy governance hub
+ M docs/WP-REGISTRY.md
+?? scripts/wp-inbox-decision.py
+main equals origin/main; the commit holds current/DayPlan 2026-12-10.md and sessions/2026-12-10.md.

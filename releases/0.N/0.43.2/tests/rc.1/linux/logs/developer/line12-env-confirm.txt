@@ -1,0 +1,6 @@
+## PATH без ~/.iwe-runtime/bin (обёртка git снята)
+ok scripts/tests/test_issue_544_staged_precommit.sh
+ok scripts/tests/test_issue_823_linked_wt.sh
+## копия под именем FMT-exocortex-template
+ok test_issue_905_build_active_wp_hint.sh
+exit=0

@@ -1,0 +1,8 @@
+manifest version: "version":"0.43.1"
+update.sh: 16bafc40474e (rc.2=fe86afd4da0e, 0.43.1=16bafc40474e)
+CHANGELOG.md: 56ac9f7a021c (rc.2=36a4401bb11a, 0.43.1=56ac9f7a021c)
+setup/lib: apply-op.sh codex-hooks-report.sh 
+scripts/lib/week-label.sh: absent
+seed INBOX-CONVENTION: absent
+marker: started_at=2026-12-10T20:26:37Z local_version=unknown upstream_version=0.43.1 state=applying 
+deprecated backups holding setup/lib: 0

@@ -1,0 +1,94 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/redteam-0432/u4/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.2-rc.1 (снимок 042e5fcde104)
+[0] Проверка update.sh...
+  Найдена новая версия update.sh — обновляю...
+  Перезапуск...
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/redteam-0432/u4/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.2-rc.1 (снимок 042e5fcde104)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.2
+
+[2] Сравнение файлов...
+  Скачиваю 54 файлов (до 8 параллельно)...
+  ⚠ пакетная загрузка: curl код 56; curl: (56) stand-in injected permanent failure
+  ⚠ пакетная загрузка: curl код 56; curl: (56) stand-in injected permanent failure
+  (1/54) .claude/skills/day-close/SKILL.md
+  (2/54) .claude/skills/integration-gate/SKILL.md
+  (3/54) .claude/skills/peer-fanout/SKILL.md
+  (4/54) .claude/skills/vdv/SKILL.md
+  (5/54) .claude/skills/wp-new/SKILL.md
+  (6/54) .github/workflows/notify-update.yml
+  (7/54) .github/workflows/post-release-audit.yml
+  (8/54) .github/workflows/validate-template.yml
+  (9/54) AGENTS-agent-blocks.md
+  (10/54) AGENTS.md
+  (11/54) CHANGELOG.md
+  (12/54) docs/AGENT-VENDOR-SETUP.md
+  (13/54) docs/critical-files-map.yaml
+  (14/54) docs/scripts-catalog.md
+  (15/54) generate-manifest.sh
+  (16/54) memory/protocol-close.md
+  (17/54) roles/extractor/scripts/extractor.sh
+  (18/54) roles/extractor/tests/test_extractor_pipeline.py
+  (19/54) scripts/changelog-diff-lines.sh
+  (20/54) scripts/check-release-branch-base.sh
+  (21/54) scripts/check-release-merge-back.py
+  (22/54) scripts/check-wp-card-schema.py
+  (23/54) scripts/create-wp.sh
+  (24/54) scripts/day-open-pipeline.sh
+  (25/54) scripts/day-open-scaffold.sh
+  (26/54) scripts/day-open-version-check-patch.py
+  (27/54) scripts/generate-catalogs.py
+  (28/54) scripts/ke-report-state.py
+  (29/54) scripts/ledger-append.sh
+  (30/54) scripts/lib/common.sh
+  (31/54) scripts/lib/week-label.sh
+  (32/54) scripts/lib/week_pool.py
+  (33/54) scripts/peer-fanout.sh
+  (34/54) scripts/promote-common.sh
+  (35/54) scripts/release-receipt.sh
+  (36/54) scripts/skill-promote.sh
+  (37/54) scripts/style-promote.sh
+  (38/54) scripts/test-wp-inbox.sh
+  (39/54) scripts/tests/fixtures/python-resolver-baseline.txt
+  (40/54) scripts/tests/run-issue-tests.sh
+  (41/54) scripts/tests/test_update_build_runtime_fail_closed.sh
+  (42/54) scripts/validate-fmt-scripts.sh
+  (43/54) scripts/wp-inbox.sh
+  (44/54) seed/strategy/scripts/day-open-pipeline.sh
+  (45/54) seed/strategy/scripts/day-open-scaffold.sh
+  (46/54) seed/strategy/scripts/day-open-version-check-patch.py
+  (47/54) seed/strategy/scripts/ledger-append.sh
+  (48/54) seed/strategy/scripts/lib/common.sh
+  (49/54) seed/strategy/scripts/lib/week-label.sh
+  (50/54) seed/strategy/scripts/lib/week_pool.py
+  (51/54) seed/strategy/scripts/wp-inbox-decision.py
+  (52/54) setup.sh
+  (53/54) setup/install-codex-memory.sh
+  (54/54) setup/lib/codex-hooks-report.sh
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: aisystant-sync-targets.yaml
+    Удалить из своей копии: git -C "$SCRATCH/redteam-0432/u4/FMT-exocortex-template" rm -- aisystant-sync-targets.yaml
+
+==========================================
+  Обновления экзокортекса (v0.43.2)
+==========================================
+
+Не удалось проверить (1):
+  ? scripts/lib/week-label.sh — файл не скачался, состояние неизвестно
+  Эти файлы могут отличаться от upstream и быть перезаписаны при обычном запуске.
+
+✗ Обновление остановлено: 1 файл(ов) не скачались или не прошли проверку целостности (список выше).
+  Применение остальных 53 изменений отменено — иначе локальный манифест пометил бы обновление как завершённое, а эти файлы остались бы старыми.
+  Ничего не изменено. Повторите запуск, когда сеть будет доступна.

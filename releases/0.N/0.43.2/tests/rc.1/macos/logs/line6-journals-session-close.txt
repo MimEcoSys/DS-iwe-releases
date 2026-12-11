@@ -1,0 +1,79 @@
+# 2026-12-10T17:11:41Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line6-journals.sh $RT/cases/c1/home/IWE $RT/mirror.git
+
+=== C. journals of the day, the week and the month on the candidate install
+program: <WS>/DS-strategy/scripts/ledger-append.sh (same as the template's: NO)
+LEDGER_COMMIT_OK
+PUBLISH_TRIGGER_FAIL reason=systemctl_unavailable
+  day 2026-12-10: rc=0
+  day 2026-12-10, second write: rc=0
+LEDGER_COMMIT_OK
+PUBLISH_TRIGGER_FAIL reason=systemctl_unavailable
+  week 2026-W50: rc=0
+  week 2026-W50, second write: rc=0
+LEDGER_COMMIT_OK
+PUBLISH_TRIGGER_FAIL reason=systemctl_unavailable
+  month 2026-12: rc=0
+  month 2026-12, second write: rc=0
+  files in machine/ledger (all, with hidden):
+    machine/ledger/day
+    machine/ledger/day/2026
+    machine/ledger/day/2026/12
+    machine/ledger/day/2026/12/day-2026-12-10.yaml
+    machine/ledger/month
+    machine/ledger/month/2026
+    machine/ledger/month/2026/month-2026-12.yaml
+    machine/ledger/week
+    machine/ledger/week/2026
+    machine/ledger/week/2026/week-2026-W50.yaml
+  git status, untracked shown file by file:
+     M archive/wp-contexts/WP-9/WP-9.md
+    ?? inbox/open-sessions.log
+    ?? machine/ledger/day/2026/12/day-2026-12-10.yaml
+    ?? machine/ledger/month/2026/month-2026-12.yaml
+    ?? machine/ledger/week/2026/week-2026-W50.yaml
+    ?? sessions/2026-12/2026-12-10-letter.md
+  service files visible to git (.bak, .lock, .lockdir): 0
+  lines of the local exclude list (.git/info/exclude) about the journal:
+    7:/machine/ledger/**/*.yaml.lock
+    8:/machine/ledger/**/*.yaml.bak
+    9:/machine/ledger/**/*.yaml.lockdir/
+  events written: 0
+
+=== C-control. ledger-append.sh of release 0.43.1 in a scratch repository without the new .gitignore rules
+<TMP>/scratch-strategy/scripts/ledger-append.sh: line 133: <TMP>/scratch-strategy/scripts/lib/find-python3.sh: No such file or directory
+ERROR: python3 module 'yaml' not found (pip install pyyaml)
+  day 2026-12-10: rc=1
+  day 2026-12-10, second write: rc=1
+<TMP>/scratch-strategy/scripts/ledger-append.sh: line 133: <TMP>/scratch-strategy/scripts/lib/find-python3.sh: No such file or directory
+ERROR: python3 module 'yaml' not found (pip install pyyaml)
+  week 2026-W50: rc=1
+  week 2026-W50, second write: rc=1
+<TMP>/scratch-strategy/scripts/ledger-append.sh: line 133: <TMP>/scratch-strategy/scripts/lib/find-python3.sh: No such file or directory
+ERROR: python3 module 'yaml' not found (pip install pyyaml)
+  month 2026-12: rc=1
+  month 2026-12, second write: rc=1
+  files in machine/ledger (all, with hidden):
+  git status, untracked shown file by file:
+  service files visible to git (.bak, .lock, .lockdir): 0
+  lines of the local exclude list (.git/info/exclude) about the journal:
+
+=== D. session on WP-10 (mailbox: 1 unread entry): journal saved, session closed
+journal file of the session opened in the first pass: <WS>/DS-strategy/sessions/2026-12/2026-12-10-letter.md
+commit rc=0
+$ session-guard.sh close --wp WP-10 --slug letter --agent claude-code
+Session CLOSE: проверяю ORZ <WS>/DS-strategy/sessions/2026-12/2026-12-10-letter.md ...
+Session CLOSE: runner_check=not_applicable — process-runner не установлен, ручной Quick Close
+Session CLOSE: WP-10 → <WS>/DS-strategy/sessions/2026-12/2026-12-10-letter.md ✅
+⚠️  1 незапушенных коммита в sessions. Выполни: git -C <WS>/DS-strategy/sessions push
+close rc=0
+after the close: card in inbox: yes, status: in_progress; «новое» entries: 1; open marks left: 0
+    ?? machine/ledger/day/2026/12/day-2026-12-10.yaml
+    ?? machine/ledger/month/2026/month-2026-12.yaml
+    ?? machine/ledger/week/2026/week-2026-W50.yaml
+  service files visible to git (.bak, .lock, .lockdir): 0
+  lines of the local exclude list (.git/info/exclude) about the journal:
+    7:/machine/ledger/**/*.yaml.lock
+    8:/machine/ledger/**/*.yaml.bak
+    9:/machine/ledger/**/*.yaml.lockdir/
+### sandbox exit=0

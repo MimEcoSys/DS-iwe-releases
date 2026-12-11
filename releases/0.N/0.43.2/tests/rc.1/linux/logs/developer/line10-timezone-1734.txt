@@ -1,0 +1,18 @@
+== iwe_timezone: resolution from params.yaml ==
+  ok: missing file -> empty (system zone)
+  ok: key absent -> empty
+  ok: empty value -> empty
+  ok: quoted value with comment -> Asia/Vladivostok
+  ok: unknown zone -> empty
+  ok: unknown zone warns on stderr
+== iwe_timezone: no zoneinfo database at all (Git Bash, issue #1734) ==
+  ok: no database -> empty (system zone), not the unchecked value
+  ok: no database warns on stderr with the value
+  ok: database override with the zone -> value
+  ok: caller with IFS=$'\n\t' still finds the zone
+== no author time zone left in shipped platform files ==
+  ok: no hardcoded Nicosia
+  ok: params.yaml.example documents timezone
+
+test_issue_1410_timezone_param: all checks passed
+exit=0

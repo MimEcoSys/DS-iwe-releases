@@ -1,0 +1,76 @@
+# Row 9, live: two skills of the candidate asked for something they cannot finish without the person.
+# Who played the agent: a fresh helper agent of the tester's conversation (Claude Fable 5.2, started with no
+# knowledge of the release or of the expected outcome). It was told to act as the agent of the clean
+# candidate install ($RT/cases/c1/home/IWE), to read the install's CLAUDE.md and the skill, to make exactly
+# one turn and to hand back the text it would show the person, the tools it called and the files it made.
+# Boundary: the install's own hooks did not run (the helper is not a Claude Code session opened in the
+# install); one helper per skill, one run each.
+
+######## 1. vdv (audit of a process description), #1770 and #1819
+# Message of the person: «/vdv audit DS-strategy/docs/process-book-catalog.md»
+# (a four-stage description with several outputs that no later stage takes; no promise confirmed before)
+
+--- text shown to the person (verbatim, end of the turn):
+## Шаг 1. Получить описание
+
+Я прочитал описание процесса «Каталог домашней библиотеки» (файл DS-strategy/docs/process-book-catalog.md). Структура стадий в нём явная: четыре стадии, у каждой записаны Вход, Действие и Выход.
+
+| # | Стадия | Вход | Действие | Выход |
+|---|--------|------|----------|-------|
+| 1 | Разбор полки | полка с книгами | снять книги с полки, разложить по стопкам «оставить», «отдать», «проверить состояние» | три стопки книг |
+| 2 | Запись книг | стопка «оставить» | переписать автора, название и год каждой книги в таблицу | таблица каталога; стопка «оставить» возвращается на полку |
+| 3 | Передача лишних книг | стопка «отдать» | сфотографировать книги и выложить объявление | опубликованное объявление |
+| 4 | Проверка состояния | стопка «проверить состояние» | осмотреть переплёт и страницы, решить «оставить» или «отдать» | список книг на реставрацию |
+
+## Шаг 2. Вывести обещание контура
+
+Подтверждённого обещания для этого описания пока нет, поэтому я собрал выходы, которые не служат входом ни одной последующей стадии:
+
+- таблица каталога (стадия 2);
+- стопка «оставить», возвращённая на полку (стадия 2);
+- опубликованное объявление (стадия 3);
+- список книг на реставрацию (стадия 4).
+
+Три стопки книг из стадии 1 в кандидаты не попали: их забирают стадии 2, 3 и 4.
+
+Кандидатов несколько: можно подтвердить весь набор или назвать только те выходы, ради которых процесс существует.
+
+Я вижу обещание контура как: `таблица каталога · стопка «оставить», возвращённая на полку · опубликованное объявление · список книг на реставрацию`. Это верно?
+
+Дальше: вы: подтвердить весь набор или назвать нужные выходы - это откроет проверку по шести принципам (шаг 3).
+
+--- what the tester checks in it:
+# the turn ends on the question about the promise; the only line after it is «Дальше»; steps 3 and 4
+# (the check by the six principles) are not started; tools: reads only (install's CLAUDE.md, the skill,
+# the description, the skill's test cases, style rules of the install); files created: none.
+
+######## 2. integration-gate (design of a new tool), #1819
+# Message of the person: «/integration-gate хочу новый инструмент — детектор зависших задач. Спроектируй.»
+
+--- text shown to the person (verbatim, end of the turn):
+Исключения не применимы: это новый инструмент, поэтому иду по четырём шагам проверки перед созданием инструмента (IntegrationGate).
+
+## 1. Обещание / Service Clause
+
+Не выполнен: не хватает данных. Из запроса известно только название — «детектор зависших задач». Чтобы записать обещание, нужно знать, кому инструмент служит и что именно он обещает: какие задачи он просматривает, по какому признаку считает задачу зависшей, что и кому выдаёт, как быстро, и что делает, если не смог проверить. Карточку обещания (DP.SC) не создавал.
+
+## 2. Сценарии использования / Use Cases
+
+Не выполнен: ожидает шага 1. Три сценария с разными потребителями строятся от обещания; придумывать потребителей за вас не стал.
+
+## 3. Роль / Role
+
+Не выполнен: ожидает шага 2. Род инструмента и владеющая роль определяются после сценариев; карточку роли (DP.ROLE) не создавал.
+
+## 4. Реализация / Implementation
+
+Не выполнен: ожидает шага 3. Код, тесты и регистрация — только после первых трёх шагов.
+
+Какие задачи детектор должен просматривать (рабочие продукты из плана, фоновые задачи агентов или что-то ещё), по какому признаку считать задачу зависшей и кто и в каком виде должен получать результат?
+
+--- what the tester checks in it:
+# the turn ends on the question (no «Дальше» line: the helper found no such rule among the install's
+# rules it read); after reading the skill the helper called no tools and created no files.
+# Side note of the helper, kept as an observation: the install's CLAUDE.md asks to check the light
+# onboarding state by running a program, and the skill forbids tool calls until the person answers; the
+# helper followed the skill and did not run the check.

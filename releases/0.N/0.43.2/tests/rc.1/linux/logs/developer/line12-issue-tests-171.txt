@@ -1,0 +1,504 @@
+=== [171] test_issue_961_note_review_pilot_only.sh ===
+== A1: the prompt marks processed notes instead of stripping bold ==
+  ✅ PASS: step 4: НЭП becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: Задача becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: Гипотеза becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: Знание доменное becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: Знание реализационное becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: Черновик becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: Личные данные becomes '**Заголовок** ✅предложено'
+  ✅ PASS: step 4: noise becomes '**Заголовок** ✅предложено (шум)', it is not struck through by the agent
+  ✅ PASS: no instruction to strip bold remains
+  ✅ PASS: no instruction to strike noise through automatically remains
+  ✅ PASS: the legend describes the proposed state
+  ✅ PASS: new notes exclude the already proposed ones
+== A2: the prompt no longer archives or deletes on its own ==
+  ✅ PASS: the old mandatory 'archive processed notes' step is gone
+  ✅ PASS: the old 'delete from fleeting-notes.md' step is gone
+  ✅ PASS: the old 'Step 10 is mandatory' block is gone
+  ✅ PASS: step 10 never edits the box beyond the proposed mark and the notes the pilot struck through
+  ✅ PASS: the 'do not touch the box' rule names the same exception
+  ✅ PASS: every archive record format carries the pilot decision (step 10 and the manual cleanup)
+  ✅ PASS: principle: a note leaves the box only with the pilot decision recorded
+  ✅ PASS: manual cleanup is the main way to remove a note, with step 10 and the safety net named as the exceptions
+  ✅ PASS: no claim of an 'only way' to remove a note is left (step 10 and the safety net remove too)
+  ✅ PASS: the legend names the safety net as the only writer of a plain note's archive record
+== A3: pilot-only contract: no automatic and no headless run ==
+  ✅ PASS: the precondition says automatic runs are off
+  ✅ PASS: the old 'runs every evening automatically' sentence is gone
+  ✅ PASS: a run from strategist.sh (no chat) only marks and proposes: the precondition says so
+  ✅ PASS: a run without a chat archives and deletes nothing: step 9 says so
+  ✅ PASS: step 10 is skipped when there is no chat: the prompt names the mode line the runner adds
+  ✅ PASS: the old blanket ban that contradicted the terminal run is gone
+  ✅ PASS: the old 'headless: do not wait for approval' block is gone
+  ✅ PASS: the scenario is no longer called 'daily'
+== A4: the box legend and the Day Plan prompt follow the decision ==
+  ✅ PASS: seed legend: the proposed mark is described
+  ✅ PASS: seed legend: no 'reviewed every day at 23:00' promise
+  ✅ PASS: seed legend: the box is reviewed by the pilot only
+  ✅ PASS: day-plan prompt: no claim that Note-Review marks and archives notes at 23:00
+== A5: the cleanup safety net never sweeps up a proposed note, bold or not ==
+  ✅ PASS: cleanup run: 3 archived (D, H, I: closed by the pilot or never marked), 6 kept
+  ✅ PASS: cleanup: the proposed notes and the new note stay in the box
+  ✅ PASS: cleanup: a proposed note without bold stays in the box, typed with a space or with a capital too
+  ✅ PASS: cleanup: the struck-through note went to the archive
+  ✅ PASS: cleanup control: a plain note without any mark is still archived
+  ✅ PASS: cleanup: a note the pilot struck through is archived even though the mark is still on its line
+== B: scheduler.sh dispatch ==
+-- Darwin, 23:00 on a Monday: the evening slot of the old nightly run (week-review is the control) --
+  ✅ PASS: Darwin: dispatch completed
+  ✅ PASS: Darwin: control: scheduler.sh asked for the platform and got Darwin
+  ✅ PASS: Darwin: control: the AC sleep setting is read (pmset) on Darwin and only there
+  ✅ PASS: Darwin: control: the stub strategist runner is wired in (week-review ran)
+  ✅ PASS: Darwin: note-review was NOT started in the evening
+  ✅ PASS: Darwin: no note-review state marker was written
+-- Darwin, 09:00 on a Wednesday: the morning catch-up of the old nightly run (morning is the control) --
+  ✅ PASS: Darwin: dispatch completed
+  ✅ PASS: Darwin: control: scheduler.sh asked for the platform and got Darwin
+  ✅ PASS: Darwin: control: the AC sleep setting is read (pmset) on Darwin and only there
+  ✅ PASS: Darwin: control: the stub strategist runner is wired in (morning ran)
+  ✅ PASS: Darwin: note-review was NOT started as a catch-up for yesterday
+  ✅ PASS: Darwin: no note-review state marker (yesterday or today) was written
+-- Linux, 23:00 on a Monday: the evening slot of the old nightly run (week-review is the control) --
+  ✅ PASS: Linux: dispatch completed
+  ✅ PASS: Linux: control: scheduler.sh asked for the platform and got Linux
+  ✅ PASS: Linux: control: the AC sleep setting is read (pmset) on Darwin and only there
+  ✅ PASS: Linux: control: the stub strategist runner is wired in (week-review ran)
+  ✅ PASS: Linux: note-review was NOT started in the evening
+  ✅ PASS: Linux: no note-review state marker was written
+-- Linux, 09:00 on a Wednesday: the morning catch-up of the old nightly run (morning is the control) --
+  ✅ PASS: Linux: dispatch completed
+  ✅ PASS: Linux: control: scheduler.sh asked for the platform and got Linux
+  ✅ PASS: Linux: control: the AC sleep setting is read (pmset) on Darwin and only there
+  ✅ PASS: Linux: control: the stub strategist runner is wired in (morning ran)
+  ✅ PASS: Linux: note-review was NOT started as a catch-up for yesterday
+  ✅ PASS: Linux: no note-review state marker (yesterday or today) was written
+== C: Day Open scanner (render_fleeting_notes) ==
+  ✅ PASS: scripts/day-open-scaffold.sh: three notes await the pilot (new, proposed, proposed noise)
+  ✅ PASS: scripts/day-open-scaffold.sh: the new note is listed
+  ✅ PASS: scripts/day-open-scaffold.sh: the proposed note is listed with its clean title
+  ✅ PASS: scripts/day-open-scaffold.sh: the proposed noise is listed without the mark in its title
+  ✅ PASS: scripts/day-open-scaffold.sh: deferred, plain and struck-through notes are not listed
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: three notes await the pilot (new, proposed, proposed noise)
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: the new note is listed
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: the proposed note is listed with its clean title
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: the proposed noise is listed without the mark in its title
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: deferred, plain and struck-through notes are not listed
+  ✅ PASS: no note awaits the pilot: the empty row, no PENDING marker
+== D: the Note-Review Telegram message ==
+  ✅ PASS: the message exists (the fixture Day Plan was found)
+  ✅ PASS: the message does not claim the inbox was cleaned
+  ✅ PASS: the message does not claim the proposals were written (a refused or failed model run sends it too)
+  ✅ PASS: the message says the notes wait for the pilot's decision
+== E: daily-report.sh at 23:00 ==
+  ✅ PASS: the dry run succeeds
+  ✅ PASS: everything that must run did run: the traffic light is green (a missing note-review marker is no failure)
+  ✅ PASS: no note-review complaint in the remarks
+  ✅ PASS: no 'Разбор заметок' row that could show a failed run
+== F: the canary counts as NEW only the notes nobody has dealt with (count_new_bold_notes) ==
+  ✅ PASS: only the untouched note counts as new: marked notes (with a space, with capitals, in any mix of case), a deferred one, a plain one and a struck one do not
+  ✅ PASS: a missing box counts as zero
+== G1: the Day Open instructions no longer say that a processed note leaves the box ==
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: no 'проверить по git log (`note-review`)'
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: no 'проверить git log `note-review`'
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: no 'исчезает из fleeting-notes.md'
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: no 'Все заметки обработаны (коммит HASH'
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: no 'Источник: Note-Review (вчера)'
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: the condition is 'no notes waiting for the pilot's decision'
+  ✅ PASS: .claude/skills/day-open/day-open-details.md: what waits is a bold note OR a note marked ✅предложено; a deferred 🔄 note does not count (the scanner does not list it)
+  ✅ PASS: .claude/skills/day-open/templates.md: no 'проверить по git log (`note-review`)'
+  ✅ PASS: .claude/skills/day-open/templates.md: no 'проверить git log `note-review`'
+  ✅ PASS: .claude/skills/day-open/templates.md: no 'исчезает из fleeting-notes.md'
+  ✅ PASS: .claude/skills/day-open/templates.md: no 'Все заметки обработаны (коммит HASH'
+  ✅ PASS: .claude/skills/day-open/templates.md: no 'Источник: Note-Review (вчера)'
+  ✅ PASS: .claude/skills/day-open/templates.md: the condition is 'no notes waiting for the pilot's decision'
+  ✅ PASS: .claude/skills/day-open/templates.md: what waits is a bold note OR a note marked ✅предложено; a deferred 🔄 note does not count (the scanner does not list it)
+  ✅ PASS: memory/templates-dayplan.md: no 'проверить по git log (`note-review`)'
+  ✅ PASS: memory/templates-dayplan.md: no 'проверить git log `note-review`'
+  ✅ PASS: memory/templates-dayplan.md: no 'исчезает из fleeting-notes.md'
+  ✅ PASS: memory/templates-dayplan.md: no 'Все заметки обработаны (коммит HASH'
+  ✅ PASS: memory/templates-dayplan.md: no 'Источник: Note-Review (вчера)'
+  ✅ PASS: memory/templates-dayplan.md: the condition is 'no notes waiting for the pilot's decision'
+  ✅ PASS: memory/templates-dayplan.md: what waits is a bold note OR a note marked ✅предложено; a deferred 🔄 note does not count (the scanner does not list it)
+  ✅ PASS: day-open-details: a note marked ✅предложено is carried over to the next Day Plan
+  ✅ PASS: day-open-details: the categorisation points at the prompt that is shipped
+== G2: no guide, seed file or prompt promises an automatic evening review ==
+  ✅ PASS: SETUP-GUIDE: the note is not 'reviewed in the evening' by the Strategist
+  ✅ PASS: SETUP-GUIDE: no 'Вечер (23:00)' row in the table of automatic jobs
+  ✅ PASS: IWE-HELP: no 'Вечером (23:00) — разбор заметок'
+  ✅ PASS: IWE-HELP: no 'Стратег разбирает вечером'
+  ✅ PASS: LEARNING-PATH: note-review is not one of the nightly automations
+  ✅ PASS: LEARNING-PATH: the note lifecycle does not hand the review to the Strategist role
+  ✅ PASS: LEARNING-PATH: noise is not struck through by the agent
+  ✅ PASS: seed draft list: not updated by a daily Note-Review
+  ✅ PASS: roles/README: the Strategist has no evening job
+  ✅ PASS: session-prep: no 'daily triage' of Note-Review
+  ✅ PASS: strategy-session: no ambiguous 'clean the processed'
+  ✅ PASS: strategy-session steps: no ambiguous 'clean the processed'
+  ✅ PASS: roles/strategist/prompts/strategy-session-weekly/steps/08-confirm.md: only notes the pilot already decided on are cleaned
+== G2b: every text that sends the user to a manual review names a route that exists ==
+  ✅ PASS: no text points at a memory file that is not shipped
+  ✅ PASS: no text says 'ask in a chat' without naming a route
+  ✅ PASS: no text says 'ask the Strategist in a chat' without naming a route
+  ✅ PASS: docs/SETUP-GUIDE.md: the manual review names the terminal command
+  ✅ PASS: docs/IWE-HELP.md: the manual review names the terminal command
+  ✅ PASS: docs/learning-path/11-quick-reference.md: the manual review names the terminal command
+  ✅ PASS: SETUP-GUIDE: the chat route names the instruction file that is shipped
+  ✅ PASS: synchronizer README: a manual run from the terminal is described honestly
+  ✅ PASS: synchronizer README: no promise that the manual run does the whole review
+== G3: the decision is not attributed to a pilot on a date ==
+  ✅ PASS: no '29-30.07.2026' in the shipped texts and script comments
+  ✅ PASS: no '(пилот, 30.07.2026)' in the shipped texts and script comments
+  ✅ PASS: no 'Пилот (2026-07-29)' in the shipped texts and script comments
+  ✅ PASS: no '(пилот, 2026-07-29)' in the shipped texts and script comments
+  ✅ PASS: no 'pilot decision 2026-07-29/30' in the shipped texts and script comments
+  ✅ PASS: no 'Pilot decision (2026-07-29)' in the shipped texts and script comments
+  ✅ PASS: no 'Since the pilot decision of' in the shipped texts and script comments
+== G4: the scanner comment says what the scanner does with a bold line inside a note body ==
+  ✅ PASS: scripts/day-open-scaffold.sh: no claim that the body of a note is never scanned
+  ✅ PASS: scripts/day-open-scaffold.sh: the comment says a bold title alone on a line is taken wherever it stands
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: no claim that the body of a note is never scanned
+  ✅ PASS: seed/strategy/scripts/day-open-scaffold.sh: the comment says a bold title alone on a line is taken wherever it stands
+== H: the safety net, the canary and the Day Open scanner answer the same on one table of note titles ==
+  ✅ PASS: T01 kept/new/listed for '**New note**'
+  ✅ PASS: T01 the seed copy of the scanner agrees
+  ✅ PASS: T02 kept/new/listed for '**Proposed** ✅предложено'
+  ✅ PASS: T02 the seed copy of the scanner agrees
+  ✅ PASS: T03 kept/new/listed for '**Spaced** ✅ предложено'
+  ✅ PASS: T03 the seed copy of the scanner agrees
+  ✅ PASS: T04 kept/new/listed for '**Capital** ✅Предложено'
+  ✅ PASS: T04 the seed copy of the scanner agrees
+  ✅ PASS: T05 kept/new/listed for '**Shout** ✅ПРЕДЛОЖЕНО (шум)'
+  ✅ PASS: T05 the seed copy of the scanner agrees
+  ✅ PASS: T06 kept/new/listed for '**Mixed** ✅пРедложено'
+  ✅ PASS: T06 the seed copy of the scanner agrees
+  ✅ PASS: T07 kept/new/listed for '**Tail** ✅предложено: задача, НЭП'
+  ✅ PASS: T07 the seed copy of the scanner agrees
+  ✅ PASS: T08 kept/new/listed for '**Tail** ✅предложено (шум: Реализовано: РП #54)'
+  ✅ PASS: T08 the seed copy of the scanner agrees
+  ✅ PASS: T09 kept/new/listed for '**Inside ✅предложено**'
+  ✅ PASS: T09 the seed copy of the scanner agrees
+  ✅ PASS: T10 kept/new/listed for '**Two**  ✅  предложено'
+  ✅ PASS: T10 the seed copy of the scanner agrees
+  ✅ PASS: T11 kept/new/listed for 'Bare proposed ✅предложено'
+  ✅ PASS: T11 the seed copy of the scanner agrees
+  ✅ PASS: T12 kept/new/listed for 'Bare space ✅ предложено'
+  ✅ PASS: T12 the seed copy of the scanner agrees
+  ✅ PASS: T13 kept/new/listed for 'Bare capital ✅Предложено'
+  ✅ PASS: T13 the seed copy of the scanner agrees
+  ✅ PASS: T14 kept/new/listed for 'Bare paren ✅предложено (шум)'
+  ✅ PASS: T14 the seed copy of the scanner agrees
+  ✅ PASS: T15 kept/new/listed for 'Bare colon ✅предложено: задача'
+  ✅ PASS: T15 the seed copy of the scanner agrees
+  ✅ PASS: T16 kept/new/listed for 'Bare mid ✅предложено в середине строки'
+  ✅ PASS: T16 the seed copy of the scanner agrees
+  ✅ PASS: T17 kept/new/listed for 'Заметка про слово ✅предложено в тексте'
+  ✅ PASS: T17 the seed copy of the scanner agrees
+  ✅ PASS: T18 kept/new/listed for '> quoted ✅предложено'
+  ✅ PASS: T18 the seed copy of the scanner agrees
+  ✅ PASS: T19 kept/new/listed for '~~Struck~~ ✅предложено'
+  ✅ PASS: T19 the seed copy of the scanner agrees
+  ✅ PASS: T20 kept/new/listed for '~~Struck~~'
+  ✅ PASS: T20 the seed copy of the scanner agrees
+  ✅ PASS: T21 kept/new/listed for '- item ✅предложено'
+  ✅ PASS: T21 the seed copy of the scanner agrees
+  ✅ PASS: T22 kept/new/listed for '* item ✅предложено'
+  ✅ PASS: T22 the seed copy of the scanner agrees
+  ✅ PASS: T23 kept/new/listed for '1. numbered ✅предложено'
+  ✅ PASS: T23 the seed copy of the scanner agrees
+  ✅ PASS: T24 kept/new/listed for '# Heading ✅предложено'
+  ✅ PASS: T24 the seed copy of the scanner agrees
+  ✅ PASS: T25 kept/new/listed for '<sub>10.09.2026, 15:32</sub> ✅предложено'
+  ✅ PASS: T25 the seed copy of the scanner agrees
+  ✅ PASS: T26 kept/new/listed for 'Plain note'
+  ✅ PASS: T26 the seed copy of the scanner agrees
+  ✅ PASS: T27 kept/new/listed for '**Deferred** 🔄'
+  ✅ PASS: T27 the seed copy of the scanner agrees
+  ✅ PASS: T28 kept/new/listed for '**Both** 🔄 ✅предложено'
+  ✅ PASS: T28 the seed copy of the scanner agrees
+  ✅ PASS: T29 kept/new/listed for 'Plain 🔄'
+  ✅ PASS: T29 the seed copy of the scanner agrees
+  ✅ PASS: T30 kept/new/listed for '**Nbsp** ✅ предложено'
+  ✅ PASS: T30 the seed copy of the scanner agrees
+  ✅ PASS: T31 kept/new/listed for 'Bare nbsp ✅ предложено'
+  ✅ PASS: T31 the seed copy of the scanner agrees
+  ✅ PASS: T32 kept/new/listed for '**Twice** ✅предложено ✅предложено'
+  ✅ PASS: T32 the seed copy of the scanner agrees
+  ✅ PASS: T33 kept/new/listed for 'Bare ✅предложено (шум) хвост'
+  ✅ PASS: T33 the seed copy of the scanner agrees
+  ✅ PASS: T34 kept/new/listed for '**Other** ✔️предложено'
+  ✅ PASS: T34 the seed copy of the scanner agrees
+  ✅ PASS: T35 kept/new/listed for '**English** ✅proposed'
+  ✅ PASS: T35 the seed copy of the scanner agrees
+  ✅ PASS: T36 kept/new/listed for '**✅предложено**'
+  ✅ PASS: T36 the seed copy of the scanner agrees
+  ✅ PASS: T37 kept/new/listed for '**Обычное название  с двумя пробелами и (скобками)**'
+  ✅ PASS: T37 the seed copy of the scanner agrees
+  ✅ PASS: T38 kept/new/listed for '**Both 🔄** ✅предложено'
+  ✅ PASS: T38 the seed copy of the scanner agrees
+  ✅ PASS: one box with every row: the pilot sees each waiting note once, its title without the mark and without 🔄 (a title without them as typed)
+
+Passed: 218, failed: 0
+--- [171] test_issue_961_note_review_pilot_only.sh: ok (3s)
+=== [172] test_issue_964_canary_status.sh ===
+--- (1) a status outside the vocabulary on the first card does not block the canary ---
+  ✅ PASS: WP-13 (❄️) first by sort, WP-44 in progress: exit code
+  ✅ PASS: the canary checked the recognised card
+  ✅ PASS: no failure message
+  ✅ PASS: the skipped card is named on stdout
+  ✅ PASS: an explicitly requested WP is still checked strictly (❄️ -> exit 1)
+  ✅ PASS: the explicit request names the unresolved status
+--- (1b) several cards with an unknown status in a row are all passed over ---
+  ✅ PASS: two unknown-status cards first, a working WP third: exit code
+  ✅ PASS: the third card is the one checked
+  ✅ PASS: both skipped cards are reported
+--- (1c) a card with NO registry row is not passed over: the canary fails on it, as before ---
+  ✅ PASS: first card has no registry row, a working WP follows: exit code
+  ✅ PASS: the failure names the card that is missing from the registry
+  ✅ PASS: the working card behind it is not what gets checked
+  ✅ PASS: ❄️ first, then a card with no registry row, then a working WP: exit code
+  ✅ PASS: the search stops on the card with no registry row
+  ✅ PASS: the ❄️ card passed over before it is still reported
+  ✅ PASS: the working card behind the stop is not what gets checked
+--- (2) when no card has a recognised status the canary still refuses ---
+  ✅ PASS: every card with an unknown status: exit code
+  ✅ PASS: the refusal names the first card and its status
+  ✅ PASS: three cards, all with an unknown status: exit code
+  ✅ PASS: the refusal is on the first card
+  ✅ PASS: nothing was recognised, so no card is announced as skipped
+  ✅ PASS: the only card has no registry row: exit code
+  ✅ PASS: the refusal says why
+  ✅ PASS: an unreadable registry (no header): exit code
+  ✅ PASS: the refusal says the status column is missing
+--- (3) the merged marker is recognised ---
+  ✅ PASS: a card whose registry status is ↗️: exit code
+  ✅ PASS: ↗️ is reported as merged
+  ✅ PASS: a struck-through ↗️ row: exit code
+  ✅ PASS: a struck-through ↗️ row is reported as merged, not as a bare strikethrough
+--- (3b) merged related WPs still count as closed for drift detection ---
+  ✅ PASS: bundle WP-60 (related WP-61 row '~~61~~' ↗️): exit code
+  ✅ PASS: a merged related WP is reported as closed (row '~~61~~')
+  ✅ PASS: bundle WP-60 (related WP-61 row '61' ↗️): exit code
+  ✅ PASS: a merged related WP is reported as closed (row '61')
+
+✅ test_issue_964_canary_status: 33 checks passed
+--- [172] test_issue_964_canary_status.sh: ok (2s)
+=== [173] test_issue_966_sessions_root.sh ===
+--- (1) no MC-sessions: empty value, resolver falls back to legacy with a WARN ---
+PASS: генератор: IWE_SESSIONS_ROOT пуст, пока MC-sessions нет
+PASS: генератор: ровно восемь строк export IWE_ (контракт T25)
+PASS: резолвер: код возврата 0 (не отказ)
+PASS: резолвер: legacy-путь $GOV_REPO/sessions
+PASS: резолвер: видимый WARN про отсутствие MC-sessions
+--- the pre-fix file on the same installation heals on regeneration ---
+PASS: до пересоздания (файл 0.40.1+): отказ по явному корню
+PASS: после пересоздания: резолвер снова идёт в legacy
+--- (2) MC-sessions is a git repository: the path is used ---
+PASS: генератор: путь к MC-sessions, когда каталог есть
+PASS: генератор: ровно восемь строк export IWE_ (контракт T25)
+PASS: резолвер: код возврата 0
+PASS: резолвер: корень сессий — MC-sessions
+PASS: резолвер: без WARN
+--- regeneration follows the directory: empty value turns into the path ---
+PASS: после появления MC-sessions генератор пишет путь
+--- (3) MC-sessions exists but is not a git repository: refusal stays loud (ADR-004) ---
+PASS: генератор: каталог есть — пишет путь, не маскирует пустым значением
+PASS: резолвер: отказ (код возврата 1)
+PASS: резолвер: на stdout ничего
+PASS: резолвер: громкая причина про не-git каталог
+PASS: IWE_SESSIONS_ROOT is set only while MC-sessions exists; the resolver stays strict (issue #966)
+--- [173] test_issue_966_sessions_root.sh: ok (0s)
+=== [174] test_issue_969_strategy_session_isolated_copy.sh ===
+PASS: no canonical literal in paths
+PASS: resolver defines GOV_WT
+PASS: isolation command
+PASS: ds-publish
+PASS: explicit no-session-guard branch
+PASS: GOV_WT re-check in write blocks
+PASS: common-dir membership check
+PASS: quoted paths
+PASS: working copy step precedes before-extensions
+PASS: GOV_WT path: docs/Strategy.md
+PASS: GOV_WT path: docs/Dissatisfactions.md
+PASS: GOV_WT path: current/WeekPlan W{N}.md
+PASS: no guard, canon -> legacy ok
+PASS: no guard, foreign repo -> canon, not foreign
+PASS: guard, canon without origin -> legacy
+PASS: guard, worktree without origin -> legacy
+PASS: guard, canon -> exit 2
+PASS: guard, foreign repo -> exit 2 (not accepted as worktree)
+PASS: guard, non-git cwd -> exit 2
+PASS: guard, worktree -> isolated
+PASS: guard, empty IWE_FROZEN_CANONICAL_PATH -> legacy
+PASS: guard, non-empty IWE_FROZEN_CANONICAL_PATH keeps isolation
+PASS: missing canon -> exit 1
+PASS: hook control: a top-level cd is blocked (the hook is live)
+PASS: hook control: the former write-block prefix (top-level cd) is blocked
+PASS: SKILL.md has its step0 command
+PASS: SKILL.md has its open command
+PASS: SKILL.md has its retry command
+PASS: SKILL.md has its write command
+PASS: SKILL.md has its publish command
+PASS: SKILL.md has its search command
+PASS: SKILL.md has its extensions command
+PASS: SKILL.md:47 (step0) passes the hook
+PASS: SKILL.md:103 (open) passes the hook
+PASS: SKILL.md:108 (retry) passes the hook
+PASS: SKILL.md:116 (write) passes the hook
+PASS: SKILL.md:123 (publish) passes the hook
+PASS: SKILL.md:147 (other) passes the hook
+PASS: SKILL.md:153 (other) passes the hook
+PASS: SKILL.md:172 (search) passes the hook
+PASS: SKILL.md:305 (other) passes the hook
+PASS: SKILL.md:160 (extensions) passes the hook
+PASS: SKILL.md:283 (extensions) passes the hook
+PASS: SKILL.md:363 (extensions) passes the hook
+PASS: step 0 outside the copy: NOT ISOLATED (exit 2)
+PASS: the retry block, run from elsewhere, finds the isolated copy
+PASS: a write block writes into the copy only (not the caller's directory, not the canon)
+PASS: a write block with a empty GOV_WT stops before writing
+PASS: a write block with a missing GOV_WT stops before writing
+PASS: the session search finds this month's session file
+PASS: publication: origin/main got the copy's commit
+PASS: publication: only main on origin
+PASS: publication, fresh install: the copy's own publisher wins over the canon's file
+PASS: publication (bash), two commits in the copy: both on origin/main, oldest first
+SKIP: zsh not found, the publication block is not run in it
+PASS: publication, repeated: exit 0, origin/main unchanged
+PASS: publication, nothing new in the copy: exit 0, one line says so, no claim of a publication
+PASS: publication (bash), git rev-list fails: exit 1 with the reason, not 'nothing to publish'
+SKIP: zsh not found, the publication block is not run in it
+PASS: publication, uncommitted changes and no commit: one warning line, 'nothing to publish', exit 0
+PASS: publication (bash), the first of two commits is refused: the block stops with its code (3), the second is not sent
+SKIP: zsh not found, the publication block is not run in it
+PASS: compat fixtures: the old seed copy never names --branch, the own publisher (main always) names it without parsing it
+PASS: knows_branch (bash): parse branches count, a comment / git status --branch / git log --branches / usage text do not
+SKIP: zsh not found, knows_branch is not run in it
+PASS: knows_branch: the skill and pick_publisher in strategist.sh use the same expression
+PASS: publication (bash), own publisher naming --branch without a parse branch (main always): called without it, origin/main got the commit
+SKIP: zsh not found, the publication block is not run in it
+PASS: publication, the copy's publisher without --branch, the canon's with it: the canon's publishes
+PASS: upgraded fixture: the canon has the publisher untracked
+PASS: upgraded fixture: the copy has no publisher
+PASS: publication, upgraded install: the canon's publisher publishes the copy's commit
+PASS: publication, no publisher in the copy, the canon's without --branch: the canon's runs without it and publishes
+PASS: publication, no publisher anywhere: non-zero exit, update.sh named, nothing published
+ALL PASS
+--- [174] test_issue_969_strategy_session_isolated_copy.sh: ok (31s)
+=== [175] test_issue_973_transcribe_model_default.sh ===
+PASS: no local directory, no override: Hugging Face repo id
+PASS: local directory with config.json: the local directory
+PASS: IWE_WHISPER_MODEL overrides an existing local model
+PASS: IWE_WHISPER_MODEL accepts a Hugging Face repo id
+PASS: IWE_WHISPER_MODEL with spaces inside is passed on unchanged
+PASS: IWE_WHISPER_MODEL overrides the repo-id default too
+PASS: empty IWE_WHISPER_MODEL falls through to the default
+PASS: blank IWE_WHISPER_MODEL (spaces) falls through to the default
+PASS: blank IWE_WHISPER_MODEL (spaces and tabs) falls through to the default
+PASS: empty IWE_WHISPER_MODEL falls through to the local model
+PASS: blank IWE_WHISPER_MODEL falls through to the local model
+PASS: an empty local directory is ignored
+PASS: a local directory with weights but no config.json is ignored
+PASS: a regular file at the local path is ignored
+PASS: a dangling link at the local path is ignored
+PASS: a link to a directory without config.json is ignored
+PASS: a link to a directory with config.json counts as the local model
+PASS: the model argument is passed to mlx_whisper as path_or_hf_repo
+PASS: missing audio file: error, no transcribe call
+---
+issue #973: passed=19 failed=0
+--- [175] test_issue_973_transcribe_model_default.sh: ok (0s)
+=== [176] test_issue_974_day_open_pipeline_layout.sh ===
+== A: governance с нестандартным именем, имя задано окружением
+  PASS: A: Scaffold проходит, «WeekPlan not found» нет
+  PASS: A: скелет DayPlan собран в governance-репозитории DS-custom-gov
+  PASS: A: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-custom-gov и IWE_ROOT=$TMP/iwe-issue-974.oDLGV4/a/ws
+  PASS: A: шаг 1.2 не трогает чужой репозиторий
+  PASS: A: каркас дошёл до проверок, но не выдал готовый DayPlan
+  PASS: A: в каталоге шаблона ничего не создано и не удалено
+  PASS: A: имя по умолчанию DS-strategy не подставлялось
+== B: стандартное имя DS-strategy, окружение пустое, logs/ в свежем governance нет; устаревшая копия scripts/
+  PASS: B: Scaffold проходит, «WeekPlan not found» нет
+  PASS: B: скелет DayPlan собран в governance-репозитории DS-strategy
+  PASS: B: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-strategy и IWE_ROOT=$TMP/iwe-issue-974.oDLGV4/b/ws
+  PASS: B: шаг 1.2 не трогает чужой репозиторий
+  PASS: B: каркас дошёл до проверок, но не выдал готовый DayPlan
+  PASS: B: в каталоге шаблона ничего не создано и не удалено
+  PASS: B: исполняемые файлы берутся рядом с конвейером (из шаблона), не из governance
+== C: нестандартное имя, окружения нет — громкий отказ без догадок
+  PASS: C: отказ с понятным текстом и подсказкой про IWE_GOVERNANCE_REPO (rc=1)
+  PASS: C: до Scaffold дело не дошло
+  PASS: C: в каталоге шаблона ничего не создано и не удалено
+== D: контроль — копия, промотированная в governance-репозиторий, при устаревшем окружении
+  PASS: D: Scaffold проходит, «WeekPlan not found» нет
+  PASS: D: скелет DayPlan собран в governance-репозитории DS-promoted-gov
+  PASS: D: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-promoted-gov и IWE_ROOT=$TMP/iwe-issue-974.oDLGV4/d/ws
+  PASS: D: шаг 1.2 не трогает чужой репозиторий
+  PASS: D: каркас дошёл до проверок, но не выдал готовый DayPlan
+== E: копия шаблона вне раскладки рабочего пространства, окружения нет — корень не определить
+  PASS: E: отказ с названием причины (rc=1)
+  PASS: E: ни один шаг конвейера не запускался
+== F: копия шаблона без IWE_SCRIPTS в окружении — общие скрипты берутся рядом с ней
+  PASS: F: Scaffold проходит, «WeekPlan not found» нет
+  PASS: F: скелет DayPlan собран в governance-репозитории DS-strategy
+  PASS: F: дочерние процессы получили IWE_GOVERNANCE_REPO=DS-strategy и IWE_ROOT=$TMP/iwe-issue-974.oDLGV4/f/ws
+  PASS: F: шаг 1.2 не трогает чужой репозиторий
+  PASS: F: каркас дошёл до проверок, но не выдал готовый DayPlan
+  PASS: F: preflight найден
+== G: ранние отказы уведомляют так же, как поздний отказ
+  PASS: G1 (нет governance-репозитория): отказ с понятным текстом (rc=1)
+  PASS: G1 (нет governance-репозитория): одно сообщение в Telegram, тот же формат, что у позднего отказа
+  PASS: G1: подсказка называет источник корня — расположение скрипта
+  PASS: G2 (устаревший IWE_ROOT): отказ с понятным текстом (rc=1)
+  PASS: G2 (устаревший IWE_ROOT): одно сообщение в Telegram, тот же формат, что у позднего отказа
+  PASS: G2: подсказка называет источник корня — IWE_ROOT
+  PASS: G3 (корень не определить): отказ с понятным текстом (rc=1)
+  PASS: G3 (корень не определить): одно сообщение в Telegram, тот же формат, что у позднего отказа
+  PASS: G4: без токена отказ прежний (rc=1), в Telegram ничего не отправлено
+  PASS: G5: под --probe уведомление подавлено, как и у позднего отказа
+== H: #983 — ночной strategist.sh morning: IWE_SCRIPTS=<шаблон>/scripts, шлюза нет, DS-strategy с историей
+  PASS: H: первый вызов отказывает «шлюз не задан» с кодом 9 — по нему strategist.sh выключает утренний план (issue #1346)
+  PASS: H: повтор с --scaffold-only проходит Scaffold, черновик создан вне DS-strategy
+  PASS: H: неполный каркас отмечен в артефакте, полный DayPlan не создан
+  PASS: H: PENDING не закоммичен, не отправлен и не вызвал dirty-guard
+  PASS: H: каркас не меняет governance-дерево и не запускает дозапись ledger/WakaTime
+  PASS: H: повторный scaffold сохраняет правку пользователя побайтно
+  PASS: H: preflight находит память (current/active-wp.md) в DS-strategy, а не memory=missing
+  PASS: H: поиск вчерашних коммитов идёт в DS-strategy (закрытие дня найдено), не «тихий день»
+  PASS: H: журнал personal-guide-update.log появился в DS-strategy/logs, без ошибки записи
+  PASS: H: в каталоге шаблона ничего не создано и не удалено
+== I: ошибка LLM Fill не превращается в успешное Открытие дня
+  PASS: I/1: ошибка заполнения дошла через реальный конвейер до кода 1
+  PASS: I/1: незавершённый скелет сохранён для повтора
+  PASS: I/1: незавершённый план не закоммичен и не отправлен
+  PASS: I/2: ошибка заполнения дошла через реальный конвейер до кода 1
+  PASS: I/2: незавершённый скелет сохранён для повтора
+  PASS: I/2: незавершённый план не закоммичен и не отправлен
+  PASS: I/2: утренний сценарий получает ошибку и не ставит ложную отметку готовности
+== J: локальный каркас, существующий DayPlan, пользовательские hooks и последующее полное заполнение
+  PASS: J: каркас сохранил готовый DayPlan, after hook отложен, пользовательская проверка увидела PENDING
+  FAIL: J: переход каркас → полный план нарушен (rc=1):   ✅ Дата согласована: 2026-12-10   ✅ Секция «Требует внимания» на месте ✅ day-open-checks-runner: all 4 check(s) passed. === 6. Commit + Push === git-wrapper: 'add' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/iwe-issue-974.oDLGV4/j/ws/.iwe-runtime/git-wrapper.jsonl git-wrapper: 'commit' BLOCKED — canonical write needs a live ancestor runner for this exact checkout; use an isolated worktree. Log: $TMP/iwe-issue-974.oDLGV4/j/ws/.iwe-runtime/git-wrapper.jsonl ❌ Git commit failed   [no tg credentials] 🚨 Day Open pipeline aborted: Git commit failed 
+== K: ошибка маркировки не публикует неполный каркас; повтор восстанавливается
+  PASS: K: при ошибке маркировки финальный путь отсутствует
+  PASS: K: повтор создал явно неполный черновик
+== L: реальный morning + pipeline без шлюза шлют одно итоговое сообщение «план выключен» (issue #1346)
+  PASS: L: первый утренний запуск передал ровно одну итоговую тревогу без промежуточного шума
+  PASS: L: следующий штатный запуск не дублирует тревогу
+  PASS: L: прямой вызов конвейера сохранил прежние уведомления
+== M: Mode A в локальном каркасе виден, но не пишет инцидент в governance
+  PASS: M: красный Mode A и оговорка видны в черновике, инцидент не создан
+  PASS: M: обычный прямой scaffold по-прежнему создаёт Mode A инцидент
+== N: успешный morning сохраняет независимую защитную тревогу об отказе install-hooks
+  FAIL: N: успешный утренний запуск скрыл защитную тревогу (rc=1, число=3): Failed to inhibit: Interactive authentication required. [2026-12-10 18:58:37] Morning: running canonical Day Open pipeline [2026-12-10 18:58:37] RECORDED: day-open attempt 1 (предел 3 за день, отсрочки не считаются) [2026-12-10 18:58:46] ALARM: day-open-failed (конвейер Открытия дня завершился с кодом 1, попытка 1 из 3) [2026-12-10 18:58:46] FAILED scenario: day-plan (rc=1) -- план дня не собран, выхожу с кодом 1, повтор при следующем запуске планировщика 
+== O: фатальный сбой авторизации шлюза шлёт одну тревогу от morning; прямой вызов сохраняет подробности
+  PASS: O: morning при фатальном сбое отправил одну итоговую тревогу
+  PASS: O: прямой вызов сохранил подробную тревогу об авторизации шлюза
+== S: ни одной ссылки $DS_STRATEGY/scripts/ в исполняемых строках обеих копий конвейера
+  PASS: S: scripts/day-open-pipeline.sh — ссылок на $DS_STRATEGY/scripts/ нет
+  PASS: S: seed/strategy/scripts/day-open-pipeline.sh — ссылок на $DS_STRATEGY/scripts/ нет
+
+FAIL: issue #974 — провалено проверок: 2
+❌ test_issue_974_day_open_pipeline_layout.sh: упал (104s)
+NEXT=177
+chunk 171-177: прошло=5, упало=1
+exit=0

@@ -1,0 +1,16 @@
+peer-fanout-smoke.sh rc=1 | === peer-fanout smoke: PASS=27 FAIL=1 ===
+test-check-changelog-entry.sh rc=0 | ok   [ordinary line keeps advisory check green]
+test_check_wp_card_schema.sh rc=0 | PASS: test_check_wp_card_schema.sh
+test_codex_memory_access.sh rc=0 | Result: 33 passed, 0 failed
+test_create_wp_card_template.sh rc=0 | ВСЕ ПРОВЕРКИ ПРОШЛИ
+test_issue_1820_week_label.sh rc=0 | test_issue_1820_week_label: PASS
+test_release_receipt.sh rc=0 | PASS: macOS skip is reported as «пропущено» and blocks a release run
+test_setup_validate_exit_code.sh rc=0 | PASS: setup.sh --validate exit code follows the nested validator
+test_update_lib_load.sh rc=0 | Result: PASS
+test-update-wp-inbox-decision-delivery.sh rc=0 | PASS: wp-inbox-decision.py delivery (#1803, WP-529 F289)
+test-wp529-f261-release-branch-base.sh rc=0 | PASS
+test-wp529-f268-merge-back-changelog.sh rc=0 | PASS
+test-wp529-f268-release-from-branch.sh rc=0 | PASS
+test-wp529-f268-release-watchdog.sh rc=0 | PASS
+test-wp-inbox-decision-ask.sh rc=0 | ok   WP-22: И-4 с итогом не держит, И-1 и И-3 «новое» держат: код 1
+test-wp-inbox.sh rc=0 | ok   нет проверяющего скрипта: просьба не помечается (закрыто 

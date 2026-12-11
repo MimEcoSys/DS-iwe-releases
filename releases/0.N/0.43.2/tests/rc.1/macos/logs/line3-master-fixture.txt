@@ -1,0 +1,9 @@
+# 2026-12-10T17:00:01Z case=m1 cwd=$RT
+# $ /bin/bash $RT/probes/line3-own-weeks.sh $RT/cases/m1/home/IWE
+today 2026-12-10 (ISO week 50, weekday 4); own week W11 starts 2026-12-07
+branch: master; origin/HEAD -> refs/remotes/origin/master; remote branches: refs/heads/master 
+strategy repo: branch master, HEAD a1809f5, upstream origin/master, status lines 1
+priorities.yaml
+WeekPlan W11 2026-12-07.md
+WeekReport W11 2026-12-07.md
+### sandbox exit=0

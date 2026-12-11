@@ -1,0 +1,15 @@
+=== Validating: $SCRATCH/t0/FMT-exocortex-template (mode=pristine) ===
+[1/5] Author-specific content... PASS
+[2/5] Hardcoded /Users/ or C:\Users\ paths... PASS
+[3/5] Hardcoded /opt/homebrew paths... PASS
+[4/5] MEMORY.md is skeleton... PASS (12 rows)
+[5/5] Required files... PASS
+[6/6] Hardcoded script paths in protocols/skills... PASS
+[7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+  WARN: hook agent-trace-recorder.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+[8/8] Obsolete FPF semantic references... PASS
+[9/9] SKILL.md hook-claims are registered... PASS
+[10/10] Delivered scripts pass validate-fmt-scripts... PASS
+
+=== ALL CHECKS PASSED ===

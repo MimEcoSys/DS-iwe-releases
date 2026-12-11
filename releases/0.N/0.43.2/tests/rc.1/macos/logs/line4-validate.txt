@@ -1,0 +1,91 @@
+# 2026-12-10T16:53:49Z case=u2 cwd=$RT
+# $ /bin/bash $RT/probes/line4-validate.sh $RT/cases/u2/home/IWE $RT/cases/u2/state $RT/mirror.git
+version in update-manifest.json: "version":"0.43.2"; template HEAD v0.43.0; git status lines: 80
+extensions/test-marker.md: байт в байт; params.yaml: байт в байт
+
+=== 1. $ bash setup.sh --validate (install as updated)
+==========================================
+  Exocortex Validate v0.7.0
+==========================================
+
+[1/4] Env-конфиг... ✓ .exocortex.env найден ($RT/cases/u2/home/IWE/.exocortex.env)
+[2/4] Файлы...
+  ✓ CLAUDE.md
+  ✓ memory/MEMORY.md
+  ✓ memory/protocol-open.md
+  ✓ memory/protocol-close.md
+  ✓ memory/protocol-work.md
+  ✓ memory/navigation.md
+  ✓ memory/roles.md
+[3/4] Extensions...
+  ✓ extensions/ (20 файлов)
+  ✓ params.yaml.example (образец параметров)
+[4/4] MCP-доступность...
+  MCP подключается через claude.ai/settings/connectors
+  Проверьте командой /mcp в Claude Code
+
+[5/5] Структурные инварианты (delegate → validate-template.sh --mode=installed)...
+  === Validating: $RT/cases/u2/home/IWE/FMT-exocortex-template (mode=installed) ===
+  [1/5] Author-specific content... PASS
+  [2/5] Hardcoded /Users/ or C:\Users\ paths... SKIP (installed mode — путь подставлен setup'ом)
+  [3/5] Hardcoded /opt/homebrew paths... SKIP (installed mode — CLAUDE_PATH может быть /opt/homebrew/...)
+  [4/5] MEMORY.md is skeleton... SKIP (installed mode — MEMORY заполняется работой)
+  [5/5] Required files... PASS
+  [6/6] Hardcoded script paths in protocols/skills... PASS
+  [7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+    WARN: hook agent-trace-recorder.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+    WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — пользовательская память может содержать исторические цитаты)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === ALL CHECKS PASSED ===
+
+✓ Валидация пройдена
+rc=0
+
+=== 2. throwaway copy of the template folder with ONTOLOGY.md removed: $ bash setup.sh --validate
+  ✓ memory/roles.md
+[3/4] Extensions...
+  ✓ extensions/ (20 файлов)
+  ✓ params.yaml.example (образец параметров)
+[4/4] MCP-доступность...
+  MCP подключается через claude.ai/settings/connectors
+  Проверьте командой /mcp в Claude Code
+
+[5/5] Структурные инварианты (delegate → validate-template.sh --mode=installed)...
+  === Validating: $RT/cases/u2/home/IWE/FMT-broken-copy (mode=installed) ===
+  [1/5] Author-specific content... PASS
+  [2/5] Hardcoded /Users/ or C:\Users\ paths... SKIP (installed mode — путь подставлен setup'ом)
+  [3/5] Hardcoded /opt/homebrew paths... SKIP (installed mode — CLAUDE_PATH может быть /opt/homebrew/...)
+  [4/5] MEMORY.md is skeleton... SKIP (installed mode — MEMORY заполняется работой)
+  [5/5] Required files... 
+    MISSING: ONTOLOGY.md
+  [6/6] Hardcoded script paths in protocols/skills... PASS
+  [7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+    WARN: hook agent-trace-recorder.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+    WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — пользовательская память может содержать исторические цитаты)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === VALIDATION FAILED ===
+  ✗ validate-template.sh завершился с ошибкой (код 1)
+
+✗ Найдено ошибок: 1
+rc=1
+  line «✗ validate-template.sh завершился с ошибкой» printed: 1
+
+=== 3. control: the same broken copy, setup.sh taken from release v0.43.1
+    WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — пользовательская память может содержать исторические цитаты)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === VALIDATION FAILED ===
+
+✓ Валидация пройдена
+rc=0
+
+the install itself after the probe: git status lines 80; ONTOLOGY.md present
+### sandbox exit=0

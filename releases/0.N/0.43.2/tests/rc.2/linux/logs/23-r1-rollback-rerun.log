@@ -1,0 +1,170 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/r1/FMT-exocortex-template
+
+⚠ Найден маркер незавершённого обновления: $SCRATCH/r1/FMT-exocortex-template/.update-incomplete
+  Предыдущий запуск мог применить только часть файлов; успешный повторный запуск снимет маркер.
+
+  Канал поставки: релиз v0.43.1 (снимок e01b3ff0e6a5)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — не заменяю его: сначала решение об откате.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.2
+  Версия upstream: 0.43.1
+
+[2] Сравнение файлов...
+  Скачиваю 1 файлов (до 8 параллельно)...
+  (1/1) update.sh
+
+==========================================
+  Обновления экзокортекса (v0.43.1)
+==========================================
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+Обновлённые файлы (1):
+  ~ update.sh                                     — 71 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $SCRATCH/r1/.claude/ — рабочие копии скиллов, хуков, правил
+  • $SCRATCH/r1/.codex/ — подключение защитных проверок для Codex
+  • $SCRATCH/r1/.claude/projects/$SCRATCH_ENCODED-r1/memory — рабочие копии memory-файлов
+  • $SCRATCH/r1/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $SCRATCH/r1/.exocortex.env, $SCRATCH/r1/FMT-exocortex-template/.claude.md.base, $SCRATCH/r1/FMT-exocortex-template/update-manifest.json
+  • $SCRATCH/r1/.claude.md.base и $SCRATCH/r1/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $SCRATCH/r1/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $SCRATCH/r1/.iwe-paths и $SCRATCH/r1/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $SCRATCH/r1, где он не задан (свой путь пользователя не меняется, #1688)
+  • $SCRATCH/r1/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $SCRATCH/r1/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $SCRATCH/r1/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $SCRATCH/r1/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $SCRATCH/r1/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $SCRATCH/r1/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $SCRATCH/r1/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 942 файлов
+
+🔴 Это ОТКАТ на более старый релиз. Чтобы продолжить, введите ROLLBACK явно.
+
+
+Применяю обновления...
+  ~ update.sh — пропущен: доставляется только самообновлением Шага 0 (issue #505)
+
+Подстановка переменных...
+
+Обновление platform-space...
+  ✓ memory/MEMORY.md — не тронут
+  ✓ $SCRATCH/r1/AGENTS.md обновлён (generated, substituted)
+  ↳ backup: $SCRATCH/r1/.claude/skills/integration-gate/SKILL.md → $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/integration-gate/SKILL.md
+  ⚠ .claude/skills/integration-gate/SKILL.md — рабочая копия отличается от шаблона не только блоком USER-SPACE; заменена версией шаблона, прежняя версия: $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/integration-gate/SKILL.md
+  ⟲ .claude/skills/integration-gate/SKILL.md → workspace (stale repair)
+  ↳ backup: $SCRATCH/r1/.claude/skills/peer-fanout/SKILL.md → $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/peer-fanout/SKILL.md
+  ⚠ .claude/skills/peer-fanout/SKILL.md — рабочая копия отличается от шаблона не только блоком USER-SPACE; заменена версией шаблона, прежняя версия: $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/peer-fanout/SKILL.md
+  ⟲ .claude/skills/peer-fanout/SKILL.md → workspace (stale repair)
+  ↳ backup: $SCRATCH/r1/.claude/skills/vdv/SKILL.md → $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/vdv/SKILL.md
+  ⚠ .claude/skills/vdv/SKILL.md — рабочая копия отличается от шаблона не только блоком USER-SPACE; заменена версией шаблона, прежняя версия: $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/vdv/SKILL.md
+  ⟲ .claude/skills/vdv/SKILL.md → workspace (stale repair)
+  ↳ backup: $SCRATCH/r1/.claude/skills/wp-new/SKILL.md → $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/wp-new/SKILL.md
+  ⚠ .claude/skills/wp-new/SKILL.md — рабочая копия отличается от шаблона не только блоком USER-SPACE; заменена версией шаблона, прежняя версия: $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657/wp-new/SKILL.md
+  ⟲ .claude/skills/wp-new/SKILL.md → workspace (stale repair)
+  ✓ 4 runtime-файлов восстановлено
+
+Generated runtime (.iwe-runtime/)...
+  generate-hot-files-list: wrote 5 file(s) to $SCRATCH/r1/.iwe-runtime/hot-files.list (governance repo: "DS-strategy")
+  • update-manifest.json: заменён remote manifest (v0.43.1)
+
+Проверка применённых изменений...
+  install-path guard: update-manifest.json -- no manifest hash match, falling back to verified target-line provenance
+  ✓ Установочные пути не попали в применённые строки.
+  ℹ Изменения оставлены незакоммиченными: проверьте их и синхронизируйте форк через git.
+  skill links: 0 new, 37 kept, 0 removed, 0 conflicts, 0 refused
+
+Agent fault profile (safe update hardening)...
+
+Agent fault legacy entrypoints (all-or-none upgrade)...
+  ✓ legacy agent-fault shims already match the release payload.
+
+Platform hooks (upgrade backfill)...
+✅ Hooks wired: $SCRATCH/r1/DS-strategy/.githooks
+   core.hooksPath = .githooks
+
+Governance-скрипты (upgrade backfill)...
+  ✗ scripts/wp-inbox-decision.py не доставлен в целевом release payload.
+  ⚠ Не обновлено скриптов governance-репо: 1 (scripts/wp-inbox-decision.py); почему и что сделать — в строке каждого файла выше
+
+Публикатор коммитов ds-publish.sh (upgrade backfill)...
+  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+
+Гейт публикации publish-gate.sh (upgrade backfill)...
+  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+
+Executor catalog (upgrade backfill)...
+  OK: executor-catalog generated
+      total entries : 55
+      skipped       : 2 (not auto-routable)
+        - _template: template
+        - residency-gate: no-SKILL.md
+      by executor:
+        agent       : 1
+        haiku       : 6
+        opus        : 5
+        script      : 5
+        script+judgment: 3
+        sonnet      : 35
+      optimization candidates (5):
+        [1] consent → script
+        [1] w-reflection → script
+        [2] check-secret → script
+        [2] local-llm → script+judgment
+        [2] transcribe → script
+      output        : $SCRATCH/r1/DS-strategy/scripts/executor-catalog.yaml (unchanged)
+
+Knowledge Extractor feeders (upgrade backfill)...
+  ○ Экстрактор: установка в урезанном режиме (--core) — расписание не заводим.
+    Включить: bash $SCRATCH/r1/FMT-exocortex-template/scripts/setup-extractor-feeders.sh
+
+FPF base copy (upgrade refresh)...
+  ○ FPF: копия не найдена ($SCRATCH/r1/FPF), обновление пропущено.
+  • update.sh: заменён версией выпуска v0.43.1 (откат)
+
+==========================================
+  Обновление завершено (0 файлов)
+
+  ⚠ Файлы скиллов с вашими правками заменены версией шаблона (4); прежние версии — в $SCRATCH/r1/.backups/skills-pre-update/20261210T200433Z-1881657
+    .claude/skills/integration-gate/SKILL.md
+    .claude/skills/peer-fanout/SKILL.md
+    .claude/skills/vdv/SKILL.md
+    .claude/skills/wp-new/SKILL.md
+    Обновление сохраняет только блок <!-- USER-SPACE --> в SKILL.md; свои правки держите в нём или в extensions/.
+==========================================
+
+Перезапустите Claude Code для применения обновлений в memory/.
+
+Если DS-strategy нужно закоммитить (канонический чекаут может быть заморожен, WP-520):
+  bash "$SCRATCH/r1/FMT-exocortex-template/scripts/session-guard.sh" open --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  (cd "$SCRATCH/r1/DS-strategy" && git add -- scripts .githooks && git diff --cached --name-only && git commit -m "chore: sync template update" -- scripts .githooks)
+  bash "$SCRATCH/r1/FMT-exocortex-template/scripts/session-guard.sh" close --housekeeping update-delivery --agent "${IWE_AGENT:-claude-code}"
+  Стейджатся только пути доставки (scripts .githooks); остальные незакоммиченные правки в DS-strategy останутся как были.
+  Важно: open, commit и close выполняй внутри ОДНОЙ сессии агента — страж привязывает семафор к её harness_session_id; open из обычного терминала с последующим commit из сессии агента пропущен не будет (issue #1280).
+  ✓ Маркер незавершённого обновления снят.

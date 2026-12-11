@@ -1,0 +1,293 @@
+=== [43] test_issue_1279_open_log_isolate.sh ===
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+session-guard: --isolate: изолирую $TMP/tmp.ZBhgimQAdv/DS-strategy (remote: origin)
+Preparing worktree (new branch 'session-isolate/claude-code-t1279-1796921156-2560515')
+⚠️  cd "$TMP/tmp.ZBhgimQAdv/iwe-root/.iwe-runtime/isolated-worktrees/claude-code-t1279-1796921156-2560515" перед следующим действием -- рабочий каталог не переключается автоматически.
+PASS: canonical checkout has no inbox/open-sessions.log
+PASS: isolated worktree has inbox/open-sessions.log with the session entry
+PASS: semaphore does not register a canonical open-sessions.log allowlist entry
+PASS: semaphore resolves under .iwe-runtime, not under the governance repo
+--- [43] test_issue_1279_open_log_isolate.sh: ok (1s)
+=== [44] test_issue_1279_orz_isolate.sh ===
+  ✅ PASS: failed --isolate writes nothing into the canonical sessions/
+  ✅ PASS: canonical checkout has no sessions/ after open --isolate
+  ✅ PASS: ORZ scaffold is in the isolated worktree
+  ✅ PASS: semaphore records the worktree sessions dir
+  ✅ PASS: close validates the ORZ file in the isolated worktree
+  ✅ PASS: close succeeds and leaves the .closed receipt
+  ✅ PASS: isolate from a linked governance worktree keeps the scaffold out of the canon
+PASS: issue #1279 ORZ scaffold under --isolate
+--- [44] test_issue_1279_orz_isolate.sh: ok (3s)
+=== [45] test_issue_1280_delivery_hint.sh ===
+  ✅ PASS: T1: hint opens via $SCRIPT_DIR/scripts/session-guard.sh (template copy)
+  ✅ PASS: T2: no governance-repo session-guard.sh path in the hint (file is never delivered there)
+  ✅ PASS: T3: --agent follows ${IWE_AGENT:-claude-code} (expanded at operator session), literal 'manual' gone
+  ✅ PASS: T5: scripts/session-guard.sh exists next to update.sh (hinted path is real)
+  ✅ PASS: T4: hint warns that open/commit/close must stay inside one agent session
+  ✅ PASS: T6: hint stages only the delivered paths (no git add -A)
+  ✅ PASS: T7: hint does not promise a canonical-owner refusal that does not exist
+test_issue_1280_delivery_hint: ALL PASS
+--- [45] test_issue_1280_delivery_hint.sh: ok (0s)
+=== [46] test_issue_1280_publish_stamp.sh ===
+== no stamp + hash of a pre-stamp template copy → replaced with backup
+  PASS: replaced by the shipped copy, old one saved in $TMP/tmp.PQr73sJMGy/known/.backups/ds-publish-pre-update/20261210T164559Z-2563949/ds-publish.sh
+== the last pre-stamp shipped copy (97a65121, 15.10) is recognised too
+  PASS: last unstamped template copy replaced, backup kept
+== no stamp + unknown content → kept, loud warning
+  PASS: own publisher untouched; warning names the path and the manual accept command
+== lower stamp → replaced with backup
+  PASS: version 0 < 1 replaced, backup kept
+== equal stamp, different content → kept
+  PASS: local edit with the same stamp left alone (  ○ scripts/ds-publish.sh: версия 1 не старше поставляемой 1, содержимое отличается — считаю это вашей правкой, не заменяю.)
+== higher stamp → kept
+  PASS: higher stamp left alone
+== malformed stamp "1a" → treated as no stamp (unknown hash → kept with warning)
+  PASS: malformed stamp falls into the no-stamp branch
+  PASS: a later well-formed stamp does not override a malformed first one
+
+PASS: #1280 ds-publish version stamp
+--- [46] test_issue_1280_publish_stamp.sh: ok (1s)
+=== [47] test_issue_1336_ws_paths.sh ===
+  ✅ PASS: T1: hook mirrors into .iwe-paths workspace, not into $HOME/IWE
+  ✅ PASS: T2: env WORKSPACE_DIR overrides .iwe-paths
+  ✅ PASS: T3: restore resolves workspace from .iwe-paths, memory lands in the real workspace
+test_issue_1336_ws_paths: ALL PASS
+--- [47] test_issue_1336_ws_paths.sh: ok (0s)
+=== [48] test_issue_1349_backup_dir.sh ===
+  ✅ PASS: Linux + backup_dir without archives → warning, no critical
+  ✅ PASS: no iCloud wording for a non-iCloud backup_dir
+  ✅ PASS: Linux + backup_dir → backup-icloud.sh exit 0, archive in backup_dir
+  ✅ PASS: archive has workspace files and none of the excluded paths (tar (GNU tar) 1.35)
+  ✅ PASS: iwe-backup-check sees the fresh archive in backup_dir, no critical
+  ✅ PASS: stale archive in backup_dir → critical
+  ✅ PASS: read-only backup_dir → critical
+  ✅ PASS: backup-icloud.sh into a read-only backup_dir fails with a message
+  ✅ PASS: missing backup_dir under a read-only parent → critical
+  ✅ PASS: --no-icloud disables the archive section
+  ✅ PASS: without backup_dir on Linux the section is a plain N/A
+  ✅ PASS: backup-icloud.sh without any target refuses with a message
+  ✅ PASS: macOS + backup_dir outside iCloud → archive created without iCloud Drive
+  ✅ PASS: macOS check of a backup_dir outside iCloud ignores the missing iCloud root
+  ✅ PASS: macOS iCloud default without iCloud Drive → backup refuses
+  ✅ PASS: macOS iCloud default without iCloud Drive → critical
+  ✅ PASS: macOS iCloud default before the first backup → warning, no critical
+  ✅ PASS: backup_dir inside the workspace is excluded from its own archive
+PASS: issue #1349 backup_dir on any OS
+--- [48] test_issue_1349_backup_dir.sh: ok (3s)
+=== [49] test_issue_1350_audit.sh ===
+  ✅ PASS: unmarked stale snapshot is not sent to check-seed-drift.sh --fix
+  ✅ PASS: marked stale snapshot keeps the --fix advice
+  ✅ PASS: a synced snapshot is still reported as in sync
+PASS: issue #1350 audit seed advice
+--- [49] test_issue_1350_audit.sh: ok (0s)
+=== [50] test_issue_1351_tier0.sh ===
+  ✅ PASS: missing Codex config / git-credentials / Claude paths are not critical
+  ✅ PASS: the workspace row is resolved from --root, not from ~/IWE
+  ✅ PASS: an override with the same path replaces the default entry (one row, now mandatory)
+  ✅ PASS: an override source without optional stays mandatory
+  ✅ PASS: override of the workspace entry keeps a single workspace row
+  ✅ PASS: backup-run snapshots the --root workspace and tolerates an empty override tier
+PASS: issue #1351 tier0 optional sources
+--- [50] test_issue_1351_tier0.sh: ok (1s)
+=== [51] test_issue_1352_bleed.sh ===
+  ✅ PASS: CLAUDE.md, AGENTS.md and MEMORY.md are not reported
+  ✅ PASS: a memory file without frontmatter is still reported, instruction files are not
+PASS: issue #1352 memory-bleed exclusions
+--- [51] test_issue_1352_bleed.sh: ok (0s)
+=== [52] test_issue_1362_strategy_day_carryover.sh ===
+OK: #1362 strategy-day carry-over
+--- [52] test_issue_1362_strategy_day_carryover.sh: ok (30s)
+=== [53] test_issue_1367_sessions.sh ===
+OK: #1367 session consolidation
+--- [53] test_issue_1367_sessions.sh: ok (0s)
+=== [54] test_issue_1398_week_draft_append.sh ===
+== --date picks the closed day, not the clock ==
+  ok: past day: row Ср 28, CLI not used for a past day -> —
+== Monday's folder for a week across a month boundary ==
+  ok: Sunday 01.11 uses the October draft of W44
+  ok: row label Вс 1
+== wakatime-cli --today parsing (today only) ==
+  ok: «21 mins» -> 21min
+  ok: «4 hrs 22 mins» -> 4h 22min
+  ok: «1 hr 5 mins» -> 1h 05min
+  ok: «2 hrs» -> 2h 00min
+  ok: «Today: 4 hrs 22 mins» -> 4h 22min
+  ok: «» -> —
+  ok: «0 secs» -> —
+  ok: empty value is logged on stderr
+== bad --date is rejected ==
+  ok: 28.10.2026 -> exit 2
+
+test_issue_1398_week_draft_append: all checks passed
+--- [54] test_issue_1398_week_draft_append.sh: ok (1s)
+=== [55] test_issue_1401_memory_divergence.sh ===
+  ✅ PASS: T1: first publish sends both files, nothing flagged
+  ✅ PASS: T2: another machine's edit of notes.md kept on origin, our MEMORY.md published, status warns (rc 3)
+  ✅ PASS: T3: copies match again — flag cleared without accept
+  ✅ PASS: T4: both sides changed MEMORY.md — origin keeps theirs, ours untouched locally, flagged as both
+  ✅ PASS: T5: second publish still keeps theirs and still flags MEMORY.md
+  ✅ PASS: T6: accept + publish sends the merged MEMORY.md, status clean
+  ✅ PASS: T7: accept of an unknown file fails with a message
+  ✅ PASS: T8: after a failed attempt the next publish still protects the other machine's edit
+  ✅ PASS: T9: no base file — rebuilt from our last published commit; other machine's edit kept across two publishes
+  ✅ PASS: T10: corrupt base — other machine's edit still kept and flagged
+  ✅ PASS: T11: published manifest records origin's notes.md hash, not ours
+  ✅ PASS: T12: never-published machine — differing MEMORY.md kept on origin, flagged as both
+  ✅ PASS: T13: accept of ../README.md refused, base untouched
+
+test_issue_1401_memory_divergence: all checks passed
+--- [55] test_issue_1401_memory_divergence.sh: ok (21s)
+=== [56] test_issue_1401_memory_source.sh ===
+== link and slug folder disagree: the link wins, with a warning ==
+  ok: snapshot holds the fresh memory/ file
+  ok: disagreement is reported
+== explicit IWE_MEMORY_SRC still overrides the link ==
+  ok: override respected
+== link and slug folder are the same directory: no warning ==
+  ok: no warning
+  ok: fresh file copied
+
+test_issue_1401_memory_source: all checks passed
+--- [56] test_issue_1401_memory_source.sh: ok (1s)
+=== [57] test_issue_1410_timezone_param.sh ===
+== iwe_timezone: resolution from params.yaml ==
+  ok: missing file -> empty (system zone)
+  ok: key absent -> empty
+  ok: empty value -> empty
+  ok: quoted value with comment -> Asia/Vladivostok
+  ok: unknown zone -> empty
+  ok: unknown zone warns on stderr
+== iwe_timezone: no zoneinfo database at all (Git Bash, issue #1734) ==
+  ok: no database -> empty (system zone), not the unchecked value
+  ok: no database warns on stderr with the value
+  ok: database override with the zone -> value
+  ok: caller with IFS=$'\n\t' still finds the zone
+== no author time zone left in shipped platform files ==
+  ok: no hardcoded Nicosia
+  ok: params.yaml.example documents timezone
+
+test_issue_1410_timezone_param: all checks passed
+--- [57] test_issue_1410_timezone_param.sh: ok (0s)
+=== [58] test_issue_1419_hk_reopen.sh ===
+ok: full
+ok: crash recovery
+ok: own-full
+ok: gitbash
+ok: own-gitbash
+ok: legacy state
+WARN: MC-sessions не найден ($TMP/tmp.T8E0jupBvS/quarantine/MC-sessions) -- использую legacy-путь $GOV_REPO/sessions (обычное поведение немигрированной установки шаблона)
+session-guard: internal quarantine: identity changed or close already staged
+WARNING: dead-pid semaphore kimi-2026-11-03-01-regular.open changed or could not be locked; kept for review
+session-guard: internal quarantine: identity changed or close already staged
+WARNING: dead-pid semaphore kimi-renamed.open changed or could not be locked; kept for review
+housekeeping: previous kimi-housekeeping-day-open.open.closed archived as kimi-housekeeping-day-open.open.closed.20261210T164704Z.c02de06416bc
+WARNING: orphaned semaphore kimi-housekeeping-day-open.open quarantined: pid 2594109 is dead
+Semaphore sweep: quarantined=1 ambiguous=2
+
+=== Session Guard Audit (since 2026-12-03) ===
+
+⚠️ Активные сессии без close:
+  kimi-2026-11-03-01-regular.open  ⏳ права на коммит истекли (renew или close)
+    ---
+    agent: kimi
+    session_id: 2026-11-03-01-regular
+    created_at: 2026-11-03T08:00:00Z
+    pid: 2594597
+    ---
+  kimi-renamed.open  ⏳ права на коммит истекли (renew или close)
+    ---
+    agent: kimi
+    session_id: housekeeping-day-close
+    created_at: 2026-11-03T08:00:00Z
+    pid: 2594602
+    ---
+
+ORZ-файлы с дефектами (после 2026-12-03):
+ok: quarantine sweep
+PASS: issue #1419 housekeeping reopen
+--- [58] test_issue_1419_hk_reopen.sh: ok (8s)
+=== [59] test_issue_1425_bleed_fields.sh ===
+  ✅ PASS: complete files: green summary, no lifecycle warning
+  ✅ PASS: auto-memory project file is a demotion candidate with the default horizon
+  ✅ PASS: file without type is not given a guessed horizon
+  ✅ PASS: both files listed in the lifecycle-fields warning
+  ✅ PASS: summary reports the warning instead of 'no violations', exit 0
+PASS: issue #1425 memory-bleed lifecycle fields
+--- [59] test_issue_1425_bleed_fields.sh: ok (0s)
+=== [60] test_issue_1431_resolve_root_library_depth.sh ===
+=== 1. template copy <root>/FMT-exocortex-template/scripts/lib ===
+  ✅ PASS: template copy resolves to the workspace root
+=== 2. governance copy <root>/<governance>/scripts/lib (#427/#455) ===
+  ✅ PASS: governance copy resolves to the workspace root
+=== 3. workspace copy <root>/scripts/lib, decoy markers in the parent ===
+  ✅ PASS: workspace copy resolves to itself, not its parent
+=== 4. symlinked library, layout of test-route-task.sh T18 ===
+  ✅ PASS: symlinked template copy resolves to the link's workspace
+=== 4b. lib/ itself is a symlink to a directory outside the workspace ===
+  ✅ PASS: symlinked lib/ directory resolves to the sourcing workspace
+=== 5. three-level candidate keeps reading .exocortex.env ===
+  ✅ PASS: configured WORKSPACE_DIR still wins without markers
+=== 6. no markers and no configuration ===
+  ✅ PASS: unresolvable layout fails with empty stdout
+=== 7. precedence: explicit > IWE_WORKSPACE > IWE_ROOT > location ===
+  ✅ PASS: explicit argument wins over both variables
+  ✅ PASS: IWE_WORKSPACE wins over IWE_ROOT
+  ✅ PASS: IWE_ROOT wins over the library location
+=== 8. route-task.sh: explicit IWE_DIR and --help ===
+  ✅ PASS: missing IWE_DIR fails before the catalog lookup
+  ✅ PASS: --help prints the header only
+
+OK: issue #1431 regression passed
+--- [60] test_issue_1431_resolve_root_library_depth.sh: ok (0s)
+=== [61] test_issue_1433_gov_branch.sh ===
+  ✅ PASS: worktree without origin/HEAD resolves to its upstream
+  ✅ PASS: throwaway extractor/* branch is never returned
+  ✅ PASS: remote name with a slash still yields the branch
+  ✅ PASS: ordinary current branch still honoured
+  ✅ PASS: canonical publish gate is preferred
+  ✅ PASS: worktree gate is the fallback
+  ✅ PASS: no gate anywhere yields empty (caller falls back to the governance branch)
+PASS: issue #1433 governance branch and publish gate
+--- [61] test_issue_1433_gov_branch.sh: ok (1s)
+=== [62] test_issue_1457_staged_scan_cost.sh ===
+Note: switching to '042e5fcde104be4165ad6410657c738c4564fbfc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+  PASS: staged token found once, with a repo-relative path containing a space
+  PASS: excluded_paths stay excluded in staged mode
+  PASS: unstaged-only token warns instead of failing
+  PASS: index exported once for 201 staged files (git show: 0, checkout-index: 1)
+  PASS: staged scan finished in 20s
+  PASS: staged snapshot removed on exit
+  PASS: checks 2/3 scan the staged snapshot and report repo-relative paths
+  PASS: a staged rename out of an excluded path is scanned at its new path
+PASS: issue 1457 staged scan cost (8 checks)
+--- [62] test_issue_1457_staged_scan_cost.sh: ok (59s)
+NEXT=63
+chunk 43-63: прошло=20, упало=0
+exit=0

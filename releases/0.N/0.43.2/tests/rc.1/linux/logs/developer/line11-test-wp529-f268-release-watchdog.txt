@@ -1,0 +1,15 @@
+== release PR under checking (no tag) ==
+  ok: 3-day-old release PR without v0.43.0 -> no issue
+== tag 30 h ago, PR still open ==
+  ok: one merge-back issue created, names the blocked cut
+== the same, an open issue already exists (new head commit does not matter) ==
+  ok: existing issue #77 edited, no second issue
+== tag only 5 h ago ==
+  ok: fresh release -> no issue yet
+== lightweight tag ==
+  ok: commit-type tag dated by its commit
+== other release/* head keeps the 12 h rule ==
+  ok: non-version release branch -> old notice
+
+PASS
+exit=0

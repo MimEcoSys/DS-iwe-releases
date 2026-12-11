@@ -1,0 +1,18 @@
+=== [236] test_wp592_caller_identity.sh ===
+ok: whoami
+ok: skills bind with this guard and with an older one
+ok: full
+ok: ambiguous mark labelled, refusals name the reason
+ok: gitbash
+PASS: WP-592 caller identity
+--- [236] test_wp592_caller_identity.sh: ok (11s)
+=== [237] test_wp529_i40_dayopen_7a3_guard.sh ===
+FAIL: Codex adapter exited non-zero: env: ‘python3’: No such file or directory
+FAIL: Codex adapter check failed
+❌ test_wp529_i40_dayopen_7a3_guard.sh: упал (1s)
+=== [238] session-guard-second-open-warning-smoke.sh ===
+PASS: second-open warning names only live siblings of the same agent, conversation and WP, and never aborts open
+--- [238] session-guard-second-open-warning-smoke.sh: ok (0s)
+NEXT=239
+chunk 236-239: прошло=2, упало=1
+exit=0

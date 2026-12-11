@@ -1,0 +1,95 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/f1/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.2-rc.2 (снимок 1ef23e116a83)
+[0] Проверка update.sh...
+  Найдена новая версия update.sh — обновляю...
+  Перезапуск...
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/f1/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.2-rc.2 (снимок 1ef23e116a83)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.2
+
+[2] Сравнение файлов...
+  Скачиваю 55 файлов (до 8 параллельно)...
+  ⚠ пакетная загрузка: curl код 56; curl: (56) stand-in injected permanent failure
+  ⚠ пакетная загрузка: curl код 56; curl: (56) stand-in injected permanent failure
+  (1/55) .claude/skills/day-close/SKILL.md
+  (2/55) .claude/skills/integration-gate/SKILL.md
+  (3/55) .claude/skills/peer-fanout/SKILL.md
+  (4/55) .claude/skills/vdv/SKILL.md
+  (5/55) .claude/skills/wp-new/SKILL.md
+  (6/55) .github/workflows/notify-update.yml
+  (7/55) .github/workflows/post-release-audit.yml
+  (8/55) .github/workflows/validate-template.yml
+  (9/55) AGENTS-agent-blocks.md
+  (10/55) AGENTS.md
+  (11/55) CHANGELOG.md
+  (12/55) docs/AGENT-VENDOR-SETUP.md
+  (13/55) docs/critical-files-map.yaml
+  (14/55) docs/scripts-catalog.md
+  (15/55) generate-manifest.sh
+  (16/55) memory/protocol-close.md
+  (17/55) roles/extractor/scripts/extractor.sh
+  (18/55) roles/extractor/tests/test_extractor_pipeline.py
+  (19/55) scripts/changelog-diff-lines.sh
+  (20/55) scripts/check-release-branch-base.sh
+  (21/55) scripts/check-release-merge-back.py
+  (22/55) scripts/check-wp-card-schema.py
+  (23/55) scripts/create-wp.sh
+  (24/55) scripts/day-open-pipeline.sh
+  (25/55) scripts/day-open-scaffold.sh
+  (26/55) scripts/day-open-version-check-patch.py
+  (27/55) scripts/generate-catalogs.py
+  (28/55) scripts/ke-report-state.py
+  (29/55) scripts/ledger-append.sh
+  (30/55) scripts/lib/common.sh
+  (31/55) scripts/lib/week-label.sh
+  (32/55) scripts/lib/week_pool.py
+  (33/55) scripts/peer-fanout.sh
+  (34/55) scripts/promote-common.sh
+  (35/55) scripts/release-receipt.sh
+  (36/55) scripts/skill-promote.sh
+  (37/55) scripts/style-promote.sh
+  (38/55) scripts/test-wp-inbox.sh
+  (39/55) scripts/tests/fixtures/python-resolver-baseline.txt
+  (40/55) scripts/tests/run-issue-tests.sh
+  (41/55) scripts/tests/test_update_build_runtime_fail_closed.sh
+  (42/55) scripts/validate-fmt-scripts.sh
+  (43/55) scripts/wp-inbox.sh
+  (44/55) seed/strategy/docs/INBOX-CONVENTION.md
+  (45/55) seed/strategy/scripts/day-open-pipeline.sh
+  (46/55) seed/strategy/scripts/day-open-scaffold.sh
+  (47/55) seed/strategy/scripts/day-open-version-check-patch.py
+  (48/55) seed/strategy/scripts/ledger-append.sh
+  (49/55) seed/strategy/scripts/lib/common.sh
+  (50/55) seed/strategy/scripts/lib/week-label.sh
+  (51/55) seed/strategy/scripts/lib/week_pool.py
+  (52/55) seed/strategy/scripts/wp-inbox-decision.py
+  (53/55) setup.sh
+  (54/55) setup/install-codex-memory.sh
+  (55/55) setup/lib/codex-hooks-report.sh
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: aisystant-sync-targets.yaml
+    Удалить из своей копии: git -C "$SCRATCH/f1/FMT-exocortex-template" rm -- aisystant-sync-targets.yaml
+
+==========================================
+  Обновления экзокортекса (v0.43.2)
+==========================================
+
+Не удалось проверить (1):
+  ? seed/strategy/docs/INBOX-CONVENTION.md — файл не скачался, состояние неизвестно
+  Эти файлы могут отличаться от upstream и быть перезаписаны при обычном запуске.
+
+✗ Обновление остановлено: 1 файл(ов) не скачались или не прошли проверку целостности (список выше).
+  Применение остальных 54 изменений отменено — иначе локальный манифест пометил бы обновление как завершённое, а эти файлы остались бы старыми.
+  Ничего не изменено. Повторите запуск, когда сеть будет доступна.

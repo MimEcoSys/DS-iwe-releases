@@ -1,0 +1,4 @@
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+...................................................................      [100%]
+67 passed in 77.77s (0:01:17)
+exit=0

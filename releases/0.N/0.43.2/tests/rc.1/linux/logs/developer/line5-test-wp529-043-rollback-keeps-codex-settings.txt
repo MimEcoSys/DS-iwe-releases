@@ -1,0 +1,26 @@
+== own config.toml, own entries in hooks.json ==
+  ok: own config.toml stays in place, byte for byte
+  ok: own config.toml not moved to the backup
+  ok: kept config.toml is named
+  ok: the whole previous hooks.json is in the backup
+  ok: hooks.json holds the user's own entries alone, no adapter call
+  ok: the kept entries are named with the path of the full copy
+  ok: own adapter calls in every spelling (path, relative, through a variable) are named as dropped
+  ok: the move loop finishes under set -e
+  ok: the kept hooks.json keeps the mode of the user's file (0644)
+  ok: re-update after the rollback: platform entries back, both own entries kept
+  ok: the adapter goes to the backup as before
+== the template clone's git keeps the files (DEPRECATED_TRACKED_KEPT) ==
+  ok: tracked: own config.toml stays
+  ok: tracked: hooks.json split the same way, full copy in the backup
+== template's own config.toml, platform entries alone ==
+  ok: template's config.toml goes to the backup as before
+  ok: platform-only hooks.json goes to the backup whole, nothing put back
+  ok: no keep line for the template's own files
+== hooks.json not JSON ==
+  ok: unreadable hooks.json goes to the backup whole
+  ok: the reason is named
+  ok: own config.toml stays here too
+
+rollback-keeps-codex-settings: 19 passed, 0 failed
+exit=0

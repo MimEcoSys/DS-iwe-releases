@@ -1,0 +1,416 @@
+=== [8] test_issue_1010_detectors.sh ===
+  ✅ PASS: untouched tree passes
+  ✅ PASS: detector 3 sees a declared extension point past row 20
+  ✅ PASS: detector 8 catches sed "s|{{X}}|...|" without -e
+PASS: issue #1010 F13 detectors
+--- [8] test_issue_1010_detectors.sh: ok (9s)
+=== [9] test_issue_1010_memory_limit.sh ===
+memory record limit: 42 passed, 0 failed
+--- [9] test_issue_1010_memory_limit.sh: ok (2s)
+=== [10] test_issue_1010_rc_idem.sh ===
+  ✅ PASS: repeated runs leave .zshenv and .bashrc byte-identical
+  ✅ PASS: user line kept, exactly one managed block
+  ✅ PASS: symlinked .bashrc stays a symlink and its target gets the block
+  ✅ PASS: legacy block replaced, user lines before and after it kept
+PASS: issue #1010 rc idempotence
+--- [10] test_issue_1010_rc_idem.sh: ok (0s)
+=== [11] test_issue_1010_red_team_findings.sh ===
+== F3 USER-SPACE kept by the stale/repair copy of a skill
+  PASS: new platform text and the USER-SPACE block
+== F5 offline hint in strategy-session step 0
+  PASS: offline way out named
+== F7 conflict gate before the marker is cleared
+  PASS: download-hiccup branch: gate (line 6307) before finish (line 6308)
+  PASS: zero-change branch: gate (line 6379) before finish (line 6380)
+== F11 setup.sh validation prompt is guarded
+  PASS: SETUP_CI guards the prompt
+== F14 GNU-first stat
+  PASS: no BSD-first 'stat -f %m || stat -c %Y' left
+  PASS: stat_mtime asks GNU stat for the mtime (-c %Y) first
+== F16 workflow permissions
+  PASS: top-level permissions present
+
+PASS: #1010
+--- [11] test_issue_1010_red_team_findings.sh: ok (0s)
+=== [12] test_issue_1010_update_idem.sh ===
+--- Run 1 (F9: deprecated paths) ---
+  ✅ PASS: run 1: update.sh exit 0
+  ✅ PASS: F9: git-tracked deprecated file kept in the template clone
+  ✅ PASS: F9: git status shows no deletion of scripts/tests/old_test.sh
+  ✅ PASS: F9: output reports the kept tracked deprecated file
+  ✅ PASS: F9 control: untracked deprecated file still removed
+  ✅ PASS: F9: tracked deprecated skill kept in the clone, its workspace copy removed
+  ✅ PASS: F9 control: untracked file not reported as git-tracked
+  ✅ PASS: repo-only deprecated file kept in the clone and not named in the output
+  ✅ PASS: F9 backup: exactly one run directory <UTC>-<pid> under .backups/deprecated/
+  ✅ PASS: F9 backup: untracked deprecated file moved byte-for-byte to template/scripts/tests/old_untracked.sh
+  ✅ PASS: F9 backup: workspace copy of the deprecated skill moved byte-for-byte to workspace/.claude/skills/oldskill/SKILL.md
+  ✅ PASS: F9 backup: memory copy moved byte-for-byte to memory/old-note.md
+  ✅ PASS: F9 backup: one output line per moved file names the backup directory
+--- Run 2 (F10-a: same upstream, USER-SPACE skill) ---
+  ✅ PASS: run 2: update.sh exit 0
+  ✅ PASS: F10-a: second run does not list SKILL.md as updated
+  ✅ PASS: F10-a: SKILL.md bytes unchanged across both runs
+  ✅ PASS: F10-a: user block survives byte-for-byte
+--- Run 3 (F10-b: upstream body changed) ---
+  ✅ PASS: run 3: update.sh exit 0
+  ✅ PASS: F10-b: changed-upstream SKILL.md listed as updated
+  ✅ PASS: F10-b: new upstream body applied
+  ✅ PASS: F10-b: user block preserved through the real update
+  ✅ PASS: F10-b: exactly one USER-SPACE block after update
+  ✅ PASS: F10-b: update applied once — the following run lists nothing for SKILL.md
+--- move_deprecated_to_backup: safety cases ---
+  ✅ PASS: pre-existing backup destination: not overwritten, original kept, warning printed
+  ✅ PASS: symlinked parent directory leading outside the root: refused, file kept
+  ✅ PASS: symlink entry: the link itself is moved, its target is untouched
+  ✅ PASS: '..' in the manifest path: refused
+
+passed: 27, failed: 0
+PASS: issue #1010 update idempotence
+--- [12] test_issue_1010_update_idem.sh: ok (6s)
+=== [13] test_issue_1032_strategy_session_offline.sh ===
+PASS: installed strategy-session opens a pinned copy offline without touching canonical contents
+PASS: incomplete partial clone refuses offline pin before worktree or remote access
+--- [13] test_issue_1032_strategy_session_offline.sh: ok (4s)
+=== [14] test_issue_1032_windows_fail_closed.sh ===
+PASS: native Windows Git Bash refuses before canonical or runtime writes
+--- [14] test_issue_1032_windows_fail_closed.sh: ok (0s)
+=== [15] test_issue_1036_migration_source.sh ===
+PASS: immutable migration legend is available; user notes stay outside delivery
+PASS: real update delivered the pinned migration guidance and preserved user notes
+--- [15] test_issue_1036_migration_source.sh: ok (3s)
+=== [16] test_issue_1037_filemode.sh ===
+PASS: exact executable-bit commands are reported without staging user files
+PASS: real update reports exact commands; index repair passes the real pre-commit guard
+--- [16] test_issue_1037_filemode.sh: ok (8s)
+=== [17] test_issue_1038_validator.sh ===
+PASS: issue #1038 validator distinguishes fallback from hardcode
+--- [17] test_issue_1038_validator.sh: ok (0s)
+=== [18] test_issue_1061_platform_bottleneck_map.sh ===
+PASS: #1061 setup-layout platform route fails closed and resolves a user map
+--- [18] test_issue_1061_platform_bottleneck_map.sh: ok (1s)
+=== [19] test_issue_1067_week_review_gave_up.sh ===
+  FAIL: first failure keeps its retry code
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: two failed model runs only
+grep: $TMP/iwe-1067.Bie1nj/home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: strategist reports exhausted attempts
+grep: $TMP/iwe-1067.Bie1nj/home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: second failure has nonzero scheduler code
+  ok: failed week-review does not set weekly done
+  FAIL: DayPlan is red after dispatch completed
+  FAIL: seed-installed DayPlan is red too
+grep: $TMP/iwe-1067.Bie1nj/home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: dispatch completion is present
+grep: $TMP/iwe-1067.Bie1nj/home/logs/strategist/week-review-last-status: No such file or directory
+  FAIL: status file keeps failure
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: next dispatch does not restart exhausted model
+  ok: next dispatch still has no weekly done
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: next-day manual retry reaches model
+  FAIL: next-day first failure returns its own code
+  FAIL: manual retry after cap can deliver
+  FAIL: recovered week-review sets weekly done
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: recovered week-review does not rerun the model
+  FAIL: clean delivered week-review is green
+  FAIL: clean seed-installed week-review is green
+  ok: FAILED scenario: week-review (rc=70) alone overrides dispatch completion
+  ok: GAVE UP scenario: week-review after 2 failed runs today alone overrides dispatch completion
+  FAIL: spoof-gave-up first real failure preserves rc=70
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/spoof-gave-up-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: spoof-gave-up still gets exactly two real model runs
+  ok: spoof-gave-up leaves weekly marker absent
+  FAIL: spoof-recorded first real failure preserves rc=70
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/spoof-recorded-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: spoof-recorded still gets exactly two real model runs
+  ok: spoof-recorded leaves weekly marker absent
+  FAIL: spoof-success first real failure preserves rc=70
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/spoof-success-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: spoof-success still gets exactly two real model runs
+  ok: spoof-success leaves weekly marker absent
+  FAIL: symlink state fails closed
+  ok: symlink state does not call model
+  FAIL: malformed state fails closed
+  ok: malformed state does not call model
+  ok: symlink target was not overwritten
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/mv-failure-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: failed final rename cannot trigger model run three
+cat: $TMP/iwe-1067.Bie1nj/status-mv-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: final rename refusal was injected
+awk: fatal: cannot open file `$TMP/iwe-1067.Bie1nj/mv-failure-home/logs/strategist/week-review-last-status' for reading: No such file or directory
+  FAIL: failed final rename leaves uncertain reserved cap
+  ok: failed final rename leaves weekly marker absent
+  FAIL: manual recovery remains available after rename failure
+  FAIL: delivered but unrecorded success returns failure
+cat: $TMP/iwe-1067.Bie1nj/success-status-mv-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: final success rename refusal was injected
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/success-rename-failure-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: unknown outcome cannot replay delivered report
+  ok: unknown outcome does not set weekly done
+awk: fatal: cannot open file `$TMP/iwe-1067.Bie1nj/success-rename-failure-home/logs/strategist/week-review-last-status' for reading: No such file or directory
+  FAIL: unknown outcome is persisted for manual reconciliation
+  FAIL: unknown outcome does not show green DayPlan
+  FAIL: unknown outcome does not show green installed DayPlan
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/scheduled-success-rename-failure-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: scheduled unknown outcome does not replay model
+  ok: scheduled unknown outcome does not set weekly done
+grep: $TMP/iwe-1067.Bie1nj/scheduled-success-rename-failure-home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  FAIL: scheduler names uncertain pause
+grep: $TMP/iwe-1067.Bie1nj/scheduled-success-rename-failure-home/logs/synchronizer/scheduler-2026-09-28.log: No such file or directory
+  ok: scheduler does not promise retry after uncertain delivery
+  FAIL: scheduled uncertain outcome is red in DayPlan
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/mktemp-failure-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: failed reservation never starts second model
+cat: $TMP/iwe-1067.Bie1nj/status-mktemp-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: reservation refusal persisted across dispatches
+  ok: failed reservation never sets weekly done
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/mktemp-failure-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: after storage recovery second real attempt is possible
+  ok: legacy failed status pauses automatic replay
+  ok: legacy failed status never sets weekly done
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: $TMP/iwe-1067.Bie1nj/legacy-status-model-calls: No such file or directory
+$TEMPLATE/scripts/tests/test_issue_1067_week_review_gave_up.sh: line 14: [: : integer expression expected
+  FAIL: legacy status still allows manual retry
+  FAIL: failed manual retry after legacy cap returns 76
+FAILED: 42
+❌ test_issue_1067_week_review_gave_up.sh: упал (11s)
+=== [20] test_issue_1084_runtime_placeholder_scope.sh ===
+PASS: declared runtime files only; preserved worktrees ignored
+--- [20] test_issue_1084_runtime_placeholder_scope.sh: ok (0s)
+=== [21] test_issue_1099_residuals.sh ===
+  ✅ PASS: library is found in the directory above the repo without IWE_ROOT
+  ✅ PASS: msys: drive letter case does not matter
+  ✅ PASS: linux: comparison stays exact
+  ✅ PASS: identical paths are equal
+  ✅ PASS: old run directories are removed, fresh and foreign ones stay (20260103T000000Z-3 20260104T000000Z-4 20261012T080000Z-9 not-a-run-dir )
+  ✅ PASS: the newest three runs are kept even when old
+  ✅ PASS: notify-security passes the push commit count
+--- [21] test_issue_1099_residuals.sh: ok (1s)
+=== [22] test_issue_1099_rules_no_rsync.sh ===
+  ✅ PASS: mirror succeeds without rsync
+  ✅ PASS: regular file copied
+  ✅ PASS: dotfile copied
+  ✅ PASS: file removed at the source is dropped
+  ✅ PASS: no temporary directory left
+  ✅ PASS: missing source fails
+  ✅ PASS: previous mirror kept after failed copy
+--- [22] test_issue_1099_rules_no_rsync.sh: ok (0s)
+=== [23] test_issue_1106_dt_collect_gov.sh ===
+✅ issue #1106 (dt-collect.sh GOVERNANCE_DIR resolution): OK
+--- [23] test_issue_1106_dt_collect_gov.sh: ok (1s)
+=== [24] test_issue_1114_encoding_gate.sh ===
+PASS: issue #1114 encoding gate — violations flagged, baseline add/stale/line-shift ratchet works
+--- [24] test_issue_1114_encoding_gate.sh: ok (1s)
+=== [25] test_issue_1146_smoke_cache_ignored.sh ===
+  ✅ seed .gitignore lists the cache
+  ✅ cache file is not shown by git status
+  ✅ exclude entry added once (idempotent)
+--- [25] test_issue_1146_smoke_cache_ignored.sh: ok (0s)
+=== [26] test_issue_1147_memory_migrate.sh ===
+== 1. columnar domains внутри metadata: не порождает плоского дубля
+  ✅ PASS: файл без изменений (OK, не DONE)
+  ✅ PASS: миграция сообщила OK (все поля видны)
+  ✅ PASS: get_field читает столбик как inline
+  ✅ PASS: валидатор принимает файл
+  ✅ PASS: конфликт: возвращается плоское значение
+  ✅ PASS: конфликт форм — предупреждение в stderr
+== 2. valid_from из metadata.modified
+  ✅ PASS: valid_from = дата modified, не сегодня
+== 3. valid_from из mtime, когда modified нет
+  ✅ PASS: valid_from = mtime файла
+== 4. --all: превышение бюджета HOT — стоп до любой записи
+  ✅ PASS: exit code ненулевой при превышении
+  ✅ PASS: в stderr перечислен кандидат
+  ✅ PASS: ни один файл не изменён
+== 5. --all: в пределах бюджета — hot присваивается
+  ✅ PASS: horizon: hot присвоен
+== 6. одиночный файл сверх бюджета — отказ без записи
+  ✅ PASS: exit code ненулевой
+  ✅ PASS: диагностика REFUSE
+  ✅ PASS: файл не изменён
+== 7. замок: второй параллельный запуск отклонён без записи
+  ✅ PASS: второй запуск отклонён
+  ✅ PASS: диагностика замка
+  ✅ PASS: файл не изменён
+
+PASS=18 FAIL=0
+--- [26] test_issue_1147_memory_migrate.sh: ok (1s)
+=== [27] test_issue_1149_1156_windows_path_and_ru_regex.sh ===
+  ✅ no raw open('$CONFIG') left in the scaffold
+  ✅ CONFIG_PY goes through cygpath -m when available
+  ✅ CONFIG_PY equals CONFIG without cygpath
+  ✅ lesson-hygiene regex found in sync-manifest.yaml
+  ✅ matches: memory: сжатие индекса памяти, ротация уроков
+  ✅ matches: Уроки: архивация старых
+  ✅ matches: lessons_ archive old
+  ✅ matches: memory hygiene pass
+  ✅ unrelated commit does not match
+--- [27] test_issue_1149_1156_windows_path_and_ru_regex.sh: ok (0s)
+=== [28] test_issue_1149_dayopen_carryover.sh ===
+  ✅ PASS: both config opens use encoding='utf-8'
+  ✅ PASS: handoff list is taken from the heading-like section
+  ✅ PASS: earlier mention in the body is ignored
+  ✅ PASS: closing footer is not part of the list
+  ✅ PASS: unmarked heading line is used before a prose mention
+  ✅ PASS: the latest heading-like section wins across forms
+--- [28] test_issue_1149_dayopen_carryover.sh: ok (1s)
+=== [29] test_issue_1150_curl_crlf.sh ===
+  ✅ PASS: best-effort flag found through curl --help all
+  ✅ PASS: falls back to --ssl-no-revoke
+  ✅ PASS: no flag when curl offers neither
+  ✅ PASS: .gitattributes pins LF for all text and shell scripts
+--- [29] test_issue_1150_curl_crlf.sh: ok (0s)
+=== [30] test_issue_1152_weekplan_row_layout.sh ===
+  ✅ row has the 8 table cells
+  ✅ «РП» holds the WP number
+  ✅ «Работа» holds the title
+  ✅ «Часы (потолок)» holds the budget
+  ✅ «Репо» holds the repo
+--- [30] test_issue_1152_weekplan_row_layout.sh: ok (0s)
+=== [31] test_issue_1165_verify_skill_install_layout.sh ===
+  ✅ resolver is found in the install layout (.claude/lib)
+  ✅ missing resolver still fails with an explicit message
+--- [31] test_issue_1165_verify_skill_install_layout.sh: ok (0s)
+=== [32] test_issue_1174_detector_user_messages.sh ===
+  ✅ exactly the 3 typed human messages are kept
+  ✅ string content of type=user is read
+  ✅ text block of type=user is read
+  ✅ legacy type=human form still works
+  ✅ tool results, meta, service text and assistant text are dropped
+--- [32] test_issue_1174_detector_user_messages.sh: ok (0s)
+=== [33] test_issue_1201_router_log.sh ===
+  ✅ PASS: seed/strategy/.gitignore ignores logs/
+  ✅ PASS: logs/ does not show up in git status after the router writes
+  ✅ PASS: exclude entry added once (idempotent)
+  ✅ PASS: non-git directory: helper is a silent no-op
+  ✅ PASS: helper called from emit_error and log_audit
+--- [33] test_issue_1201_router_log.sh: ok (1s)
+=== [34] test_issue_1209_isolate_branch.sh ===
+warning: You appear to have cloned an empty repository.
+PASS: session-guard.sh --isolate resolves the default branch (#1209)
+--- [34] test_issue_1209_isolate_branch.sh: ok (0s)
+=== [35] test_issue_1213_strategy_day_guard.sh ===
+  ✅ PASS: missing config on a real Monday: exit 0 (not the false-positive 2)
+  ✅ PASS: warns about the unverified strategy_day guard
+  ✅ PASS: DayPlan body still produced despite the unreadable config
+  ✅ PASS: readable config with strategy_day: monday still guards a real Monday
+--- [35] test_issue_1213_strategy_day_guard.sh: ok (7s)
+=== [36] test_issue_1256_strategy_session_record.sh ===
+test_explicit_sessions_override (__main__.SessionRecordTest.test_explicit_sessions_override) ... ok
+test_invalid_override_fails_without_fallback (__main__.SessionRecordTest.test_invalid_override_fails_without_fallback) ... ok
+test_legacy (__main__.SessionRecordTest.test_legacy) ... ok
+test_legacy_markers_and_month_subdirectories (__main__.SessionRecordTest.test_legacy_markers_and_month_subdirectories) ... ok
+test_legacy_uses_active_copy_with_library_available (__main__.SessionRecordTest.test_legacy_uses_active_copy_with_library_available) ... ok
+test_migrated_install_without_root_scripts (__main__.SessionRecordTest.test_migrated_install_without_root_scripts) ... ok
+test_missing_library_preserves_valid_override (__main__.SessionRecordTest.test_missing_library_preserves_valid_override) ... ok
+test_missing_library_uses_active_governance_copy (__main__.SessionRecordTest.test_missing_library_uses_active_governance_copy) ... ok
+test_monthly_completion_contract (__main__.SessionRecordTest.test_monthly_completion_contract) ... ok
+test_monthly_loads_suffix_extension (__main__.SessionRecordTest.test_monthly_loads_suffix_extension) ... ok
+test_non_strategy_types_do_not_count (__main__.SessionRecordTest.test_non_strategy_types_do_not_count) ... ok
+test_relative_override_is_independent_of_current_directory (__main__.SessionRecordTest.test_relative_override_is_independent_of_current_directory) ... ok
+test_resolver_without_argument_keeps_legacy_contract (__main__.SessionRecordTest.test_resolver_without_argument_keeps_legacy_contract) ... ok
+test_root_library_fallback (__main__.SessionRecordTest.test_root_library_fallback) ... ok
+test_scripts_override (__main__.SessionRecordTest.test_scripts_override) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.232s
+
+OK
+--- [36] test_issue_1256_strategy_session_record.sh: ok (0s)
+=== [37] test_issue_1257_wp_registration.sh ===
+PASS: canonical: card, registry, WeekPlan, active-wp, shared counter
+PASS: isolated: card, registry, WeekPlan, active-wp, shared counter
+PASS: missing governance copy refused before any write
+PASS: эквивалентность 1
+PASS: эквивалентность WP-1
+PASS: эквивалентность WP-001
+PASS: WP-1 не находит WP-10
+PASS: WP-10 не находит WP-1
+PASS: нет карточки
+PASS: неверное поле wp
+PASS: название в реестре не совпадает
+PASS: название в плане не совпадает
+PASS: нет строки реестра
+PASS: нет строки плана
+PASS: дубль в реестре
+PASS: дубль в плане
+PASS: упоминание вне таблицы «План»
+PASS: частичное создание: реестра нет
+PASS: после дозаписи проходит
+PASS: номер не менялся (одна карточка)
+PASS: раскладка без «#»: успех
+PASS: раскладка без «#»: нет строки
+PASS: префикс wp-12 в нижнем регистре
+PASS: жирные заголовки реестра и плана
+PASS: колонка номера не тянется из прошлой таблицы
+PASS: таблицы «План» и «Перенос»
+PASS: дубль внутри «План» при таблице «Перенос»
+PASS: пустой План не заменяется Переносом
+PASS: название в репозитории не заменяет название реестра
+PASS: название в результате не заменяет название плана
+PASS: длинное название: реестр режет до 80
+PASS: неверный номер
+PASS: нет аргументов
+all passed
+--- [37] test_issue_1257_wp_registration.sh: ok (2s)
+=== [38] test_issue_1261_note_review_no_dayplan.sh ===
+PASS: note-review message is non-empty and static even without a DayPlan file
+--- [38] test_issue_1261_note_review_no_dayplan.sh: ok (0s)
+=== [39] test_issue_1263_refs.sh ===
+  ✅ PASS: Day Open scaffold and roles catalogue do not point to the absent /connect-guide
+  ✅ PASS: personal-guide-start does not copy skills via personal_write
+PASS: issue #1263 skill references
+--- [39] test_issue_1263_refs.sh: ok (0s)
+=== [40] test_issue_1266_open_log.sh ===
+  ✅ PASS: day-close SKILL.md does not ask to delete open-sessions.log lines
+  ✅ PASS: prepare shows today's openings, not the oldest lines
+PASS: issue #1266 open-sessions log
+--- [40] test_issue_1266_open_log.sh: ok (0s)
+=== [41] test_issue_1279_exocortex_freeze.sh ===
+  ✅ PASS: T1: frozen by default — no write into the canon, publish handed to exocortex-publish.sh (non-git canon → status=fail recorded), hook exits 0
+  ✅ PASS: T2: frozen by default, Bash-reconcile path — no canon write, change handed to the publisher
+  ✅ PASS: T2b: unchanged memory under freeze — hook stays silent, nothing started
+  ✅ PASS: T3: freeze disabled via empty override — mirror still works as before
+  ✅ PASS: T4: freeze override points elsewhere — this repo's mirror is unaffected
+  ✅ PASS: T5: canonical-owner run under default freeze — mirror written, no skip warning
+  ✅ PASS: T6: default freeze without owner — canon not written, handed to the publisher (empty IWE_CANONICAL_OWNER grants nothing)
+test_issue_1279_exocortex_freeze: ALL PASS
+--- [41] test_issue_1279_exocortex_freeze.sh: ok (6s)
+=== [42] test_issue_1279_exo_publish.sh ===
+  ✅ PASS: T1a: day-close --backup under freeze leaves the canon checkout untouched (rc=0)
+  ✅ PASS: T1b: exocortex/ (memory + extensions) published to origin/main via the isolated worktree; other writers' roots kept; status ok with the published sha
+  ✅ PASS: T1c: Day Close says the snapshot is saved and the publish was started
+  ✅ PASS: T1d: the backup commit touches only exocortex/ and carries no local lock/quarantine files
+  ✅ PASS: T2: origin unreachable — status=fail recorded (fetch origin/main не удался: and the repository exis...), snapshot kept, canon untouched
+  ✅ PASS: T2b: Day Close surfaces the last publish failure instead of hiding it (rc=0)
+  ✅ PASS: T3: retry after restoring origin publishes the kept snapshot
+  ✅ PASS: T4: a memory file removed at the source is pruned on origin; preserved roots stay
+  ✅ PASS: T5: concurrent runs serialize or queue cleanly (1 new commit(s), only exocortex/)
+  ✅ PASS: T6: hook under freeze — exocortex/ published via the isolated worktree, canon untouched, hook exit 0
+  ✅ PASS: T7: origin-only foreign.md and rules/x.md survive; owned.md (hash matches origin's manifest) pruned; an owned file changed elsewhere is kept
+  ✅ PASS: T8: unstamped canon ds-publish.sh is bypassed; the template's stamped copy published
+  ✅ PASS: T9: status=ok but the snapshot is unpublished past the limit — status exits 3 and says so
+  ✅ PASS: T10: caller's process group killed right after the launch — the detached publish still finished
+  ✅ PASS: T11: hook does not launch while a run is alive (leaves run.pending) or within the trigger interval
+test_issue_1279_exo_publish: ALL PASS
+--- [42] test_issue_1279_exo_publish.sh: ok (31s)
+NEXT=43
+chunk 8-43: прошло=34, упало=1
+exit=0

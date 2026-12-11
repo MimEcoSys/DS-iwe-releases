@@ -1,0 +1,134 @@
+# 2026-12-10T16:48:14Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/line1-checks.sh $RT/cases/c1/home/IWE
+template HEAD: 042e5fcde104be4165ad6410657c738c4564fbfc (v0.43.2-rc.1); version: "version":"0.43.2"
+
+=== 1. IWE_UPDATE_CHANNEL=rc bash update.sh --check
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $RT/cases/c1/home/IWE/FMT-exocortex-template
+
+  Канал поставки: кандидат v0.43.2-rc.1 (снимок 042e5fcde104)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.2
+  Версия upstream: 0.43.2
+
+[2] Сравнение файлов...
+
+
+==========================================
+  Обновления экзокортекса (v0.43.2)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $RT/cases/c1/home/IWE/.claude/ — рабочие копии скиллов, хуков, правил
+  • $RT/cases/c1/home/IWE/.codex/ — подключение защитных проверок для Codex
+  • $RT/cases/c1/home/.claude/projects/-Users-<user>-iwe-rc-0432-rt-cases-c1-home-IWE/memory — рабочие копии memory-файлов
+  • $RT/cases/c1/home/IWE/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $RT/cases/c1/home/IWE/.exocortex.env, $RT/cases/c1/home/IWE/FMT-exocortex-template/.claude.md.base, $RT/cases/c1/home/IWE/FMT-exocortex-template/update-manifest.json
+  • $RT/cases/c1/home/IWE/.claude.md.base и $RT/cases/c1/home/IWE/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $RT/cases/c1/home/IWE/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $RT/cases/c1/home/IWE/.iwe-paths и $RT/cases/c1/home/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $RT/cases/c1/home/IWE, где он не задан (свой путь пользователя не меняется, #1688)
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $RT/cases/c1/home/IWE/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $RT/cases/c1/home/IWE/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $RT/cases/c1/home/IWE/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ℹ Режим --check: repair-pass пропущен (может чинить workspace, запусти без --check).
+✓ Всё актуально. Обновлений нет. (946 файлов проверено)
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.
+rc=0
+
+=== 2. bash update.sh --check (ordinary channel; latest release there is v0.43.1)
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 893 файлов
+
+Режим --check: изменения не применяются.
+Для применения: bash update.sh
+
+ℹ Сводка «Главное в этом обновлении» недоступна: в CHANGELOG.md нового выпуска нет добавленных пунктов.
+  ✓ Canary (реестр РП): OK
+
+ВЕРДИКТ: можно ставить
+Оговорка: вердикт относится к ручному запуску; запуск с --yes будет остановлен (откат или непроверенная история релиза).
+Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не проверяются.
+rc=0
+
+=== 3. bash setup.sh --validate
+==========================================
+  Exocortex Validate v0.7.0
+==========================================
+
+[1/4] Env-конфиг... ✓ .exocortex.env найден ($RT/cases/c1/home/IWE/.exocortex.env)
+[2/4] Файлы...
+  ✓ CLAUDE.md
+  ✓ memory/MEMORY.md
+  ✓ memory/protocol-open.md
+  ✓ memory/protocol-close.md
+  ✓ memory/protocol-work.md
+  ✓ memory/navigation.md
+  ✓ memory/roles.md
+[3/4] Extensions...
+  ✓ extensions/ (20 файлов)
+  ✓ params.yaml.example (образец параметров)
+[4/4] MCP-доступность...
+  MCP подключается через claude.ai/settings/connectors
+  Проверьте командой /mcp в Claude Code
+
+[5/5] Структурные инварианты (delegate → validate-template.sh --mode=installed)...
+  === Validating: $RT/cases/c1/home/IWE/FMT-exocortex-template (mode=installed) ===
+  [1/5] Author-specific content... PASS
+  [2/5] Hardcoded /Users/ or C:\Users\ paths... SKIP (installed mode — путь подставлен setup'ом)
+  [3/5] Hardcoded /opt/homebrew paths... SKIP (installed mode — CLAUDE_PATH может быть /opt/homebrew/...)
+  [4/5] MEMORY.md is skeleton... SKIP (installed mode — MEMORY заполняется работой)
+  [5/5] Required files... PASS
+  [6/6] Hardcoded script paths in protocols/skills... PASS
+  [7/7] Hooks cross-ref (settings.json ↔ .claude/hooks/)... PASS (with warnings)
+    WARN: hook agent-trace-recorder.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+    WARN: hook secret-bypass-lib.sh не упомянут в settings.json (может быть dead code или прямой вызов)
+  [8/8] Obsolete FPF semantic references... SKIP (installed mode — пользовательская память может содержать исторические цитаты)
+  [9/9] SKILL.md hook-claims are registered... PASS
+  [10/10] Delivered scripts pass validate-fmt-scripts... PASS
+  
+  === ALL CHECKS PASSED ===
+
+✓ Валидация пройдена
+rc=0
+
+=== 4. template clone untouched: status lines 0; HEAD 042e5fcde104be4165ad6410657c738c4564fbfc
+
+=== 5. governance repo after the install
+branch: main; remote: origin	$RT/cases/c1/home/fake-github/tester/DS-strategy.git (fetch)
+local head: 15d59eded8630d13f4a4ec462ef798694fc9bcb2; remote head: 
+working tree lines: 0
+
+=== 6. new files of 0.43.2 in the install
+ABSENT:  $RT/cases/c1/home/IWE/scripts/lib/week-label.sh
+present: $RT/cases/c1/home/IWE/DS-strategy/scripts/lib/week-label.sh
+present: $RT/cases/c1/home/IWE/DS-strategy/scripts/wp-inbox-decision.py
+present: $RT/cases/c1/home/IWE/FMT-exocortex-template/seed/strategy/scripts/lib/week-label.sh
+
+=== 7. author's service files in the workspace (must not be delivered, #1766)
+not in workspace: aisystant-sync-targets.yaml
+not in workspace: promotion-status.yaml
+not in workspace: translation-manifest.yaml
+not in workspace: .gitleaks.toml
+not in workspace: scripts/copy-to-aisystant.py
+### sandbox exit=0

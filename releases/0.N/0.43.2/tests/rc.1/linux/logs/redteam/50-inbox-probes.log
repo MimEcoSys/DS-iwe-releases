@@ -1,0 +1,26 @@
+ask id=1
+T1-plain-by -> rc=1 | wp-inbox-decision: И-1 — просьба: нужно outcome=accepted|done|forwarded|dropped в --by wp-inbox: И-1 в ящике РП-1 — просьба: пометка «учтено» отклонена (адрес в ка�
+T2-accepted-notask -> rc=1 | wp-inbox-decision: в разделе 'Осталось' карточки РП-1 нет задачи письма И-1 вида «И-1: <действие>; исполнитель: <кто>; срок: <дата> | условие: <�
+T3-dropped-consent -> rc=0 | И-1 помечена «учтено»
+T4-done-anycommit -> rc=0 | И-2 помечена «учтено»
+T5-accepted+dup -> rc=0 | И-3 помечена «учтено»
+T5b-check-text -> rc=0 | 
+T7-accepted -> rc=0 | И-4 помечена «учтено»
+T7b-check-text -> rc=1 | ## И-4 · 2026-12-10 · из РП-2 · просьба · учтено wp-inbox: РП-1 нельзя переносить в архив: в ящике просьбы без итога (заголовки выше): задача п
+T7c-resolve-noproof -> rc=1 | wp-inbox-decision: итог done требует commit=<sha> (7-40 hex; для другого репозитория <имя>:<sha>) существующего коммита wp-inbox: И-4: итог отклонён (нет outco
+T7d-resolve-dropped -> rc=0 | И-4: итог записан
+T7e-check-text -> rc=0 | 
+T6-no-helper -> rc=1 | wp-inbox: нет $SCRATCH/redteam-0432/u1/DS-strategy/scripts/wp-inbox-decision.py: проверить адрес просьбы нечем wp-inbox: И-5 в
+T10-forged-from -> rc=2 | wp-inbox: --from не может оканчиваться на « · просьба»: просьба задаётся флагом --ask
+T11-ask-like-from -> rc=0 | И-6 записана в $SCRATCH/redteam-0432/u1/DS-strategy/inbox/WP-1/INBOX.md
+T12-count -> rc=0 | 2
+5:## И-1 · 2026-12-10 · из РП-2 · просьба · учтено
+6:Учтено: session=s1; consent=да; place=Осталось; outcome=dropped
+11:## И-2 · 2026-12-10 · из РП-2 · просьба · учтено
+12:Учтено: session=s1; consent=да; place=Осталось; outcome=done; commit=e43e15c4db2316418f1366171adf529bc7fd44e4
+17:## И-3 · 2026-12-10 · из РП-2 · просьба · учтено
+18:Учтено: session=s1; consent=да; place=Осталось; outcome=accepted; outcome=done
+23:## И-4 · 2026-12-10 · из РП-2 · просьба · учтено
+24:Учтено: session=s1; consent=да; place=Осталось; outcome=accepted; result=dropped; quote=не надо
+29:## И-5 · 2026-12-10 · из РП-2 · просьба · новое
+34:## И-6 · 2026-12-10 · из РП-2 · просьба · x · новое

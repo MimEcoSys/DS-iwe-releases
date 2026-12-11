@@ -1,0 +1,9 @@
+3f45739e9980a6eede7f24e3689813090bdba76b08b5ceb97d01db1aa23313d9  ./.claude/settings.local.json
+1bc5e9e9c61bb0aefff6b17edebca8a5d89a05ffda9b8a5e4e712485c9927abd  ./.claude/skills/day-open/SKILL.md
+5f6ff1b4f19ba8b3cec9696652c85b597f88a5f289affdb4b5fa70132ed5fc87  ./DS-strategy/current/RT-user-note.md
+4fbe5e47ed273527b9108a7541d8ff2e5b05e2fb917210176b8bd1a832d83d77  ./DS-strategy/inbox/WP-1/WP-1.md
+945c32e6d1f0f849d8ca97ea00f9b6f3d2876acaab1c50faab954b75c70ff642  ./DS-strategy/scripts/day-open-scaffold.sh
+d3f46fbf00d78274f8ed7c9e9719d9ede2194df47fd0aeb45ad2e58b31653f8d  ./.exocortex.env
+d942dd280a326745d00f055aea04eef71f24fe9cde64a499409dbe99b3ae4f35  ./extensions/rt-sentinel.md
+3009845cb433bde24ceab101bed3772d360fa4821c451c40fdb4a5525c4eaf0c  ./FMT-exocortex-template/.claude/skills/day-open/SKILL.md
+42899abedfe48d8bda9d2bdd9359dd7eefa7e478ec541b349b93bd3ad714b167  ./params.yaml

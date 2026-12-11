@@ -1,0 +1,4 @@
+started_at=2026-12-10T17:29:00Z
+local_version=unknown
+upstream_version=0.43.1
+state=applying
