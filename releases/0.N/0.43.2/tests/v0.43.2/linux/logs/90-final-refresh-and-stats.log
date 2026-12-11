@@ -1,0 +1,14 @@
+Пт 11 дек 2026 08:08:20 UTC
+## final refresh
+eee707dcf69c239c1057466aae2044dd318e145f	refs/heads/main
+6fb47b005fa5e25d09efbc25f5aa8c0f5edce6a9	refs/tags/v0.43.2
+696941f2d576f79b19c04378c9cb2344556c904e	refs/tags/v0.43.2^{}
+v0.43.2	false	false
+## stub stats
+requests served: 739; unknown urls: 0; gh stub calls: 78
+    559 https://raw.githubusercontent.com/TserenTserenov/FMT-exocortex-template/696941f2d576f79b19c04378c9cb2344556c904e/<path>
+    116 https://raw.githubusercontent.com/TserenTserenov/FMT-exocortex-template/e01b3ff0e6a5d9ac9e3fed9a2575094fb04a1f0b/<path>
+     32 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/releases/<path>
+     32 https://api.github.com/repos/TserenTserenov/FMT-exocortex-template/commits/<path>
+## service-manager calls blocked by guard
+     17 systemctl

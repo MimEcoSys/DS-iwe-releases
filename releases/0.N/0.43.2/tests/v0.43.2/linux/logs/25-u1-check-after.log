@@ -1,0 +1,58 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/u1/FMT-exocortex-template
+
+  Канал поставки: релиз v0.43.2 (снимок 696941f2d576)
+[0] Проверка update.sh...
+  update.sh актуален.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.2
+  Версия upstream: 0.43.2
+
+[2] Сравнение файлов...
+
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: aisystant-sync-targets.yaml
+    Удалить из своей копии: git -C "$SCRATCH/u1/FMT-exocortex-template" rm -- aisystant-sync-targets.yaml
+
+==========================================
+  Обновления экзокортекса (v0.43.2)
+==========================================
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $SCRATCH/u1/.claude/ — рабочие копии скиллов, хуков, правил
+  • $SCRATCH/u1/.codex/ — подключение защитных проверок для Codex
+  • $SCRATCH/u1/.claude/projects/$SCRATCH_ENCODED-u1/memory — рабочие копии memory-файлов
+  • $SCRATCH/u1/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $SCRATCH/u1/.exocortex.env, $SCRATCH/u1/FMT-exocortex-template/.claude.md.base, $SCRATCH/u1/FMT-exocortex-template/update-manifest.json
+  • $SCRATCH/u1/.claude.md.base и $SCRATCH/u1/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $SCRATCH/u1/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $SCRATCH/u1/.iwe-paths и $SCRATCH/u1/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $SCRATCH/u1, где он не задан (свой путь пользователя не меняется, #1688)
+  • $SCRATCH/u1/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $SCRATCH/u1/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $SCRATCH/u1/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $SCRATCH/u1/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $SCRATCH/u1/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $SCRATCH/u1/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $SCRATCH/u1/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+  ℹ Режим --check: repair-pass пропущен (может чинить workspace, запусти без --check).
+✓ Всё актуально. Обновлений нет. (948 файлов проверено)
+  ✗ Canary (реестр РП) FAILED — реестр WP-Registry нечитаем или статус не резолвится:
+    === WP Sync Bundle Self-Test ===
+    IWE_WORKSPACE: $SCRATCH/u1
+    GOV_REPO: DS-strategy
+    STRATEGY_DIR: $SCRATCH/u1/DS-strategy
+    REGISTRY_FILE: OK
+    WP-1 lookup: OK ($SCRATCH/u1/DS-strategy/inbox/WP-1/WP-1.md)
+    WP-1 registry_status: _не в реестре_
+    Canary FAILED: registry status unresolved for WP-1: _не в реестре_
+
+ВЕРДИКТ: нельзя ставить
+Причина: проверка синхронизации реестра РП (canary) не прошла (подробности выше).

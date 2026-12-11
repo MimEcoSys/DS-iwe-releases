@@ -1,0 +1,38 @@
+Пт 11 дек 2026 07:44:26 UTC
+## ls-remote
+eee707dcf69c239c1057466aae2044dd318e145f	refs/heads/main
+2e4fb06dd4389226f3edaa7744827082357d6297	refs/heads/release/v0.40.2
+2443fc095f3f8f75d81d5944f68e901891d5bc9c	refs/heads/release/v0.41.0
+faeb4fc87b403d0d643ce0dd16c1b74605e4a342	refs/heads/release/v0.41.1
+9fae98182e74505ce5a01dc517c047fd70979d33	refs/heads/release/v0.41.10
+c241fc3c9a220b09de28465af544b00f25362634	refs/heads/release/v0.41.11
+ad50fc584683385f16bd4870ed9815c65eed9450	refs/heads/release/v0.41.2
+c1d3d92f92c034e32975b0de96f9f07982aba393	refs/heads/release/v0.41.3
+b1cabbd7c7eadc725f24c74b1d2c0f73c4471b47	refs/heads/release/v0.41.4
+9c6ae1abcbf7f15c9da1c75d0923edc054c98c03	refs/heads/release/v0.41.8
+82dc62a712accb9ac74f45b9c37e87cb8c66254e	refs/heads/release/v0.41.9
+aaed1384ef772640288f08da3bd43332eeaecc18	refs/heads/release/v0.42.0
+b67766fc6b0019da366341e87f7afe719d8feaac	refs/heads/release/v0.42.1
+bdb255d3b6e28e1aa40b2f19032afd3d434f7f1c	refs/heads/release/v0.42.2
+c0bc2864793a597e242376ca03efa377427ac40b	refs/heads/release/v0.43.0
+f189c1858fe5fa3d31aa52d495fc13118a539a82	refs/heads/release/v0.43.1
+0d248aab840d526ba5d57b1ebb4732c47924c76e	refs/heads/release/v0.43.2
+efc5b2ec2e5e61ae84f7d5aecf33679d0850a436	refs/tags/v0.43.1
+6fb47b005fa5e25d09efbc25f5aa8c0f5edce6a9	refs/tags/v0.43.2
+696941f2d576f79b19c04378c9cb2344556c904e	refs/tags/v0.43.2^{}
+2925feefeea820579f6e3fcd01a770893d09f76c	refs/tags/v0.43.2-rc.1
+042e5fcde104be4165ad6410657c738c4564fbfc	refs/tags/v0.43.2-rc.1^{}
+8add434ccfab581f8307e40a1316e4341ceadbe2	refs/tags/v0.43.2-rc.2
+1ef23e116a83f433f24ee028744b877b58eb586c	refs/tags/v0.43.2-rc.2^{}
+acc9e5942627fc22fd0fd074b42da7c0600eb8f2	refs/tags/v0.43.2-rc.3
+696941f2d576f79b19c04378c9cb2344556c904e	refs/tags/v0.43.2-rc.3^{}
+## release latest
+{"assets":[],"author":"github-actions[bot]","body_len":7587,"created_at":"2026-12-11T06:22:44Z","draft":false,"name":"IWE Template v0.43.2","prerelease":false,"published_at":"2026-12-11T06:22:47Z","tag_name":"v0.43.2","target_commitish":"main"}
+## release by tag
+{"draft":false,"html_url":"https://github.com/TserenTserenov/FMT-exocortex-template/releases/tag/v0.43.2","id":477754288,"immutable":false,"prerelease":false,"tag_name":"v0.43.2"}
+## releases list top5
+v0.43.2	false	false	2026-12-11T06:22:47Z
+v0.43.1	false	false	2026-12-07T18:58:20Z
+v0.43.0	false	false	2026-12-05T13:55:59Z
+v0.42.2	false	false	2026-11-25T18:41:11Z
+v0.42.1	false	false	2026-11-20T14:15:28Z

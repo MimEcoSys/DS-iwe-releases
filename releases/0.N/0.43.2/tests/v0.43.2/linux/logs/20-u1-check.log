@@ -1,0 +1,161 @@
+==========================================
+  Exocortex Update v2.4.1
+==========================================
+  Репо: $SCRATCH/u1/FMT-exocortex-template
+
+  Канал поставки: релиз v0.43.2 (снимок 696941f2d576)
+[0] Проверка update.sh...
+  ⚠ Новая версия update.sh доступна. Запустите без --check для обновления.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.43.1
+  Версия upstream: 0.43.2
+
+[2] Сравнение файлов...
+  Скачиваю 57 файлов (до 8 параллельно)...
+  (1/57) .claude/skills/day-close/SKILL.md  (2/57) .claude/skills/integration-gate/SKILL.md  (3/57) .claude/skills/peer-fanout/SKILL.md  (4/57) .claude/skills/vdv/SKILL.md  (5/57) .claude/skills/wp-new/SKILL.md  (6/57) .github/workflows/notify-update.yml  (7/57) .github/workflows/post-release-audit.yml  (8/57) .github/workflows/validate-template.yml  (9/57) AGENTS-agent-blocks.md  (10/57) AGENTS.md  (11/57) CHANGELOG.md  (12/57) docs/AGENT-VENDOR-SETUP.md  (13/57) docs/critical-files-map.yaml  (14/57) docs/releases/0.43.2/README.md  (15/57) docs/scripts-catalog.md  (16/57) generate-manifest.sh  (17/57) memory/protocol-close.md  (18/57) roles/extractor/scripts/extractor.sh  (19/57) roles/extractor/tests/test_extractor_pipeline.py  (20/57) scripts/changelog-diff-lines.sh  (21/57) scripts/check-release-branch-base.sh  (22/57) scripts/check-release-merge-back.py  (23/57) scripts/check-wp-card-schema.py  (24/57) scripts/create-wp.sh  (25/57) scripts/day-open-pipeline.sh  (26/57) scripts/day-open-scaffold.sh  (27/57) scripts/day-open-version-check-patch.py  (28/57) scripts/generate-catalogs.py  (29/57) scripts/ke-report-state.py  (30/57) scripts/ledger-append.sh  (31/57) scripts/lib/common.sh  (32/57) scripts/lib/week-label.sh  (33/57) scripts/lib/week_pool.py  (34/57) scripts/peer-fanout.sh  (35/57) scripts/promote-common.sh  (36/57) scripts/release-receipt.sh  (37/57) scripts/skill-promote.sh  (38/57) scripts/style-promote.sh  (39/57) scripts/test-wp-inbox.sh  (40/57) scripts/tests/fixtures/python-resolver-baseline.txt  (41/57) scripts/tests/run-issue-tests.sh  (42/57) scripts/tests/test_update_build_runtime_fail_closed.sh  (43/57) scripts/validate-fmt-scripts.sh  (44/57) scripts/wp-inbox.sh  (45/57) seed/strategy/docs/INBOX-CONVENTION.md  (46/57) seed/strategy/scripts/day-open-pipeline.sh  (47/57) seed/strategy/scripts/day-open-scaffold.sh  (48/57) seed/strategy/scripts/day-open-version-check-patch.py  (49/57) seed/strategy/scripts/ledger-append.sh  (50/57) seed/strategy/scripts/lib/common.sh  (51/57) seed/strategy/scripts/lib/week-label.sh  (52/57) seed/strategy/scripts/lib/week_pool.py  (53/57) seed/strategy/scripts/wp-inbox-decision.py  (54/57) setup.sh  (55/57) setup/install-codex-memory.sh  (56/57) setup/lib/codex-hooks-report.sh  (57/57) update.sh
+  ○ Устаревшие по манифесту, но отслеживаются git этой копии шаблона — оставлены: aisystant-sync-targets.yaml
+    Удалить из своей копии: git -C "$SCRATCH/u1/FMT-exocortex-template" rm -- aisystant-sync-targets.yaml
+
+==========================================
+  Обновления экзокортекса (v0.43.2)
+==========================================
+
+Новые файлы (9):
+  + docs/releases/0.43.2/README.md
+  + scripts/check-release-merge-back.py
+  + scripts/check-wp-card-schema.py
+  + scripts/lib/week-label.sh
+  + seed/strategy/docs/INBOX-CONVENTION.md
+  + seed/strategy/scripts/lib/week-label.sh
+  + seed/strategy/scripts/wp-inbox-decision.py
+  + setup/install-codex-memory.sh
+  + setup/lib/codex-hooks-report.sh
+
+Обновлённые файлы (48):
+  ~ .claude/skills/day-close/SKILL.md             — 9 строк изменено
+  ~ .claude/skills/integration-gate/SKILL.md      — 2 строк изменено
+  ~ .claude/skills/peer-fanout/SKILL.md           — 13 строк изменено
+  ~ .claude/skills/vdv/SKILL.md                   — 6 строк изменено
+  ~ .claude/skills/wp-new/SKILL.md                — 10 строк изменено
+  ~ .github/workflows/notify-update.yml           — 167 строк изменено
+  ~ .github/workflows/post-release-audit.yml      — 41 строк изменено
+  ~ .github/workflows/validate-template.yml       — 24 строк изменено
+  ~ AGENTS-agent-blocks.md                        — 4 строк изменено
+  ~ AGENTS.md                                     — 4 строк изменено
+  ~ CHANGELOG.md                                  — 155 строк изменено
+  ~ docs/AGENT-VENDOR-SETUP.md                    — 11 строк изменено
+  ~ docs/critical-files-map.yaml                  — 2 строк изменено
+  ~ docs/scripts-catalog.md                       — 345 строк изменено
+  ~ generate-manifest.sh                          — 18 строк изменено
+  ~ memory/protocol-close.md                      — 1 строк изменено
+  ~ roles/extractor/scripts/extractor.sh          — 57 строк изменено
+  ~ roles/extractor/tests/test_extractor_pipeline.py — 52 строк изменено
+  ~ scripts/changelog-diff-lines.sh               — 12 строк изменено
+  ~ scripts/check-release-branch-base.sh          — 66 строк изменено
+  ~ scripts/create-wp.sh                          — 32 строк изменено
+  ~ scripts/day-open-pipeline.sh                  — 67 строк изменено
+  ~ scripts/day-open-scaffold.sh                  — 201 строк изменено
+  ~ scripts/day-open-version-check-patch.py       — 16 строк изменено
+  ~ scripts/generate-catalogs.py                  — 132 строк изменено
+  ~ scripts/ke-report-state.py                    — 6 строк изменено
+  ~ scripts/ledger-append.sh                      — 37 строк изменено
+  ~ scripts/lib/common.sh                         — 17 строк изменено
+  ~ scripts/lib/week_pool.py                      — 19 строк изменено
+  ~ scripts/peer-fanout.sh                        — 27 строк изменено
+  ~ scripts/promote-common.sh                     — 5 строк изменено
+  ~ scripts/release-receipt.sh                    — 19 строк изменено
+  ~ scripts/skill-promote.sh                      — 2 строк изменено
+  ~ scripts/style-promote.sh                      — 2 строк изменено
+  ~ scripts/test-wp-inbox.sh                      — 76 строк изменено
+  ~ scripts/tests/fixtures/python-resolver-baseline.txt — 7 строк изменено
+  ~ scripts/tests/run-issue-tests.sh              — 9 строк изменено
+  ~ scripts/tests/test_update_build_runtime_fail_closed.sh — 4 строк изменено
+  ~ scripts/validate-fmt-scripts.sh               — 23 строк изменено
+  ~ scripts/wp-inbox.sh                           — 139 строк изменено
+  ~ seed/strategy/scripts/day-open-pipeline.sh    — 67 строк изменено
+  ~ seed/strategy/scripts/day-open-scaffold.sh    — 201 строк изменено
+  ~ seed/strategy/scripts/day-open-version-check-patch.py — 16 строк изменено
+  ~ seed/strategy/scripts/ledger-append.sh        — 37 строк изменено
+  ~ seed/strategy/scripts/lib/common.sh           — 17 строк изменено
+  ~ seed/strategy/scripts/lib/week_pool.py        — 19 строк изменено
+  ~ setup.sh                                      — 11 строк изменено
+  ~ update.sh                                     — 71 строк изменено
+
+Не затрагиваются:
+  ✓ memory/MEMORY.md (личная оперативная память)
+  ✓ CLAUDE.md (3-way merge: ваши правки сохраняются)
+  ✓ extensions/ (ваши расширения протоколов)
+  ✓ params.yaml (ваши параметры — существующий файл не перезаписывается; отсутствующий засевается из шаблона)
+  ✓ .secrets/ (ключи)
+  ✓ .claude/settings.local.json (permissions)
+  ✓ sessions/00-index.md (журнал peer-сессий)
+  ✓ personal/ (ваши файлы)
+
+Кроме перечисленного, обычный запуск (без --check) также пишет — это зоны возможной перезаписи, пофайлового прогноза для них превью не строит (issue #350):
+  • $SCRATCH/u1/.claude/ — рабочие копии скиллов, хуков, правил
+  • $SCRATCH/u1/.codex/ — подключение защитных проверок для Codex
+  • $SCRATCH/u1/.claude/projects/$SCRATCH_ENCODED-u1/memory — рабочие копии memory-файлов
+  • $SCRATCH/u1/.iwe-runtime/ — пересобирается целиком из шаблона
+  • $SCRATCH/u1/.exocortex.env, $SCRATCH/u1/FMT-exocortex-template/.claude.md.base, $SCRATCH/u1/FMT-exocortex-template/update-manifest.json
+  • $SCRATCH/u1/.claude.md.base и $SCRATCH/u1/.claude.md.delivered — база слияния CLAUDE.md и запись хешей доставленной копии
+  • $SCRATCH/u1/.memory-deployed.tsv — запись версий памяти, которые установлены и не менялись (по ней update.sh отличает нетронутую копию от изменённой)
+  • $SCRATCH/u1/.iwe-paths и $SCRATCH/u1/.zshenv — пересоздаваемое окружение путей
+  • local core.hooksPath в git-репозиториях с .githooks под $SCRATCH/u1, где он не задан (свой путь пользователя не меняется, #1688)
+  • $SCRATCH/u1/DS-strategy/scripts/install-hooks.sh — установщик platform hooks
+  • $SCRATCH/u1/DS-strategy/.githooks/pre-commit и pre-push — platform hooks
+  • $SCRATCH/u1/DS-strategy/scripts/update-derived-snapshot.py — обновлятор derived snapshot
+  • $SCRATCH/u1/DS-strategy/scripts/generate-executor-catalog.py — генератор каталога исполнителей
+  • $SCRATCH/u1/DS-strategy/scripts/executor-catalog.yaml — каталог исполнителей
+  • $SCRATCH/u1/DS-strategy/scripts/ds-publish.sh — публикатор коммитов ночных ролей (кладётся только если файла нет, существующий не трогается)
+  • $SCRATCH/u1/DS-strategy/exocortex/agent-fault-profile/ — только миграция/права существующей приватной БД; отсутствующий профиль не создаётся
+    scripts/day-open-llm-fill.py больше не доставляется сюда (WP-485 Ф17) — Day Open исполняет копию шаблона через $IWE_SCRIPTS.
+    Symlink-пути блокируют backfill. Отличающиеся installer/hooks сохраняются в .git/hook-backups/ и заменяются.
+    Snapshot updater/executor-catalog generator: решение по содержимому (как memory/*), не по git-статусу — локальная правка не блокирует остальное обновление, только эти файлы; executor-catalog.yaml — генерируемый файл и заменяется при смысловом расхождении.
+  Расхождение рабочей копии с шаблоном чинится независимо от списков выше.
+
+Без изменений: 891 файлов
+
+Режим --check: изменения не применяются.
+Для применения: bash update.sh
+
+Главное в этом обновлении (то, что вы получите после установки):
+  + [behavior] (#1822) Карточки рабочих продуктов можно проверить по единому шаблону: `scripts/check-wp-card-schema.py` называет карточку без обязательных полей…
+  + [behavior] (#1815) Новая карточка рабочего продукта создаётся по единому шаблону, и рядом сразу появляется его почтовый ящик входящих.
+  + [behavior] (#1805) Протокол закрытия (`memory/protocol-close.md`) получил шаги 5b.1–5b.2: перед архивом рабочего продукта агент проверяет ящик входящих…
+  + [behavior] (#1803) Письмо-просьба в ящике входящих (`wp-inbox.sh add --ask`) больше нельзя пометить «учтено» без адреса в карточке: пометка проверяет исход и…
+  + [behavior] (#1802) При переходе на Codex накопленная память остаётся с вами: Codex читает указатель `memory/MEMORY.md` в начале сессии (правило в `AGENTS.md`),…
+  + [behavior] (#1835) Прерванный возврат на 0.43.1 снова дозапускается. Если возврат (`update.sh`, ответ `ROLLBACK`) обрывался после того, как файлы уже легли,…
+  + [behavior] (#1835) Проверка карточек рабочих продуктов (#1822) после обновления работает в полную силу: описание правил папки входящих…
+  + [behavior] (#1831) Конвейер открытия дня (`scripts/day-open-pipeline.sh` и его копия в `seed/strategy/scripts/`) работает с репозиторием стратегии, у которого…
+  + [behavior] (#1832) Отчёт Переводчика о неутверждённых английских именах теперь находит кандидата из ручного словаря (`translation/glossary-local.csv`) и в…
+  + [behavior] (#1830) Проверка установки `bash setup.sh --validate` больше не пишет «Валидация пройдена», когда не прошла вложенная проверка структуры шаблона…
+  + [behavior] (#1829) Раздача подзадач нескольким агентам (`/peer-fanout`) работает без лишних остановок и называет причину сбоя.
+  + [behavior] (#1826) Черновик плана дня (`scripts/day-open-scaffold.sh` и его копия в `seed/strategy/scripts/`) берёт номер недели из плана недели, а не только…
+  + [behavior] (#1825) Открытие дня снова сверяет план дня с планом недели, собранным стратегом (обращение #1823).
+  + [behavior] (#1824) Строка «Update IWE» в светофоре плана дня (`scripts/day-open-scaffold.sh` и его копия в `seed/strategy/scripts/`) больше не горит жёлтым «не…
+  + [behavior] (#1819) Навыки ВДВ (`vdv`) и проектирования инструмента (`integration-gate`) останавливаются с вопросом, когда нужен ответ человека.
+  + [behavior] (#1818) `scripts/validate-fmt-scripts.sh`: проверка 1 (литерал `$HOME` в файле) получила те же исключения, что и проверка 2 (имя репозитория…
+  + [behavior] (#1817) План дня второй установки на том же компьютере больше не показывает журналы первой как свои (обращение #1677).
+  + [behavior] (#1814) Строка «Scheduler/триаж» в каркасе Day Open больше не красная каждый день из-за двух безобидных строк журнала планировщика (обращение #1707).
+  + [behavior] (#1812) Строка очереди извлечения знаний в плане дня (`scripts/ke-queue-stats.sh --dayplan-row`) на Windows больше не пропадает: программа подсчёта…
+  + [behavior] (#1816) Ключ `timezone:` в `params.yaml` больше не сдвигает время на Windows (Git Bash). Там нет базы часовых поясов, и `TZ=<пояс> date` молча…
+  + [behavior] (#1813) Запись в журнал недели, дня и месяца (`scripts/ledger-append.sh`) больше не оставляет в репозитории стратегии неотслеживаемые служебные…
+  + [behavior] (#1811) Проверка «Notify Security Changelog» больше не краснеет после принудительной перезаписи или отката основной ветки (обращение #1727).
+  + [behavior] (#1804) Перевод шаблона на английский больше не записывает неполный ответ модели как перевод (WP-620).
+  + [behavior] (#1800) Закрытие дня больше не останавливается на шаге 10c с просьбой подтвердить команду записи отметки (обращение #1799).
+  + [behavior] (#1770) Аудит ВДВ дожидается подтверждения обещания контура перед проверкой принципов.
+  + [behavior] (#1666) Выпуск шаблона идёт с ветки выпуска, основная ветка не останавливается (WP-529 Ф268).
+  + [migration] (#1766) В установки больше не приходят служебные файлы автора шаблона.
+  ✗ Canary (реестр РП) FAILED — реестр WP-Registry нечитаем или статус не резолвится:
+    === WP Sync Bundle Self-Test ===
+    IWE_WORKSPACE: $SCRATCH/u1
+    GOV_REPO: DS-strategy
+    STRATEGY_DIR: $SCRATCH/u1/DS-strategy
+    REGISTRY_FILE: OK
+    WP-1 lookup: OK ($SCRATCH/u1/DS-strategy/inbox/WP-1/WP-1.md)
+    WP-1 registry_status: _не в реестре_
+    Canary FAILED: registry status unresolved for WP-1: _не в реестре_
+
+ВЕРДИКТ: нельзя ставить
+Причина: проверка синхронизации реестра РП (canary) не прошла (подробности выше).

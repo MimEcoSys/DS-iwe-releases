@@ -1,0 +1,23 @@
+card-schema [report]: inbox/WP-1/WP-1.md: нет поля `wp`; нет поля `created`
+card-schema [report]: шаблон карточки: 1 из 1 карточек неполны (нет `artifact_kind` — 1, нет `artifact_home` — 1, нет `inbox` — 1, нет `budget_spent` — 1, нет почтового ящика INBOX.md — 1)
+card-schema [report]: 0/1 карточек прошли (0.0%); плоских файлов: 0; правила — $SCRATCH/u1/FMT-exocortex-template/seed/strategy/docs/INBOX-CONVENTION.md (копия шаблона); только отчёт, ничего не блокирует
+card check as documented: rc=0
+0
+  ✓ Память лежит внутри рабочей папки, Codex уже может писать в неё.
+install-codex-memory: rc=0
+total 19
+drwx------  3 user users     5 Dec 11 09:45 .
+drwxr-xr-x 23 user users    37 Dec 11 09:56 ..
+-rw-------  1 user users   773 Dec 11 09:45 config.toml
+drwx------  2 user users     4 Dec 11 09:45 hooks
+-rw-------  1 user users 35006 Dec 11 09:45 hooks.json
+17:**NEVER `git add -u`, `git add .`, `git add -A`** — подхватывают изменения ДРУГИХ агентов (Kimi, Codex и другие могут работать параллельно) → неверная атрибуция. Стейджить только конкретные файлы; перед коммитом `git diff --cached --name-only`, лишнее — `git restore --staged`. Примеры → `memory/reference/agent-core.md`.
+39:**Если подключён сервер Aisystant** (есть инструмент `agent_status_update`): в начале задачи `agent_status_update(agent=<claude-code|kimi|codex|hermes>, status=working, task=<кратко>, files=[...])`; по завершении — `status=idle`. Статусы: `idle|working|peer-session|blocked`; пилот видит всех через `agent_status_list`. Без сервера шаг пропускается, работа от этого не останавливается. Командный режим (`repo=`) и fail-safe скрипт → `memory/reference/agent-core.md`.
+49:**Куда писать остальное:** итог закрытия → `## Закрытие` в `archive/wp-contexts/`; фазы/прогресс → frontmatter `inbox/WP-NNN/WP-NNN.md` (всегда папка), при смене статуса фаз обновлять frontmatter, НЕ имя реестра. Полный текст и примеры ✅/❌ → `memory/reference/agent-core.md`.
+57:**All agent-created reminders and calendar events must be scheduled BEFORE 09:00 AM** (позже — только с явного одобрения пилота). Создано после 09:00 по ошибке → удалить + пересоздать до 09:00 + сообщить пилоту (шаги → `memory/reference/agent-core.md`).
+65:Правила понятного ответа пилоту (полный текст — `memory/feedback_response_clarity_for_pilot.md`) — в чате, синтезе отчётов и пост-отчётах после действий.
+37:**Первый день с новым агентом.** Что из IWE работает у каждого агента (состояние на 01.12.2026):
+FMT-exocortex-template/roles/extractor/scripts/extractor.sh:314:# Order: scheduler_model_<scenario> > scheduler_model_extractor > nothing, i.e.
+FMT-exocortex-template/roles/extractor/scripts/extractor.sh:338:    [ -n "$model" ] || model=$(iwe_scheduler_model "scheduler_model_extractor" "" "$EXTRACTOR_PARAMS_FILE") || return 1
+.iwe-runtime/roles/extractor/scripts/extractor.sh:314:# Order: scheduler_model_<scenario> > scheduler_model_extractor > nothing, i.e.
+.iwe-runtime/roles/extractor/scripts/extractor.sh:338:    [ -n "$model" ] || model=$(iwe_scheduler_model "scheduler_model_extractor" "" "$EXTRACTOR_PARAMS_FILE") || return 1

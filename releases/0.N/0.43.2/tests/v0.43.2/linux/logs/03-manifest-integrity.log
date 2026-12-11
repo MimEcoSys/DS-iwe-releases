@@ -1,0 +1,9 @@
+keys ['schema_version', 'version', 'description', 'files', 'excluded_paths', 'deprecated_files']
+version 0.43.2
+files 948 dupes 0 hash mismatches [] missing []
+deprecated 0
+seed/strategy/docs/INBOX-CONVENTION.md True
+setup/lib/codex-hooks-report.sh True
+docs/releases/0.43.2/README.md True
+update.sh True
+setup.sh True

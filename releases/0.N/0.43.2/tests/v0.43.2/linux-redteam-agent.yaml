@@ -1,0 +1,6 @@
+build: 0.43.2
+red_team:
+  verdict: CAUTION
+  checker: ИИ-агент Fable в отдельной беседе, не автор кода
+  report: linux/redteam-linux-v0432.md
+  tree: 0a735b2203cc3768f2c988e6355de07b53d6691a

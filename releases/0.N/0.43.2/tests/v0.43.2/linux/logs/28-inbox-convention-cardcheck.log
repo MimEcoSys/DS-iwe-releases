@@ -1,0 +1,12 @@
+tag hash: 7ef9f32c5869531b
+u1 installed: 7ef9f32c5869531b
+n1 installed: 7ef9f32c5869531b
+c1 installed: 7ef9f32c5869531b
+in v0.43.1 tree: no; in v0.43.1 manifest: 0
+u1 after update: rc=0 | only-required-fields message: 0 | lines=3
+card-schema [report]: inbox/WP-1/WP-1.md: нет поля `wp`; нет поля `created`
+card-schema [report]: шаблон карточки: 1 из 1 карточек неполны (нет `artifact_kind` — 1, нет `artifact_home` — 1, нет `inbox` — 1, нет `budget_spent` — 1, нет почтового ящика INBOX.md — 1)
+card-schema [report]: 0/1 карточек прошли (0.0%); плоских файлов: 0; правила — $SCRATCH/u1/FMT-exocortex-template/seed/strategy/do
+c1 clean install: rc=0 | only-required-fields message: 0 | lines=2
+card-schema [report]: шаблон карточки: 0 из 0 карточек неполны
+card-schema [report]: 0/0 карточек прошли (—); плоских файлов: 0; правила — docs/INBOX-CONVENTION.md; только отчёт, ничего не блокирует

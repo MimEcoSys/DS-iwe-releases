@@ -1,0 +1,48 @@
+## diff rc.2..v0.43.2
+ docs/releases/0.43.2/README.md | 53 ++++++++++++++++++++++++++++++++++++++++++
+ update-manifest.json           |  4 ++++
+ 2 files changed, 57 insertions(+)
+A	docs/releases/0.43.2/README.md
+M	update-manifest.json
+## commits rc.2..v0.43.2
+696941f2 Merge pull request #1838 from TserenTserenov/wp529-0432-release-notes
+b8747eaa docs(release): 0.43.2 notes — rerun of an interrupted rollback may print misleading lines
+9d16fa4f docs(release): 0.43.2 description for users (protocol line 13)
+## manifest diff
+diff --git a/update-manifest.json b/update-manifest.json
+index 3bb56408..ba7b0e66 100644
+--- a/update-manifest.json
++++ b/update-manifest.json
+@@ -1311,6 +1311,10 @@
+       "path": "docs/releases/0.43.1/README.md",
+       "sha256": "a19421239e846ab32492f0f94b95f19bd947f6caee0c0e35de8875adbfaa6ca6"
+     },
++    {
++      "path": "docs/releases/0.43.2/README.md",
++      "sha256": "316e67501d6564203a6261debca58b7834781f0d8f38f6f937f8c2acec675c32"
++    },
+     {
+       "path": "docs/response-clarity-catalog.md",
+       "sha256": "406b9a5936cc4746f4fb30bc632b9d6129f806fffb67fb15d46549903c093425"
+## release branch vs tag
+0d248aab 2026-12-11 09:06:25 +0200 Merge pull request #1839 from TserenTserenov/wp529-0432-mergeback
+dd3dd732 2026-12-11 08:25:00 +0200 Merge main into release/v0.43.2 for merge-back (#1833)
+696941f2 2026-12-10 22:34:08 +0200 Merge pull request #1838 from TserenTserenov/wp529-0432-release-notes
+b8747eaa 2026-12-10 22:33:41 +0200 docs(release): 0.43.2 notes — rerun of an interrupted rollback may print misleading lines
+41e8dd3d 2026-12-10 22:06:31 +0200 Merge pull request #1834 from TserenTserenov/wp592-1742-dsh-desktop-skills
+ setup.sh                                 |   6 +-
+ setup/install-dsh-skills.sh              | 288 ++++--------------
+ update-manifest.json                     |  14 +-
+ update.sh                                |   4 +-
+ 10 files changed, 240 insertions(+), 606 deletions(-)
+tag is ancestor of release branch
+tag is ancestor of main
+eee707dc 2026-12-11 09:42:09 +0200 Merge pull request #1833 from TserenTserenov/release/v0.43.2
+0d248aab 2026-12-11 09:06:25 +0200 Merge pull request #1839 from TserenTserenov/wp529-0432-mergeback
+dd3dd732 2026-12-11 08:25:00 +0200 Merge main into release/v0.43.2 for merge-back (#1833)
+696941f2 2026-12-10 22:34:08 +0200 Merge pull request #1838 from TserenTserenov/wp529-0432-release-notes
+## body vs README
+54d53
+< 
+19d7cb0590ba15493020703ee98b941cd16f98d6b3213f0f2dfdf302c7368109  $SCRATCH/release-body.md
+316e67501d6564203a6261debca58b7834781f0d8f38f6f937f8c2acec675c32  $SCRATCH/readme-at-tag.md

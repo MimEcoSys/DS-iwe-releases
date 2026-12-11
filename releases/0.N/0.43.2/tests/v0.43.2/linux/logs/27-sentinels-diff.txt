@@ -1,0 +1,59 @@
+## u1: before -> after update, outside the template folder
+changed 11
+  ~ ./.claude/projects/$SCRATCH_ENCODED-u1/memory/protocol-close.md
+  ~ ./.claude/skills/day-close/SKILL.md
+  ~ ./.claude/skills/day-open/SKILL.md
+  ~ ./.claude/skills/integration-gate/SKILL.md
+  ~ ./.claude/skills/peer-fanout/SKILL.md
+  ~ ./.claude/skills/vdv/SKILL.md
+  ~ ./.claude/skills/wp-new/SKILL.md
+  ~ ./.iwe-runtime/.build-hash
+  ~ ./.iwe-runtime/roles/extractor/scripts/extractor.sh
+  ~ ./.memory-deployed.tsv
+  ~ ./AGENTS.md
+gone 0
+new 12
+  + ./.backups/memory-pre-update/20261211T075017Z-3116091/protocol-close.md
+  + ./.backups/skills-pre-update/20261211T075030Z-3116091/day-open/SKILL.md
+  + ./.iwe-runtime/state/backup-undecided.notified
+  + ./.iwe-runtime/state/capabilities/backup
+  + ./.iwe-runtime/state/capabilities/claude_cli
+  + ./.iwe-runtime/state/capabilities/gateway
+  + ./.iwe-runtime/state/capabilities/os
+  + ./.iwe-runtime/state/capabilities/restic
+  + ./.iwe-runtime/state/capabilities/tar
+  + ./.iwe-runtime/state/capabilities/telegram
+  + ./DS-strategy/scripts/executor-catalog.yaml
+  + ./DS-strategy/scripts/wp-inbox-decision.py
+## n1: before -> after update, outside the template folder
+changed 11
+  ~ ./.claude/projects/$SCRATCH_ENCODED-n1/memory/protocol-close.md
+  ~ ./.claude/skills/day-close/SKILL.md
+  ~ ./.claude/skills/day-open/SKILL.md
+  ~ ./.claude/skills/integration-gate/SKILL.md
+  ~ ./.claude/skills/peer-fanout/SKILL.md
+  ~ ./.claude/skills/vdv/SKILL.md
+  ~ ./.claude/skills/wp-new/SKILL.md
+  ~ ./.iwe-runtime/.build-hash
+  ~ ./.iwe-runtime/roles/extractor/scripts/extractor.sh
+  ~ ./.memory-deployed.tsv
+  ~ ./AGENTS.md
+gone 0
+new 17
+  + ./.backups/deprecated/20261211T074931Z-3096661/template/.gitleaks.toml
+  + ./.backups/deprecated/20261211T074931Z-3096661/template/aisystant-sync-targets.yaml
+  + ./.backups/deprecated/20261211T074931Z-3096661/template/scripts/copy-to-aisystant.py
+  + ./.backups/deprecated/20261211T074931Z-3096661/template/scripts/tests/test_session_guard_unknown_flag.sh
+  + ./.backups/deprecated/20261211T074931Z-3096661/template/translation-manifest.yaml
+  + ./.backups/memory-pre-update/20261211T074932Z-3096661/protocol-close.md
+  + ./.backups/skills-pre-update/20261211T074943Z-3096661/day-open/SKILL.md
+  + ./.iwe-runtime/state/backup-undecided.notified
+  + ./.iwe-runtime/state/capabilities/backup
+  + ./.iwe-runtime/state/capabilities/claude_cli
+  + ./.iwe-runtime/state/capabilities/gateway
+  + ./.iwe-runtime/state/capabilities/os
+  + ./.iwe-runtime/state/capabilities/restic
+  + ./.iwe-runtime/state/capabilities/tar
+  + ./.iwe-runtime/state/capabilities/telegram
+  + ./DS-strategy/scripts/executor-catalog.yaml
+  + ./DS-strategy/scripts/wp-inbox-decision.py

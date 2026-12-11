@@ -1,0 +1,6 @@
+setup.sh --validate -> exit=0 | last: ✓ Валидация пройдена
+update.sh --check -> exit=0 in 29 s | last: Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не провер
+update.sh  -> exit=0 in 46 s | last: ✓ Всё актуально. Обновлений нет. (948 файлов проверено)
+c1 governance copy: rc=0 size=13268 sections=18 week-line=W50 FATAL=0 stderr-lines=0
+c1 template copy: rc=0 size=13284 sections=18 week-line=W50 FATAL=0 stderr-lines=0
+boundary-guard: BLOCKED: service-manager call attempted inside fixture (record: $SCRATCH/c1/.iwe-redteam-service-bin.pBalTpSu/blocked-calls)

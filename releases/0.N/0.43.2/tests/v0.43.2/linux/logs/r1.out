@@ -1,0 +1,10 @@
+update.sh --check -> exit=0 in 37 s | last: Граница проверки: конфликты слияния CLAUDE.md не прогнозируются, существующие маркеры конфликтов в нём не провер
+update.sh --yes -> exit=0 in 106 s | last:   ✓ Маркер незавершённого обновления снят.
+manifest version: "version":"0.43.2"
+update.sh: fe86afd4da0e (0.43.2=fe86afd4da0e, 0.43.1=16bafc40474e)
+CHANGELOG.md: 36a4401bb11a (0.43.2=36a4401bb11a, 0.43.1=56ac9f7a021c)
+setup/lib: apply-op.sh codex-hooks-report.sh 
+scripts/lib/week-label.sh: present
+seed INBOX-CONVENTION: present
+marker: none
+deprecated backups holding setup/lib: 0

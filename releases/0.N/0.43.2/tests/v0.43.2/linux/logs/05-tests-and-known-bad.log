@@ -1,0 +1,3 @@
+tag: scripts/tests/test-wp529-f270-rollback-cleanup.sh rc=0 last: PASS
+tag: scripts/tests/test_check_wp_card_schema.sh rc=0 last: PASS: test_check_wp_card_schema.sh
+known-bad (rc.1 update.sh): scripts/tests/test-wp529-f270-rollback-cleanup.sh rc=1 last: FAILED: 2 check(s)

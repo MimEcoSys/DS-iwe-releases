@@ -1,0 +1,12 @@
+HOME=$SCRATCH/t0
+/run/current-system/sw/bin/git
+$SCRATCH/harness/bin/curl
+$SCRATCH/t0/.iwe-redteam-service-bin.UGOgYFHx/systemctl
+{"tag_name":"v0.43.2"}
+{"sha":"696941f2d576f79b19c04378c9cb2344556c904e"}
+curl: (7) Failed to connect to api.github.com port 443 after 0 ms: Could not connect to server
+real curl rc=7
+boundary-guard: BLOCKED: service-manager call (systemctl)
+systemctl rc=3
+3
+boundary-guard: BLOCKED: service-manager call attempted inside fixture (record: $SCRATCH/t0/.iwe-redteam-service-bin.UGOgYFHx/blocked-calls)

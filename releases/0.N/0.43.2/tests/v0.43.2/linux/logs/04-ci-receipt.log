@@ -1,0 +1,57 @@
+Пт 11 дек 2026 07:51:46 UTC
+## workflow runs on 696941f2
+48646831888	Release Candidate	workflow_dispatch	release/v0.43.2	completed	success	1	2026-12-10T21:02:40Z	2026-12-10T21:16:13Z
+48641472234	Validate Template	push	release/v0.43.2	completed	success	1	2026-12-10T20:34:12Z	2026-12-10T21:02:35Z
+## check-runs
+      1 cut	completed	skipped
+      1 guarded-rm-windows	completed	success
+      1 guide-kit-drift	completed	success
+      1 integration-contract-macos (DS-pilot-strategy)	completed	success
+      1 integration-contract-macos (DS-strategy)	completed	success
+      1 integration-contract-ubuntu (DS-pilot-strategy)	completed	success
+      1 integration-contract-ubuntu (DS-strategy)	completed	success
+      1 issue-1030-windows	completed	success
+      1 next-rc	completed	success
+      1 platform-compat	completed	success
+      1 release-receipt	completed	success
+      1 release-run	completed	success
+      1 release-sync	completed	success
+      1 shellcheck	completed	success
+      1 upgrade-from-release (macos-latest, latest)	completed	success
+      1 upgrade-from-release (macos-latest, v0.36.3)	completed	success
+      1 upgrade-from-release (ubuntu-latest, latest)	completed	success
+      1 upgrade-from-release (ubuntu-latest, v0.36.3)	completed	success
+      1 upgrade-test	completed	success
+      1 validate	completed	success
+      1 windows-session-guard	completed	success
+## runs on tag refs (release workflow)
+48739757463	Changelog Gate	pull_request	fix/1808-r23-read-only	2bd256e9	completed	failure	2026-12-11T07:51:17Z
+48739757287	Validate Template	pull_request	fix/1808-r23-read-only	2bd256e9	in_progress		2026-12-11T07:51:17Z
+48739757193	Attestation — compute digest (diagnostic)	pull_request	fix/1808-r23-read-only	2bd256e9	completed	success	2026-12-11T07:51:17Z
+48739757209	Author Source Gate	pull_request	fix/1808-r23-read-only	2bd256e9	completed	success	2026-12-11T07:51:17Z
+48738639123	Validate Template	pull_request	glossary/snapshot-refresh	bfdf53b0	in_progress		2026-12-11T07:43:11Z
+48738639181	Changelog Gate	pull_request	glossary/snapshot-refresh	bfdf53b0	completed	success	2026-12-11T07:43:11Z
+48738639060	Author Source Gate	pull_request	glossary/snapshot-refresh	bfdf53b0	completed	success	2026-12-11T07:43:11Z
+48738638974	Attestation — compute digest (diagnostic)	pull_request	glossary/snapshot-refresh	bfdf53b0	completed	success	2026-12-11T07:43:10Z
+48738535922	Glossary Supplier (graph terms snapshot)	workflow_dispatch	main	eee707dc	completed	success	2026-12-11T07:42:26Z
+48738504071	Translate Sync (RU → EN)	push	main	eee707dc	completed	success	2026-12-11T07:42:13Z
+48738504049	Notify Security Changelog	push	main	eee707dc	completed	success	2026-12-11T07:42:13Z
+48738504055	Validate Template	push	main	eee707dc	in_progress		2026-12-11T07:42:13Z
+48738504129	Post-Release Adversarial Audit	push	main	eee707dc	completed	success	2026-12-11T07:42:13Z
+48736557811	Attestation — compute digest (diagnostic)	pull_request	fix/1808-r23-read-only	32ac6dd1	completed	success	2026-12-11T07:28:08Z
+48736557819	Validate Template	pull_request	fix/1808-r23-read-only	32ac6dd1	in_progress		2026-12-11T07:28:08Z
+48736557845	Changelog Gate	pull_request	fix/1808-r23-read-only	32ac6dd1	completed	success	2026-12-11T07:28:08Z
+48736557821	Author Source Gate	pull_request	fix/1808-r23-read-only	32ac6dd1	completed	success	2026-12-11T07:28:08Z
+48736073112	Attestation — compute digest (diagnostic)	pull_request	fix/1808-r23-read-only	861ed22f	completed	success	2026-12-11T07:24:32Z
+48736073000	Changelog Gate	pull_request	fix/1808-r23-read-only	861ed22f	completed	failure	2026-12-11T07:24:32Z
+48736073041	Author Source Gate	pull_request	fix/1808-r23-read-only	861ed22f	completed	success	2026-12-11T07:24:32Z
+48736072943	Validate Template	pull_request	fix/1808-r23-read-only	861ed22f	completed	failure	2026-12-11T07:24:32Z
+48733616487	Attestation — compute digest (diagnostic)	pull_request	release/v0.43.2	0d248aab	completed	success	2026-12-11T07:06:32Z
+48733616507	Changelog Gate	pull_request	release/v0.43.2	0d248aab	completed	success	2026-12-11T07:06:32Z
+48733616552	Author Source Gate	pull_request	release/v0.43.2	0d248aab	completed	success	2026-12-11T07:06:32Z
+48733616555	Validate Template	pull_request	release/v0.43.2	0d248aab	completed	success	2026-12-11T07:06:32Z
+48733608502	Validate Template	push	release/v0.43.2	0d248aab	completed	success	2026-12-11T07:06:28Z
+48728225168	Validate Template	pull_request	wp529-0432-mergeback	dd3dd732	completed	success	2026-12-11T06:25:48Z
+48728225093	Attestation — compute digest (diagnostic)	pull_request	wp529-0432-mergeback	dd3dd732	completed	success	2026-12-11T06:25:48Z
+48727799862	Release	workflow_dispatch	main	41e8dd3d	completed	success	2026-12-11T06:22:34Z
+48684567836	Stale Issues Bot	schedule	main	41e8dd3d	completed	success	2026-12-11T00:46:52Z
