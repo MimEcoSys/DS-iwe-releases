@@ -1,0 +1,36 @@
+# 2026-12-11T06:23:38Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/review-fixes.sh inbox-more $RT/cases/c1/home/IWE
+$ inbox add --to WP-11 --from сессия РП-9 --pointer docs/ask2.md --summary нужен список книг на реставрацию --ask Пришлите список книг на реставрацию
+И-1 записана в <WS>/DS-strategy/inbox/WP-11/INBOX.md
+  rc=0
+--- a task line with an executor but WITHOUT a term or a condition: the mark must be refused
+$ inbox mark --wp WP-11 --id 1 --by session=probe-2; consent=2026-12-11 «берём»; place=Осталось; outcome=accepted
+wp-inbox-decision: в разделе 'Осталось' карточки РП-11 нет задачи письма И-1 вида «И-1: <действие>; исполнитель: <кто>; срок: <дата> | условие: <проверяемое условие>» (нет поля «срок:» или «условие:»)
+wp-inbox: И-1 в ящике РП-11 — просьба: пометка «учтено» отклонена (адрес в карточке и исход не подтверждены, см. выше) 1
+  rc=1
+--- a task line with a term but WITHOUT an executor: the mark must be refused
+$ inbox mark --wp WP-11 --id 1 --by session=probe-2; consent=2026-12-11 «берём»; place=Осталось; outcome=accepted
+wp-inbox-decision: в разделе 'Осталось' карточки РП-11 нет задачи письма И-1 вида «И-1: <действие>; исполнитель: <кто>; срок: <дата> | условие: <проверяемое условие>» (нет поля «исполнитель:»)
+wp-inbox: И-1 в ящике РП-11 — просьба: пометка «учтено» отклонена (адрес в карточке и исход не подтверждены, см. выше) 1
+  rc=1
+  entry state: ## И-1 · 2026-12-11 · из сессия РП-9 · просьба · новое
+--- a session on this work product (mailbox: one request letter, «новое»): open, journal saved, close
+ORZ scaffold создан: <WS>/DS-strategy/sessions/2026-12/2026-12-11-restore.md
+Session OPEN: <WS>/.iwe-runtime/sessions/claude-code-1796970218-93447-12276.open (WP: WP-11, agent: claude-code, slug: restore)
+open rc=0
+Session CLOSE: проверяю ORZ <WS>/DS-strategy/sessions/2026-12/2026-12-11-restore.md ...
+Session CLOSE: runner_check=not_applicable — process-runner не установлен, ручной Quick Close
+Session CLOSE: WP-11 → <WS>/DS-strategy/sessions/2026-12/2026-12-11-restore.md ✅
+⚠️  1 незапушенных коммита в sessions. Выполни: git -C <WS>/DS-strategy/sessions push
+close rc=0
+after the close: card in inbox: yes, status: in_progress; «новое» entries: 1
+$ bash <WS>/FMT-exocortex-template/scripts/archive-done-wp.sh 11 <WS>
+## И-1 · 2026-12-11 · из сессия РП-9 · просьба · новое
+wp-inbox: РП-11 нельзя переносить в архив: в ящике входящих 1 записей «новое» (заголовки выше).
+   Пройти проверку можно только двумя способами (решение пилота, РП-503 Ф110):
+   1) перенести выжимку и указатель записи в «Осталось» карточки;
+   2) получить согласие пилота на «учтено».
+   Затем: wp-inbox.sh mark --wp 11 --id K --by "<перенесено в «Осталось» | учтено с согласия пилота: как>".
+   Пока решения нет, РП остаётся в работе: закрывается сессия, а не РП.
+  rc=1
+### sandbox exit=0

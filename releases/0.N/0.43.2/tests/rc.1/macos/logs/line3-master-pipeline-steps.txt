@@ -1,0 +1,46 @@
+# 2026-12-11T06:23:10Z case=m1 cwd=$RT
+# $ /bin/bash $RT/probes/review-fixes.sh pipeline-steps $RT/cases/m1/home/IWE
+installed: "version":"0.43.2"; strategy repo branch: master; origin/HEAD -> refs/remotes/origin/master
+before the run: the two input files against HEAD: 0 modified; against origin: 0 lines of difference
+$ day-open-pipeline.sh --scaffold-only
+rc=7 (10 = skeleton kept as a draft, by design)
+the run stopped in the pre-flight (the day before was not closed on this install); its words:
+    === 1. Pre-flight ===
+      calendar=pending scout=disabled triage=disabled memory=missing
+      Day Close for 2026-12-10 not done yet (no archived DayPlan) — deferring Day Open (will regenerate after close).
+      [no tg credentials] ⏸ Day Open 2026-12-11 отложен: закрытие 2026-12-10 ещё не долетело до сервера (гонка расписаний, не поломка). Пересоберётся автоматически после закрытия (или запусти с --force).
+$ day-open-pipeline.sh --scaffold-only --force   (the flag skips the guards about yesterday, nothing else)
+rc=10
+1:=== 1.5. Snapshot refresh (opportunistic) ===
+3:<WS>/FMT-exocortex-template/scripts/day-open-pipeline.sh: line 998: <WS>/DS-strategy/logs/personal-guide-update.log: N
+5:=== 0. Extension graph: before ===
+7:=== 1. Pre-flight ===
+9:=== 1.3. Input freshness self-heal ===
+10:  refreshed from origin/master (local was stale): current/priorities.yaml
+11:  refreshed from origin/master (local was stale): docs/WP-REGISTRY.md
+12:=== 2. LLM Proxy healthcheck — SKIPPED (--scaffold-only) ===
+13:=== 3. Scaffold ===
+15:=== 4. LLM Fill — SKIPPED (--scaffold-only) ===
+16:=== 4.2. Bottleneck patch ===
+18:=== 4.3. Ledger render ===
+20:=== 4.45. Week sync patch — SKIPPED (scaffold-only) ===
+21:=== 4.5. Budget patch ===
+23:=== 4.55. Priorities patch ===
+26:=== 4.56. Close-error patch ===
+28:=== 4.57. Version-check patch ===
+29:version-check-patch: host is current with origin/master — no-op
+30:=== 4.58. Sync-banner patch ===
+32:=== 4.59. Multiplier backfill patch — SKIPPED (scaffold-only) ===
+33:=== 4.6. Sync + archive ===
+34:  [draft/probe] sync/archive-move skipped — no git state touched
+35:=== 4.8. Extension graph: after ===
+37:=== 5. Checks ===
+after the run, git status of the two input files:
+     M current/priorities.yaml
+     M docs/WP-REGISTRY.md
+    current/priorities.yaml: last byte is a newline: 0; diff against HEAD: +1 -1
+    docs/WP-REGISTRY.md: last byte is a newline: 0; diff against HEAD: +1 -1
+second run (files now as the first run left them):
+  already fresh: current/priorities.yaml
+  already fresh: docs/WP-REGISTRY.md
+### sandbox exit=0

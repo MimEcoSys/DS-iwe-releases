@@ -1,0 +1,51 @@
+# 2026-12-11T06:23:38Z case=c1 cwd=$RT
+# $ /bin/bash $RT/probes/review-fixes.sh journals $RT/cases/c1/home/IWE
+flock on PATH: none; macOS 26.7.1; bash 3.2.57(1)-release
+== machine/ledger/day/2026/12/day-2026-12-10.yaml: events (lines «- ts:»): 2; kinds: pending pilot_answer 
+    schema: ledger/v1
+    scale: day
+    period: '2026-12-10'
+    events:
+    - ts: '2026-12-10T17:11:41Z'
+      source: tester
+      kind: pending
+      data:
+        note: tester probe
+    - ts: '2026-12-10T17:11:41Z'
+      source: tester
+      kind: pilot_answer
+      data:
+        note: second write
+== machine/ledger/month/2026/month-2026-12.yaml: events (lines «- ts:»): 2; kinds: pending pilot_answer 
+    schema: ledger/v1
+    scale: month
+    period: 2026-12
+    events:
+    - ts: '2026-12-10T17:11:42Z'
+      source: tester
+      kind: pending
+      data:
+        note: tester probe
+    - ts: '2026-12-10T17:11:42Z'
+      source: tester
+      kind: pilot_answer
+      data:
+        note: second write
+== machine/ledger/week/2026/week-2026-W50.yaml: events (lines «- ts:»): 2; kinds: pending pilot_answer 
+    schema: ledger/v1
+    scale: week
+    period: 2026-W50
+    events:
+    - ts: '2026-12-10T17:11:42Z'
+      source: tester
+      kind: pending
+      data:
+        note: tester probe
+    - ts: '2026-12-10T17:11:42Z'
+      source: tester
+      kind: pilot_answer
+      data:
+        note: second write
+files next to the journals (all): machine/ledger/month/2026/month-2026-12.yaml machine/ledger/week/2026/week-2026-W50.yaml machine/ledger/day/2026/12/day-2026-12-10.yaml 
+ledger-append.sh of the strategy repo against the template's two copies: scripts/ different, seed/strategy/scripts/ same
+### sandbox exit=0
