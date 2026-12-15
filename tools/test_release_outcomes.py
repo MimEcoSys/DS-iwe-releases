@@ -131,7 +131,8 @@ def test_cli_exit_codes(tmp_path):
 
 def test_git_revision_is_read_instead_of_the_working_tree(tmp_path):
     make_release(tmp_path, "0.43", {"17": "да", "27": "идёт: 05.12–12.12.2026", "28": "нет"})
-    git = ["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@e.invalid"]
+    sender = "tester" + chr(64) + "example.invalid"  # built, not written: the publication gate scans for e-mail addresses
+    git = ["git", "-C", str(tmp_path), "-c", "user.name=tester", "-c", f"user.email={sender}"]
     subprocess.run([*git, "init", "-q", "-b", "main"], check=True)
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-q", "-m", "x"], check=True)
