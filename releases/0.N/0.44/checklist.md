@@ -86,3 +86,5 @@
 | Карточка рабочего продукта по единому шаблону | WP-529 Ф281, WP-503 Ф111 | перенос в шаблон |
 | Проверка адреса письма-просьбы в ящике входящих и шаги 5b.1–5b.2 закрытия | WP-529 Ф289, WP-503 Ф117 и Ф110 | в основной ветке: [#1803](https://github.com/TserenTserenov/FMT-exocortex-template/pull/1803), [#1805](https://github.com/TserenTserenov/FMT-exocortex-template/pull/1805), доставка помощника обновлением [#1809](https://github.com/TserenTserenov/FMT-exocortex-template/pull/1809), фраза о просьбах в 5b.2 [#1810](https://github.com/TserenTserenov/FMT-exocortex-template/pull/1810); проверить в протоколе кандидата |
 | Проверка готовности рабочего продукта для Менеджера РП (`check-wp-readiness.py`, раздел «Описание готово») | WP-503/WP-626, входящая И-33 РП-529 | сперва в шаблон нужен общий модуль статусов фаз `scripts/lib/phase_status.py`; либо отдельным выпуском вместе с Менеджером РП — решает Выпускающий |
+
+<!-- При выходе добавить строку без этого комментария: observation_until: ГГГГ-ММ-ДД (последний день окна наблюдения). По ней tools/release_outcomes.py напоминает об итоге. -->
