@@ -26,8 +26,8 @@ import datetime as dt
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 # "да" or "не нужно" closes a row; "нет", "частично", "идёт", an empty cell and a missing row do not.
 CLOSED_STATE = re.compile(r"^(да|не нужно)(?![\w])", re.IGNORECASE)
@@ -42,8 +42,7 @@ WINDOW_MARKERS = ("Итог окна наблюдения", "## После вы�
 GRACE_DAYS = 3
 
 
-@dataclass(frozen=True)
-class Item:
+class Item(NamedTuple):
     version: str
     kind: str  # waiting | overdue | unknown | gap | error
     message: str
