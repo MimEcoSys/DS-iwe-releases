@@ -6,7 +6,9 @@ The checklist was right ("window runs 05.12-12.12"), but no program read it by d
 had been copied into a hand-kept list that lost it. This program walks EVERY version folder and says,
 for each released version, whether rows 27 (window outcome) and 28 (release summary) of its checklist
 are closed. It is a report: a cut of the next release is never blocked by it (a hotfix must not wait
-for a summary); it runs from the Day Open and the Monday review of the Release Lead.
+for a summary). The reminder itself is the deadline calendar (the outcome date is a deadline in
+the WP-529 card, pilot 15.12.2026); this program is the check run before that deadline is removed
+and in the Monday review of the Release Lead.
 
 A version counts as released only when row 17 of its checklist starts with "да" (a template of a
 future release has the row, but not that word). The end of the window is, in this order: the line
