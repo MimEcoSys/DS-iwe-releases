@@ -25,6 +25,9 @@ HISTORY_PAGE = RELEASES_DIR / "HISTORY.md"
 NEXT_PAGE = RELEASES_DIR / "NEXT.md"
 HANDOFF = RELEASES_DIR / "developer-handoff.yaml"
 
+# Marks «проверено на агентах», written by WP-592 only (format: letters WP-529 ↔ WP-592, 14 and 16.12.2026).
+AGENTS_PARITY = Path("agents") / "parity.yaml"
+
 BOARD_RULES = Path("method") / "board-rules.md"
 
 
