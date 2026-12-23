@@ -121,6 +121,28 @@ def test_composition_from_decisions_limits_the_rows(tmp_path):
 RELEASE_BRANCH_CHANGELOG = CHANGELOG.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.44.0] - 2026-12-22\n", 1)
 
 
+def test_a_section_heading_with_an_em_dash_is_read(tmp_path):
+    # The template CHANGELOG writes «## [0.44.0] — 2026-12-22» (em dash), not a hyphen.
+    key = parity.changelog_sections(CHANGELOG)["Unreleased"][1]["key"]
+    repo = write_repo(tmp_path, None, taken=key)
+    (tmp_path / "CHANGELOG.md").write_text(RELEASE_BRANCH_CHANGELOG.replace(" - 2026-12-22", " — 2026-12-22"),
+                                           encoding="utf-8")
+    result = run(tmp_path, repo)
+    assert result.returncode == 0, result.stderr
+    assert "записи раздела «0.44.0» журнала" in page(repo)
+
+
+def test_section_records_outside_the_composition_are_named(tmp_path):
+    # Records of the candidate left out of the composition get no row; the page names them instead of
+    # reading as «all rows marked».
+    records = parity.changelog_sections(CHANGELOG)["Unreleased"]
+    repo = write_repo(tmp_path, None, taken=records[1]["key"])
+    result = run(tmp_path, repo)
+    assert result.returncode == 0, result.stderr
+    others = [r["key"] for r in records if r["key"] != records[1]["key"]]
+    assert f"вне состава, отметки им не нужны, пока их не возьмут: {', '.join(others)}" in page(repo)
+
+
 def test_on_the_release_branch_the_version_section_holds_the_rows(tmp_path):
     # The release branch renames «Unreleased» to the version: reading only «Unreleased» gave an empty,
     # all-green column on the real candidate (v0.44.0-rc.2, 23.12.2026).
