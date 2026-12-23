@@ -112,6 +112,23 @@ def taken_keys(decisions: Path) -> set[str]:
     return set()
 
 
+def outside_label(record: dict) -> str:
+    """A record key with its pull request number, when the record names one."""
+    found = ANY_PR.search(record["text"])
+    return f"{record['key']} (#{found.group(1)})" if found else record["key"]
+
+
+def release_section(sections: dict[str, list[dict]], release: str) -> str:
+    """The CHANGELOG section that holds the release's records.
+
+    Every release has its own folder, so the release names exactly one version: «0.44» is 0.44.0,
+    «0.44.1» is 0.44.1. The release branch renames «Unreleased» to that version; before the cut the
+    records are still under «Unreleased».
+    """
+    version = release if release.count(".") == 2 else f"{release}.0"
+    return version if version in sections else "Unreleased"
+
+
 def agent_cell(entry: dict | None, agent: str) -> str:
     if not entry or agent not in entry:
         return "**—**"
@@ -176,7 +193,9 @@ def main() -> int:
 
     sections = changelog_sections(args.changelog.read_text(encoding="utf-8"))
     warnings: list[str] = []
-    unreleased = sections.get("Unreleased", [])
+    section = release_section(sections, args.release)
+    pool = sections.get(section, [])
+    section_label = "«Ещё не выпущено»" if section == "Unreleased" else f"раздела «{section}»"
     known_prs = {int(n) for recs in sections.values() for r in recs for n in ANY_PR.findall(r["text"])}
     try:
         marks = load_marks(args.repo / layout.AGENTS_PARITY, known_prs)
@@ -186,12 +205,27 @@ def main() -> int:
     folder = args.repo / layout.release_dir(args.release)
     taken = taken_keys(folder / "decisions.md")
     if taken:
-        records = [r for r in unreleased if r["key"] in taken]
-        composition_source = f"состав из формы решений ({len(records)} взято)"
+        records = [r for r in pool if r["key"] in taken]
+        missing = sorted(taken - {r["key"] for r in records})
+        if missing:
+            # A page without these rows would pass --check and read as «all marked».
+            print(f"agents_parity: {len(missing)} of {len(taken)} composition keys are not in the CHANGELOG "
+                  f"section «{section}»: {', '.join(missing)}", file=sys.stderr)
+            return 1
+        outside = [outside_label(r) for r in pool if r["key"] not in taken]
+        if outside:
+            # Not an error: the release keeper decides the composition, but the page must not read as «all marked».
+            warnings.append(f"в журнале {len(outside)} записей {section_label} вне состава, строк на странице "
+                            f"у них нет: {', '.join(outside)}")
+        composition_source = f"состав из формы решений ({len(records)} взято, записи {section_label} журнала)"
     else:
-        records = unreleased
-        composition_source = (f"состав ещё не утверждён — все записи «Ещё не выпущено» ({len(records)}), "
+        records = pool
+        composition_source = (f"состав ещё не утверждён — все записи {section_label} ({len(records)}), "
                               "по решению пилота 09.12.2026")
+    if not records:
+        print(f"agents_parity: the CHANGELOG section «{section}» has no records for release {args.release}",
+              file=sys.stderr)
+        return 1
     for record in records:
         record["pr"] = pr_of(record, warnings)
     page, todo = build_page(args.release, args.candidate, records, marks, composition_source, warnings)

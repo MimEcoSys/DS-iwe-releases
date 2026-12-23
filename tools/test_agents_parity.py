@@ -114,8 +114,73 @@ def test_composition_from_decisions_limits_the_rows(tmp_path):
     repo = write_repo(tmp_path, None, taken=key)
     assert run(tmp_path, repo).returncode == 0
     text = page(repo)
-    assert "состав из формы решений (1 взято)" in text
+    assert "состав из формы решений (1 взято, записи «Ещё не выпущено» журнала)" in text
     assert "| #1883 |" in text and "| #1881 |" not in text
+
+
+RELEASE_BRANCH_CHANGELOG = CHANGELOG.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.44.0] - 2026-12-22\n", 1)
+
+
+def test_a_section_heading_with_an_em_dash_is_read(tmp_path):
+    # The template CHANGELOG writes «## [0.44.0] — 2026-12-22» (em dash), not a hyphen.
+    key = parity.changelog_sections(CHANGELOG)["Unreleased"][1]["key"]
+    repo = write_repo(tmp_path, None, taken=key)
+    (tmp_path / "CHANGELOG.md").write_text(RELEASE_BRANCH_CHANGELOG.replace(" - 2026-12-22", " — 2026-12-22"),
+                                           encoding="utf-8")
+    result = run(tmp_path, repo)
+    assert result.returncode == 0, result.stderr
+    assert "записи раздела «0.44.0» журнала" in page(repo)
+
+
+def test_section_records_outside_the_composition_are_named(tmp_path):
+    # Records of the candidate left out of the composition get no row; the page names them instead of
+    # reading as «all rows marked».
+    records = parity.changelog_sections(CHANGELOG)["Unreleased"]
+    repo = write_repo(tmp_path, None, taken=records[1]["key"])
+    result = run(tmp_path, repo)
+    assert result.returncode == 0, result.stderr
+    others = [parity.outside_label(r) for r in records if r["key"] != records[1]["key"]]
+    assert f"вне состава, строк на странице у них нет: {', '.join(others)}" in page(repo)
+
+
+def test_on_the_release_branch_the_version_section_holds_the_rows(tmp_path):
+    # The release branch renames «Unreleased» to the version: reading only «Unreleased» gave an empty,
+    # all-green column on the real candidate (v0.44.0-rc.2, 23.12.2026).
+    key = parity.changelog_sections(CHANGELOG)["Unreleased"][1]["key"]
+    repo = write_repo(tmp_path, None, taken=key)
+    (tmp_path / "CHANGELOG.md").write_text(RELEASE_BRANCH_CHANGELOG, encoding="utf-8")
+    result = run(tmp_path, repo)
+    assert result.returncode == 0, result.stderr
+    text = page(repo)
+    assert "состав из формы решений (1 взято, записи раздела «0.44.0» журнала)" in text
+    assert "## Нужна отметка РП-592 (1)" in text and "- #1883 (" in text
+
+
+@pytest.mark.parametrize("taken", ["U-abcdef", "{key} U-abcdef"])
+def test_composition_key_missing_from_the_section_stops_the_build(tmp_path, taken):
+    key = parity.changelog_sections(CHANGELOG)["Unreleased"][1]["key"]
+    repo = write_repo(tmp_path, None, taken=taken.format(key=key))
+    result = run(tmp_path, repo)
+    assert result.returncode == 1
+    assert "not in the CHANGELOG section «Unreleased»: U-abcdef" in result.stderr
+    assert not (repo / "releases" / "0.N" / "0.44" / "agents-unmarked.md").exists()
+
+
+def test_an_empty_section_without_composition_stops_the_build(tmp_path):
+    repo = write_repo(tmp_path, None)
+    (tmp_path / "CHANGELOG.md").write_text(RELEASE_BRANCH_CHANGELOG.replace(
+        "## [0.44.0] - 2026-12-22\n", "## [0.44.0] - 2026-12-22\n\n## [0.43.3] - 2026-12-21\n", 1), encoding="utf-8")
+    result = run(tmp_path, repo)
+    assert result.returncode == 1
+    assert "«0.44.0» has no records" in result.stderr
+
+
+@pytest.mark.parametrize("release, section", [("0.44", "0.44.0"), ("0.44.1", "0.44.1"), ("0.45", "Unreleased"),
+                                              ("0.44.2", "Unreleased")])
+def test_the_release_names_exactly_one_section(release, section):
+    # A released 0.44.0 left on main must not be read for 0.45 or for a patch not cut yet.
+    sections = {"Unreleased": [], "0.44.1": [], "0.44.0": []}
+    assert parity.release_section(sections, release) == section
 
 
 @pytest.mark.parametrize("entry, message", [
