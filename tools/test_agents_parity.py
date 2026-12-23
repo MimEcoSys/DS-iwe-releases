@@ -139,8 +139,8 @@ def test_section_records_outside_the_composition_are_named(tmp_path):
     repo = write_repo(tmp_path, None, taken=records[1]["key"])
     result = run(tmp_path, repo)
     assert result.returncode == 0, result.stderr
-    others = [r["key"] for r in records if r["key"] != records[1]["key"]]
-    assert f"вне состава, отметки им не нужны, пока их не возьмут: {', '.join(others)}" in page(repo)
+    others = [parity.outside_label(r) for r in records if r["key"] != records[1]["key"]]
+    assert f"вне состава, строк на странице у них нет: {', '.join(others)}" in page(repo)
 
 
 def test_on_the_release_branch_the_version_section_holds_the_rows(tmp_path):

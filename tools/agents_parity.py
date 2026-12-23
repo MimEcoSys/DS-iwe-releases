@@ -112,6 +112,12 @@ def taken_keys(decisions: Path) -> set[str]:
     return set()
 
 
+def outside_label(record: dict) -> str:
+    """A record key with its pull request number, when the record names one."""
+    found = ANY_PR.search(record["text"])
+    return f"{record['key']} (#{found.group(1)})" if found else record["key"]
+
+
 def release_section(sections: dict[str, list[dict]], release: str) -> str:
     """The CHANGELOG section that holds the release's records.
 
@@ -206,11 +212,11 @@ def main() -> int:
             print(f"agents_parity: {len(missing)} of {len(taken)} composition keys are not in the CHANGELOG "
                   f"section «{section}»: {', '.join(missing)}", file=sys.stderr)
             return 1
-        outside = [r["key"] for r in pool if r["key"] not in taken]
+        outside = [outside_label(r) for r in pool if r["key"] not in taken]
         if outside:
             # Not an error: the release keeper decides the composition, but the page must not read as «all marked».
-            warnings.append(f"в журнале {len(outside)} записей {section_label} вне состава, отметки им не "
-                            f"нужны, пока их не возьмут: {', '.join(outside)}")
+            warnings.append(f"в журнале {len(outside)} записей {section_label} вне состава, строк на странице "
+                            f"у них нет: {', '.join(outside)}")
         composition_source = f"состав из формы решений ({len(records)} взято, записи {section_label} журнала)"
     else:
         records = pool
