@@ -75,7 +75,7 @@ def post_release_lines(decisions_md: str) -> list[str]:
 
 # Actions after the release (step 8 of the general checklist). Action 17 (merge and tag) is
 # the release itself, so it is not part of "closing"; numbers keep the Cyrillic letters of the checklist.
-AFTER_RELEASE_ACTIONS = ("17а", "17б") + tuple(str(n) for n in range(18, 29))
+AFTER_RELEASE_ACTIONS = layout.AFTER_RELEASE_ACTIONS
 CLOSED_STATE = re.compile(r"^(да|не нужно)(?![\w])", re.IGNORECASE)
 CHECKLIST_ROW = re.compile(r"^\|\s*(\d+[а-я]?)\s*\|")
 

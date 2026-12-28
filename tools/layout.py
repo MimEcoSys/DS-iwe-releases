@@ -30,6 +30,9 @@ AGENTS_PARITY = Path("agents") / "parity.yaml"
 
 BOARD_RULES = Path("method") / "board-rules.md"
 
+# Actions «После выхода» of the general checklist (method/release-checklist.md): row numbers of a release checklist.
+AFTER_RELEASE_ACTIONS = ("17а", "17б") + tuple(str(n) for n in range(18, 29))
+
 
 def release_dir(version: str) -> Path:
     """releases/<first number>.N/<version>: versions are grouped by their first number (pilot, 18.11)."""

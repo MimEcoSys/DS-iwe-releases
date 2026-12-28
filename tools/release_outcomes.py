@@ -5,7 +5,9 @@ Found on 15.12.2026 (WP-529): the window of 0.43.0 ended on 12.12 and nobody rec
 The checklist was right ("window runs 05.12-12.12"), but no program read it by date, and the duty
 had been copied into a hand-kept list that lost it. This program walks EVERY version folder and says,
 for each released version, whether rows 27 (window outcome) and 28 (release summary) of its checklist
-are closed. It is a report: a cut of the next release is never blocked by it (a hotfix must not wait
+are closed. Once the window is over it also names every other open "after release" row (17а-26): on
+28.12.2026 eight such rows of 0.43, 0.43.1 and 0.43.2 were found open while this program, reading only
+rows 27 and 28, said that everything was in order. It is a report: a cut of the next release is never blocked by it (a hotfix must not wait
 for a summary). The reminder itself is the deadline calendar (the outcome date is a deadline in
 the WP-529 card, pilot 15.12.2026); this program is the check run before that deadline is removed
 and in the Monday review of the Release Lead.
@@ -31,6 +33,9 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout  # noqa: E402
+
 # "да" or "не нужно" closes a row; "нет", "частично", "идёт", an empty cell and a missing row do not.
 CLOSED_STATE = re.compile(r"^(да|не нужно)(?![\w])", re.IGNORECASE)
 CHECKLIST_ROW = re.compile(r"^\|\s*(\d+[а-я]?)\s*\|")
@@ -46,7 +51,7 @@ GRACE_DAYS = 3
 
 class Item(NamedTuple):
     version: str
-    kind: str  # waiting | overdue | unknown | gap | error
+    kind: str  # waiting | overdue | unknown | gap | tail | error
     message: str
 
 
@@ -127,6 +132,17 @@ def window_end(checklist_md: str, row27: str) -> dt.date | None:
     return None
 
 
+def open_tail(version: str, states: dict[str, str]) -> list[Item]:
+    """Open "after release" rows other than 27 and 28. Only rows present in the checklist: an old
+    checklist without a row owes nothing here (release-checklist.py --closure reports missing rows)."""
+    rows = [n for n in layout.AFTER_RELEASE_ACTIONS
+            if n not in ("27", "28") and n in states and not CLOSED_STATE.match(states[n])]
+    if not rows:
+        return []
+    return [Item(version, "tail", f"выпуск {version}: окно наблюдения кончилось, но открыты строки {', '.join(rows)}; "
+                                  "доделать или записать «не нужно» с причиной")]
+
+
 def check_release(tree, version: str, today: dt.date) -> list[Item]:
     base = release_dir(version)
     checklist = tree.read(f"{base}/checklist.md")
@@ -148,7 +164,7 @@ def check_release(tree, version: str, today: dt.date) -> list[Item]:
         items.append(Item(version, "gap", f"выпуск {version}: строка 28 отмечена, но файла итога выпуска (retro.md) нет"))
 
     if not open_rows:
-        return items
+        return items + open_tail(version, states)
     rows = " и ".join(open_rows)
     end = window_end(checklist, row27)
     if end is None:
@@ -157,6 +173,8 @@ def check_release(tree, version: str, today: dt.date) -> list[Item]:
     days = (today - end).days
     if days < 0:
         return items  # the window still runs
+    if days > 0:
+        items.extend(open_tail(version, states))
     when = "кончается сегодня" if days == 0 else f"кончилось {end:%d.%m.%Y}, прошло дней: {days}"
     if days > GRACE_DAYS:
         items.append(Item(version, "overdue", f"выпуск {version}: ПРОСРОЧЕНО, окно {when}, не закрыты строки {rows} (итог окна, итог выпуска)"))
