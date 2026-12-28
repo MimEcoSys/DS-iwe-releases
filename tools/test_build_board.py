@@ -529,7 +529,7 @@ def test_stage_pages_cover_every_result_and_detect_equal_count_substitution(tmp_
         "deferred.md": {"Ц1-10"}, "outside-template.md": {"Ц1-08"},
         "released-0.37-0.41.11.md": {"Ц1-04"}, "released-0.42.md": set(), "released-0.42.1.md": set(),
         "released-0.42.2.md": set(), "released-0.43.md": set(), "released-0.43.1.md": set(),
-        "released-0.43.2.md": set(),
+        "released-0.43.2.md": set(), "released-0.44.md": set(),
     }
     assert board.stage_page_codes(states) == expected
     (tmp_path / "board").mkdir()
@@ -580,9 +580,9 @@ def test_completeness_explains_separate_units_and_code_partition():
     ]
     released = {"0.36": {"0.36": [{}]}, "0.41.11": {"0.41.11": [{}, {}]}, "0.42": {"0.42.0": [{}, {}, {}]},
                 "0.42.1": {"0.42.1": [{}]}, "0.42.2": {"0.42.2": [{}, {}]}, "0.43": {}, "0.43.1": {},
-                "0.43.2": {}}
+                "0.43.2": {}, "0.44": {}}
     record_text = "\n".join(board.record_inventory_lines(staging, unreleased, released, [{"status": "взято в 0.42"}], 2))
-    assert "11 = 1 + 2 + 3 + 1 + 2 + 0 + 0 + 0 + 2" in record_text
+    assert "11 = 1 + 2 + 3 + 1 + 2 + 0 + 0 + 0 + 0 + 2" in record_text
     assert "[0.42.1](../releases/0.N/0.42.1/shipped.md)" in record_text
     assert "[0.42.2](../releases/0.N/0.42.2/shipped.md)" in record_text
     assert "3 = 1 + 1 + 1" in record_text
@@ -689,11 +689,12 @@ def test_outside_result_shows_implementation_evidence_separately_from_user_chann
     assert "| среда на компьютере | DS-iwe-wp-panel — отдельное расширение VS Code |" in line
 
 
-def links_file(tmp_path, links=None, released_042=None, placement=None, released_043=None):
+def links_file(tmp_path, links=None, released_042=None, placement=None, released_043=None,
+               released_044=None):
     path = tmp_path / "developer-links.yaml"
     path.write_text(yaml.safe_dump({
         "links": links or {}, "released_0_42": released_042 or {}, "released_0_43": released_043 or {},
-        "staging": {}, "placement": placement or {},
+        "released_0_44": released_044 or {}, "staging": {}, "placement": placement or {},
     }, allow_unicode=True))
     return path
 
@@ -728,9 +729,10 @@ def test_newer_release_than_the_last_range_stops_the_build():
     assert board.released_range("0.43.0") == "0.43"
     assert board.released_range("0.43.1") == "0.43.1"
     assert board.released_range("0.43.2") == "0.43.2"
+    assert board.released_range("0.44.0") == "0.44"
     assert board.released_range("0.41.11") == "0.41.11"
     # A linked release takes only its own version: a fix after a newer release, or one without a row, stops.
-    for missing in ("0.41.12", "0.42.3", "0.43.3", "0.44.0"):
+    for missing in ("0.41.12", "0.42.3", "0.43.3", "0.44.1"):
         with pytest.raises(SystemExit, match=f"{missing} has no board range; add a row to RELEASES"):
             board.released_range(missing)
 
@@ -819,6 +821,27 @@ def test_record_in_0432_wins(tmp_path):
     assert board.public_release("Ц1-02", results[1], {}) == "0.43.2"
 
 
+def test_044_section(tmp_path):
+    # Action 21 of the 0.44 checklist: 0.44.0 records are linked in released_0_44, not in released_0_43,
+    # and a result with a 0.43.2 record and a 0.44.0 record is «выпущено в 0.44».
+    results = [
+        {"code": "Ц1-01", "status": "сделано, не сверено"},
+        {"code": "Ц1-02", "status": "сделано, не сверено"},
+    ]
+    path = links_file(
+        tmp_path,
+        released_043={"U-j1": {"result": ["Ц1-01", "Ц1-02"]}},
+        released_044={"U-k1": {"result": ["Ц1-02"]}},
+    )
+    board.apply_links(results, [], {"0.43.2": {"U-j1"}, "0.44": {"U-k1"}}, [], path)
+    assert [r["status"] for r in results] == ["выпущено в 0.43.2", "выпущено в 0.44"]
+    assert board.public_release("Ц1-02", results[1], {}) == "0.44.0"
+    # A 0.44.0 record left in released_0_43 stops the build.
+    path = links_file(tmp_path, released_043={"U-j1": {"service": "x"}, "U-k1": {"service": "x"}})
+    with pytest.raises(SystemExit, match=r"released_0_43: missing \[\], extra \['U-k1'\]"):
+        board.apply_links([], [], {"0.43.2": {"U-j1"}, "0.44": {"U-k1"}}, [], path)
+
+
 def test_043_notes():
     released = {name: {} for name in board.RELEASED_RANGES}
     released["0.43"]["0.43.0"] = [{"key": "U-h1"}, {"key": "U-h2"}]
@@ -830,14 +853,14 @@ def test_043_notes():
     assert "Журнал выпуска 0.43 — 2 записей ([состав](../releases/0.N/0.43/shipped.md))" in caption
     assert ("записанным результатам — 1, новым предложенным результатам — 0, "
             "служебные правки без видимого результата — 1") in caption
-    assert "влита после 0.43" in notes["2.1 Разрабатывается"][0]
+    assert "влита после 0.44" in notes["2.1 Разрабатывается"][0]
     assert ("Вышло в 0.43", "released-0.43.md", ("выпущено в 0.43",)) in board.RELEASED_PAGES
     assert "выпущено в 0.43" in {name: statuses for name, _, statuses in board.STAGES}["**3. Сделано**"]
     text = "\n".join(board.record_inventory_lines([], [], released, [], 0))
-    assert "**2 = 0 + 0 + 0 + 0 + 0 + 2 + 0 + 0 + 0**" in text
+    assert "**2 = 0 + 0 + 0 + 0 + 0 + 2 + 0 + 0 + 0 + 0**" in text
     assert ("[0.42.2](../releases/0.N/0.42.2/shipped.md), [0.43](../releases/0.N/0.43/shipped.md), "
-            "[0.43.1](../releases/0.N/0.43.1/shipped.md), [0.43.2](../releases/0.N/0.43.2/shipped.md) "
-            "и [ещё не выпущенные](ready.md)") in text
+            "[0.43.1](../releases/0.N/0.43.1/shipped.md), [0.43.2](../releases/0.N/0.43.2/shipped.md), "
+            "[0.44](../releases/0.N/0.44/shipped.md) и [ещё не выпущенные](ready.md)") in text
 
 
 def test_0421_page_caption():

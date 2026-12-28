@@ -4,12 +4,19 @@
   "versions": [
     {
       "version": "0.44",
-      "state": "planned",
-      "as_of": "2026-12-05",
-      "summary": "новинки опроса и обещанное «в 0.44»; собирается после 0.43.2 (решение Выпускающего 10.12.2026)",
+      "state": "released",
+      "as_of": "2026-12-28",
+      "summary": "68 записей после 0.43.2, среди них шифрованное хранилище секретов и общие навыки и память для Codex и Kimi; выпущена проверенная сборка rc.3",
+      "published_tag": "v0.44.0",
       "links": {
-        "release": "releases/0.N/0.44/README.md"
-      }
+        "release": "releases/0.N/0.44/README.md",
+        "decisions": "releases/0.N/0.44/decisions.md",
+        "shipped": "releases/0.N/0.44/shipped.md"
+      },
+      "composition_page": "board/released-0.44.md",
+      "result_codes": [
+        "Ц52-11"
+      ]
     },
     {
       "version": "0.43.2",
@@ -106,7 +113,9 @@
         "Ц38-16",
         "Ц38-17",
         "Ц70-04",
+        "Ц77-15",
         "Ц78-05",
+        "Ц78-06",
         "Ц78-07",
         "Ц78-08",
         "Ц84-13"
@@ -125,6 +134,7 @@
       "composition_page": "board/released-0.37-0.41.11.md",
       "result_codes": [
         "Ц23-06",
+        "Ц37-07",
         "Ц38-10",
         "Ц38-11",
         "Ц38-13",

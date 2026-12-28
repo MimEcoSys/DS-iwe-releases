@@ -156,20 +156,32 @@
 # не двигают). Каталог: 0.43.2 — «вышла». Сборка на Linux (python 3.12.12, pyyaml тот же). Повторная сборка из тех же входов
 # в другой копии совпала. Замер Разработчика не приложен (как 16.11).
 
-built_at_local_date: '2026-12-11'   # день сборки
-source_collected_at: '2026-12-11'  # дата закреплённых входов и шапок табло
+# Пересборка 28.12 (РП-529, действие 21 чек-листа 0.44, после выхода 0.44.0 28.12): входы шаблона собраны на метке v0.44.0 (36f61169,
+# сборка rc.3 с ветки выпуска release/v0.44.0; основная ветка шаблона ушла дальше и для этой сборки не берётся): раздел [0.44.0] —
+# 68 записей, «Ещё не выпущено» на метке пуст. Закрытые входы и карта сценариев взяты заново с вершин основных веток 28.12 (прежние
+# закрепления 26.11): записи 0.44 служат результату Ц40-11, которого в документе 4 на 26.11 ещё не было. Отсюда разница: табло 652
+# результата (было 631): план 273, в работе 217, сделано 124, отложено 38. Программа: в таблицу выпусков добавлена строка 0.44, раздел
+# released_0_44 файла связей; появились board/released-0.44.md и releases/0.N/0.44/shipped.md. Из 68 записей результату служат 10,
+# предложенному результату 3 (цель 20 вне выборки табло), служебных 55 — по полю «Цель · Результат» записи. Размещения: снято Ц52-11
+# (его несут записи 0.44) и Ц82-05 (убран из документа 4), добавлен Ц37-07; обкатка: S-77, S-78, S-79. Страница кандидатов
+# releases/0.N/0.44/candidates.md собрана программой main (efcda89c) на снимке нарезки 64db6ef7 (65 записей, все «взять») отдельной
+# сборкой в другой копии, взята только она; для этого в файле передачи дописаны недостающие обратные ссылки depends_on. Повторная
+# сборка табло из тех же входов в другой копии совпала. Замер Разработчика не приложен (как 16.11).
+
+built_at_local_date: '2026-12-28'   # день сборки
+source_collected_at: '2026-12-28'  # дата закреплённых входов и шапок табло
 host_timezone: EET                  # локальная дата зависит от таймзоны хоста
-recorded_at: '2026-12-11T07:20:00Z' # когда записан этот файл (после сборки)
+recorded_at: '2026-12-28T10:05:00Z' # когда записан этот файл (после сборки)
 decision_revision: d0bc3c4df5ae5066295e6fb91a94b3af3fa4d7b1
 decision_sha256: 4b390e43abe6c26ce360ab1762b9084b0887c0446fe61148f926e50dd7f663dc
 
 builder:
   program: tools/build_board.py   # вместе с tools/iwe_stats.py и соседними
-  program_commit: 60775e38ff44dfa77746a6b939399bf00f071f8e   # main до этого запроса; build_board.py правится в этом запросе (хэш ниже)
-  program_sha256: b3c5f9f3a95431927e90e63aed187c703d6752dc5919b8f5c5b9ef52df4d744b
-  python: 3.12.12
+  program_commit: efcda89cad162fdfd55a04301f27817b8d4bba1c   # main до этого запроса; build_board.py правится в этом запросе (хэш ниже)
+  program_sha256: d30ad3ec9896aed0a826cbb1722d386b596e51cbc5ac95f948ba3340d1e3f18f
+  python: 3.15.0
   dependencies: {pyyaml: 6.0.3}       # других сторонних модулей программа не импортирует
-  command: python3 tools/build_board.py --src <папка входов> --source-date 2026-12-11 --repo <копия DS-iwe-releases>
+  command: python3 tools/build_board.py --src <папка входов> --source-date 2026-12-28 --repo <копия DS-iwe-releases>
 
 # Все входы, кроме замера, читаются из закреплённой ревизии origin/main: git show <revision>:<path>.
 inputs:
@@ -177,62 +189,62 @@ inputs:
     repo: https://github.com/MimEcoSys/PACK-digital-platform.git
     public: true
     path: pack/digital-platform/07-map/DP.MAP.005-mcp-scenarios.md
-    revision: c947b3dc3cd10068a355eda5945d87cc03c6546d
-    sha256: 248eec068b354121612b02501e4ddbccd62a1316818f748ba52582efc8e0560a
+    revision: 640a2d1c6602d5331761d2b379f09facbba9fe62
+    sha256: 5135b62f008574ecd8a67fa71514bd8fab2d33555793fc3c96f6e10507238172
   - name: sbg.md
     repo: https://github.com/aisystant/DS-ecosystem-development.git
     public: false   # закрытый: на публичных страницах без ссылки
     path: C.IT-Platform/C2.IT-Platform/C2.3.Operations/Goals-State/state-by-goals.md
-    revision: 6787377d0f5be2ac093e64bdab879731955cd772
-    sha256: c7abb00fe8f3780c4e5b1c8d523248e215d49a8c6d2da4c271562a646d323a43
+    revision: 50e891fc2d03fd64135bebc5347e855c8020491d
+    sha256: 4a5d173a125bac8d75b82fea09ad8c69783b712e52946d61743fc931b5f114d8
   - name: result-codes.md
     repo: https://github.com/aisystant/DS-ecosystem-development.git
     public: false   # закрытый: на публичных страницах без ссылки
     path: C.IT-Platform/C2.IT-Platform/C2.3.Operations/Goals-State/working-records/result-codes.md
-    revision: 6787377d0f5be2ac093e64bdab879731955cd772
-    sha256: a7d3ea78b33e1814a80988de0ac557864671f8d04e714387cf630fa86dcb26a3
+    revision: 50e891fc2d03fd64135bebc5347e855c8020491d
+    sha256: f1e20c9b978db67b3277de1bd184ef2c44c5197cf6d0b622baa57a17cace8d61
   - name: changelog.md
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     path: CHANGELOG.md
-    revision: 696941f2d576f79b19c04378c9cb2344556c904e
-    sha256: 36a4401bb11aea0903c1be00f0abb4f9928e08f395f130c1d844136e749e11cc
+    revision: 36f61169ec4d974d9fc9bb6a43dda7af7b05e5b1
+    sha256: 95cec2ca10d46f10ef46ff385e01aa73575e4b006305361305372258d3d7551a
   - name: fmt-sha
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
-    derived_by: git rev-parse 696941f2   # та же ревизия, что у changelog.md
-    revision: 696941f2d576f79b19c04378c9cb2344556c904e
-    sha256: 3daca07507fe574b5c8f608748fade0fc394bb3f0e9ec61c2a9d8388d3172e12
+    derived_by: git rev-parse 36f61169   # та же ревизия, что у changelog.md
+    revision: 36f61169ec4d974d9fc9bb6a43dda7af7b05e5b1
+    sha256: 53a41136bf970f2bdfcb251948040f3da4438ee449159e8e1522063fe88e4789
   - name: fmt-files.txt
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git ls-tree -r --name-only <revision>
-    revision: 696941f2d576f79b19c04378c9cb2344556c904e
-    sha256: 6e8d81c0aa35d9808f7a874ed470fcf1b65041c21a782b25da398dc3f25d60f0
+    revision: 36f61169ec4d974d9fc9bb6a43dda7af7b05e5b1
+    sha256: 828f43d84f248bc86f718b27165b88abc456df908a880a750e237ba8dfa8de9d
   - name: fmt-tags.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git for-each-ref refs/tags --merged <revision> --sort=refname --format='%(refname:short) %(creatordate:short)'
-    revision: 696941f2d576f79b19c04378c9cb2344556c904e
-    sha256: 757247e11bc6d77524797605e9e2fd9bf76d2a6161b45802645ed7dfbd678345
+    revision: 36f61169ec4d974d9fc9bb6a43dda7af7b05e5b1
+    sha256: a5007eec4dd8c5a25eda15040214ebed1aedcddfcd47a9c5b1c39979e723c2e3
   - name: fmt-history.txt   # для страницы статистики board/stats.md (РП-529 Ф278)
     repo: https://github.com/TserenTserenov/FMT-exocortex-template.git
     public: true
     derived_by: git log --first-parent --format='%cs %s' <revision>
-    revision: 696941f2d576f79b19c04378c9cb2344556c904e
-    sha256: 868c063f585f853cbb15aac9c8e27596b226412b99254430f84a69326eb96842
+    revision: 36f61169ec4d974d9fc9bb6a43dda7af7b05e5b1
+    sha256: cfb1f1af8aafc19ad7afc529b3a8b46af9224e2dd895bbb0549278de46df0565
   - name: staging.md
     repo: https://github.com/TserenTserenov/iwe-local-config.git   # закрытый, корень IWE Разработчика
     public: false   # закрытый: на публичных страницах без ссылки
     path: STAGING.md
-    revision: 31aeb06dd2646af6099316d8d1b2e30c26b42c5f
-    sha256: 09510628f5bad5eebc9869ec3ae2529be442b5ac33d91a45873d941da050f03a
+    revision: eca085a10451f24cec5106bf0b9ef01af7ffbf47
+    sha256: 75d1da6ed4e50050ee30f14e6ff268efe883891a6b1112479fdd2da325403d59
   - name: weekplan.md
     repo: https://github.com/TserenTserenov/DS-my-strategy.git        # закрытый, план недели Разработчика
     public: false   # закрытый: на публичных страницах без ссылки
-    path: current/WeekPlan W48 2026-11-23.md   # каждую неделю — план текущей недели
-    revision: ae363547349405291156a07feea0b8beb3a7e337
-    sha256: 31c8edb82cdecabb07f32036131bd0e32b8fb2bb909f447397f2eb89308154da
+    path: current/WeekPlan W53 2026-12-28.md   # каждую неделю — план текущей недели
+    revision: 9e609fa51839b468d857edc468838e4bbb17301c
+    sha256: 121c807ff4365a30dcc81adb52b6b8e7c5abcfac599792d34267e5b0bc5784c9
   - name: author-ahead.yaml   # результат замера рабочих копий хоста, не файл из Git
     status: не приложен к сборке 16.11 — канон DS-my-strategy был под заморозкой, canon-refresh не делали; страница 2.2 табло так и пишет
 

@@ -1,8 +1,8 @@
 # Снимок источников: результаты и их заявленные статусы из карточек работ.
 # Собирает tools/build_board.py при каждом запуске; руками не править.
 snapshot:
-  collected_at: '2026-12-11'
-  template_commit: 696941f2d576f79b19c04378c9cb2344556c904e
+  collected_at: '2026-12-28'
+  template_commit: 36f61169ec4d974d9fc9bb6a43dda7af7b05e5b1
   rule: результаты целей с размещением «шаблон IWE», «Staging» или Open, все цели блока «И. Своя IWE» и цели функции «Библиотека методов»
   goals:
   - 1
@@ -344,7 +344,7 @@ results:
   - РП-526
   in_week_plan: true
   released_linked: true
-  released_in: '0.43'
+  released_in: '0.44'
   released_041_records:
   - U-758ad5
 - code: Ц23-04
@@ -437,7 +437,7 @@ results:
   status: в работе
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц34-01
@@ -632,7 +632,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   evidence: 'запись U-925871 (#1480, в 0.42): агенты com.strategist.* переименовываются в .plist.disabled, поэтому план дня не видит их «не загруженными»; РП-611 дал записи код Ц78-03'
 - code: Ц34-18
   goal: 34
@@ -688,7 +688,7 @@ results:
   status: план
   works:
   - РП-627
-  in_week_plan: false
+  in_week_plan: true
 - code: Ц34-23
   goal: 34
   contours: *id005
@@ -699,7 +699,29 @@ results:
   status: план
   works:
   - РП-627
-  in_week_plan: false
+  in_week_plan: true
+- code: Ц34-24
+  goal: 34
+  contours: *id005
+  who: подписчик
+  what: утреннее приветствие Камердинера приходит человеку в боте платформы с его настройками вместо файла пилота (язык, время, место и часовой пояс, занятия…
+  where: мессенджер
+  system: 'прочие программы платформы: ИИ-исполнители'
+  status: план
+  works:
+  - РП-623
+  in_week_plan: true
+- code: Ц34-25
+  goal: 34
+  contours: *id005
+  who: подписчик
+  what: 'утро и ответы Камердинера голосом через Сири: выключение будильника на iPhone запускает утро, вопрос «что у меня на сегодня» возвращает короткую сводку, ответ…'
+  where: любой клиент
+  system: бот МИМ
+  status: план
+  works:
+  - РП-623
+  in_week_plan: true
 - code: Ц35-01
   goal: 35
   contours: &id006
@@ -810,7 +832,7 @@ results:
   what: Сценарии как единица приоритета и список назначенных РП на входе пула
   where: среда на компьютере
   system: IWE по шаблону
-  status: план
+  status: в работе
   works:
   - РП-518
   in_week_plan: true
@@ -821,7 +843,19 @@ results:
   what: ручной путь шага 6a без личных скриптов
   where: любой клиент
   system: IWE по шаблону
-  status: план
+  status: выпущено в 0.37–0.41.11
+  works:
+  - РП-518
+  in_week_plan: true
+  evidence: 'CHANGELOG 0.41.8: «Шаги 6a и 8 стратегической сессии: ручной путь описан как базовый и полный»; РП-518 Ф14, документ 4 перевёл результат в «сделано» (DS-ecosystem-development 916b964a)'
+- code: Ц37-08
+  goal: 37
+  contours: *id007
+  who: пользователь IWE
+  what: Фазы недели у каждого РП плана и сверка «названо / закрыто» на закрытии недели
+  where: среда на компьютере
+  system: IWE по шаблону
+  status: в работе
   works:
   - РП-518
   in_week_plan: true
@@ -1015,7 +1049,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц38-17
@@ -1028,7 +1062,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц38-18
@@ -1203,6 +1237,31 @@ results:
   works:
   - РП-581
   in_week_plan: true
+- code: Ц40-11
+  goal: 40
+  contours: *id009
+  who: пользователь IWE
+  what: самостоятельно повторяет испытания метода и персонального руководства в своей IWE и получает протокол и заключение с границами применимости
+  where: среда на компьютере
+  system: IWE по шаблону
+  status: план
+  works:
+  - РП-632
+  in_week_plan: true
+  released_linked: true
+  released_in: '0.44'
+  mismatch: 'расходится: в карточке «план», но часть уже на обкатке, влита в шаблон или вышла'
+- code: Ц40-12
+  goal: 40
+  contours: *id009
+  who: владелец продукта МИМ
+  what: до внедрения изменения получает карту заинтересованных лиц с версией и основаниями и заключение с программой проверки прогноза по поведению участников
+  where: любой клиент
+  system: Организация МИМ
+  status: план
+  works:
+  - РП-633
+  in_week_plan: true
 - code: Ц49-01
   goal: 49
   contours: &id010
@@ -1262,6 +1321,17 @@ results:
   in_week_plan: true
   released_linked: true
   released_in: '0.43'
+- code: Ц49-13
+  goal: 49
+  contours: *id010
+  who: участник
+  what: анонимные поиск и чтение Библиотеки методов через MIM MCP с понятным отказом по частоте
+  where: любой клиент
+  system: Plus (Aisystant MCP, MIM MCP)
+  status: в работе
+  works:
+  - РП-560
+  in_week_plan: true
 - code: Ц52-01
   goal: 52
   contours: &id011
@@ -1372,11 +1442,12 @@ results:
   what: ступень 1-5, вычисленная по согласованному профилю характеристик, а не по минимуму счётчиков
   where: мессенджер
   system: переходный шлюз mcp.aisystant.com
-  status: работает вне выпуска шаблона
+  status: выпущено в 0.44
   works:
   - РП-602
   in_week_plan: true
-  evidence: 'РП-602: стейдж-эвалюатор stage_v6, переключение чтения продакшна v5→v6 — платформенный сервис'
+  released_linked: true
+  released_in: '0.44'
 - code: Ц52-12
   goal: 52
   contours: *id011
@@ -1454,7 +1525,7 @@ results:
   status: в работе
   works:
   - РП-364
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц53-04
   goal: 53
   contours: *id012
@@ -1465,7 +1536,7 @@ results:
   status: план
   works:
   - РП-364
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц53-05
   goal: 53
   contours: *id012
@@ -1476,7 +1547,7 @@ results:
   status: отложено
   works:
   - РП-364
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц53-06
   goal: 53
   contours: *id012
@@ -1835,7 +1906,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц70-05
@@ -1848,7 +1919,7 @@ results:
   status: в работе
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц71-01
@@ -1896,7 +1967,7 @@ results:
   status: в работе
   works:
   - РП-532
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.43'
   on_staging: true
@@ -1910,7 +1981,7 @@ results:
   status: план
   works:
   - РП-532
-  in_week_plan: true
+  in_week_plan: false
   on_staging: true
   mismatch: 'расходится: в карточке «план», но часть уже на обкатке, влита в шаблон или вышла'
 - code: Ц72-04
@@ -1923,7 +1994,7 @@ results:
   status: план
   works:
   - РП-532
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.43'
   on_staging: true
@@ -1938,7 +2009,7 @@ results:
   status: план
   works:
   - РП-532
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц73-01
   goal: 73
   contours: &id017
@@ -1950,7 +2021,7 @@ results:
   status: план
   works:
   - РП-364
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц73-02
   goal: 73
   contours: *id017
@@ -2170,10 +2241,10 @@ results:
   what: 'обновление шаблона в Git Bash не обрывается на проверке прав файлов: сверяются тип и содержимое файла'
   where: терминал Windows
   system: IWE по шаблону
-  status: в работе
+  status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц77-16
@@ -2268,7 +2339,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц78-06
@@ -2278,10 +2349,10 @@ results:
   what: 'репетиция навыков в Git Bash выполнима: каталог репетиции проверяется по правам NTFS'
   where: терминал Windows
   system: IWE по шаблону
-  status: в работе
+  status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц78-07
@@ -2294,7 +2365,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц78-08
@@ -2307,7 +2378,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц78-09
@@ -2320,7 +2391,7 @@ results:
   status: в работе
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц78-10
@@ -2333,7 +2404,7 @@ results:
   status: в работе
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 - code: Ц79-01
@@ -2471,7 +2542,7 @@ results:
   status: в работе
   works:
   - РП-212
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц82-01
   goal: 82
   contours: &id022
@@ -2496,9 +2567,9 @@ results:
   status: в работе
   works:
   - РП-524
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
-  released_in: 0.42.2
+  released_in: '0.44'
   on_staging: true
 - code: Ц82-03
   goal: 82
@@ -2510,7 +2581,7 @@ results:
   status: план
   works:
   - РП-524
-  in_week_plan: true
+  in_week_plan: false
 - code: Ц82-04
   goal: 82
   contours: *id022
@@ -2521,19 +2592,7 @@ results:
   status: план
   works:
   - РП-524
-  in_week_plan: true
-- code: Ц82-05
-  goal: 82
-  contours: *id022
-  who: пользователь IWE
-  what: 'колонки стадий в панели рабочих продуктов: активные, в работе, закрываются, закрыты'
-  where: среда на компьютере
-  system: IWE по шаблону
-  status: работает вне выпуска шаблона
-  works:
-  - РП-530
-  in_week_plan: true
-  evidence: 'РП-530 Ф3: стадии в панели DS-iwe-wp-panel (VS Code-расширение, .vsix 0.1.15) — отдельный репозиторий, в шаблоне файлов панели нет'
+  in_week_plan: false
 - code: Ц82-06
   goal: 82
   contours: *id022
@@ -2562,10 +2621,10 @@ results:
   goal: 82
   contours: *id022
   who: пользователь IWE
-  what: реплики по ходу работы или копление наблюдений о пользователе в очередь знаний
+  what: 'реплики по ходу работы или копление наблюдений о пользователе в очередь знаний (снято 01.12: РП-533 закрыт без реализации, решение пилота 30.11)'
   where: среда на компьютере
   system: IWE по шаблону
-  status: план
+  status: отложено
   works:
   - РП-533
   in_week_plan: false
@@ -2616,6 +2675,17 @@ results:
   status: в работе
   works:
   - РП-616
+  in_week_plan: true
+- code: Ц83-07
+  goal: 83
+  contours: *id023
+  who: пользователь IWE
+  what: личная карта маршрутизации собирается как проекция реестра доменов на все хранилища человека и ссылается на него
+  where: среда на компьютере
+  system: IWE по шаблону
+  status: план
+  works:
+  - РП-526
   in_week_plan: true
 - code: Ц93-01
   goal: 93
@@ -2954,7 +3024,7 @@ results:
   status: план
   works:
   - РП-626
-  in_week_plan: false
+  in_week_plan: true
 - code: Ц96-15
   goal: 96
   contours: *id027
@@ -3127,7 +3197,7 @@ results:
   status: выпущено в 0.42
   works:
   - РП-618
-  in_week_plan: true
+  in_week_plan: false
   released_linked: true
   released_in: '0.42'
 staging:
@@ -3844,6 +3914,44 @@ staging:
       goal: 44
       what: ответ агента сначала даёт результат понятными словами и заканчивается одним ясным следующим шагом
     why: строка «Дальше» не дублируется после замечания стража стиля
+- id: S-77
+  title: Скилл `/trainer` открывает тренажёр понятий программы «Личное развитие» в VS Code. В Claude и ChatGPT тот же запрос направляется в подключение Aisystant.…
+  staging_status: testing
+  status: в обкатке
+  date: '2026-12-07'
+  files_in_template: []
+  link:
+    proposed:
+      goal: 90
+      what: Ц90-01 тренажёр понятий программы «Личное развитие» открывается навыком в VS Code (цель 90 вне выборки табло)
+    why: навык `/trainer`, обкатка у Разработчика (РП-629)
+- id: S-78
+  title: 'Общая память и ИнфоЯдро для агентов (PD-memory, PD-persona, РП-589 Ф29, решения пилота 10.12 и 11.12, АрхГейт с проверками Fable): закрытый репозиторий памяти…'
+  staging_status: testing
+  status: в обкатке
+  date: '2026-12-10'
+  files_in_template:
+  - .claude/settings.json
+  mismatch: 'сверить: файл уже есть в шаблоне, доставлено ли само изменение — не проверено'
+  link:
+    proposed:
+      goal: 20
+      what: общая память и сведения о человеке загружаются в начале беседы любому агенту (цель 20 вне выборки табло)
+    why: 'не готово для шаблона: зашиты пути Разработчика (РП-589)'
+- id: S-79
+  title: Затяжной выбор → пересборка (AR.351, в своде правил агентов со статусом draft; РП-592, письмо И-42 из РП-608; решения пилота 17.12 и 21.12; пир-сессия…
+  staging_status: testing
+  status: в обкатке
+  date: '2026-12-21'
+  files_in_template:
+  - .claude/skills/kimi-peer-writer/SKILL.md
+  - .claude/skills/peer-conversation/SKILL.md
+  mismatch: 'сверить: файл уже есть в шаблоне, доставлено ли само изменение — не проверено'
+  link:
+    proposed:
+      goal: 44
+      what: при затяжном споре о выборе агент пересобирает варианты, а не повторяет рекомендацию
+    why: правило в черновике, в начальные инструкции агентов не доставлено (РП-592)
 author_ahead:
   present: false
   files: []

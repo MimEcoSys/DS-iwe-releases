@@ -5,11 +5,16 @@
 schema_version: 1
 versions:
   - version: "0.44"
-    state: planned
-    as_of: 2026-12-05
-    summary: новинки опроса и обещанное «в 0.44»; собирается после 0.43.2 (решение Выпускающего 10.12.2026)
+    state: released
+    as_of: 2026-12-28
+    summary: 68 записей после 0.43.2, среди них шифрованное хранилище секретов и общие навыки и память для Codex и Kimi; выпущена проверенная сборка rc.3
+    published_tag: v0.44.0
+    decision_ref: releases/0.N/0.44/decisions.md
+    composition_page: board/released-0.44.md
     links:
       release: releases/0.N/0.44/README.md
+      decisions: releases/0.N/0.44/decisions.md
+      shipped: releases/0.N/0.44/shipped.md
   - version: "0.43.2"
     state: released
     as_of: 2026-12-11

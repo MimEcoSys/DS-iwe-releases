@@ -301,6 +301,7 @@ RELEASES = (
             kind="исправительном выпуске"),
     Release("0.43.2", (0, 43, 2), "Выпуск 0.43.2: что добавилось к 0.43.1", section="released_0_43", version="0.43.2",
             kind="исправительном выпуске"),
+    Release("0.44", (0, 44, 0), "Выпуск 0.44: что добавилось к 0.43.2", section="released_0_44", version="0.44.0"),
 )
 RELEASE_BY_NAME = {r.name: r for r in RELEASES}
 LINKED_RELEASES = tuple(r for r in RELEASES if r.section)
@@ -324,7 +325,7 @@ def released_range(ver: str) -> str:
     """The board range a released changelog section belongs to.
 
     The old ranges (to 0.36, 0.37-0.41.11) take every version up to their limit; a linked release takes only
-    its own version, so a version without a row (a 0.42.3 after 0.43, a 0.43.3) stops the build.
+    its own version, so a version without a row (a 0.43.3 after 0.44, a 0.44.1) stops the build.
     """
     key = version_key(ver)
     for release in RELEASES:
