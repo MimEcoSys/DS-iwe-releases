@@ -1,0 +1,14 @@
+build: 0.44-rc.3
+marks:
+  - line: 20
+    result: пройдено        # CAUTION: засчитано после принятия оговорок Выпускающим (accepted_by ниже)
+    tester: fable-agent
+    note: >-
+      Независимая атака навыком iwe-platform-redteam на macOS, 23.12.2026: причины отказа rc.1 и rc.2
+      устранены, находок P0–P2 нет, четыре P3 приняты и перенесены в бэклог 0.45.
+red_team:
+  verdict: CAUTION
+  checker: ИИ-агент Fable в отдельной беседе, не автор кода
+  report: redteam-macos.md
+  tree: 44481cdad9cb02810b304e19866e0bbc29ae6782
+  accepted_by: 'TserenTserenov (в чате 23.12.2026, «сам определи»: четыре P3 приняты; в чате 28.12.2026, «атаку засчитать»)'

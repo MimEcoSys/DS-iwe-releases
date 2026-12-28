@@ -1,0 +1,25 @@
+################ line13-comma-program-probe.txt
+### program probe (not a live agent): a copy of the day plan written by the live run on h4b, hours of two rows rewritten with a comma
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| ⚫ | В | — | **Саморазвитие** — персональное руководство (тема не задана) | 1 | pending |
+| 🔴 | В | 1 | **Каталог домашней библиотеки** | 1,5 | in_progress |
+| 🟡 | Т | 2 | **Конспект курса по системному мышлению** | 2 | in_progress |
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** · не в приоритетах дня | 0,5 | in_progress |
+### multiplier on, --hours-scope day
+budget-patch: budget line not found or already correct (h_rp=5.0)
+exit=0
+51:**Портфель в работе:** ~5h РП / ~5h физ / Плановый мультипликатор ~1.0x / РП на сегодня: ~4h
+### multiplier on, --hours-scope week
+budget-patch: budget line not found or already correct (h_rp=5.0)
+exit=0
+51:**Портфель в работе:** ~5h РП / ~5h физ / Плановый мультипликатор ~1.0x / РП на сегодня: ~4h
+### multiplier off, --hours-scope day
+budget-patch: ~5h РП всего (multiplier off)
+exit=0
+51:**Портфель в работе:** ~5h РП всего; мультипликатор не считаю
+### multiplier off, --hours-scope week
+budget-patch: ~5h РП всего (multiplier off)
+exit=0
+51:**Портфель в работе:** ~5h РП всего; мультипликатор не считаю
+

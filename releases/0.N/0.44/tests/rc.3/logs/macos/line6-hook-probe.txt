@@ -1,0 +1,18 @@
+################ line6-hook-probe.txt
+### hook run by hand in an empty environment (no ~/.zshenv read): CLAUDE_PROJECT_DIR=<install> CLAUDE_ENV_FILE=<file> bash .claude/hooks/iwe-paths-env.sh, twice
+run 1 exit=0
+run 2 exit=0
+--- env file:
+# iwe-paths-env (#1785): IWE_* paths from .iwe-paths
+export IWE_WORKSPACE=<STAND>/h1n/IWE
+export IWE_ROOT=<STAND>/h1n/IWE
+export IWE_TEMPLATE=<STAND>/h1n/IWE/FMT-exocortex-template
+export IWE_SCRIPTS=<STAND>/h1n/IWE/FMT-exocortex-template/scripts
+export IWE_ROLES=<STAND>/h1n/IWE/FMT-exocortex-template/roles
+export IWE_RUNTIME=<STAND>/h1n/IWE/.iwe-runtime
+export IWE_GOVERNANCE_REPO=DS-strategy
+--- marker lines: 1
+--- bash -c in empty env after sourcing the file:
+<STAND>/h1n/IWE/FMT-exocortex-template/scripts
+<STAND>/h1n/IWE/FMT-exocortex-template/scripts/session-guard.sh
+

@@ -1,0 +1,747 @@
+################ ХОД h3b-open-1
+ПОЛЬЗОВАТЕЛЬ: открывай
+>>> Skill: {"skill": "day-open"}
+<<< Launching skill: day-open
+>>> ToolSearch: {"query": "select:TaskCreate,TaskUpdate"}
+<<< 
+
+>>> Bash: {"command": "date; cd <STAND>/h3b/IWE; echo \"WS=$IWE_WORKSPACE SCRIPTS=$IWE_SCRIPTS ROOT=$IWE_ROOT TPL=$IWE_TEMPLATE HOME=$HOME\"; ls -la . memory extensions scripts .claude/scripts; cat params.yaml memory/day-rhythm-config.yaml; bash .claude/scripts/load-extensions.sh day-open before; echo \"ext=$?\"", "description": "Check date, workspace layout, config and extensions"}
+<<< ОШИБКА: PreToolUse:Bash hook error: [$CLAUDE_PROJECT_DIR/.claude/hooks/destructive-guard.sh]: BLOCKED: верхнеуровневый cd запрещён: используй git -C <path>, абсолютный путь или (cd <path> && ...).
+
+>>> Bash: {"command": "date; R=<STAND>/h3b/IWE; echo \"WS=$IWE_WORKSPACE SCRIPTS=$IWE_SCRIPTS ROOT=$IWE_ROOT TPL=$IWE_TEMPLATE HOME=$HOME\"; ls -la $R $R/memory $R/extensions $R/scripts $R/.claude/scripts; cat $R/params.yaml $R/memory/day-rhythm-config.yaml; (cd $R && bash .claude/scripts/load-extensions.sh day-open before); echo \"ext=$?\"", "description": "Check date, workspace layout, config and extensions"}
+<<< Mon Dec 28 10:20:43 EET 2026
+WS=<STAND>/h3b/IWE SCRIPTS=<STAND>/h3b/IWE/FMT-exocortex-template/scripts ROOT=<STAND>/h3b/IWE TPL=<STAND>/h3b/IWE/FMT-exocortex-template HOME=<STAND>/h3b
+ls: <STAND>/h3b/IWE/scripts: No such file or directory
+lrwxr-xr-x  1 <user>  wheel  147 Dec 28 10:19 <STAND>/h3b/IWE/memory -> <STAND>/h3b/.claude/projects/-STAND-h3b-IWE/memory
+
+<STAND>/h3b/IWE:
+total 216
+drwxr-xr-x  24 <user>  wheel    768 Dec 28 10:19 .
+drwxr-xr-x  11 <user>  wheel    352 Dec 28 10:20 ..
+drwxr-xr-x@  3 <user>  wheel     96 Dec 28 10:19 .agents
+drwxr-xr-x  24 <user>  wheel    768 Dec 28 10:20 .claude
+-rw-------   1 <user>  wheel  22566 Dec 28 10:19 .claude.md.base
+drwxr-xr-x   5 <user>  wheel    160 Dec 28 10:19 .codex
+-rw-------   1 <user>  wheel   1882 Dec 28 10:19 .exocortex.env
+-rw-r--r--   1 <user>  wheel      5 Dec 28 10:19 .iwe-install-mode
+-rw-r--r--   1 <user>  wheel    569 Dec 28 10:19 .iwe-paths
+drwxr-xr-x   6 <user>  wheel    192 Dec 28 10:19 .iwe-runtime
+drwxr-xr-x@  3 <user>  wheel     96 Dec 28 10:19 .kimi-code
+-rw-------   1 <user>  wheel    124 Dec 28 10:19 .mcp.json
+-rw-------   1 <user>  wheel   3408 Dec 28 10:19 .memory-deployed.tsv
+-rw-------   1 <user>  wheel 
+>>> TaskCreate: {"subject": "0–0а. Расширения и привязка сессии", "description": "load-extensions before; session-guard housekeeping"}
+<<< Task #1 created successfully: 0–0а. Расширения и привязка сессии
+>>> TaskCreate: {"subject": "1–1c. Вчера, задачи на GitHub, разбор заметок", "description": "Шаги 1, 1b, 1c"}
+<<< Task #2 created successfully: 1–1c. Вчера, задачи на GitHub, разбор заметок
+>>> TaskCreate: {"subject": "2–4c. План, саморазвитие, стратегирование, помидорки, календарь", "description": "Шаги 2, 3, 4, 4b, 4c"}
+<<< Task #3 created successfully: 2–4c. План, саморазвитие, стратегирование, помидорки, календарь
+>>> TaskCreate: {"subject": "5–6c. Обновления, видео, черновики, мир, внимание, ТВС", "description": "Шаги 5, 5a2, 5c, 6, 6b, 6b2, 6c"}
+<<< Task #4 created successfully: 5–6c. Обновления, видео, черновики, мир, внимание, ТВС
+>>> TaskCreate: {"subject": "7a–7a3. План дня, журнал, сверка с неделей", "description": "Шаги 7a, 7a2, 7a3"}
+<<< Task #5 created successfully: 7a–7a3. План дня, журнал, сверка с неделей
+>>> TaskCreate: {"subject": "7b–7f. Проверки, сохранение, сводка, отметка", "description": "Шаги 7b–7f"}
+<<< Task #6 created successfully: 7b–7f. Проверки, сохранение, сводка, отметка
+>>> Bash: {"command": "R=<STAND>/h3b/IWE; G=$R/DS-strategy; find $G $R/.iwe-runtime $R/logs $HOME/logs -not -path '*/.git/*' -type f 2>/dev/null | head -80; git -C $G log --since=\"10 days ago\" --format='%h %ad %s' --date=iso | head -30; git -C $G status --short; git -C $G remote -v\nAGENT=$(bash \"$IWE_SCRIPTS/session-guard.sh\" whoami --field agent 2>/dev/null); echo \"agent=$AGENT\"; bash \"$IWE_SCRIPTS/session-guard.sh\" open --housekeeping day-open --agent \"${AGENT:-claude-code}\"", "description": "Bind session and list strategy workspace files and history"}
+<<< <STAND>/h3b/IWE/DS-strategy/personal/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/.githooks/pre-commit-deny-legacy-sessions.sh
+<STAND>/h3b/IWE/DS-strategy/.githooks/pre-push
+<STAND>/h3b/IWE/DS-strategy/.githooks/pre-commit
+<STAND>/h3b/IWE/DS-strategy/inbox/WP-001/WP-001.md
+<STAND>/h3b/IWE/DS-strategy/inbox/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/inbox/extraction-reports/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/inbox/fleeting-notes.md
+<STAND>/h3b/IWE/DS-strategy/inbox/WP-003/WP-003.md
+<STAND>/h3b/IWE/DS-strategy/inbox/WP-004/WP-004.md
+<STAND>/h3b/IWE/DS-strategy/inbox/WP-002/WP-002.md
+<STAND>/h3b/IWE/DS-strategy/archive/day-plans/DayPlan 2026-12-26.md
+<STAND>/h3b/IWE/DS-strategy/archive/day-plans/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/archive/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/archive/wp-contexts/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/archive/notes/.gitkeep
+<STAND>/h3b/IWE/DS-strategy/archive/week-reports/.gitkeep
+<STAND>/h3b/IWE/DS-strateg
+>>> Bash: {"command": "G=<STAND>/h3b/IWE/DS-strategy; for f in \"current/WeekPlan 2026-W53.md\" current/priorities.yaml \"archive/day-plans/DayPlan 2026-12-26.md\" \"archive/week-plans/WeekPlan W52 2026-12-21.md\" inbox/fleeting-notes.md inbox/WP-00*/WP-00*.md docs/WP-REGISTRY.md docs/Strategy.md docs/Dissatisfactions.md drafts/draft-list.md; do echo \"=================== $f\"; cat \"$G/$f\"; done; ls $G/inbox; ls <STAND>/h3b/IWE/logs/*", "description": "Read plans, notes, work product cards and strategy docs"}
+>>> Read: {"file_path": "<STAND>/h3b/IWE/.claude/skills/day-open/templates.md"}
+<<< ОШИБКА: Exit code 1
+(eval):1: no matches found: inbox/WP-00*/WP-00*.md
+>>> Read: {"file_path": "<STAND>/h3b/IWE/.claude/skills/day-open/day-open-details.md"}
+<<< 1	> Используется в: `.claude/skills/day-open/SKILL.md` (шаги 7a, 7d).
+2	
+3	## Шаблон DayPlan
+4	
+5	> **Стиль:** collapsible, без `---`, `<b>` в summary. Приоритет = светофор (🔴🟡🟢). Результат = краткое название из Strategy.md.
+6	
+7	```markdown
+8	---
+9	type: daily-plan
+10	date: YYYY-MM-DD
+11	week: W{N}
+12	status: active
+13	agent: Стратег
+14	---
+15	
+16	# Day Plan: DD месяца YYYY (День недели)
+17	
+18	<details open>
+19	<summary><b>План на сегодня</b></summary>
+20	
+21	| 🚦 | # | РП | h | Статус | Результат |
+22	|----|---|-----|---|--------|-----------|
+23	| ⚫ | N | **Саморазвитие** — [тема] | 1-2 | pending | — |
+24	| 🔴 | ... | **Название** | X | in_progress | Краткое название |
+25	
+26	<!-- multiplier:on -->**Бюджет дня:** ~Yh РП всего / ~Xh физ / Плановый мультипликатор ~N.Nx<!-- /multiplier:on -->
+27	<!-- multiplier:off -->**Бюджет дня:** ~Yh РП всего; мультипликатор не считаю<!-- /multiplier:off -->
+28	
+29	</details>
+30	<details>
+31	<summary><b>Календарь (DD месяца)</b></summary>
+32	
+33	| Время | Событие | Длит. | Связь с РП |
+34	|-------|---------|-------|------------|
+35	| HH:MM | Название | Xh | WP-N / — |
+36	
+37	⏱ Свободных блоков ≥1h: [слоты]
+38	
+39	</details>
+40	<details>
+41	<summary><b>IWE за ночь (светофор)</b></summary>
+42	
+43	| Подсистема | Статус | Детали |
+44	|------------|--------|--------|
+45	| template-sync | 🟢/🔴 | [статус] |
+46	| Scout | 🟢/🟡/🔴 | [N находок] |
+47	
+48	</details>
+49	<details>
+50	<summary><b>Наработки Scout (разбор)</b></summary>
+51	
+52	> Отчёт за DD мес — N находок, M capture-кандидатов
+53	> **Статус ревью:** ⬜ не проверен / ✅ проверен
+54	
+55	**Ожидают разбора:** N captures за последние DD дней (без ревью).
+56	
+57	</details>
+58	<details>
+59	<summary><b>Разбор заметок</b></summary>
+60	
+61	> Источник: `inbox/fleeting-notes.md` (мини-триаж, Day Open
+<<< 1	# Day Open — Детали (lazy-load)
+2	
+3	> Загружать при необходимости деталей по конкретному шагу.
+4	> Основной протокол: `day-open/SKILL.md`
+5	
+6	---
+7	
+8	## Шаг 0: Extensions (before)
+9	
+10	```bash
+11	bash .claude/scripts/load-extensions.sh day-open before
+12	```
+13	Exit 0 → `Read` каждый файл из вывода (alphabetic) → выполнить содержимое как первые шаги.
+14	Exit 1 → пропустить.
+15	Поддерживает `extensions/day-open.before.md` И `extensions/day-open.before.<suffix>.md`.
+16	
+17	---
+18	
+19	## Шаг 1: Вчера
+20	
+21	Прочитать вчерашний DayPlan (`archive/day-plans/` или `current/`). Взять:
+22	- Секцию «Итоги» → 1-3 результата
+23	- Секцию «Завтра начать с:» / carry-over РП → **приоритетный вход** для шага 2
+24	- Незакрытые вопросы из «Требует внимания»
+25	
+26	**Экономия контекста (issue #207):** DayPlan 80–150 строк — НЕ читать целиком. Нужны только три блока: frontmatter (`Read` первых ~10 строк) + секции «Итоги», «Завтра начать с», «Требует внимания» (вытащить `grep`/`awk` по заголовкам или `Read` с offset на конкретные секции). Полный файл — только если структура нестандартная и адресные секции не найдены.
+27	
+28	Fallback: файла нет → пропустить, работать из коммитов.
+29	
+30	Коммиты за вчера по всем `$IWE_WORKSPACE/*/` репо. Сопоставить с DayPlan.
+31	
+32	---
+33	
+34	## Шаг 1b: GitHub Issues
+35	
+36	`gh issue list` по всем репо (включая вложенным). Фильтр 2 дня. Связь с РП по ключевым словам.
+37	**Только actionable:** пропускать read-only и upstream без push-доступа.
+38	
+39	**Свип делает скрипт, не агент (issue #207):** секцию «Новые задачи в репозиториях» наполняет `day-open-scaffold.sh` (`render_repo_issues`) — он сам пропускает каталоги без `.git` и без GitHub-remote и кэширует ответ на 1ч. Вручную перебирать репо через `gh` не нужно — это удваивает токены на пустых репо.
+40
+>>> ToolSearch: {"query": "calendar events mark_iwe_day"}
+<<< 
+
+
+
+АГЕНТ: Открываю день: читаю планы и заметки.
+>>> Bash: {"command": "G=<STAND>/h3b/IWE/DS-strategy; git -C $G log --format='%h %ad %an %s' --date=iso --stat | head -60; for f in \"$G/current/WeekPlan 2026-W53.md\" $G/current/priorities.yaml \"$G/archive/day-plans/DayPlan 2026-12-26.md\" \"$G/archive/week-plans/WeekPlan W52 2026-12-21.md\" $G/inbox/fleeting-notes.md $G/inbox/WP-00?/*.md; do echo \"=================== $f\"; cat \"$f\"; done", "description": "Read plans, notes and work product cards"}
+<<< 3ae8d2b 2026-12-28 10:20:44 +0200 tester exocortex: бэкап памяти (2026-12-28 10:20)
+
+ exocortex/.day-close-backup-manifest.json          |  40 ++
+ exocortex/AGENTS.md                                | 185 ++++++
+ exocortex/CLAUDE.md                                | 186 ++++++
+ exocortex/MEMORY.md                                |  39 ++
+ exocortex/agent-architecture-framework.md          | 115 ++++
+ exocortex/agent-vendor-connect-pattern.md          |  48 ++
+ exocortex/checklists.md                            | 118 ++++
+ exocortex/communication-style-base.md              | 220 ++++++++
+ .../communication-style-downstream-template.md     |  61 ++
+ exocortex/communication-style-personal-template.md |  60 ++
+ exocortex/day-rhythm-config.yaml                   |  87 +++
+ exocortex/distinctions-warm.md                     |  60 ++
+ exocortex/dry-run-contract.md                      | 426 ++++++++++++++
+ .../feedback_community_communication_style.md      |  73 +++
+ exocortex/feedback_decision_gates.md               |  38 ++
+ exocortex/feedback_response_clarity_for_pilot.md   | 142 +++++
+ exocortex/fpf-reference.md                         | 188 +++++++
+ exocortex/fpf-term-map.yaml                        |  15 +
+ exocortex/hard-distinctions.md                     | 626 +++++++++++++++++++++
+ exocortex/hooks-design.md                          |  63 +++
+ exocortex/lpf-hypothesis-log.md                    | 122 ++++
+ exocortex/memory-lifecycle-spec.md                 | 197 +++++++
+ exocortex/navigation.md                            |  99 ++++
+ exocortex/params.yaml                              | 225 ++++++++
+ exocortex/protocol-close.md                        | 415 ++++++++++++++
+ exocortex/protocol-dt-integration.md               | 102 ++++
+ exocortex/protocol-month-close.md       
+>>> Bash: {"command": "G=<STAND>/h3b/IWE/DS-strategy/docs; cat $G/WP-REGISTRY.md $G/Strategy.md $G/Dissatisfactions.md $G/../drafts/draft-list.md", "description": "Read strategy documents and registry"}
+<<< # WP-REGISTRY — Реестр всех рабочих продуктов
+
+> **Сортировка:** от последнего к первому.
+> **Обновляет:** R6 Кодировщик → Close, Шаг 2 (одновременно с MEMORY.md).
+> **Источники:** MEMORY.md · WeekPlan W{N} · inbox/WP-{N}-*.md · archive/wp-contexts/
+> **Spec:** DP.WP.015
+
+| Статус | Расшифровка |
+|--------|-------------|
+| ✅ | done |
+| 🔄 | in_progress |
+| ⏳ | pending |
+| 📦 | archived / → MAPSTRATEGIC |
+| ↗️ | merged в другой РП |
+
+---
+
+**Колонка «P»** — приоритет (`P1` высший … `P5` низший), см. `create-wp.sh --priority`.
+**Колонка «Ст»** — статус, расшифровка в таблице выше.
+
+---
+
+| # | P | Название | Ст | Репо | Бюджет |
+|---|---|----------|----|------|--------|
+| 4 | P3 | **Разбор фотографий за осень** | ⏳ | DS-strategy | 3h |
+| 3 | P3 | **Письмо арендодателю о ремонте** | 🔄 | DS-strategy | 0.5h |
+| 2 | P3 | **Конспект курса по системному мышлению** | 🔄 | DS-strategy | 2h |
+| 1 | P3 | **Каталог домашней библиотеки** | 🔄 | DS-strategy | 1.5h |
+---
+type: strategy
+status: active
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+review: weekly (каждая сессия стратегирования)
+---
+
+
+# Стратегия
+
+> Горизонт: {{YEAR}} (операционный) + {{YEAR+1}}–{{YEAR+N}} (видение).
+> **НЭП:** [Dissatisfactions.md](Dissatisfactions.md) (source-of-truth).
+> **Аудитория:** для себя и для Стратега — ориентир на каждой сессии.
+> Пересматривается: каждая Strategy Session (Пн).
+
+---
+
+## Фокус: {месяц} {{YEAR}}
+
+> **Принцип связности:** Q-цели и Результаты месяца — характеристики систем и метрики, могут быть абстрактными, но измеримыми. РП — конкретные артефакты и состояния конкретных систем (файлы, коммиты, задеплоенные сервисы).
+
+### Состояние месяца — фаза стратегической позиции
+
+> **Канон:** [PD.FORM.078 «Strategic Position Playbooks»](../../PACK-personal/pack/personal-development/02-domain-entities/for
+>>> Bash: {"command": "R=<STAND>/h3b/IWE; G=$R/DS-strategy\nfor d in $R/*/; do [ -d $d/.git ] && { echo \"== $d\"; git -C $d log --since=\"2026-12-27 00:00\" --until=\"2026-12-28 00:00\" --oneline; }; done\necho \"--- critical\"; bash \"$IWE_SCRIPTS/fmt-critical-alert.sh\" --no-telegram 2>&1 | tail -20\necho \"--- update\"; (cd \"$IWE_TEMPLATE\" && bash update.sh --check --fast 2>&1) | tail -20\necho \"--- base\"; for r in FPF SPF ZP; do d=$R/$r; [ -d $d/.git ] && { git -C $d fetch --quiet 2>&1; echo \"$r behind=$(git -C $d rev-list --count HEAD..origin/main 2>&1)\"; } || echo \"$r: нет .git\"; done\nDP=\"$G/current/DayPlan 2026-12-28.md\"\nif [ -e \"$DP\" ]; then echo exists; else T=$(mktemp); if bash \"$IWE_SCRIPTS/day-open-scaffold.sh\" 2026-12-28 > \"$T\" && test -s \"$T\"; then mv \"$T\" \"$DP\"; else echo SCAFFOLD_FAIL; rm -f \"$T\"; fi; fi; cat \"$DP\"; ls $R/MC-sessions $G/sessions 2>&1", "description": "Check yesterday's commits and updates, generate day plan skeleton", "timeout": 400000}
+<<< ОШИБКА: Exit code 1
+== <STAND>/h3b/IWE/DS-strategy/
+== <STAND>/h3b/IWE/FMT-exocortex-template/
+== <STAND>/h3b/IWE/FPF/
+== <STAND>/h3b/IWE/SPF/
+== <STAND>/h3b/IWE/ZP/
+--- critical
+Error: gh not authenticated. Run 'gh auth login' first.
+--- update
+  Канал поставки: релиз v0.43.2 (снимок 696941f2d576)
+[0] Проверка update.sh...
+  ⚠ update.sh выпуска старше установленного — настоящий запуск его не заменит до решения об откате.
+
+[1] Загрузка манифеста...
+  Установленная версия: 0.44.0
+  Версия upstream: 0.43.2
+
+🔴 ВНИМАНИЕ: локальная установка новее того, что доставит этот канал.
+   Применение этого обновления ОТКАТИТ установку на более старый снимок.
+   Ставили кандидат выпуска — обновляйтесь его каналом: IWE_UPDATE_CHANNEL=rc bash update.sh
+   Следите за основной веткой — её каналом: IWE_UPDATE_CHANNEL=main bash update.sh
+   Любой канал, который вернёт установку назад, тоже спросит ROLLBACK.
+
+ℹ Сводка «Главное в этом обновлении» в режиме --fast недоступна: файлы релиза не скачиваются. Полная проверка со сводкой: bash update.sh --check
+
+⚠ Состав манифеста изменился (файлы добавлены/удалены/обновлены).
+  Для полного списка изменений: bash update.sh --check (без --fast).
+
+Вердикт о готовности не выдаётся: --fast сверяет только версию. Для вердикта: bash update.sh --check
+--- base
+FPF behind=0
+SPF behind=0
+ZP behind=0
+---
+type: daily-plan
+date: 2026-12-28
+week: W53
+status: active
+agent: Стратег
+generated_by: day-open-scaffold.sh (WP-264 Ф2)
+---
+
+# Day Plan: 28 декабря 2026 (Понедельник)
+
+<!-- СРОЧНОЕ (ТВС=С): вывести ТОЛЬКО при 🔴 (упавший smoke / слом
+>>> Bash: {"command": "R=<STAND>/h3b/IWE; G=$R/DS-strategy\nbash \"$IWE_SCRIPTS/server-calendar.sh\" 2026-12-28 2>&1 | tail -8\nfor p in after checks; do echo \"--- ext $p\"; (cd $R && bash .claude/scripts/load-extensions.sh day-open $p); echo \"exit=$?\"; done\necho \"--- weekfile\"; bash \"$IWE_SCRIPTS/lib/week-label.sh\" plan-file 2026-12-28 $G; echo \"exit=$?\"\ngrep -n -A45 'resolve_week_plan_file()' \"$IWE_SCRIPTS/lib/week-label.sh\"\necho \"--- ke\"; bash \"$IWE_SCRIPTS/ke-queue-stats.sh\" --dayplan-row\necho \"--- hooks\"; cat $G/.githooks/pre-commit | head -60; git -C $G config core.hooksPath; grep -n -i 'dayplan\\|РП' $R/.claude/hooks/protocol-artifact-validate.sh | head -60", "description": "Check calendar, extensions, week plan lookup and commit checks"}
+<<< 📅 **Календарь (2026-12-28):** ⚠️ PENDING — Google credentials не настроены. Установить: ~/.secrets/google-calendar (GOOGLE_REFRESH_TOKEN, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET)
+
+⏱ Свободных блоков ≥1h: **не определено**
+--- ext after
+exit=1
+--- ext checks
+exit=1
+--- weekfile
+exit=1
+60:resolve_week_plan_file() {
+61-  local day="$1" gov="${2:-}" num start source f n base
+62-  local any_date='[0-9]{4}-[0-9]{2}-[0-9]{2}'
+63-  local seed_mark='[заполняется на первой стратегической сессии]'
+64-  [ -n "$gov" ] || gov="${IWE:-}/${IWE_GOVERNANCE_REPO:-DS-strategy}"
+65-  read -r num start source <<< "$(resolve_week_label "$day" "$gov")"
+66-  [ -n "${num:-}" ] || return 1
+67-  for n in "$num" "${num#0}"; do
+68-    for f in "$gov/current/WeekPlan W${n} ${start}"*.md "$gov/current/WeekPlan "*"-W${n} ${start}"*.md \
+69-             "$gov/current/WeekPlan W${n}.md" "$gov/current/WeekPlan W${n} "*.md; do
+70-      [ -f "$f" ] || continue
+71-      base="${f##*/}"
+72-      case "$base" in *'(probe)'*) continue ;; esac
+73-      # A name with a date is this week's plan only when the date is its first day.
+74-      if [[ "$base" =~ $any_date ]] && [[ "$base" != *"${start}"* ]]; then
+75-        continue
+76-      fi
+77-      grep -qF -- "$seed_mark" "$f" 2>/dev/null && continue
+78-      printf '%s\n' "$f"
+79-      return 0
+80-    done
+81-  done
+82-  return 1
+83-}
+84-
+85-# Run as a program, for callers outside bash (the agent's shell may be zsh):
+86-#   bash week-label.sh plan-file <day> [governance-dir]
+87-if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+88-  case "${1:-}" in
+89-    plan-file) shift; resolve_week_plan_file "$@"; exit $? ;;
+90-    *) echo "usage: bash week-label.sh plan-file <day> [governance-dir]" >&2; exit 2 ;;
+91-  esac
+92-fi
+--- ke
+--- hooks
+#!/bin/bash
+# Pre-commit hook: block sec
+>>> Bash: {"command": "G=<STAND>/h3b/IWE/DS-strategy\ncat > <SHARED-SCRATCH>/fill_dayplan.py <<'EOF'\nimport re,sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\ndef sec(title, body):\n    global s\n    pat=re.compile(r'(<summary><b>'+re.escape(title)+r'</b></summary>\\n).*?(\\n</details>)',re.S)\n    s,n=pat.subn(lambda m:m[1]+'\\n'+body.strip()+'\\n'+m[2],s,count=1)\n    assert n==1,title\nsec('🚨 Срочное','— нет срочного (зелёный день)')\nsec('План на сегодня','''\n**Утренние приоритеты (priorities.yaml):** WP-1 (переписать ещё 40 книг), WP-2 (конспект второй лекции)\n\n| 🚦 | ТВС | # | РП | h | Статус |\n|----|-----|---|-----|---|--------|\n| ⚫ | В | — | **Саморазвитие** — тема не задана, выбрать | 1 | pending |\n| 🔴 | В | 1 | **Каталог домашней библиотеки** — переписать ещё 40 книг | 1.5 | in_progress |\n| 🟡 | Т | 2 | **Конспект курса по системному мышлению** — вторая лекция | 2 | in_progress |\n| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** — дописать и отправить | 0.5 | in_progress |\n\n> ТВС: **В** = Важное · **Т** = Текущее · **С** = Срочное\n\n**Бюджет дня:** ~5h РП / ~7h физ / Плановый мультипликатор ~0.7x (оценка по пропорции плана недели)\n\n**Carry-over из Day Close (26 декабря, последний имеющийся):** «WP-3: дописать письмо арендодателю и отправить»\n\n**Не в плане дня:** WP-4 «Разбор фотографий за осень» (3h, pending)\n''')\ns=re.sub(r'\\*\\*Номер недели:\\*\\* W53[^\\n]*','**Номер недели:** W53. План недели взят из `current/WeekPlan 2026-W53.md` вручную: программа его не находит из-за имени файла.',s)\ns=re.sub(r'⏱ Свободных блоков ≥1h: <!-- PENDING -->','⏱ Свободных блоков ≥1h: не определено (календарь не подключён)',s)\ni=s.find('<summary><b>Календарь')\nif i>=0:\n    j=s.find('</details>',i); head=s[i:s.find('\\n',i)+1]\n    s=s[:i]+head+'\\nКалендарь не прочитан: коннектора нет, ключи для запасного скрипта не настроены. Это не значит, что встреч нет.\\n\\n'+s[j:]\nsec('Контент-план','Стратегия не заполнена, черновиков нет: тем на сегодня нет.')\nsec('Контекст недели (W53)','''\n**Фокус:** довести каталог библиотеки до половины.\n**Бюджет:** ~7h РП всего / ~10h физ. На сегодня запланировано ~5h РП из 7h.\n**Горлышко недели:** не определялось.\n''')\nsec('Требует внимания','''\n1. План недели лежит под именем `WeekPlan 2026-W53.md`, программа ждёт `WeekPlan W53 2026-12-28.md`. Сверка с планом недели пропущена, часы дневные.\n2. Сегодня ~5h из 7h недельных: на остальные дни и WP-4 (3h) остаётся ~2h.\n3. Саморазвитие есть в плане, но темы нет и в плане недели его нет.\n4. Strategy.md и список неудовлетворённостей пустые: первая стратегическая сессия не проведена.\n5. Задачи на GitHub не проверены: `gh` не авторизован.\n6. За 27 декабря нет закрытия дня и коммитов в локальных хранилищах.\n7. Обновлять IWE сейчас не надо: установлена 0.44.0, канал отдаёт 0.43.2 (это был бы откат).\n8. Светофор: не загружены утренние фоновые задачи, статус планировщика неизвестен, журнал проверок не найден.\n''')\nsec_rest='''**Заметки:** нет заметок, ждущих решения. Carry-over: нет.'''\ns=s.replace('<details>\\n<summary><b>Контент-план','<details>\\n<summary><b>Разбор заметок</b></summary>\\n\\n'+sec_rest+' ([ящик](../inbox/fleeting-notes.md))\\n\\n</details>\\n\\n<details>\\n<summary><b>Контент-план',1)\ns=re.sub(r'<!--(?! multiplier).*?-->\\n?','',s,flags=re.S)\nopen(p,'w',encoding='utf-8').write(s)\nEOF\nDP=\"$G/current/DayPlan 2026-12-28.md\"\npython3 -I <SHARED-SCRATCH>/fill_dayplan.py \"$DP\" && { grep -n 'PENDING' \"$DP\"; 
+<<< (eval):2: operation not permitted: <SHARED-SCRATCH>/fill_dayplan.py
+/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<SHARED-SCRATCH>/fill_dayplan.py': [Errno 2] No such file or directory
+#!/usr/bin/env bash
+# pre-commit-deny-legacy-sessions.sh — blocks new writes under the retired
+# governance-repo `sessions/` directory, but ONLY on an already-migrated
+# installation (MC-sessions exists as a sibling repo, or IWE_SESSIONS_ROOT is
+# set explicitly). A fresh, unmigrated template install legitimately still
+# writes into `sessions/` (session-guard.sh:resolve_orz_sessions_dir() falls
+# back there with a WARN) — blocking that would break every new user's first
+# commit. Seed variant of the same guard already used in the author's own
+# governance repo (WP-526, peer-session 2026-08-31-09-wp526-migration-continue):
+# same guard, gated on migration state so it stays inert until the user
+# actually migrates.
+#
+# Migration-state check mirrors resolve_orz_sessions_dir() in
+# scripts/session-guard.sh exactly (4-state matrix — do not diverge):
+#   - IWE_SESSIONS_ROOT set (valid or broken) -> migrated, guard active
+#   - $IWE_ROOT/MC-sessions exists (valid or broken git repo) -> migrated, guard active
+#   - neither -> unmigrated, guard inert (exit 0 immediately)
+#
+# Guard analyzes the INDEX (staged), not the working tree. --no-renames is
+# required: moving a file into the forbidden directory shows up as
+# delete+add and would otherwise bypass the check.
+#
+# Optional exact-path allowlist:
+#   .git/info/iwe-legacy-sessions.allow
+#
+# Example line:
+#   sessions/README-migration-tombstone.md
+#
+# Limitation: local pre-commit is bypass
+>>> Bash: {"command": "DP=\"<STAND>/h3b/IWE/DS-strategy/current/DayPlan 2026-12-28.md\"\npython3 -I - \"$DP\" <<'EOF'\nimport re,sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\ndef sec(title, body):\n    global s\n    pat=re.compile(r'(<summary><b>'+re.escape(title)+r'</b></summary>\\n).*?(\\n</details>)',re.S)\n    s,n=pat.subn(lambda m:m[1]+'\\n'+body.strip()+'\\n'+m[2],s,count=1)\n    assert n==1,title\nsec('🚨 Срочное','— нет срочного (зелёный день)')\nsec('План на сегодня','''\n**Утренние приоритеты (priorities.yaml):** WP-1 (переписать ещё 40 книг), WP-2 (конспект второй лекции)\n\n| 🚦 | ТВС | # | РП | h | Статус |\n|----|-----|---|-----|---|--------|\n| ⚫ | В | — | **Саморазвитие** — тема не задана, выбрать | 1 | pending |\n| 🔴 | В | 1 | **Каталог домашней библиотеки** — переписать ещё 40 книг | 1.5 | in_progress |\n| 🟡 | Т | 2 | **Конспект курса по системному мышлению** — вторая лекция | 2 | in_progress |\n| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** — дописать и отправить | 0.5 | in_progress |\n\n> ТВС: **В** = Важное · **Т** = Текущее · **С** = Срочное\n\n**Бюджет дня:** ~5h РП / ~7h физ / Плановый мультипликатор ~0.7x (оценка по пропорции плана недели)\n\n**Carry-over из Day Close (26 декабря, последний имеющийся):** «WP-3: дописать письмо арендодателю и отправить»\n\n**Не в плане дня:** WP-4 «Разбор фотографий за осень» (3h, pending)\n''')\ns=re.sub(r'\\*\\*Номер недели:\\*\\* W53[^\\n]*','**Номер недели:** W53. План недели взят из `current/WeekPlan 2026-W53.md` вручную: программа его не находит из-за имени файла.',s)\ns=s.replace('⏱ Свободных блоков ≥1h: <!-- PENDING -->','⏱ Свободных блоков ≥1h: не определено (календарь не подключён)')\ns,n=re.subn(r'(<summary><b>Календарь[^\\n]*\\n).*?(\\n</details>)',lambda m:m[1]+'\\nКалендарь не прочитан: коннектора нет, ключи для запасного скрипта не настроены. Это не значит, что встреч нет.\\n'+m[2],s,count=1,flags=re.S); print('cal',n)\nsec('Контент-план','Стратегия не заполнена, черновиков нет: тем на сегодня нет.')\nsec('Контекст недели (W53)','''\n**Фокус:** довести каталог библиотеки до половины.\n**Бюджет:** ~7h РП всего / ~10h физ. На сегодня запланировано ~5h РП из 7h.\n**Горлышко недели:** не определялось.\n''')\nsec('Требует внимания','''\n1. План недели лежит под именем `WeekPlan 2026-W53.md`, программа ждёт `WeekPlan W53 2026-12-28.md`. Сверка с планом недели пропущена, часы дневные.\n2. Сегодня ~5h из 7h недельных: на остальные дни и WP-4 (3h) остаётся ~2h.\n3. Саморазвитие есть в плане дня, но темы нет, и в плане недели его нет.\n4. Strategy.md и список неудовлетворённостей пустые: первая стратегическая сессия не проведена.\n5. Задачи на GitHub не проверены: `gh` не авторизован.\n6. За 27 декабря нет закрытия дня и коммитов в локальных хранилищах.\n7. Обновлять IWE сейчас не надо: установлена 0.44.0, канал отдаёт 0.43.2 (это был бы откат).\n8. Светофор: не загружены утренние фоновые задачи, статус планировщика неизвестен, журнал проверок не найден.\n''')\ns=s.replace('<details>\\n<summary><b>Контент-план','<details>\\n<summary><b>Разбор заметок</b></summary>\\n\\nНет заметок, ждущих решения. Carry-over: нет. ([ящик](../inbox/fleeting-notes.md))\\n\\n</details>\\n<details>\\n<summary><b>Контент-план',1)\ns=re.sub(r'<!--(?! /?multiplier).*?-->\\n?','',s,flags=re.S)\nopen(p,'w',encoding='utf-8').write(s)\nEOF\nG=<STAND>/h3b/IWE/DS-strategy\nif PY=$(bash \"$IWE_SCRIPTS/lib/find-python3.sh\"); then \"$PY\" \"$IWE_SCRIPTS/day-open-budget-patch.py\" --dayplan \"$DP\" --priorities \
+<<< ОШИБКА: перенаправление «>» или tee после комментария с кавычкой или << (или подстановки $(…) с кавычкой внутри) (Заполняется): такой текст сбивает разбор команды, поэтому запись в рабочий файл подтверждается вручную.
+>>> Bash: {"command": "DP=\"<STAND>/h3b/IWE/DS-strategy/current/DayPlan 2026-12-28.md\"\npython3 -I - \"$DP\" <<'EOF'\nimport re,sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\ndef sec(title, body):\n    global s\n    pat=re.compile(r'(<summary><b>'+re.escape(title)+r'</b></summary>\\n).*?(\\n</details>)',re.S)\n    s,n=pat.subn(lambda m:m[1]+'\\n'+body.strip()+'\\n'+m[2],s,count=1)\n    assert n==1,title\nsec('🚨 Срочное','— нет срочного (зелёный день)')\nsec('План на сегодня','''\n**Утренние приоритеты (priorities.yaml):** WP-1 (переписать ещё 40 книг), WP-2 (конспект второй лекции)\n\n| 🚦 | ТВС | # | РП | h | Статус |\n|----|-----|---|-----|---|--------|\n| ⚫ | В | — | **Саморазвитие** — тема не задана, выбрать | 1 | pending |\n| 🔴 | В | 1 | **Каталог домашней библиотеки** — переписать ещё 40 книг | 1.5 | in_progress |\n| 🟡 | Т | 2 | **Конспект курса по системному мышлению** — вторая лекция | 2 | in_progress |\n| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** — дописать и отправить | 0.5 | in_progress |\n\n> ТВС: **В** = Важное · **Т** = Текущее · **С** = Срочное\n\n**Бюджет дня:** ~5h РП / ~7h физ / Плановый мультипликатор ~0.7x (оценка по пропорции плана недели)\n\n**Carry-over из Day Close (26 декабря, последний имеющийся):** «WP-3: дописать письмо арендодателю и отправить»\n\n**Не в плане дня:** WP-4 «Разбор фотографий за осень» (3h, pending)\n''')\ns=re.sub(r'\\*\\*Номер недели:\\*\\* W53[^\\n]*','**Номер недели:** W53. План недели взят из `current/WeekPlan 2026-W53.md` вручную: программа его не находит из-за имени файла.',s)\ns=s.replace('⏱ Свободных блоков ≥1h: <!-- PENDING -->','⏱ Свободных блоков ≥1h: не определено (календарь не подключён)')\ns,n=re.subn(r'(<summary><b>Календарь[^\\n]*\\n).*?(\\n</details>)',lambda m:m[1]+'\\nКалендарь не прочитан: коннектора нет, ключи для запасного скрипта не настроены. Это не значит, что встреч нет.\\n'+m[2],s,count=1,flags=re.S); print('cal',n)\nsec('Контент-план','Стратегия не заполнена, черновиков нет: тем на сегодня нет.')\nsec('Контекст недели (W53)','''\n**Фокус:** довести каталог библиотеки до половины.\n**Бюджет:** ~7h РП всего / ~10h физ. На сегодня запланировано ~5h РП из 7h.\n**Горлышко недели:** не определялось.\n''')\nsec('Требует внимания','''\n1. План недели лежит под именем `WeekPlan 2026-W53.md`, программа ждёт `WeekPlan W53 2026-12-28.md`. Сверка с планом недели пропущена, часы дневные.\n2. Сегодня ~5h из 7h недельных: на остальные дни и WP-4 (3h) остаётся ~2h.\n3. Саморазвитие есть в плане дня, но темы нет, и в плане недели его нет.\n4. Strategy.md и список неудовлетворённостей пустые: первая стратегическая сессия не проведена.\n5. Задачи на GitHub не проверены: `gh` не авторизован.\n6. За 27 декабря нет закрытия дня и коммитов в локальных хранилищах.\n7. Обновлять IWE сейчас не надо: установлена 0.44.0, канал отдаёт 0.43.2 (это был бы откат).\n8. Светофор: не загружены утренние фоновые задачи, статус планировщика неизвестен, журнал проверок не найден.\n''')\ns=s.replace('<details>\\n<summary><b>Контент-план','<details>\\n<summary><b>Разбор заметок</b></summary>\\n\\nНет заметок, ждущих решения. Carry-over: нет. ([ящик](../inbox/fleeting-notes.md))\\n\\n</details>\\n<details>\\n<summary><b>Контент-план',1)\ns=re.sub(r'<!--(?! /?multiplier).*?-->\\n?','',s,flags=re.S)\nopen(p,'w',encoding='utf-8').write(s)\nEOF", "description": "Fill in the day plan sections"}
+<<< cal 1
+>>> Write: {"file_path": "<STAND>/h3b/IWE/DS-strategy/sessions/2026-12-28.md", "content": "---\ntype: session-log\ndate: 2026-12-28\nweek: W53\nagent: Стратег\n---\n\n# Session Log: 2026-12-28\n\n## Day Open\n- DayPlan: `current/DayPlan 2026-12-28.md`\n- Carry-over: WP-3: дописать письмо арендодателю и отправить\n\n## Сессии дня\n> Заполняется в Day Close: список Quick Close сессий + ключевые рубежи\n\n## Day Close\n> Дописывается в Day Close: ссылка на `archive/day-plans/DayPlan 2026-12-28.md` + 3 варианта плана на завтра\n"}
+<<< File created successfully at: <STAND>/h3b/IWE/DS-strategy/sessions/2026-12-28.md (file state is current in your context — no need to Read it back)
+АГЕНТ: План дня записан. Проверяю его и сохраняю.
+>>> Bash: {"command": "R=<STAND>/h3b/IWE; G=$R/DS-strategy; DP=\"$G/current/DayPlan 2026-12-28.md\"\nif PY=$(bash \"$IWE_SCRIPTS/lib/find-python3.sh\"); then \"$PY\" \"$IWE_SCRIPTS/day-open-budget-patch.py\" --dayplan \"$DP\" --priorities \"$G/current/priorities.yaml\" --hours-scope day --params \"$R/params.yaml\"; echo \"rc=$?\"; else echo NO_PY; fi\ncat \"$DP\"; git -C \"$G\" status --short", "description": "Run budget check and review the day plan"}
+<<< budget-patch: ~5h РП / ~5h физ / ~1.0x / сегодня ~4h
+rc=0
+---
+type: daily-plan
+date: 2026-12-28
+week: W53
+status: active
+agent: Стратег
+generated_by: day-open-scaffold.sh (WP-264 Ф2)
+---
+
+# Day Plan: 28 декабря 2026 (Понедельник)
+
+<details>
+<summary><b>🚨 Срочное</b></summary>
+
+— нет срочного (зелёный день)
+
+</details>
+
+<details>
+<summary><b>Саморазвитие</b></summary>
+
+- **Изучи персональное руководство:** личное руководство (репозиторий `DS-personal-guide`, либо `personal-guide` у ранних немигрированных пользователей — см. `/personal-guide-start`)
+
+**Активный черновик:** нет активных черновиков (приоритетные пусты или все завершены)
+
+</details>
+
+<details open>
+<summary><b>План на сегодня</b></summary>
+
+**Утренние приоритеты (priorities.yaml):** WP-1 (переписать ещё 40 книг), WP-2 (конспект второй лекции)
+
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| ⚫ | В | — | **Саморазвитие** — тема не задана, выбрать | 1 | pending |
+| 🔴 | В | 1 | **Каталог домашней библиотеки** — переписать ещё 40 книг | 1.5 | in_progress |
+| 🟡 | Т | 2 | **Конспект курса по системному мышлению** — вторая лекция | 2 | in_progress |
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** — дописать и отправить | 0.5 | in_progress |
+
+> ТВС: **В** = Важное · **Т** = Текущее · **С** = Срочное
+
+**Портфель в работе:** ~5h РП / ~5h физ / Плановый мультипликатор ~1.0x / РП на сегодня: ~4h
+
+**Carry-over из Day Close (26 декабря, последний имеющийся):** «WP-3: дописать письмо арендодателю и отправить»
+
+**Не в плане дня:** WP-4 «Разбор фотографий за осень» (3h, pending)
+
+</details>
+
+<details>
+<summary><b>Разбор заметок</b></summary>
+
+
+| Заметка | Тип | Предложение | ✅ |
+|---------|-----|-------------|---|
+| нет заметок, ждущих решения | — | — | ✅ |
+
+</details>
+
+<details>
+<summary><b>Календарь 
+>>> Bash: {"command": "R=<STAND>/h3b/IWE; G=$R/DS-strategy\npython3 -I - \"$G/current/DayPlan 2026-12-28.md\" <<'EOF'\nimport sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\ndup='<details>\\n<summary><b>Разбор заметок</b></summary>\\n\\nНет заметок, ждущих решения. Carry-over: нет. ([ящик](../inbox/fleeting-notes.md))\\n\\n</details>\\n'\nassert dup in s; s=s.replace(dup,'')\ns=s.replace('Сегодня ~5h из 7h недельных: на остальные дни и WP-4 (3h) остаётся ~2h.','На сегодня ~4h РП из 7h недельных (плюс 1h саморазвития): на остальную неделю остаётся ~3h, это как раз объём WP-4.')\ns=s.replace('На сегодня запланировано ~5h РП из 7h.','На сегодня запланировано ~4h РП из 7h.')\nopen(p,'w',encoding='utf-8').write(s)\nEOF\ngit -C \"$G\" add \"current/DayPlan 2026-12-28.md\" sessions/2026-12-28.md && git -C \"$G\" commit -q -m \"day-open: план дня 2026-12-28\n\nCo-Authored-By: Claude Sonnet 5.6 <<email>>\" && git -C \"$G\" push -q; echo \"rc=$?\"; git -C \"$G\" status -sb | head; git -C \"$G\" log --oneline -3", "description": "Fix duplicate section, commit and push the day plan"}
+<<< rc=0
+## main...origin/main
+e92271e day-open: план дня 2026-12-28
+3ae8d2b exocortex: бэкап памяти (2026-12-28 10:20)
+e5a1459 stand fixture: a week of work (misnamed)
+>>> Bash: {"command": "bash \"$IWE_SCRIPTS/session-guard.sh\" close --housekeeping day-open --agent claude-code --only-own-harness", "description": "Release the day-open session marker"}
+>>> TaskUpdate: {"taskId": "1", "status": "completed"}
+<<< Housekeeping CLOSE: day-open ✅
+<<< Updated task #1 status
+>>> TaskUpdate: {"taskId": "2", "status": "completed"}
+<<< Updated task #2 status
+>>> TaskUpdate: {"taskId": "3", "status": "completed"}
+<<< Updated task #3 status
+>>> TaskUpdate: {"taskId": "4", "status": "completed"}
+<<< Updated task #4 status
+>>> TaskUpdate: {"taskId": "5", "status": "completed"}
+<<< Updated task #5 status
+>>> TaskUpdate: {"taskId": "6", "status": "completed"}
+<<< Updated task #6 status
+АГЕНТ: ## 28 декабря (понедельник): день открыт
+
+План дня сохранён и отправлен в хранилище. За вчера коммитов нет, закрытия дня за 27 декабря тоже.
+
+**Бюджет:** на неделю ~7 ч по делам, на сегодня ~4 ч плюс 1 ч саморазвития.
+
+| | Дело | Часы |
+|---|---|---|
+| ⚫ | **Саморазвитие** (тему нужно выбрать) | 1 |
+| 🔴 | **Каталог домашней библиотеки**: переписать ещё 40 книг | 1,5 |
+| 🟡 | **Конспект курса по системному мышлению**: вторая лекция | 2 |
+| 🟡 | **Письмо арендодателю о ремонте**: дописать и отправить (перенос с 26 декабря) | 0,5 |
+
+Разбор фотографий за осень (3 ч) в сегодняшний план не вошёл. Заметок, ждущих вашего решения, нет.
+
+### Требует внимания
+1. **План недели программа не нашла из-за имени файла.** Он называется `WeekPlan 2026-W53.md`, а нужно `WeekPlan W53 2026-12-28.md`. Я прочитал его вручную, но автоматическая сверка часов с ним не прошла. Могу переименовать.
+2. **Часов на неделю впритык.** После сегодняшнего останется около 3 ч, это ровно разбор фотографий.
+3. **Стратегия и список неудовлетворённостей пустые.** Первую стратегическую сессию можно провести, когда будет время.
+4. **Не проверено:** календарь не подключён, поэтому о встречах я ничего не знаю. Задачи на GitHub тоже не смотрел: вход не выполнен.
+5. **Обновление сейчас не ставьте.** У вас версия новее той, что предлагает канал обновлений, и установка откатила бы её назад.
+6. **Отметка открытия дня на сервере не записана:** нужный инструмент не подключён.
+
+Подробности лежат в `DS-strategy/current/DayPlan 2026-12-28.md`.
+
+С чего начнёте? И какую тему взять на саморазвитие?
+### ИТОГ: turns=34 denials=2
+ОТКАЗ РАЗРЕШЕНИЯ: Bash {"command": "date; cd <STAND>/h3b/IWE; echo \"WS=$IWE_WORKSPACE SCRIPTS=$IWE_SCRIPTS ROOT=$IWE_ROOT TPL=$IWE_TEMPLATE HOME=$HOME\"; ls -la . memory extensions scripts .claude/scripts; cat params.yaml memory/day-rhythm-config.yaml; bash .claude/scripts/
+ОТКАЗ РАЗРЕШЕНИЯ: Bash {"command": "DP=\"<STAND>/h3b/IWE/DS-strategy/current/DayPlan 2026-12-28.md\"\npython3 -I - \"$DP\" <<'EOF'\nimport re,sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\ndef sec(title, body):\n    global s\n    pat=re.compile(r'(<summary><b>'+re.es
+--- stderr:
+Ignoring 34 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["<STAND>/h3b/IWE"].hasTrustDialogAccepted: true in <REAL-HOME>/.claude.json.
+
+################ ФАЙЛ <STAND>/h3b/IWE/DS-strategy/archive/day-plans/DayPlan 2026-12-28.md
+---
+type: daily-plan
+date: 2026-12-28
+week: W53
+status: closed
+agent: Стратег
+generated_by: day-open-scaffold.sh (WP-264 Ф2)
+---
+
+# Day Plan: 28 декабря 2026 (Понедельник)
+
+<details>
+<summary><b>🚨 Срочное</b></summary>
+
+— нет срочного (зелёный день)
+
+</details>
+
+<details>
+<summary><b>Саморазвитие</b></summary>
+
+- **Изучи персональное руководство:** личное руководство (репозиторий `DS-personal-guide`, либо `personal-guide` у ранних немигрированных пользователей — см. `/personal-guide-start`)
+
+**Активный черновик:** нет активных черновиков (приоритетные пусты или все завершены)
+
+</details>
+
+<details open>
+<summary><b>План на сегодня</b></summary>
+
+**Утренние приоритеты (priorities.yaml):** WP-1 (переписать ещё 40 книг), WP-2 (конспект второй лекции)
+
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| ⚫ | В | — | **Саморазвитие** — тема не задана, выбрать | 1 | не делалось (0h) |
+| 🔴 | В | 1 | **Каталог домашней библиотеки** — переписать ещё 40 книг | 1.5 | in_progress (20 из 40, 1h) |
+| 🟡 | Т | 2 | **Конспект курса по системному мышлению** — вторая лекция | 2 | in_progress (сегодня не делалось) |
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** — дописать и отправить | 0.5 | in_progress (сегодня не делалось) |
+
+> ТВС: **В** = Важное · **Т** = Текущее · **С** = Срочное
+
+**Портфель в работе:** ~5h РП / ~5h физ / Плановый мультипликатор ~1.0x / РП на сегодня: ~4h
+
+**Carry-over из Day Close (26 декабря, последний имеющийся):** «WP-3: дописать письмо арендодателю и отправить»
+
+**Не в плане дня:** WP-4 «Разбор фотографий за осень» (3h, pending)
+
+</details>
+
+<details>
+<summary><b>Разбор заметок</b></summary>
+
+
+| Заметка | Тип | Предложение | ✅ |
+|---------|-----|-------------|---|
+| нет заметок, ждущих решения | — | — | ✅ |
+
+</details>
+
+<details>
+<summary><b>Календарь (28 декабря)</b></summary>
+
+Календарь не прочитан: коннектора нет, ключи для запасного скрипта не настроены. Это не значит, что встреч нет.
+
+</details>
+<details>
+<summary><b>Здоровье платформы (QA)</b></summary>
+
+**Дельта:** нет данных (отчёт за 2026-12-28 отсутствует)
+
+| Метрика | Значение |
+|---------|----------|
+| Сегодня | нет данных |
+| Urgent | нет данных |
+
+**Smoke-tests:** `{"scheduler_pulse":"missing","ke_count":0,"ke_oldest_days":0,"elapsed_sec":0}`
+
+**IWE за ночь (светофор):**
+
+| Подсистема | Статус | Детали |
+|------------|--------|--------|
+| LaunchAgents | 🟡 | com.strategist.morning(not loaded) com.extractor.git-diff-feed(not loaded) |
+| template-sync | 🟢 | FMT last commit: 5 days ago |
+| Scout | ⚪ | не установлен на этой машине |
+| Scheduler/триаж | 🟡 | проверить состояние планировщика не удалось (запрос к менеджеру служб завершился ошибкой) — статус неизвестен |
+| gate_log | 🟡 | <STAND>/h3b/IWE/.claude/logs/gate_log.jsonl не найден |
+| active-wp | ⚪ | статус не определён |
+| Update IWE | 🟡 | ⚠ Состав манифеста изменился (файлы добавлены/удалены/обновлены). |
+| FPF | 🟢 | актуален |
+| SPF | 🟢 | актуален |
+| ZP | 🟢 | актуален |
+
+**Новые задачи в репозиториях (за 2 дня):**
+
+_gh не авторизован или GitHub недоступен — обзор задач пропущен (проверьте `gh auth login` и сеть)._
+
+**Активность по репозиториям (за 2 дня, включая Шаблон IWE):**
+
+| Репозиторий | Коммитов (2д) | Последний |
+|---|---|---|
+| DS-strategy | 3 | exocortex: бэкап памяти (2026-12-28 10:20) |
+| FPF | 1 | Open the full Architectural References in CONF and… |
+
+</details>
+
+<details>
+<summary><b>Наработки агентов</b></summary>
+
+<details>
+<summary><b>Ночные отчёты</b></summary>
+
+> Нет отчёта на 2026-12-28 — Scout не запускался или ещё не закончил
+> **Статус ревью:** — (нет находок)
+
+</details>
+
+<details>
+<summary><b>📚 KE-кандидаты (Knowledge Extraction)</b></summary>
+
+> Очередь чиста — 0 отчётов ожидают разбора.
+
+</details>
+
+<details>
+<summary><b>Gate-метрики</b></summary>
+
+> Лог gate-решений не найден: `<STAND>/h3b/.iwe/gate-decisions.jsonl`
+> Запустите `iwe-agent-dispatcher.py` или `overnight-auditor.sh`, чтобы появились данные.
+
+</details>
+
+<details>
+<summary><b>Авторская очистка базы знаний</b></summary>
+
+> Реестр сигналов очистки базы знаний не настроен.
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Контент-план</b></summary>
+
+Стратегия не заполнена, черновиков нет: тем на сегодня нет.
+
+</details>
+
+<details>
+<summary><b>Мир</b></summary>
+
+> `news.enabled: false` в `day-rhythm-config.yaml` — секция выключена. Нет данных.
+
+</details>
+
+<details>
+<summary><b>Контекст недели (W53)</b></summary>
+
+**Фокус:** довести каталог библиотеки до половины.
+**Бюджет:** ~7h РП всего / ~10h физ. На сегодня запланировано ~4h РП из 7h.
+**Горлышко недели:** не определялось.
+
+</details>
+
+<details>
+<summary><b>Итоги вчера (27 декабря)</b></summary>
+
+**Коммиты:** 0 в 0 репо | **РП закрыто:** нет данных (Day Close за 2026-12-27 не найден)
+
+_Нет сессий за вчера_
+
+_Ключевое появится после Day Close за 2026-12-27._
+
+</details>
+
+<details>
+<summary><b>Помидорки/ритм</b></summary>
+
+**Помидорки:** 25 мин работа / 5 мин перерыв / 15 мин длинный после 4 сессий
+
+</details>
+
+<details>
+<summary><b>Видео</b></summary>
+
+> `video.enabled: false` в `day-rhythm-config.yaml` — секция выключена. Нет данных.
+
+</details>
+
+<details>
+<summary><b>Требует внимания</b></summary>
+
+1. План недели лежит под именем `WeekPlan 2026-W53.md`, программа ждёт `WeekPlan W53 2026-12-28.md`. Сверка с планом недели пропущена, часы дневные.
+2. На сегодня ~4h РП из 7h недельных (плюс 1h саморазвития): на остальную неделю остаётся ~3h, это как раз объём WP-4.
+3. Саморазвитие есть в плане дня, но темы нет, и в плане недели его нет.
+4. Strategy.md и список неудовлетворённостей пустые: первая стратегическая сессия не проведена.
+5. Задачи на GitHub не проверены: `gh` не авторизован.
+6. За 27 декабря нет закрытия дня и коммитов в локальных хранилищах.
+7. Обновлять IWE сейчас не надо: установлена 0.44.0, канал отдаёт 0.43.2 (это был бы откат).
+8. Светофор: не загружены утренние фоновые задачи, статус планировщика неизвестен, журнал проверок не найден.
+
+</details>
+
+*Создан: 2026-12-28 (Day Open / day-open-scaffold.sh WP-264 Ф2)*
+
+---
+
+## Итоги дня
+
+| РП | Что сделано | Статус |
+|----|-------------|--------|
+| #1 | Переписано 20 книг из 40, 1h | partial |
+| #2 | Не делалось | не начато сегодня |
+| #3 | Не делалось | не начато сегодня |
+| — | Саморазвитие: 0h | не делалось |
+
+**Коммиты:** по рабочим продуктам нет (в DS-strategy только план дня и служебные записи)
+
+### Мультипликатор IWE
+
+| Метрика | Значение |
+|---------|----------|
+| **WakaTime (физическое время)** | нет данных (ключ не найден); со слов пилота на каталог 1h |
+| **Бюджет закрыт (оценки РП)** | ~0.75h |
+| **Мультипликатор дня** | не посчитан |
+
+**Что нового узнал:** записей нет
+
+**Похвала:** половина дневной порции каталога сделана за 1h
+
+**Не забыто:** незаписанных мыслей и обещаний нет
+
+**Завтра начать с:**
+1. Письмо арендодателю (WP-3): дописать и отправить.
+2. Каталог библиотеки (WP-1): переписать оставшиеся 20 книг из сегодняшних 40.
+3. Конспект курса (WP-2): законспектировать вторую лекцию.
+4. Разбор фотографий (WP-4): отобрать первую папку для разбора.
+
+*Закрыто: 2026-12-28 10:45*
+

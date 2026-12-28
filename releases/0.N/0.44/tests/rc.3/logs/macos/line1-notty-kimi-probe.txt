@@ -1,0 +1,17 @@
+################ line1-notty-kimi.txt
+### (a) no terminal, no Kimi program: bash scripts/kimi-lock-prepare.sh </dev/null
+### exit code: 0 (no output above = no question, nothing printed)
+
+### (b) no terminal, a Kimi program in PATH (stand stub): same command
+Kimi: блокировка для пир-сессий не подготовлена. Когда на компьютере не запущен Kimi
+  из IWE старше сентября 2026, выполните один раз: IWE_OAUTH_CUTOVER_QUIESCED=1 bash "<STAND>/h1n/IWE/FMT-exocortex-template/scripts/kimi-peer-adapter.sh" --cutover-oauth-lineage-v4
+### exit code: 0
+
+### lock folders after both runs:
+<STAND>/h1n/IWE/FMT-exocortex-template/scripts/tests/kimi-oauth-fence-v5-smoke.sh
+(end of list)
+
+### setup.sh log of the no-terminal install: lines mentioning Kimi or a question
+100:[4h] Connecting template skills to Codex and Kimi...
+102:  kimi: skill links: 44 new, 0 kept, 0 removed, 0 conflicts, 0 refused
+
