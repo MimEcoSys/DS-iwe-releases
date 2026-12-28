@@ -309,6 +309,8 @@ records:
     recommendation: 'взять вместе с #1897: исправление безопасности к нему (чтение только выбранных календарей); то же условие, что у #1897, — три результата на кандидате к снимку 21.12; #1897 откладывается — откладывается и #1901 (откат #1897 только после отката #1901).'
     depends_on:
     - U-9bf89a
+    - U-e8c3b7
+    - U-008aea
   U-88c5e9:
     rollback_unit: b55fd15e (#1899)
     commits:
@@ -338,6 +340,8 @@ records:
     - U-07fe96
     - U-6d1d75
     - U-950227
+    - U-e8c3b7
+    - U-008aea
     revert_first:
     - U-6d1d75
   U-1f41e8:
@@ -425,6 +429,7 @@ records:
     - U-8e972f
     - U-8ed6f5
     - U-f5b979
+    - U-ead9a7
   U-cd2eca:
     rollback_unit: b5e26566 (#1884)
     commits:
@@ -519,6 +524,7 @@ records:
     - U-a3a5d2
     - U-f586de
     - U-f5b979
+    - U-4b080d
   U-f54989:
     rollback_unit: 3b711c1b (#1881)
     commits:
@@ -535,6 +541,7 @@ records:
     - U-7d50f6
     - U-7dc3b7
     - U-e7a68d
+    - U-32b065
     revert_first:
     - U-5793d2
     - U-7d50f6
@@ -581,6 +588,7 @@ records:
     - U-7dc3b7
     - U-f4cee7
     - U-f54989
+    - U-32b065
   U-8e9a69:
     rollback_unit: 17b04593 (#1870)
     commits:
@@ -656,6 +664,9 @@ records:
     - U-f4cee7
     - U-f54989
     - U-f5b979
+    - U-32b065
+    - U-ead9a7
+    - U-018443
   U-764aaf:
     rollback_unit: c384f3b3 (#1863)
     commits:
@@ -735,6 +746,7 @@ records:
     - U-8e972f
     - U-f586de
     - U-f5b979
+    - U-ead9a7
   U-9c0587:
     rollback_unit: 071d4387 (#1856)
     commits:
@@ -840,6 +852,8 @@ records:
     - U-950227
     - U-a76faa
     - U-f5b979
+    - U-4b080d
+    - U-ead9a7
     revert_first:
     - U-2b1e72
     - U-8dc88f
@@ -874,6 +888,8 @@ records:
     - U-950227
     - U-a76faa
     - U-f586de
+    - U-4b080d
+    - U-ead9a7
     revert_first:
     - U-950227
     - U-a76faa
