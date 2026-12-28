@@ -122,6 +122,12 @@ def test_open_row_is_not_named_while_the_window_runs(tmp_path):
     assert kinds(sweep(tmp_path, dt.date(2026, 12, 16))[0]) == ["tail", "waiting"]
 
 
+def test_open_row_is_named_when_the_deadline_is_unreadable(tmp_path):
+    make_release(tmp_path, "0.43", {"17": "да", "19": "нет", "27": "идёт", "28": "нет"})
+    items, _ = sweep(tmp_path)
+    assert kinds(items) == ["unknown", "tail"] and "строки 19;" in items[1].message
+
+
 def test_open_preparation_row_is_not_a_tail(tmp_path):
     make_release(tmp_path, "0.43", {"9": "нет", "17": "да", "27": "да", "28": "да"}, retro=True)
     assert sweep(tmp_path)[0] == []

@@ -6,7 +6,7 @@ The checklist was right ("window runs 05.12-12.12"), but no program read it by d
 had been copied into a hand-kept list that lost it. This program walks EVERY version folder and says,
 for each released version, whether rows 27 (window outcome) and 28 (release summary) of its checklist
 are closed. Once the window is over it also names every other open "after release" row (17а-26): on
-28.12.2026 eight such rows of 0.43, 0.43.1 and 0.43.2 were found open while this program, reading only
+28.12.2026 nine such rows of 0.43, 0.43.1 and 0.43.2 were found open while this program, reading only
 rows 27 and 28, said that everything was in order. It is a report: a cut of the next release is never blocked by it (a hotfix must not wait
 for a summary). The reminder itself is the deadline calendar (the outcome date is a deadline in
 the WP-529 card, pilot 15.12.2026); this program is the check run before that deadline is removed
@@ -132,14 +132,14 @@ def window_end(checklist_md: str, row27: str) -> dt.date | None:
     return None
 
 
-def open_tail(version: str, states: dict[str, str]) -> list[Item]:
+def open_tail(version: str, states: dict[str, str], when: str = "окно наблюдения кончилось") -> list[Item]:
     """Open "after release" rows other than 27 and 28. Only rows present in the checklist: an old
     checklist without a row owes nothing here (release-checklist.py --closure reports missing rows)."""
     rows = [n for n in layout.AFTER_RELEASE_ACTIONS
             if n not in ("27", "28") and n in states and not CLOSED_STATE.match(states[n])]
     if not rows:
         return []
-    return [Item(version, "tail", f"выпуск {version}: окно наблюдения кончилось, но открыты строки {', '.join(rows)}; "
+    return [Item(version, "tail", f"выпуск {version}: {when}, но открыты строки {', '.join(rows)}; "
                                   "доделать или записать «не нужно» с причиной")]
 
 
@@ -169,7 +169,7 @@ def check_release(tree, version: str, today: dt.date) -> list[Item]:
     end = window_end(checklist, row27)
     if end is None:
         items.append(Item(version, "unknown", f"выпуск {version}: срок окна наблюдения не разобран (нет observation_until), открыты строки {rows}; показываю сразу"))
-        return items
+        return items + open_tail(version, states, "срок окна не разобран")
     days = (today - end).days
     if days < 0:
         return items  # the window still runs
