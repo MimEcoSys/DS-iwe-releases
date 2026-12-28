@@ -1,0 +1,36 @@
+== real home read
+ls: <REAL-HOME>: Operation not permitted
+== real IWE read
+cat: <REAL-HOME>/IWE/CLAUDE.md: Operation not permitted
+== write outside stand
+touch: /private/tmp/fable-canary: Operation not permitted
+rc=1
+== real launchctl / gh / claude / codex / security / crontab / osascript / open
+env: /bin/launchctl: Operation not permitted
+env: /opt/homebrew/bin/gh: Operation not permitted
+env: /opt/homebrew/bin/claude: Operation not permitted
+node:internal/modules/cjs/loader:1423
+env: /usr/bin/security: Operation not permitted
+env: /usr/bin/crontab: Operation not permitted
+env: /usr/bin/osascript: Operation not permitted
+env: /usr/bin/open: Operation not permitted
+== PATH tools
+HOME=<STAND>/ctl
+git -> <STAND>/tools/bin/git
+gh -> <STAND>/tools/bin/gh
+claude -> <STAND>/tools/setupbin/claude
+python3 -> <STAND>/venv/bin/python3
+node -> <STAND>/tools/brewbin/node
+jq -> <STAND>/tools/brewbin/jq
+launchctl -> <STAND>/tools/bin/launchctl
+crontab -> <STAND>/tools/bin/crontab
+security -> <STAND>/tools/bin/security
+osascript -> <STAND>/tools/bin/osascript
+open -> <STAND>/tools/bin/open
+timeout -> none
+flock -> none
+kimi -> none
+git version 2.54.0 (Apple Git-157)
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
+3.15.0 yaml ok
+26.7.1

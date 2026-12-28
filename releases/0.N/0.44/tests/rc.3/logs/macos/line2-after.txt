@@ -1,0 +1,126 @@
+################ line2-after.txt
+### свои правки после двух запусков обновления (сравнить с line2-prepare-own-edits.txt)
+23f368f0ec6765cec3823007d749c981d057554cccf6fa69521420ada22a688c  <STAND>/h2/IWE/extensions/test-marker.md
+f09c8f5d3d429b82fb60e631198220f45fb90be020561046374e74036a7f86a8  <STAND>/h2/IWE/params.yaml
+d7460f522806fa08b289a5eb86642e538fac6a3a415ef4e074c8556fada9c469  <STAND>/h2/IWE/DS-strategy/docs/Routing-Map.md
+205:test_marker: keep-me
+### образец карты маршрутизации в папке шаблона: установка h2 после обновления и исходник кандидата
+d6329a27dd3330bdbe37a701f5742a6daba3c5552898a37339e752a9e8e8c8bf  <STAND>/h2/IWE/FMT-exocortex-template/seed/strategy/docs/Routing-Map.md
+d6329a27dd3330bdbe37a701f5742a6daba3c5552898a37339e752a9e8e8c8bf  <STAND>/src/tpl/seed/strategy/docs/Routing-Map.md
+### личная карта в рабочем хранилище: git status и последняя правка
+ M .githooks/pre-push
+ M scripts/executor-catalog.yaml
+6953bbf own edit: personal routing map line
+bcb3442 Initial exocortex: DS-strategy governance hub
+### settings.json: число упоминаний iwe-paths-env.sh
+1
+### settings.json: группы SessionStart
+[
+  {
+    "hooks": [
+      {
+        "type": "command",
+        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/check-trash.sh"
+      },
+      {
+        "type": "command",
+        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-start-hooks-bootstrap.sh"
+      },
+      {
+        "type": "command",
+        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/iwe-paths-env.sh"
+      }
+    ]
+  },
+  {
+    "matcher": "compact",
+    "hooks": [
+      {
+        "type": "command",
+        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/precompact-restore.sh"
+      }
+    ]
+  }
+]
+### число групп SessionStart с iwe-paths-env.sh
+1
+### сравнение settings.json обновлённой установки со свежей установкой кандидата (h1), пути домов приведены
+ОДИНАКОВЫ
+### версия после обновления
+v0.43.2
+696941f2d576f79b19c04378c9cb2344556c904e
+0a735b2203cc3768f2c988e6355de07b53d6691a
+### что изменил второй запуск (снимок после 1-го против снимка после 2-го; строки с отличиями)
+< ./IWE/.iwe-runtime/.build-hash
+< ./IWE/.iwe-runtime/state/capabilities/backup
+< ./IWE/.iwe-runtime/state/capabilities/claude_cli
+< ./IWE/.iwe-runtime/state/capabilities/gateway
+< ./IWE/.iwe-runtime/state/capabilities/os
+< ./IWE/.iwe-runtime/state/capabilities/restic
+< ./IWE/.iwe-runtime/state/capabilities/tar
+< ./IWE/.iwe-runtime/state/capabilities/telegram
+> ./IWE/.iwe-runtime/.build-hash
+> ./IWE/.iwe-runtime/state/capabilities/backup
+> ./IWE/.iwe-runtime/state/capabilities/claude_cli
+> ./IWE/.iwe-runtime/state/capabilities/gateway
+> ./IWE/.iwe-runtime/state/capabilities/os
+> ./IWE/.iwe-runtime/state/capabilities/restic
+> ./IWE/.iwe-runtime/state/capabilities/tar
+> ./IWE/.iwe-runtime/state/capabilities/telegram
+### отчёт обновления о governance-скриптах, путь 0.43.2 → rc.3 (запуск 1)
+894:Governance-скрипты (upgrade backfill)...
+895-
+896-Публикатор коммитов ds-publish.sh (upgrade backfill)...
+897-  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+898-
+899-Гейт публикации publish-gate.sh (upgrade backfill)...
+900-  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+### то же, путь 0.42.2 → rc.3 (вспомогательная установка h7)
+715:  + - [behavior] (#1863) Восемь мелких замечаний проверки 0.43.2 на Mac (WP-529 Ф288, Д-36). Обновление больше не пишет «Заменено скриптов governance-репо… прежние версии сохранены в » про файл, которого не было: он идёт отдельной строкой «Добавлено скриптов governance-репо». В установках без git старая копия `promotion-status.yaml` в корне переносится в `.backups/deprecated/` (файл переехал в `.github/`, но в список устаревших не попал). Шаг 1.3 утренней программы сравнивает `current/priorities.yaml` и `docs/WP-REGISTRY.md` с копией на сервере побайтно и не переписывает совпадающий файл без последнего перевода строки. Шаг 1.5 создаёт `logs/` перед записью `personal-guide-update.log`: сообщения «No such file or directory» больше нет. В черновике плана дня нового пользователя нет авторской строки «Mandatory check: WP-7»; подсказка бюджета называет вид строки, который принимает проверка коммита. Строка «Update IWE» в светофоре называет причину отказа проверки обновления (например, лимит запросов GitHub). Два теста (`test_issue_1707_sched_light.sh`, `test_issue_1797.sh`) больше не падают без GNU coreutils и в виртуальном окружении Python.
+1038:  + - [behavior] (#1863) Восемь мелких замечаний проверки 0.43.2 на Mac (WP-529 Ф288, Д-36). Обновление больше не пишет «Заменено скриптов governance-репо… прежние версии сохранены в » про файл, которого не было: он идёт отдельной строкой «Добавлено скриптов governance-репо». В установках без git старая копия `promotion-status.yaml` в корне переносится в `.backups/deprecated/` (файл переехал в `.github/`, но в список устаревших не попал). Шаг 1.3 утренней программы сравнивает `current/priorities.yaml` и `docs/WP-REGISTRY.md` с копией на сервере побайтно и не переписывает совпадающий файл без последнего перевода строки. Шаг 1.5 создаёт `logs/` перед записью `personal-guide-update.log`: сообщения «No such file or directory» больше нет. В черновике плана дня нового пользователя нет авторской строки «Mandatory check: WP-7»; подсказка бюджета называет вид строки, который принимает проверка коммита. Строка «Update IWE» в светофоре называет причину отказа проверки обновления (например, лимит запросов GitHub). Два теста (`test_issue_1707_sched_light.sh`, `test_issue_1797.sh`) больше не падают без GNU coreutils и в виртуальном окружении Python.
+2001:  ℹ Заменено файлов памяти: 7 (memory/communication-style-base.md, memory/dry-run-contract.md, memory/feedback_response_clarity_for_pilot.md, memory/navigation.md, memory/protocol-close.md, memory/protocol-open.md, memory/templates-dayplan.md); ваших правок в них не было (заменяются только неизменённые копии), прежние версии сохранены в <STAND>/h7/IWE/.backups/memory-pre-update/20261228T081733Z-3480
+2336:  ⟲ Добавлено скриптов governance-репо: 1 (scripts/wp-inbox-decision.py)
+2337:  ⚠ Заменено скриптов governance-репо: 1 (scripts/update-derived-snapshot.py); прежние версии сохранены в <STAND>/h7/IWE/.backups/governance-script-pre-update/20261228T081800Z-3480
+### итоговые строки запусков
+line2-update-run1.txt:7:  Канал поставки: кандидат v0.44.0-rc.3 (снимок 36f61169ec4d)
+line2-update-run1.txt:16:  Канал поставки: кандидат v0.44.0-rc.3 (снимок 36f61169ec4d)
+line2-update-run1.txt:897:  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+line2-update-run1.txt:900:  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+line2-update-run1.txt:953:  Обновление завершено (117 файлов)
+line2-update-run2.txt:7:  Канал поставки: кандидат v0.44.0-rc.3 (снимок 36f61169ec4d)
+line2-update-run2.txt:61:  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+line2-update-run2.txt:64:  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+line2-update-run2.txt:116:  --apply-settings-merge: settings.json уже совпадает с шаблоном, слияние не требуется
+line2-update-run2.txt:117:✓ Всё актуально. Обновлений нет. (963 файлов проверено)
+line2-aux-0.42.2-update.txt:12:  Канал поставки: кандидат v0.44.0-rc.3 (снимок 36f61169ec4d)
+line2-aux-0.42.2-update.txt:21:  Канал поставки: кандидат v0.44.0-rc.3 (снимок 36f61169ec4d)
+line2-aux-0.42.2-update.txt:2340:  ✓ scripts/ds-publish.sh уже совпадает с поставкой (версия 1).
+line2-aux-0.42.2-update.txt:2343:  ✓ scripts/lib/publish-gate.sh уже совпадает с release payload.
+line2-aux-0.42.2-update.txt:2396:  Обновление завершено (302 файлов)
+### копии программ открытия дня в рабочем хранилище после обновления против папки шаблона
+ОТЛИЧАЕТСЯ от шаблона: DS-strategy/scripts/day-open-budget-patch.py
+ОТЛИЧАЕТСЯ от шаблона: DS-strategy/scripts/day-open-llm-fill.py
+ОТЛИЧАЕТСЯ от шаблона: DS-strategy/scripts/day-open-pipeline.sh
+ОТЛИЧАЕТСЯ от шаблона: DS-strategy/scripts/day-open-scaffold.sh
+ОТЛИЧАЕТСЯ от шаблона: DS-strategy/scripts/lib/week-label.sh
+### незакоммиченное в рабочем хранилище после обновления
+ M .githooks/pre-push
+ M scripts/executor-catalog.yaml
+### папка шаблона после обновления: git HEAD и число изменённых файлов (обновление кладёт файлы по списку поставки, указатель git не двигает)
+## HEAD (no branch)
+v0.43.2
+     116
+### отличия содержимого папки шаблона от исходника кандидата (без .git и __pycache__), по группам
+Files УСТАНОВКА/.github/author-sourced-paths.txt and КАНДИДАТ/.github/author-sourced-paths.txt differ
+Files УСТАНОВКА/README.md and КАНДИДАТ/README.md differ
+Files УСТАНОВКА/docs/developer/maintaining-skills.md and КАНДИДАТ/docs/developer/maintaining-skills.md differ
+Files УСТАНОВКА/params.yaml.example and КАНДИДАТ/params.yaml.example differ
+Only in КАНДИДАТ/seed/strategy/inbox: extraction-reports
+Files УСТАНОВКА/setup/update-write-sites.tsv and КАНДИДАТ/setup/update-write-sites.tsv differ
+Files УСТАНОВКА/templates/strategy-skeleton/docs/Routing-Map.md and КАНДИДАТ/templates/strategy-skeleton/docs/Routing-Map.md differ
+Files УСТАНОВКА/translation/glossary-snapshot.csv and КАНДИДАТ/translation/glossary-snapshot.csv differ
+Files УСТАНОВКА/translation/glossary-snapshot.meta.json and КАНДИДАТ/translation/glossary-snapshot.meta.json differ
+(плюс 57 отличий в scripts/tests — тесты не поставляются)
+### params.yaml.example: в установке нет описания новых ключей кандидата
+21
+

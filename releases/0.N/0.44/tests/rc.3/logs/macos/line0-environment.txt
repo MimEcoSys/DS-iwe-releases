@@ -1,0 +1,14 @@
+ProductName:		macOS
+ProductVersion:		26.7.1
+BuildVersion:		25G241
+arm64
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
+zsh 5.9 (arm64-apple-darwin25.0)
+git version 2.54.0 (Apple Git-157)
+2.1.358 (Claude Code)
+v25.2.1
+jq-1.7.1-apple
+Python 3.15.0
+/opt/homebrew/bin/timeout
+/opt/homebrew/bin/flock
+2026-12-28 Monday

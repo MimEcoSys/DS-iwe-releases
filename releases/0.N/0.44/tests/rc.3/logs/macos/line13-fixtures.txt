@@ -1,0 +1,19 @@
+################ fixtures-apply.txt
+fixture written: misnamed
+## main...origin/main
+priorities.yaml
+WeekPlan 2026-W53.md
+fixture written: comma
+## main...origin/main
+priorities.yaml
+WeekPlan W53 2026-12-28.md
+fixture written: noplan
+## main...origin/main
+priorities.yaml
+fixture written: comma
+## main...origin/main
+priorities.yaml
+WeekPlan W53 2026-12-28.md
+<S>/h6/IWE/params.yaml:63:multiplier_enabled: false
+<S>/h4/IWE/params.yaml:63:multiplier_enabled: true
+

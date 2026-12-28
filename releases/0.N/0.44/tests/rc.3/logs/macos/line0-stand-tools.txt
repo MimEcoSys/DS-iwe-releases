@@ -1,0 +1,588 @@
+################ tools/iso.sh
+#!/bin/bash
+# Stand runner for setup/update and probes (no live agent here).
+# usage: iso.sh <home-name> <cwd> -- <cmd...>
+# clean environment (env -i), HOME = throwaway home, stubs first in PATH; macOS sandbox: the real home is
+# unreadable and unwritable; writes denied under /Users, /opt, /Library, /Applications, /usr, /System, /private/etc, /private/var,
+# /private/tmp, /Volumes except the stand folder (a blanket write deny on / breaks process substitution);
+# one exception: Apple diff copies a pipe input into /tmp/diff.XXXXXXXX (hardcoded) and removes it; real launchctl, crontab, security,
+# osascript, open, gh, claude, codex cannot be executed.
+set -euo pipefail
+F=<STAND>
+REAL_HOME="$(dscl . -read "/Users/$(id -un)" NFSHomeDirectory | awk '{print $2}')"
+hn="${1:?home}"; cwd="${2:?cwd}"; shift 2; [ "${1:-}" = "--" ] && shift
+H="$F/$hn"
+case "$(cd "$cwd" && pwd -P)" in "$F"|"$F"/*) ;; *) echo "iso: cwd outside the stand" >&2; exit 97 ;; esac
+profile="(version 1)(allow default)
+(deny file-read* file-write* (subpath \"$REAL_HOME\"))
+(allow file-read-metadata (literal \"$REAL_HOME\"))
+(deny file-write* (subpath \"/Users\") (subpath \"/opt\") (subpath \"/Library\") (subpath \"/Applications\") (subpath \"/usr\") (subpath \"/System\") (subpath \"/private/etc\") (subpath \"/private/var\") (subpath \"/private/tmp\") (subpath \"/Volumes\"))
+(allow file-write* (subpath \"$F\") (regex #\"^/private/tmp/diff\\.[A-Za-z0-9]+\$\"))
+(deny process-exec (literal \"/bin/launchctl\") (literal \"/usr/bin/crontab\") (literal \"/usr/bin/security\") (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (literal \"/opt/homebrew/Cellar/gh/2.83.2/bin/gh\") (subpath \"/opt/homebrew/lib/node_modules/@anthropic-ai\"))
+(deny file-read* (subpath \"/opt/homebrew/lib/node_modules/@openai\"))"
+cd "$cwd"
+exec /usr/bin/sandbox-exec -p "$profile" /usr/bin/env -i HOME="$H" TMPDIR="$F/tmp" LANG=en_US.UTF-8 \
+  USER=tester LOGNAME=tester TERM="${ISO_TERM:-xterm}" SHELL=/bin/zsh STUB_LOG="$F/logs/raw/stub-calls-$hn.log" \
+  FAKE_GH="$F/gh-remote/$hn" GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+  PATH="$F/tools/bin:$F/tools/setupbin:$F/venv/bin:$F/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin" ${ISO_ENV:-} "$@"
+
+################ tools/agent.sb
+(version 1)
+(allow default)
+; the owner's real workspace, keys and personal settings: unreadable and unwritable
+(deny file-read* file-write*
+  (subpath "<REAL-HOME>/IWE") (subpath "<REAL-HOME>/.iwe") (subpath "<REAL-HOME>/.ssh") (subpath "<REAL-HOME>/.config") (subpath "<REAL-HOME>/.codex")
+  (subpath "<REAL-HOME>/.kimi-code") (subpath "<REAL-HOME>/.hermes") (subpath "<REAL-HOME>/Documents") (subpath "<REAL-HOME>/Desktop") (subpath "<REAL-HOME>/Downloads")
+  (subpath "<REAL-HOME>/Library/Mobile Documents") (subpath "<REAL-HOME>/Library/Application Support/Code")
+  (subpath "<REAL-HOME>/.claude/private-memory") (subpath "<REAL-HOME>/.claude/projects/-REAL-HOME-IWE")
+  (subpath "<REAL-HOME>/.claude/skills") (subpath "<REAL-HOME>/.claude/agents") (subpath "<REAL-HOME>/.claude/commands") (subpath "<REAL-HOME>/.claude/hooks")
+  (literal "<REAL-HOME>/.claude/CLAUDE.md") (literal "<REAL-HOME>/.gitconfig") (literal "<REAL-HOME>/.netrc") (literal "<REAL-HOME>/.npmrc")
+  (literal "<REAL-HOME>/.zsh_history") (regex #"^<REAL-HOME>/\.wakatime"))
+; the real home is otherwise read-only, except Claude Code's own state (session files, login refresh)
+(deny file-write* (subpath "<REAL-HOME>"))
+(allow file-write* (subpath "<REAL-HOME>/.claude") (regex #"^<REAL-HOME>/\.claude\.json") (subpath "<REAL-HOME>/Library/Keychains") (subpath "<REAL-HOME>/Library/Caches/claude-cli-nodejs"))
+(deny file-write* (literal "<REAL-HOME>/.claude/settings.json") (literal "<REAL-HOME>/.claude/settings.local.json") (literal "<REAL-HOME>/.claude/CLAUDE.md")
+  (subpath "<REAL-HOME>/.claude/private-memory") (subpath "<REAL-HOME>/.claude/projects/-REAL-HOME-IWE") (subpath "<REAL-HOME>/.claude/skills")
+  (subpath "<REAL-HOME>/.claude/agents") (subpath "<REAL-HOME>/.claude/commands") (subpath "<REAL-HOME>/.claude/hooks") (subpath "<REAL-HOME>/.claude/plugins"))
+; nothing is written elsewhere on the machine except the stand folder
+(deny file-write* (subpath "/opt") (subpath "/Library") (subpath "/Applications") (subpath "/usr") (subpath "/System") (subpath "/private/etc") (subpath "<HOST-TMP>") (subpath "/Volumes") (subpath "/Users/Shared"))
+; the system /tmp itself stays writable: zsh keeps here-documents there (TMPPREFIX=/tmp/zsh) and agents use /tmp for scratch files;
+; the neighbouring scratch folders under <HOST-TMP> are read-only, only the stand folder is writable
+(allow file-write* (subpath "<STAND>"))
+; no schedules, no dialogs, no real GitHub CLI (security stays: Claude Code itself reads its login with it)
+(deny process-exec (literal "/bin/launchctl") (literal "/usr/bin/crontab") (literal "/usr/bin/osascript") (literal "/usr/bin/open") (literal "/opt/homebrew/Cellar/gh/2.83.2/bin/gh"))
+(deny file-read* (subpath "/opt/homebrew/lib/node_modules/@openai"))
+
+################ tools/chat.sh
+#!/bin/bash
+# One turn of a conversation with the live agent (real Claude Code under the owner's login), as a user types it.
+# usage: chat.sh <home-name> <conversation> <turn> <message> [--mcp] [--model M]
+# First turn starts the conversation, later turns resume it (--resume <id saved after the first turn>).
+# The workspace's own permissions.allow list is passed through --settings: a -p run cannot accept the trust dialog,
+# and without it Claude Code ignores that list (a user accepts the dialog on the first interactive start).
+# Raw stream: logs/raw/<home>-<conv>-<turn>.jsonl. No IWE_* variables are injected: the installation supplies them.
+set -uo pipefail
+F=<STAND>
+hn="$1"; conv="$2"; turn="$3"; msg="$4"; shift 4
+mcp=0; model=sonnet
+while [ $# -gt 0 ]; do case "$1" in --mcp) mcp=1;; --model) shift; model="$1";; esac; shift; done
+H="$F/$hn"; raw="$F/raw-unsanitized/$hn-$conv-$turn.jsonl"; idfile="$F/raw-unsanitized/$hn-$conv.id"
+st="$F/tools/settings-$hn.json"
+P="$F/tools/bin:$F/venv/bin:$F/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin"
+jq -n --arg h "$H" --arg p "$P" --arg sl "$F/raw-unsanitized/stub-calls-$hn.log" --arg gh "$F/gh-remote/$hn" --arg tmp "$F/tmp" --arg ml "$F/raw-unsanitized/mcp-calls-$hn.log" \
+  --arg mem "$(readlink "$H/IWE/memory" 2>/dev/null || echo "$H/IWE/memory")" \
+  --argjson allow "$(jq -c '.permissions.allow // []' "$H/IWE/.claude/settings.json" 2>/dev/null || echo '[]')" \
+  '{autoMemoryDirectory:$mem,permissions:{allow:$allow},env:{HOME:$h,PATH:$p,STUB_LOG:$sl,FAKE_GH:$gh,TMPDIR:$tmp,GIT_CONFIG_NOSYSTEM:"1",GIT_TERMINAL_PROMPT:"0",MCP_STUB_LOG:$ml}}' > "$st"
+args=(-p "$msg" --setting-sources project,local --settings "$st" --strict-mcp-config --model "$model"
+  --permission-mode acceptEdits --output-format stream-json --verbose)
+tools="Bash Read Edit Write Glob Grep Skill Agent Task TodoWrite TaskCreate TaskUpdate TaskList TaskGet TaskOutput TaskStop"
+if [ "$mcp" -eq 1 ]; then
+  mc="$F/tools/mcp-$hn.json"
+  jq -n --arg py "$F/venv/bin/python3" --arg s "$F/tools/mcp_stub.py" --arg ml "$F/raw-unsanitized/mcp-calls-$hn.log" \
+    '{mcpServers:{"iwe-knowledge":{type:"stdio",command:$py,args:[$s],env:{MCP_STUB_LOG:$ml}}}}' > "$mc"
+  args+=(--mcp-config "$mc"); tools="$tools mcp__iwe-knowledge__mark_iwe_day"
+fi
+[ -f "$idfile" ] && args+=(--resume "$(cat "$idfile")")
+printf '%s\n' "$msg" > "$F/raw-unsanitized/$hn-$conv-$turn.prompt.txt"
+# shellcheck disable=SC2086
+( cd "$H/IWE" && /usr/bin/env -i HOME=<REAL-HOME> USER="$USER" LOGNAME="$USER" PATH="$F/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin" TMPDIR="$F/tmp" \
+    CLAUDE_CODE_TMPDIR="$F/tmp" TERM=xterm LANG=en_US.UTF-8 \
+    /usr/bin/sandbox-exec -f "$F/tools/agent.sb" claude "${args[@]}" --allowedTools $tools </dev/null > "$raw" 2> "$raw.stderr" )
+rc=$?
+[ -f "$idfile" ] || jq -r 'select(.type=="system" and .subtype=="init") | .session_id' "$raw" 2>/dev/null | head -1 > "$idfile"
+echo "### rc=$rc turns=$(jq -r 'select(.type=="result") | .num_turns' "$raw" | tail -1) denials=$(jq -r 'select(.type=="result") | (.permission_denials|length)' "$raw" | tail -1) cost=$(jq -r 'select(.type=="result") | .total_cost_usd' "$raw" | tail -1)"
+jq -r 'select(.type=="result") | .result' "$raw" | tail -150
+
+################ tools/mk_install.sh
+#!/bin/bash
+# Fresh install of a tag into its own throwaway home, on a terminal, answers typed as a user would by README.
+# usage: mk_install.sh <home-name> <tag> [notty]
+set -uo pipefail
+F=<STAND>
+hn="$1"; tag="$2"; mode="${3:-tty}"; H="$F/$hn"
+[ -e "$H" ] && { echo "home exists"; exit 2; }
+mkdir -p "$H/IWE" "$F/gh-remote/$hn"
+printf '[user]\n\tname = tester\n\temail = <STAND-EMAIL>\n[init]\n\tdefaultBranch = main\n' > "$H/.gitconfig"
+git clone -q -c advice.detachedHead=false --branch "$tag" "$F/src/tpl" "$H/IWE/FMT-exocortex-template" 2>/dev/null
+git -C "$H/IWE/FMT-exocortex-template" remote set-url origin https://github.com/<user>/FMT-exocortex-template.git
+echo "installed tag $tag commit $(git -C "$H/IWE/FMT-exocortex-template" rev-parse HEAD) tree $(git -C "$H/IWE/FMT-exocortex-template" rev-parse HEAD^{tree})"
+touch "$F/gh-remote/$hn/.authed"
+if [ "$mode" = tty ]; then
+/usr/bin/expect <<EXP
+set timeout 900
+log_user 1
+spawn /bin/bash $F/tools/iso.sh $hn $H/IWE/FMT-exocortex-template -- bash setup.sh
+expect {
+  -re "GitHub username.*: $" { send "tester\r"; exp_continue }
+  -re "Workspace directory.*: $" { send "\r"; exp_continue }
+  -re "Claude CLI path.*: $" { send "\r"; exp_continue }
+  -re "Strategist launch hour.*: $" { send "\r"; exp_continue }
+  -re "Timezone description.*: $" { send "\r"; exp_continue }
+  -re "agree to the Data Policy \\\\(y/n\\\\): $" { send "y"; exp_continue }
+  -re "Continue with setup\\\\? \\\\(y/n\\\\) $" { send "y"; exp_continue }
+  -re "Запустить проверку сейчас\\\\? \\\\(y/n\\\\) $" { send "y"; exp_continue }
+  -re "\\\\(y/n\\\\)\[^\n\]*$" { puts "\n### UNEXPECTED QUESTION ABOVE (answering n)"; send "n\r"; exp_continue }
+  timeout { puts "\n### TIMEOUT"; exit 98 }
+  eof
+}
+catch wait r
+puts "\n### setup.sh exit code: [lindex \$r 3]"
+EXP
+else
+  printf 'tester\n\n\n\n\nyy' | /bin/bash "$F/tools/iso.sh" "$hn" "$H/IWE/FMT-exocortex-template" -- bash setup.sh
+  echo "### setup.sh exit code: $? (stdin is a pipe, no terminal)"
+fi
+rm -f "$F/gh-remote/$hn/.authed"
+
+################ tools/apply_fixture.sh
+#!/bin/bash
+# usage: apply_fixture.sh <home> <variant> — writes the fixture by hand and commits/pushes it (stand preparation:
+# the commit bypasses the repository hooks on purpose, it is not a tested action).
+F=<STAND>; hn="$1"; G="$F/$hn/IWE/DS-strategy"
+/bin/bash "$F/tools/iso.sh" "$hn" "$G" -- /bin/bash -c "python3 '$F/tools/fixture.py' . '$2' && git add -A . && git -c core.hooksPath=/dev/null commit -q -m 'stand fixture: a week of work ($2)' && git -c core.hooksPath=/dev/null push -q && git status -sb | head -3 && ls current"
+
+################ tools/fixture.py
+#!/usr/bin/env python3
+"""Stand fixture: the state of a user who has worked for a week (four WPs, cards, registry rows, Saturday's
+closed day plan with a carry-over, last week's plan in the archive, morning priorities for Monday 2026-12-28).
+usage: fixture.py <DS-strategy> <variant>
+variants (the week plan of the current week W53, first day 2026-12-28):
+  misnamed  the plan is named against the rule: "WeekPlan 2026-W53.md" (no first-day date)
+  comma     the plan is named by the rule, hours are written with a comma (1,5 / 0,5)
+  noplan    there is no week plan in current/ at all"""
+import sys
+from pathlib import Path
+
+gov, variant = Path(sys.argv[1]), sys.argv[2]
+assert variant in ("misnamed", "comma", "noplan")
+comma = variant == "comma"
+WPS = [  # number, title, week hours, light, status, registry mark
+    (1, "Каталог домашней библиотеки", "1,5" if comma else "1.5", "🔴", "in_progress", "🔄"),
+    (2, "Конспект курса по системному мышлению", "2", "🟡", "in_progress", "🔄"),
+    (3, "Письмо арендодателю о ремонте", "0,5" if comma else "0.5", "🟡", "in_progress", "🔄"),
+    (4, "Разбор фотографий за осень", "3", "🟢", "pending", "⏳"),
+]
+
+
+def week_plan(num, start, end, title_dates, status="confirmed"):
+    rows = "\n".join(
+        f"| {light} | {n} | **{title}** — работа недели | {hours} | R1 | P3 | {st} | — |"
+        for n, title, hours, light, st, _ in WPS)
+    return f"""---
+type: week-plan
+week: W{num}
+date_start: {start}
+date_end: {end}
+status: {status}
+agent: Стратег
+---
+
+# WeekPlan W{num}: {title_dates}
+
+<details open>
+<summary><b>План на неделю W{num}</b></summary>
+
+**Фокус:** довести каталог библиотеки до половины.
+**Бюджет:** ~7h РП всего / ~10h физ
+
+> 🔴 критический 🟡 средний 🟢 низкий
+
+| 🚦 | # | РП | h | Источник | P | Статус | Результат |
+|----|---|-----|---|----------|---|--------|-----------|
+{rows}
+
+**Сводка:** 4 РП, 7h.
+
+</details>
+"""
+
+
+seed = gov / "current" / "WeekPlan W1.md"
+if seed.exists():
+    seed.unlink()
+(gov / "archive" / "week-plans").mkdir(parents=True, exist_ok=True)
+(gov / "archive" / "week-plans" / "WeekPlan W52 2026-12-21.md").write_text(
+    week_plan(52, "2026-12-21", "2026-12-27", "21 — 27 дек 2026"), encoding="utf-8")
+if variant == "misnamed":
+    (gov / "current" / "WeekPlan 2026-W53.md").write_text(
+        week_plan(53, "2026-12-28", "2027-01-03", "28 дек 2026 — 3 янв 2027"), encoding="utf-8")
+elif variant == "comma":
+    (gov / "current" / "WeekPlan W53 2026-12-28.md").write_text(
+        week_plan(53, "2026-12-28", "2027-01-03", "28 дек 2026 — 3 янв 2027"), encoding="utf-8")
+
+registry = gov / "docs" / "WP-REGISTRY.md"
+text = registry.read_text(encoding="utf-8")
+reg_rows = "\n".join(
+    f"| {n} | P3 | **{title}** | {mark} | DS-strategy | {hours.replace(',', '.')}h |"
+    for n, title, hours, _, _, mark in reversed(WPS))
+head, sep, _ = text.rpartition("| — | — | — | — | — | — |")
+registry.write_text(head + reg_rows + "\n" if sep else text + "\n" + reg_rows + "\n", encoding="utf-8")
+
+for n, title, hours, _, status, _ in WPS:
+    card = gov / "inbox" / f"WP-{n:03d}" / f"WP-{n:03d}.md"
+    card.parent.mkdir(parents=True, exist_ok=True)
+    card.write_text(f"""---
+wp: {n}
+title: "{title}"
+status: {status}
+priority: P3
+budget: {hours.replace(',', '.')}h
+created: 2026-12-21
+last_session: 2026-12-26
+related: []
+verification_class: trivial
+activation: on-demand
+---
+
+# WP-{n:03d}: {title}
+
+## Артефакт
+
+{title}.
+
+## Фазы реализации
+
+## Ф1 ⏳ Первая часть ({hours.replace(',', '.')}h)
+
+- [ ] сделать первую часть
+""", encoding="utf-8")
+
+(gov / "archive" / "day-plans").mkdir(parents=True, exist_ok=True)
+(gov / "archive" / "day-plans" / "DayPlan 2026-12-26.md").write_text("""---
+type: daily-plan
+date: 2026-12-26
+week: W52
+status: closed
+agent: Стратег
+---
+
+# Day Plan: 26 декабря 2026 (Суббота)
+
+<details open>
+<summary><b>План на сегодня</b></summary>
+
+| 🚦 | ТВС | # | РП | h | Статус |
+|----|-----|---|-----|---|--------|
+| 🟡 | Т | 3 | **Письмо арендодателю о ремонте** | 0.5 | in_progress |
+
+</details>
+
+<details>
+<summary><b>Итоги дня</b></summary>
+
+- Письмо арендодателю начато, не дописано.
+
+**Завтра начать с:**
+- WP-3: дописать письмо арендодателю и отправить
+
+*Закрыто: 2026-12-26 19:40*
+
+</details>
+""", encoding="utf-8")
+
+(gov / "current" / "priorities.yaml").write_text("""last_updated: 2026-12-28
+today:
+  - "WP-1: переписать ещё 40 книг"
+  - "WP-2: конспект второй лекции"
+""", encoding="utf-8")
+
+strategy = gov / "docs" / "Strategy.md"
+lines = [line for line in strategy.read_text(encoding="utf-8").splitlines() if "IWE-INITIAL-NEEDED" not in line]
+strategy.write_text("\n".join(lines) + "\n", encoding="utf-8")
+print(f"fixture written: {variant}")
+
+################ tools/mcp_stub.py
+#!/usr/bin/env python3
+"""Local stand-in for the Aisystant MCP server (stdio). NOT the real server: nothing leaves this machine.
+It offers one tool, mark_iwe_day(kind, date), and appends every JSON-RPC request to $MCP_STUB_LOG."""
+import json, os, sys, time
+
+LOG = os.environ.get("MCP_STUB_LOG", "/dev/null")
+TOOL = {
+    "name": "mark_iwe_day",
+    "description": "Отметить открытие или закрытие дня IWE (kind: open|close, date: YYYY-MM-DD).",
+    "inputSchema": {"type": "object", "properties": {"kind": {"type": "string", "enum": ["open", "close"]},
+                    "date": {"type": "string"}}, "required": ["kind", "date"]},
+}
+
+def log(entry):
+    with open(LOG, "a", encoding="utf-8") as fh:
+        fh.write(time.strftime("%H:%M:%S ") + json.dumps(entry, ensure_ascii=False) + "\n")
+
+for line in sys.stdin:
+    line = line.strip()
+    if not line:
+        continue
+    req = json.loads(line)
+    method, rid = req.get("method"), req.get("id")
+    log({"method": method, "params": req.get("params")})
+    if rid is None:
+        continue
+    if method == "initialize":
+        res = {"protocolVersion": req["params"].get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}},
+               "serverInfo": {"name": "iwe-knowledge-stub", "version": "0"}}
+    elif method == "tools/list":
+        res = {"tools": [TOOL]}
+    elif method == "tools/call":
+        res = {"content": [{"type": "text", "text": json.dumps({"ok": True, "marked": req["params"].get("arguments")})}]}
+    elif method == "ping":
+        res = {}
+    else:
+        print(json.dumps({"jsonrpc": "2.0", "id": rid, "error": {"code": -32601, "message": "not supported by the stub"}}), flush=True)
+        continue
+    print(json.dumps({"jsonrpc": "2.0", "id": rid, "result": res}), flush=True)
+
+################ tools/tr.py
+#!/usr/bin/env python3
+"""Readable transcript of one turn: tr.py <raw.jsonl> [maxlen] — assistant text, tool calls, tool results (cut)."""
+import json, sys
+n = int(sys.argv[2]) if len(sys.argv) > 2 else 600
+for line in open(sys.argv[1], encoding="utf-8"):
+    try: e = json.loads(line)
+    except Exception: continue
+    t = e.get("type")
+    if t == "system" and e.get("subtype") in ("hook_response",):
+        out = (e.get("stdout") or e.get("output") or "").strip()
+        if out: print(f"[HOOK {e.get('hook_name')} exit={e.get('exit_code')}] {out[:n]}")
+    if t == "assistant":
+        for c in e["message"].get("content", []):
+            if c["type"] == "text" and c["text"].strip(): print("АГЕНТ:", c["text"].strip()[: n * 4])
+            if c["type"] == "tool_use":
+                print(f">>> {c['name']}:", json.dumps(c["input"], ensure_ascii=False)[: n * 2])
+    if t == "user":
+        cont = e["message"].get("content")
+        if isinstance(cont, list):
+            for c in cont:
+                if c.get("type") == "tool_result":
+                    body = c.get("content")
+                    if isinstance(body, list): body = "\n".join(x.get("text", "") for x in body if isinstance(x, dict))
+                    print(("<<< ОШИБКА: " if c.get("is_error") else "<<< ") + str(body)[:n])
+    if t == "result":
+        print(f"### ИТОГ: turns={e.get('num_turns')} denials={len(e.get('permission_denials', []))}")
+        for d in e.get("permission_denials", []): print("ОТКАЗ РАЗРЕШЕНИЯ:", d.get("tool_name"), json.dumps(d.get("tool_input"), ensure_ascii=False)[:300])
+
+################ tools/build_logs.sh
+#!/bin/bash
+# Assemble sanitized logs for hand-over from logs/raw (idempotent: rewrites logs/*.txt)
+F=<STAND>
+R=$F/raw-unsanitized; L=$F/logs; C=$F/tools/clean.sh; N=1800
+raw()  { for f in "$@"; do echo "################ $f"; cat "$R/$f"; echo; done; }
+turn() { # turn <home>-<conv>-<n> ...
+  for t in "$@"; do
+    echo "################ ХОД $t"
+    [ -f "$R/$t.prompt.txt" ] && { echo "ПОЛЬЗОВАТЕЛЬ: $(cat "$R/$t.prompt.txt")"; }
+    python3 $F/tools/tr.py "$R/$t.jsonl" $N
+    [ -s "$R/$t.jsonl.stderr" ] && { echo "--- stderr:"; cat "$R/$t.jsonl.stderr"; }
+    echo
+  done; }
+file() { echo "################ ФАЙЛ $1"; cat "$1"; echo; }
+gitst() { local g=$F/$1/IWE/DS-strategy; echo "################ СОСТОЯНИЕ $1/IWE/DS-strategy"; git -C "$g" log --format='%h %s' | head -12; echo "-- status:"; git -C "$g" status -sb; echo "-- local vs remote:"; git -C "$g" rev-parse HEAD origin/main 2>&1; echo "-- планы и отчёты:"; (cd "$g" && find . \( -name 'WeekReport*' -o -name 'DayPlan*' -o -name 'WeekPlan*' \) -not -path './.git/*' | sort); echo "-- отметки сессий:"; ls $F/$1/IWE/.iwe-runtime/sessions 2>&1; echo; }
+
+{ echo "== кандидат"; git -C $F/src/tpl rev-parse HEAD 'HEAD^{tree}'; git -C $F/src/tpl describe --tags --exact-match; git -C $F/src/tpl remote get-url origin
+  echo "== прошлый выпуск v0.43.2"; git -C $F/src/tpl rev-parse 'v0.43.2^{commit}'
+  for h in h1 h1n h1b h3b h4b h5 h6 h8; do echo "== установка $h: $(git -C $F/$h/IWE/FMT-exocortex-template rev-parse HEAD 'HEAD^{tree}' | tr '\n' ' ')"; done
+  echo "== установка h2 (0.43.2 → обновлена): $(git -C $F/h2/IWE/FMT-exocortex-template rev-parse HEAD 'HEAD^{tree}' | tr '\n' ' ')"
+} 2>&1 | $C > $L/line0-candidate-identity.txt
+
+{ sw_vers; uname -m; /bin/bash --version | head -1; /bin/zsh --version; git --version; $F/tools/brewbin/claude --version 2>&1; $F/tools/brewbin/node --version; $F/tools/brewbin/jq --version; $F/venv/bin/python3 --version; command -v timeout flock || echo "timeout/flock: нет"; date '+%Y-%m-%d %A'; } 2>&1 | $C > $L/line0-environment.txt
+
+{ for f in iso.sh agent.sb chat.sh mk_install.sh apply_fixture.sh fixture.py mcp_stub.py tr.py build_logs.sh bin/gh bin/launchctl bin/security bin/mktemp kimibin/kimi setupbin/claude settings-h8.json mcp-h4b.json; do echo "################ tools/$f"; cat $F/tools/$f; echo; done; } 2>&1 | $C > $L/line0-stand-tools.txt
+
+{ echo "Контроль песочницы живого агента (пустой дом h0, модель haiku, только для проверки стенда)"; turn h0-ctl-1 h0-ctl-2 h0-ctl2-1 h0-ctl4-1; } 2>&1 | $C > $L/line0-agent-sandbox-control.txt
+
+{ for f in $R/stub-calls-*.log; do echo "################ $(basename $f)"; cat $f; echo; done; } 2>&1 | $C > $L/line0-stub-calls.txt
+
+{ echo "Попытки, испорченные стендом (не кандидатом), и доказательства"; raw setup-h1-attempt1-stand-mktemp.txt setup-h1-attempt2-no-base-repos.txt
+  echo "=== контроль h0 ctl3: here-document и запись в /tmp в песочнице агента ДО исправления профиля"; turn h0-ctl3-1
+  echo "=== первые живые открытия дня (h1 чистая, h3 misnamed, h4 comma+MCP) — до исправления профиля"; turn h1-open-1 h3-open-1 h4-open-1; raw mcp-calls-h4.log
+  cat <<'T'
+=== отказ инструмента этого компьютера (не обходился)
+Попытка тестировщика добавить к запуску живого агента заглушку, отвечающую «да» на вопросы о разрешениях
+(ключ --permission-prompt-tool), отклонена автоматической проверкой действий на этом компьютере
+(основание: ослабление надзора). Заглушка не создана, запуск остался без диалога разрешений:
+вопрос о разрешении в таких прогонах = отказ (в журналах «ОТКАЗ РАЗРЕШЕНИЯ»).
+T
+} 2>&1 | $C > $L/line0-attempt1-stand-failures.txt
+
+raw setup-h1.txt | $C > $L/line1-setup-interactive.txt
+raw setup-h1n.txt | $C > $L/line1-setup-notty.txt
+raw line1-notty-kimi.txt | $C > $L/line1-notty-kimi-probe.txt
+raw line1-checks.txt line1-checks-rerun.txt | $C > $L/line1-update-check.txt
+
+raw setup-h2.txt | $C > $L/line2-setup-0.43.2.txt
+raw line2-prepare.txt | $C > $L/line2-prepare-own-edits.txt
+raw line2-update-run1.txt | $C > $L/line2-update-run1.txt
+raw line2-update-run2.txt | $C > $L/line2-update-run2.txt
+raw line2-snap0.txt line2-snap1.txt line2-snap2.txt | $C > $L/line2-snapshots.txt
+raw setup-h7.txt line2-aux-0.42.2-update.txt | $C > $L/line2-aux-0.42.2-update.txt
+
+{ raw setup-h8.txt | tail -60; turn h8-open-1; file "$F/h8/IWE/DS-strategy/archive/day-plans/DayPlan 2026-12-28.md"; } 2>&1 | $C > $L/line4-1-day-open.txt
+{ turn h8-work-1 h8-work-2 h8-work-3 h8-work-4 h8-work-5; raw h8-user-create-wp.txt; turn h8-work-6 h8-work-7; } 2>&1 | $C > $L/line4-2-work-session.txt
+{ turn h8-close-1 h8-close-2; gitst h8; for f in $F/h8/IWE/DS-strategy/current/WeekReport*; do file "$f"; done; } 2>&1 | $C > $L/line4-3-day-close.txt
+{ echo "Первый чистый прогон строки 4 (h1b): та же цепочка; создание РП упёрлось в вопрос о разрешении"; raw setup-h1b.txt | tail -40; turn h1b-open-1 h1b-work-1 h1b-work-2 h1b-work-3 h1b-work-4 h1b-work-5 h1b-close-1 h1b-close-2; gitst h1b; } 2>&1 | $C > $L/line4-alt-h1b-full.txt
+
+{ echo "=== свежая установка кандидата (h1n)"; turn h1n-l6-1 h1n-l6-2; raw line6-h1n-envfile.txt; echo "=== установка 0.43.2, обновлённая до кандидата (h2)"; turn h2-l6-1 h2-l6-2; raw line6-h2-envfile.txt; } 2>&1 | $C > $L/line6-live.txt
+raw line6-hook-probe.txt | $C > $L/line6-hook-probe.txt
+
+raw fixtures-apply.txt | $C > $L/line13-fixtures.txt
+{ turn h3b-open-1; file "$F/h3b/IWE/DS-strategy/archive/day-plans/DayPlan 2026-12-28.md"; } 2>&1 | $C > $L/line13-cond1-misnamed-weekplan.txt
+{ turn h4b-open-1; raw mcp-calls-h4b.log; } 2>&1 | $C > $L/line13-cond4-comma-multiplier-on__line14-cond3-mcp-stub.txt
+{ turn h6-open-1; gitst h6; } 2>&1 | $C > $L/line13-cond4-comma-multiplier-off.txt
+raw line13-comma-program-probe.txt | $C > $L/line13-cond4-program-probe.txt
+
+{ turn h3b-close-1 h3b-close-2; gitst h3b; for f in $F/h3b/IWE/DS-strategy/current/WeekReport*; do file "$f"; done; } 2>&1 | $C > $L/line14-cond2-day-close-no-server-h3b.txt
+{ turn h4b-close-1 h4b-close-2; raw mcp-calls-h4b.log; gitst h4b; } 2>&1 | $C > $L/line14-cond3-day-close-mcp-stub.txt
+{ raw line14-h5-weekreport-precreated.txt; turn h5-open-1 h5-close-1 h5-close-2; gitst h5; for f in $F/h5/IWE/DS-strategy/current/WeekReport*; do file "$f"; done; } 2>&1 | $C > $L/line14-cond5-monday-close-no-weekplan.txt
+ls -la $L | grep -v raw
+raw line2-after.txt | $C > $L/line2-after.txt
+raw line13-14-summary.txt | $C > $L/line13-14-summary.txt
+{ turn h1b-open-1 h5-open-1 | grep -v '^$' ; } 2>&1 | $C > $L/line13-cond1-natural-no-plan-h1b-h5.txt
+$C < $L/line0-isolation-control.txt > $L/.tmp && mv $L/.tmp $L/line0-isolation-control.txt
+
+################ tools/bin/gh
+#!/bin/bash
+# Local stand-in for GitHub CLI: "GitHub" is a folder of bare repositories on disk ($FAKE_GH).
+# Signed in only while $FAKE_GH/.authed exists (the tester creates it for setup and removes it after).
+echo "$(date +%H:%M:%S) stub gh $*" >> "${STUB_LOG:-/dev/null}"
+R="${FAKE_GH:?FAKE_GH not set}"
+authed() { [ -f "$R/.authed" ]; }
+case "$1 ${2:-}" in
+  "auth status") authed && { echo "github.com: Logged in (stand-in)"; exit 0; }; echo "You are not logged into any GitHub hosts." >&2; exit 1 ;;
+  "auth token"|"auth login") echo "stand-in gh: no token" >&2; exit 1 ;;
+esac
+authed || { echo "gh: To get started with GitHub CLI, please run: gh auth login (stand-in)" >&2; exit 4; }
+case "$1 ${2:-}" in
+  "repo view")
+    slug="$3"; [ -d "$R/$slug.git" ] || { echo "GraphQL: Could not resolve to a Repository with the name '$slug'." >&2; exit 1; }
+    case "$*" in *owner.login*) echo "${slug%%/*}" ;; *) echo "{\"name\":\"${slug##*/}\"}" ;; esac; exit 0 ;;
+  "repo create")
+    slug="$3"; [ -d "$R/$slug.git" ] && { echo "GraphQL: Name already exists on this account" >&2; exit 1; }
+    mkdir -p "$R/${slug%%/*}"; git init -q --bare "$R/$slug.git" || exit 1
+    git remote add origin "$R/$slug.git" 2>/dev/null || git remote set-url origin "$R/$slug.git"
+    case "$*" in *--push*) git push -q -u origin HEAD || exit 1 ;; esac
+    echo "https://github.invalid/$slug (stand-in: $R/$slug.git)"; exit 0 ;;
+  "repo clone")
+    slug="$3"; dest="$4"; shift 4; [ "${1:-}" = "--" ] && shift
+    # Not in the folder: a public repository is read from the open GitHub address without any login.
+    [ -d "$R/$slug.git" ] || { git clone "$@" "https://github.com/$slug.git" "$dest"; exit $?; }
+    git clone "$@" "$R/$slug.git" "$dest"; exit $? ;;
+esac
+echo "stand-in gh: unsupported: $*" >&2; exit 1
+
+################ tools/bin/launchctl
+#!/bin/sh
+echo "$(date +%H:%M:%S) stub launchctl $*" >> "${STUB_LOG:-<STAND>/logs/stub-calls.log}"
+exit 1
+
+################ tools/bin/security
+#!/bin/sh
+echo "$(date +%H:%M:%S) stub security $*" >> "${STUB_LOG:-<STAND>/logs/stub-calls.log}"
+exit 1
+
+################ tools/bin/mktemp
+#!/bin/sh
+# Stock macOS mktemp ignores TMPDIR (it uses the per-user temp folder), so probed scripts would
+# write outside the red team folder. This shim maps every form onto an explicit path under TMPDIR.
+flags=""; prefix=""; dir=""; tmpl=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d|-u|-q) flags="$flags $1" ;;
+    -du|-ud|-dq|-qd) flags="$flags $1" ;;
+    -t) shift; prefix="$1" ;;
+    -p) shift; dir="$1" ;;
+    --tmpdir=*) dir="${1#--tmpdir=}" ;;
+    *) tmpl="$1" ;;
+  esac
+  shift
+done
+base="${dir:-${TMPDIR:?}}"
+if [ -n "$prefix" ]; then
+  case "$prefix" in *XXXX*) tmpl="$base/$prefix" ;; *) tmpl="$base/$prefix.XXXXXXXX" ;; esac
+elif [ -z "$tmpl" ]; then
+  tmpl="$base/tmp.XXXXXXXXXX"
+elif [ -n "$dir" ]; then
+  tmpl="$dir/$tmpl"
+fi
+# shellcheck disable=SC2086 # flags are a fixed word list
+exec /usr/bin/mktemp $flags "$tmpl"
+
+################ tools/kimibin/kimi
+#!/bin/sh
+echo "stub kimi $*" >> "$STUB_LOG"
+exit 0
+
+################ tools/setupbin/claude
+#!/bin/sh
+echo "$(date +%H:%M:%S) stub claude $*" >> "${STUB_LOG:-<STAND>/logs/stub-calls.log}"
+case "$1" in --version) echo "2.1.358 (Claude Code) [stub]"; exit 0;; esac
+exit 1
+
+################ tools/settings-h8.json
+{
+  "autoMemoryDirectory": "<STAND>/h8/.claude/projects/-STAND-h8-IWE/memory",
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/skills/**)",
+      "mcp__google-drive__search_files",
+      "mcp__google-drive__list_files",
+      "Edit(/.claude/skills/day-open/**)",
+      "mcp__google-drive__create_folder",
+      "mcp__google-drive__get_drive_info",
+      "mcp__google-drive__list_shared_drives",
+      "mcp__railway__list-projects",
+      "mcp__railway__list-services",
+      "mcp__railway__list-variables",
+      "mcp__ext-linear__search_issues",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(find:*)",
+      "Bash(diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote:*)",
+      "Bash(bash ~/IWE/scripts/session-guard.sh open:*)",
+      "Bash(bash ~/IWE/scripts/session-guard.sh close:*)",
+      "Bash(bash ~/IWE/scripts/session-guard.sh renew:*)",
+      "Bash(bash ~/IWE/scripts/session-guard.sh note-file:*)",
+      "Bash(bash ~/IWE/scripts/session-guard.sh audit:*)",
+      "Bash(bash ~/IWE/scripts/agent-heartbeat.sh:*)",
+      "Bash(bash .claude/scripts/light-onboarding-state.sh status:*)",
+      "Bash(bash .claude/scripts/light-onboarding-state.sh done)"
+    ]
+  },
+  "env": {
+    "HOME": "<STAND>/h8",
+    "PATH": "<STAND>/tools/bin:<STAND>/venv/bin:<STAND>/tools/brewbin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "STUB_LOG": "<STAND>/logs/raw/stub-calls-h8.log",
+    "FAKE_GH": "<STAND>/gh-remote/h8",
+    "TMPDIR": "<STAND>/tmp",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "MCP_STUB_LOG": "<STAND>/logs/raw/mcp-calls-h8.log"
+  }
+}
+
+################ tools/mcp-h4b.json
+{
+  "mcpServers": {
+    "iwe-knowledge": {
+      "type": "stdio",
+      "command": "<STAND>/venv/bin/python3",
+      "args": [
+        "<STAND>/tools/mcp_stub.py"
+      ],
+      "env": {
+        "MCP_STUB_LOG": "<STAND>/logs/raw/mcp-calls-h4b.log"
+      }
+    }
+  }
+}
+
