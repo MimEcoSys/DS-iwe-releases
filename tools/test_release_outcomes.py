@@ -105,6 +105,34 @@ def test_not_needed_closes_a_row(tmp_path):
     assert [i for i in sweep(tmp_path)[0] if i.kind != "gap"] == []
 
 
+def test_open_row_after_the_window_is_named_even_when_27_and_28_are_closed(tmp_path):
+    """28.12.2026: 0.43.2 had open rows after its summary and the sweep said that everything was in order."""
+    make_release(tmp_path, "0.43", {"17": "да", "19": "нет", "20": "частично: часть", "25": "не нужно: причина",
+                                    "26": "", "27": "да: держим", "28": "да"}, retro=True)
+    items, _ = sweep(tmp_path)
+    assert kinds(items) == ["tail"] and "строки 19, 20, 26;" in items[0].message
+    assert run_cli("--repo", str(tmp_path), "--today", "2026-12-15").returncode == 1
+
+
+def test_open_row_is_not_named_while_the_window_runs(tmp_path):
+    make_release(tmp_path, "0.44", {"17": "да", "19": "нет", "27": "нет", "28": "нет"},
+                 extra="observation_until: 2026-12-15\n\n")
+    assert kinds(sweep(tmp_path, dt.date(2026, 12, 14))[0]) == []
+    assert kinds(sweep(tmp_path, dt.date(2026, 12, 15))[0]) == ["waiting"]
+    assert kinds(sweep(tmp_path, dt.date(2026, 12, 16))[0]) == ["tail", "waiting"]
+
+
+def test_open_row_is_named_when_the_deadline_is_unreadable(tmp_path):
+    make_release(tmp_path, "0.43", {"17": "да", "19": "нет", "27": "идёт", "28": "нет"})
+    items, _ = sweep(tmp_path)
+    assert kinds(items) == ["unknown", "tail"] and "строки 19;" in items[1].message
+
+
+def test_open_preparation_row_is_not_a_tail(tmp_path):
+    make_release(tmp_path, "0.43", {"9": "нет", "17": "да", "27": "да", "28": "да"}, retro=True)
+    assert sweep(tmp_path)[0] == []
+
+
 def test_unreadable_checklist_is_an_error_not_silence(tmp_path):
     folder = tmp_path / "releases" / "0.N" / "0.43"
     folder.mkdir(parents=True)
