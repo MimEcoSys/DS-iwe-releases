@@ -23,6 +23,7 @@
 | — | Табло результатов IWE | Разработчик запускает программу | закреплённые входы (`board/developer-sources.yaml`), связи (`board/developer-links.yaml`) | `board/README.md`, страницы стадий, сверка полноты, `board/snapshot.yaml` | [tools/build_board.py](../tools/build_board.py) |
 | — | Результаты и статистика IWE | программа | табло, метки и история основной ветки шаблона (`fmt-tags.txt`, `fmt-history.txt` среди входов) | `board/stats.md` | [tools/iwe_stats.py](../tools/iwe_stats.py) |
 | — | Что сейчас, история, планы | программа | `releases/index.yaml`, табло, папки выпусков | `NOW.md`, `releases/HISTORY.md`, `releases/NEXT.md`, `releases/INDEX.md`, `releases/catalog.json` | `build_board.py` вместе с [tools/release_catalog.py](../tools/release_catalog.py) |
+| — | Выпуски систем вне шаблона | тот, кто выпустил систему | вышедшая версия, коды изменений, свидетельство | запись о версии | [releases/other-systems.yaml](../releases/other-systems.yaml); форму записи проверяет [tools/test_other_systems.py](../tools/test_other_systems.py). Табло и недельная сверка связей файл пока не читают |
 | — | Проверка перед слиянием | автоматика GitHub | запрос на слияние | пропуск или отказ | [.github/workflows/publication-gate.yml](../.github/workflows/publication-gate.yml), [.github/scripts/pii_scan.py](../.github/scripts/pii_scan.py) |
 
 ## Что роли передают друг другу
@@ -48,6 +49,7 @@ team/                   роли, как присоединиться, инст�
   release-reviewer/ code-auditor/ evidence-reviewer/ owner/   по папке на роль, в каждой README.md
 releases/               выпуски
   index.yaml            список версий                                          Разработчик
+  other-systems.yaml    вышедшие версии систем вне шаблона                     кто выпустил систему
   developer-handoff.yaml  передача Выпускающему                                Разработчик
   backlog.md            бэклог выпусков: обещано и отложено                    Разработчик
   INDEX.md HISTORY.md NEXT.md catalog.json   списки выпусков                   программа
