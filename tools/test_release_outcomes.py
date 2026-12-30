@@ -126,6 +126,7 @@ def test_open_row_is_named_when_the_deadline_is_unreadable(tmp_path):
     make_release(tmp_path, "0.43", {"17": "да", "19": "нет", "27": "идёт", "28": "нет"})
     items, _ = sweep(tmp_path)
     assert kinds(items) == ["unknown", "tail"] and "строки 19;" in items[1].message
+    assert "срок окна не разобран" in items[1].message  # not "the window ended": nobody knows when it ends
 
 
 def test_open_preparation_row_is_not_a_tail(tmp_path):
