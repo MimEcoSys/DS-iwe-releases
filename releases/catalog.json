@@ -3,6 +3,15 @@
   "generated_from": "releases/index.yaml",
   "versions": [
     {
+      "version": "0.45",
+      "state": "planned",
+      "as_of": "2026-12-30",
+      "summary": "накопленное после 0.44 — онбординг практикумов в беседе, открытая библиотека методов, закрытие дня в Codex и Kimi, исправления; кандидат не раньше 04.01.2027",
+      "links": {
+        "release": "releases/0.N/0.45/README.md"
+      }
+    },
+    {
       "version": "0.44",
       "state": "released",
       "as_of": "2026-12-28",
